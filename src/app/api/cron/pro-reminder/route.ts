@@ -10,8 +10,10 @@ export const maxDuration = 300;
  *
  * Safety net for the ten-minute WhatsApp nudge: the reading page fires the
  * client timer, but a reader who closes the tab early would otherwise never be
- * reminded. This cron runs every ten minutes and picks up any free reading
- * that is 10 minutes–48 hours old and has no reminder row yet.
+ * reminded. This cron runs once a day (Hobby plan limit) and picks up any free
+ * reading that is 10 minutes–48 hours old and has no reminder row yet. A daily
+ * sweep inside the 48-hour window still catches every drop-off even though the
+ * primary path stays the in-page ten-minute timer.
  *
  * Vercel Cron sends `Authorization: Bearer $CRON_SECRET`; the x-cron-secret
  * header is also accepted for manual curl calls.
