@@ -33,6 +33,7 @@ import type { ReadingDTO } from "@/lib/dto";
 import type { Nakshatra, Rashi } from "@/lib/content";
 import { firstSentence } from "./ProTeaser";
 import FocusSection from "./FocusSection";
+import NaturePurposeBlock from "./NaturePurposeBlock";
 import PastSection from "./PastSection";
 import SamplePdfLink from "./SamplePdfLink";
 import SocialProofToast from "./SocialProofToast";
@@ -271,6 +272,9 @@ export default function FreeReading({
       <div className="mt-10">
         <PastSection items={report.past} readingId={reading.id} unlocked onUnlocked={() => {}} />
       </div>
+
+      {/* 3b. Nature, behavior, education, field, soul level & birth purpose — free text that builds trust. */}
+      <NaturePurposeBlock reading={reading} report={report} rashi={rashi} />
 
       {/* 4. Two life areas in full: nature + basic health. */}
       <section id="sec-life" className="mt-14 scroll-mt-28">
