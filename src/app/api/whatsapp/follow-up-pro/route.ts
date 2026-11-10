@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminKey } from "@/lib/admin-auth";
+import { syncFreeUsersToSheet } from "@/lib/google-sheets";
 import { sendFollowUps } from "@/lib/outreach-sender";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
@@ -46,5 +47,22 @@ export async function GET(req: Request) {
   const dryRun = url.searchParams.get("dryRun") === "1";
 
   const result = await sendFollowUps({ limit: limitParam, dryRun });
-  return NextResponse.json(result);
+
+  // One-tap sends must show up in the sheet before the next Make.com run.
+  const sheetAfterSend =
+    !dryRun && result.sent > 0
+      ? await syncFreeUsersToSheet().catch((error) => ({
+          ok: false,
+          configured: false,
+          dryRun: false,
+          rowCount: 0,
+          totalReadings: 0,
+          skippedPaid: 0,
+          syncedAt: new Date().toISOString(),
+          sheetUrl: "",
+          error: error instanceof Error ? error.message : String(error),
+        }))
+      : null;
+
+  return NextResponse.json({ ...result, sheetAfterSend });
 }

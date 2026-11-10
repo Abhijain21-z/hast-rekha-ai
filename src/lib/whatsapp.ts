@@ -53,9 +53,42 @@ export function normalizeWhatsAppPhone(input: string | null | undefined): string
   return ten ? `91${ten}` : null;
 }
 
+/**
+ * Meta's inbound `from` / status `recipient_id` is already digits-only, but
+ * Make.com and manual admin input can be looser. Accept 10-digit Indian
+ * numbers, +91 forms, and any other 8-15 digit international number.
+ */
+export function normalizeWaId(input: string | null | undefined): string | null {
+  if (typeof input !== "string") return null;
+  const digits = input.replace(/\D/g, "");
+  if (!digits) return null;
+  const ten = extractTenDigits(digits);
+  if (ten) return `91${ten}`;
+  if (digits.length >= 8 && digits.length <= 15) return digits;
+  return null;
+}
+
 /** Inbound WhatsApp senders arrive as 919876543210 -> 9876543210. */
 export function toIndiaTenDigits(input: string | null | undefined): string | null {
   return extractTenDigits(input);
+}
+
+/**
+ * Google Sheet / Make.com recipient format: 91 + 10-digit Indian number,
+ * digits only (e.g. 919876543210). Safe to run repeatedly; 91-prefixed input
+ * does not get a second 91.
+ */
+export function toWhatsAppSheetNumber(
+  input: string | null | undefined,
+): string | null {
+  const ten = extractTenDigits(input);
+  return ten ? `91${ten}` : null;
+}
+
+/** 919876543210 -> 9876543210; international numbers return null. */
+export function phoneFromWaId(input: string | null | undefined): string | null {
+  const waId = normalizeWaId(input);
+  return waId ? extractTenDigits(waId) : null;
 }
 
 /** The personalized click-through link used in the twice-weekly reminder. */
@@ -115,6 +148,17 @@ export function isStopMessage(text: string | null | undefined): boolean {
     .replace(/[.!?,]+$/g, "")
     .replace(/\s+/g, " ");
   return /^(stop|unsubscribe|opt out|band|band karo|बंद|बंद करो|रोको)$/i.test(cleaned);
+}
+
+/** Recognize the "START" reply promised by the opt-out confirmation. */
+export function isStartMessage(text: string | null | undefined): boolean {
+  if (typeof text !== "string" || !text) return false;
+  const cleaned = text
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?,]+$/g, "")
+    .replace(/\s+/g, " ");
+  return /^(start|resume|opt in|shuru|shuru karo|शुरू|शुरू करो|फिर से शुरू)$/i.test(cleaned);
 }
 
 /** Meta signs webhook bodies with HMAC-SHA256; verify before trusting STOP replies. */
@@ -237,14 +281,17 @@ async function sendTemplate(
 }
 
 /**
- * Send a free-form text message via WhatsApp Cloud API.
- * Used for AI chatbot replies (within 24-hour window).
+ * Send a free-form text message to a raw Meta wa_id. Unlike
+ * `sendTextMessage`, this accepts international numbers too, which the live
+ * inbox needs for manual replies.
  */
-export async function sendTextMessage(to: string, body: string): Promise<string> {
+export async function sendTextMessageToWaId(to: string, body: string): Promise<string> {
   const config = getWhatsAppConfig();
-  if (!config.configured) throw new Error("WhatsApp not configured");
-  const normalized = normalizeWhatsAppPhone(to);
-  if (!normalized) throw new Error("Invalid phone number");
+  if (!config.configured) {
+    throw new WhatsAppSendError(503, "WhatsApp sender is not configured");
+  }
+  const waId = normalizeWaId(to);
+  if (!waId) throw new WhatsAppSendError(400, "Invalid WhatsApp number");
   const res = await fetch(
     `https://graph.facebook.com/${config.apiVersion}/${config.phoneNumberId}/messages`,
     {
@@ -253,18 +300,35 @@ export async function sendTextMessage(to: string, body: string): Promise<string>
       body: JSON.stringify({
         messaging_product: "whatsapp",
         recipient_type: "individual",
-        to: normalized,
+        to: waId,
         type: "text",
         text: { body: body.slice(0, 4096) },
       }),
       signal: AbortSignal.timeout(10_000),
     },
   );
-  const json = (await res.json().catch(() => null)) as { messages?: { id?: string }[]; error?: { message?: string } } | null;
-  if (!res.ok) throw new Error(json?.error?.message || `WhatsApp API ${res.status}`);
+  const json = (await res.json().catch(() => null)) as
+    | { messages?: { id?: string }[]; error?: { message?: string } }
+    | null;
+  if (!res.ok) {
+    throw new WhatsAppSendError(
+      res.status,
+      json?.error?.message || `WhatsApp API returned ${res.status}`,
+    );
+  }
   const id = json?.messages?.[0]?.id;
-  if (!id) throw new Error("No message id returned");
+  if (!id) throw new WhatsAppSendError(502, "WhatsApp API did not return a message id");
   return id;
+}
+
+/**
+ * Send a free-form text message via WhatsApp Cloud API.
+ * Used for AI chatbot replies (within 24-hour window).
+ */
+export async function sendTextMessage(to: string, body: string): Promise<string> {
+  const normalized = normalizeWhatsAppPhone(to);
+  if (!normalized) throw new Error("Invalid phone number");
+  return sendTextMessageToWaId(normalized, body);
 }
 
 export async function sendDailyRashifalTemplate(input: SendDailyRashifalInput): Promise<string> {
@@ -338,10 +402,52 @@ export async function sendProReportTemplate(input: SendProReportInput): Promise<
 }
 
 /**
+ * Ten-minute nudge for a free reading that is still locked.
+ *
+ * Uses a WhatsApp utility/marketing template approved by Meta:
+ * {{1}} first name, {{2}} Moon-sign rashi, {{3}} the reader's chosen problem,
+ * {{4}} the private unlock link. The approved template body keeps the ₹101
+ * price fixed, so the price can never drift from the website.
+ */
+export async function sendProReminderTemplate(input: {
+  to: string;
+  name: string;
+  rashi: string;
+  problem: string;
+  url: string;
+  templateName?: string;
+  languageCode?: string;
+}): Promise<string> {
+  const to = normalizeWhatsAppPhone(input.to);
+  if (!to) throw new WhatsAppSendError(400, "Invalid WhatsApp number");
+
+  const templateName =
+    input.templateName?.trim() ||
+    process.env.WHATSAPP_PRO_REMINDER_TEMPLATE_NAME?.trim() ||
+    "pro_reminder_10min";
+  const languageCode =
+    input.languageCode?.trim() ||
+    process.env.WHATSAPP_PRO_REMINDER_TEMPLATE_LANG?.trim() ||
+    DAILY_TEMPLATE_LANG;
+
+  return sendTemplate(to, templateName, languageCode, [
+    {
+      type: "body",
+      parameters: [
+        { type: "text", text: input.name.slice(0, 60) },
+        { type: "text", text: input.rashi.slice(0, 60) },
+        { type: "text", text: input.problem.slice(0, 120) },
+        { type: "text", text: input.url },
+      ],
+    },
+  ]);
+}
+
+/**
  * Follow-up message for free readers who opted into marketing.
  * Uses a WhatsApp marketing template (must be approved by Meta first).
  *
- * The plan details (₹51 Pro, ₹199 Pro + book, Diwali Puja PDF included) live
+ * The plan details (₹101 Pro, ₹111 Pro + 900+ books) live
  * inside the approved template body, and the "Plan dekhein" URL button is
  * static, so this call only fills {{1}} with the reader's name.
  */

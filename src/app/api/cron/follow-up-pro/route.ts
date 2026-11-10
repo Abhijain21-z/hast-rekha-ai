@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { syncFreeUsersToSheet } from "@/lib/google-sheets";
 import { sendFollowUps } from "@/lib/outreach-sender";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,24 @@ async function run(req: Request) {
   const dryRun = url.searchParams.get("dryRun") === "1";
 
   const result = await sendFollowUps({ limit, dryRun });
-  return NextResponse.json(result);
+
+  // Keep the sheet in step with this manual/legacy run as well.
+  const sheetAfterSend =
+    !dryRun && result.sent > 0
+      ? await syncFreeUsersToSheet().catch((error) => ({
+          ok: false,
+          configured: false,
+          dryRun: false,
+          rowCount: 0,
+          totalReadings: 0,
+          skippedPaid: 0,
+          syncedAt: new Date().toISOString(),
+          sheetUrl: "",
+          error: error instanceof Error ? error.message : String(error),
+        }))
+      : null;
+
+  return NextResponse.json({ ...result, sheetAfterSend });
 }
 
 export async function GET(req: Request) {

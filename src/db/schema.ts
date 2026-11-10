@@ -152,7 +152,7 @@ export const tokenLedger = pgTable(
 /**
  * Included AI Panditji minutes for Pro readers. One row per subject + plan:
  *   - `user:<uuid>` for a signed-in reader, or `anon:<uuid>` for a guest.
- *   - `pro` rows count included minutes (50 with a Pro report).
+ *   - `pro` rows count included messages (20 with a Pro report).
  *
  * Free readers do not use this table; they pay 10 coins per started minute from
  * their wallet. The `free` plan value stays allowed for older rows.
@@ -176,12 +176,12 @@ export const chatUsage = pgTable(
 
 /**
  * Guest coin wallet. Signed-in readers use `users.token_balance`; a guest gets
- * a cookie-backed wallet seeded with 50 coins so the chat can be tried without
+ * a cookie-backed wallet seeded with 20 coins so the chat can be tried without
  * creating an account first.
  */
 export const chatWallets = pgTable("chat_wallets", {
   subject: text("subject").primaryKey(),
-  balance: integer("balance").notNull().default(50),
+  balance: integer("balance").notNull().default(20),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -422,6 +422,74 @@ export const outreachSyncRuns = pgTable(
   },
   (t) => [index("outreach_sync_runs_started_idx").on(t.startedAt)],
 );
+
+/**
+ * WhatsApp Live Inbox: one row per WhatsApp contact. `waId` is Meta's
+ * international digits-only id (e.g. 919876543210); `phone` is the 10-digit
+ * Indian number used by readings/outreach, when applicable.
+ */
+export const whatsappConversations = pgTable(
+  "whatsapp_conversations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    waId: text("wa_id").notNull().unique(),
+    phone: text("phone"),
+    name: text("name"),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
+    lastMessagePreview: text("last_message_preview"),
+    /** inbound | outbound */
+    lastMessageDirection: varchar("last_message_direction", { length: 10 }),
+    unreadCount: integer("unread_count").notNull().default(0),
+    aiEnabled: boolean("ai_enabled").notNull().default(true),
+    aiPausedUntil: timestamp("ai_paused_until", { withTimezone: true }),
+    optedOut: boolean("opted_out").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("whatsapp_conversations_last_message_idx").on(t.lastMessageAt),
+    index("whatsapp_conversations_phone_idx").on(t.phone),
+  ],
+);
+
+/**
+ * Every inbound/outbound WhatsApp message. `provider_message_id` is unique so
+ * Meta retries and Make.com logs cannot create duplicate bubbles.
+ */
+export const whatsappMessages = pgTable(
+  "whatsapp_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    conversationId: uuid("conversation_id")
+      .notNull()
+      .references(() => whatsappConversations.id, { onDelete: "cascade" }),
+    providerMessageId: text("provider_message_id"),
+    /** inbound | outbound */
+    direction: varchar("direction", { length: 10 }).notNull(),
+    /** user | ai | admin | system | make */
+    sender: varchar("sender", { length: 20 }).notNull(),
+    /** text | template | media | system */
+    messageType: varchar("message_type", { length: 20 }).notNull().default("text"),
+    body: text("body"),
+    templateName: text("template_name"),
+    /** received | sent | delivered | read | failed */
+    status: varchar("status", { length: 20 }).notNull().default("received"),
+    error: text("error"),
+    metadata: jsonb("metadata"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    statusUpdatedAt: timestamp("status_updated_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("whatsapp_messages_conversation_idx").on(t.conversationId, t.createdAt),
+    uniqueIndex("whatsapp_messages_provider_id_idx").on(t.providerMessageId),
+    index("whatsapp_messages_created_idx").on(t.createdAt),
+  ],
+);
+
+export type WhatsAppConversation = typeof whatsappConversations.$inferSelect;
+export type NewWhatsAppConversation = typeof whatsappConversations.$inferInsert;
+export type WhatsAppMessage = typeof whatsappMessages.$inferSelect;
+export type NewWhatsAppMessage = typeof whatsappMessages.$inferInsert;
 
 export type User = typeof users.$inferSelect;
 export type Session = typeof sessions.$inferSelect;

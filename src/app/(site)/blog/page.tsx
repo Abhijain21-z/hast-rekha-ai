@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import BlogList from "@/components/blog/BlogList";
+import { BLOGS } from "@/lib/blogs";
 
 export const metadata: Metadata = {
-  title: "Blog — हस्तरेखा ज्ञान | Hast Rekha, Ratna, Navagraha, Upay",
-  description:
-    "हस्तरेखा शास्त्र, नवग्रह, रत्न धारण, उपाय, स्तोत्र, राशि व नक्षत्र पर 15 विस्तृत द्विभाषी लेख। Palmistry, gemstones, remedies and zodiac articles in Hindi & English.",
+  title: "Blog — हस्तरेखा ज्ञान, रत्न, राशि और उपाय | Hastrekha AI",
+  description: `हस्तरेखा, नवग्रह, रत्न, उपाय, राशि और नक्षत्र पर ${BLOGS.length} विस्तृत लेख — हिंदी और English में, शुरुआती से एडवांस।`,
   alternates: { canonical: "/blog" },
 };
 

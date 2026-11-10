@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import PanditjiPromo from "@/components/home/PanditjiPromo";
 import PalmLines from "@/components/home/PalmLines";
@@ -14,6 +16,8 @@ import About from "@/components/home/About";
 import RishisSection from "@/components/home/RishisSection";
 import ConstellationBackdrop from "@/components/layout/Constellations";
 import { SITE_URL } from "@/lib/site";
+import { BLOGS, blogImage } from "@/lib/blogs";
+import { byLang, type Lang } from "@/lib/i18n";
 
 /**
  * The home page carries the primary keywords in its own title/description
@@ -38,6 +42,9 @@ export const metadata: Metadata = {
     "हस्तरेखा से भविष्य",
   ],
   alternates: { canonical: SITE_URL },
+  other: {
+    "mitgo-verification": "b9baaaa3-0661-4e75-bab2-97cfa6f7eac8",
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -75,6 +82,51 @@ export default function HomePage() {
         <HowItWorks />
         <ZodiacShowcase />
         <Features />
+
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+          <div className="border-t border-white/10 pt-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400/90">लेख</p>
+            <h2 className="mt-2 font-display text-3xl text-white">हस्तरेखा ज्ञान से जुड़े लेख</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+              हस्तरेखा, ग्रह, रत्न और उपाय पर विस्तृत द्विभाषी लेख पढ़ें।
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                "bhagya-rekha-dhan-lakshmi",
+                "jeevan-rekha-ke-rahasya",
+                "mercury-line-career",
+                "saturn-return-2026",
+                "hast-rekha-shastra-kya-hai",
+                "ai-palmistry-future",
+              ].map((slug) => {
+                const b = BLOGS.find((x) => x.slug === slug);
+                if (!b) return null;
+                const lang: Lang = "hi";
+                return (
+                  <Link
+                    key={slug}
+                    href={`/blog/${slug}`}
+                    className="glass group flex flex-col overflow-hidden rounded-3xl border border-white/10 transition hover:border-gold-400/50 hover:shadow-xl hover:shadow-gold-400/10"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden">
+                      <span className="absolute left-3 top-3 rounded-full border border-gold-400/40 bg-cosmic-950/70 px-3 py-1 text-xs text-gold-200 backdrop-blur">
+                        {byLang<string[]>(b.tags, lang).slice(0, 1)[0]}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-display text-lg leading-snug text-white group-hover:text-gold-200">{b.title.hi}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{b.excerpt.hi}</p>
+                      <div className="mt-4 inline-flex items-center gap-1 text-gold-300">
+                        पढ़ें <ArrowRight className="h-3.5 w-3.5 self-center transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         <Pricing />
         <Reviews />
         <FAQ />

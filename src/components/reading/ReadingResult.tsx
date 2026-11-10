@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Copy, Sparkles, Moon, Sun, Star, ArrowRight, Info, Check, History, BarChart3, TrendingUp, Orbit, ScrollText, Hand, ListChecks, CalendarDays, MessageCircle, Target } from "lucide-react";
+import { ChevronDown, Copy, Crown, Sparkles, Moon, Sun, Star, ArrowRight, Info, Check, History, BarChart3, TrendingUp, Orbit, ScrollText, Hand, ListChecks, CalendarDays, MessageCircle, Target } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Badge, Card, cn } from "@/components/ui";
 import { nakshatraAt, rashiAt, PANCHANG, tithiName } from "@/lib/content";
@@ -21,29 +21,24 @@ import FocusSection from "./FocusSection";
 import PalmAnalysis from "./PalmAnalysis";
 import MantraSection from "./MantraSection";
 import PremiumSection from "./PremiumSection";
-import { DonateReminder } from "./DonateReminder";
-import ScrollPrompts from "./ScrollPrompts";
 import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
-import WhatsAppDailyOptIn from "./WhatsAppDailyOptIn";
-import { PdfDividerButton, ProGateButton } from "./ProPaywall";
+import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import { ProReadMore, ProText } from "./ProTeaser";
 import UpayBookPromo from "@/components/upay/UpayBookPromo";
-import { BOOK_PROMO } from "@/lib/flags";
+import { BOOK_PROMO, PDF_PRICE } from "@/lib/flags";
+import { copyToClipboard } from "@/lib/clipboard";
+import FreeReading from "./FreeReading";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
 const AREA_COLORS = ["#fbbf24", "#fb7185", "#34d399", "#f5c242", "#60a5fa", "#c084fc", "#22d3ee", "#f97316"];
 
 export default function ReadingResult({
   reading,
-  guest,
   backHref,
-  whatsappDaily,
 }: {
   reading: ReadingDTO;
-  guest?: boolean;
   backHref?: string;
-  whatsappDaily?: { subscribed: boolean; maskedPhone: string | null };
 }) {
   const { t, L, lang, cl } = useLang();
   const router = useRouter();
@@ -67,8 +62,10 @@ export default function ReadingResult({
 
   // A print-open link forces every reveal section visible before the browser
   // opens the print dialog. Without this, sections below the fold stay at
-  // opacity 0 and the saved PDF comes out half-empty.
+  // opacity 0 and the saved PDF comes out half-empty. It is gated on the
+  // server-side entitlement: an unpaid reading never auto-prints.
   useEffect(() => {
+    if (!reading.premium) return;
     if (new URLSearchParams(window.location.search).get("print") !== "1") return;
     document.body.classList.add("hast-print");
     const timer = window.setTimeout(() => window.print(), 1200);
@@ -76,23 +73,103 @@ export default function ReadingResult({
       window.clearTimeout(timer);
       document.body.classList.remove("hast-print");
     };
-  }, []);
-  // ₹51 "Pro" unlock: gates the PDF download/print buttons and the 5-year roadmap.
-  const [pro, setPro] = useState(reading.premium);
+  }, [reading.premium]);
+  // ₹101 "Pro" unlock: gates the PDF download/print buttons and the 5-year roadmap.
+  // The server prop is the source of truth; the local flag only bridges the gap
+  // between a verified payment and the refreshed server render.
+  const [unlockedLocally, setUnlockedLocally] = useState(false);
+  const pro = reading.premium || unlockedLocally;
+
+  // 10-minute WhatsApp nudge. The server re-checks entitlement, consent, the
+  // 10-minute age and duplicate sends, so a stale tab can never message a paid
+  // reader or send the same reminder twice.
+  useEffect(() => {
+    if (pro) return;
+    const created = Date.parse(reading.createdAt);
+    const remaining = Number.isFinite(created) ? created + 10 * 60_000 - Date.now() : 10 * 60_000;
+    const id = window.setTimeout(() => {
+      void fetch(`/api/readings/${reading.id}/remind`, { method: "POST" }).catch(() => {});
+    }, Math.max(3_000, remaining));
+    return () => window.clearTimeout(id);
+  }, [pro, reading.id, reading.createdAt]);
+
+  // Cashfree sends the buyer back to /reading/<id>?paid=1&download=1. Start the
+  // PDF download as soon as the paid page renders, then drop the params so a
+  // refresh does not download it again.
+  useEffect(() => {
+    if (!reading.premium) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("download") !== "1") return;
+    url.searchParams.delete("download");
+    url.searchParams.delete("paid");
+    window.history.replaceState({}, "", url.toString());
+    const timer = window.setTimeout(() => downloadReport(reading.id), 900);
+    return () => window.clearTimeout(timer);
+  }, [reading.premium, reading.id]);
+
+  // Every "choose Pro" button on the free page opens this paywall. It must never
+  // set `pro` directly — only a server-verified payment may do that.
+  const [paywallPlan, setPaywallPlan] = useState<ProPlan | null>(null);
+
+  // The browser's own Ctrl+P must not print an unpaid report either. The
+  // beforeprint hook swaps the report for a paywall notice in the print output.
+  useEffect(() => {
+    if (pro) return;
+    const lock = () => document.body.classList.add("print-locked");
+    const release = () => document.body.classList.remove("print-locked");
+    window.addEventListener("beforeprint", lock);
+    window.addEventListener("afterprint", release);
+    return () => {
+      window.removeEventListener("beforeprint", lock);
+      window.removeEventListener("afterprint", release);
+      document.body.classList.remove("print-locked");
+    };
+  }, [pro]);
+
+  // A payment can land from another tab (or from a repaired webhook) while this
+  // page is already open. The derived `pro` value keeps the client gate in sync
+  // with the server prop, so a paid report can never fall back to the paywall.
+
+  // While the report is locked, a sticky buy bar owns the bottom edge. Flag it so
+  // the ambient-music button can move up instead of covering the bar.
+  useEffect(() => {
+    if (pro) return;
+    document.body.dataset.stickyCta = "1";
+    return () => {
+      delete document.body.dataset.stickyCta;
+    };
+  }, [pro]);
+
+  // Restoring the page from the browser's back/forward cache must re-fetch the
+  // entitlement too; otherwise the old pre-payment HTML is replayed.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) router.refresh();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [router]);
+
   // Refresh the server props after an unlock, so an Ultra purchase reveals the
-  // book card and the scroll asks stop for good.
+  // book card and the scroll asks stop for good. The paid PDF starts
+  // downloading immediately — the server route re-checks `premium` first.
   const unlockPro = () => {
-    setPro(true);
+    setUnlockedLocally(true);
     router.refresh();
+    downloadReport(reading.id);
   };
   const GENDER_LABEL: Record<string, string> = { male: t.form.male, female: t.form.female, trans: t.form.trans };
 
   async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {}
+    const ok = await copyToClipboard(window.location.href);
+    if (!ok) {
+      // Clipboard blocked (in-app browser, denied permission). Let the reader
+      // copy the link by hand instead of leaving the button dead.
+      window.prompt(L({ en: "Copy this link", hi: "यह लिंक कॉपी करें" }), window.location.href);
+      return;
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   }
 
   const nav = [
@@ -135,7 +212,29 @@ export default function ReadingResult({
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <>
+      {/* Print-only paywall. A browser Ctrl+P on an unpaid reading prints this
+          notice instead of the report (see the beforeprint hook above). */}
+      <div className="print-locked-notice">
+        <p className="print-locked-kicker">HAST REKHA AI · VEDIC ASTROLOGY</p>
+        <h1 className="print-locked-title">
+          {L({ en: "This report is locked", hi: "यह रिपोर्ट अभी लॉक है" })}
+        </h1>
+        <p className="print-locked-text">
+          {L({
+            en: "Your Pro report has not been unlocked yet, so it cannot be printed or saved as a PDF. Complete the Guru Dakshina payment to unlock the full report and download it instantly.",
+            hi: "आपकी Pro रिपोर्ट अभी अनलॉक नहीं हुई है, इसलिए इसे प्रिंट या PDF में सेव नहीं किया जा सकता। पूरी रिपोर्ट अनलॉक करने और तुरंत डाउनलोड करने के लिए गुरु दक्षिणा का भुगतान पूरा करें।",
+          })}
+        </p>
+        <p className="print-locked-text">
+          {L({
+            en: "Open your reading on hastrekhaai.online and tap “Choose Pro plan”.",
+            hi: "hastrekhaai.online पर अपनी रीडिंग खोलें और “Pro plan चुनें” पर टैप करें।",
+          })}
+        </p>
+        <p className="print-locked-url">www.hastrekhaai.online</p>
+      </div>
+      <div className={cn("report-shell mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8", !pro && "pb-32")}>
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="print-cover glass-strong relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="mandala-bg pointer-events-none absolute inset-0 opacity-60" />
@@ -162,7 +261,9 @@ export default function ReadingResult({
             <button onClick={copyLink} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-slate-200 hover:border-gold-400/50">
               {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Copy className="h-4 w-4" />} {copied ? t.result.copied : t.result.share}
             </button>
-            <ProGateButton readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} label={t.result.print} icon="print" />
+            {pro && (
+              <ProGateButton readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} label={t.result.print} icon="print" />
+            )}
             <Link href={backHref ?? "/reading"} className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
               {backHref ? t.result.backDash : t.result.newReading} <ArrowRight className="h-4 w-4" />
             </Link>
@@ -171,6 +272,7 @@ export default function ReadingResult({
 
         {/* Print-only cover: clean A4 first page, with the details the reader
             supplied and a short contents list. Hidden on the website. */}
+        {pro && (
         <div className="print-only print-cover-sheet">
           <p className="print-cover-kicker">HAST REKHA AI · VEDIC ASTROLOGY</p>
           <p className="print-cover-label">{t.result.preparedFor}</p>
@@ -204,15 +306,21 @@ export default function ReadingResult({
           </p>
           <p className="print-cover-id">Report ID · {reading.id} &nbsp;|&nbsp; Generated · {formatDate(reading.createdAt.slice(0, 10), cl)}</p>
         </div>
+        )}
       </motion.div>
 
-      {guest && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="no-print mt-4 flex flex-col items-start gap-3 rounded-2xl border border-gold-400/30 bg-gold-400/10 px-5 py-4 text-sm text-gold-100 sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-2"><Sparkles className="h-4 w-4" /> {t.result.guestSave}</span>
-          <Link href={`/register?next=/reading/${reading.id}`} className="btn-gold rounded-full px-4 py-2 text-xs">{t.auth.register}</Link>
-        </motion.div>
-      )}
-
+      {!pro ? (
+        <FreeReading
+          reading={reading}
+          report={report}
+          rashi={rashi}
+          nak={nak}
+          lagna={lagna}
+          focus={focus}
+          onUnlock={(plan = "pro") => setPaywallPlan(plan)}
+        />
+      ) : (
+        <>
       {/* The problem the reader came for is always the first prediction. */}
       <FocusSection focus={focus} report={report} readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} />
 
@@ -430,15 +538,6 @@ export default function ReadingResult({
         </Link>
       </div>
 
-      {!pro && (
-        <WhatsAppDailyOptIn
-          readingId={reading.id}
-          rashiLabel={L(rashi.short)}
-          subscribed={whatsappDaily?.subscribed ?? false}
-          maskedPhone={whatsappDaily?.maskedPhone ?? null}
-        />
-      )}
-
       <PdfDividerButton readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} />
 
       {/* 4. Detailed sections */}
@@ -508,11 +607,47 @@ export default function ReadingResult({
       </div>
 
       <p className="mt-8 text-center text-xs italic text-slate-500">{t.result.disclaimer}</p>
+        </>
+      )}
+      </div>
 
-      {/* 9. Scroll asks — the complete PDF after every 4th scroll, the book once after the 6th. */}
-      <ScrollPrompts readingId={reading.id} unlocked={pro} ultra={reading.ultra} onUnlocked={unlockPro} />
+      {/* Sticky conversion bar: only while the report is locked. */}
+      {!pro && (
+        <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-gold-400/30 bg-cosmic-950/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium text-gold-200">
+                {L({ en: "Your full report is locked", hi: "आपकी पूरी रिपोर्ट लॉक है" })}
+              </p>
+              <p className="font-display text-lg leading-tight text-white">
+                ₹{PDF_PRICE} <span className="text-xs font-normal text-slate-400">{L({ en: "one-time", hi: "एक बार" })}</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaywallPlan("pro")}
+              className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
+            >
+              <Crown className="h-4 w-4" />
+              <span className="hidden sm:inline">{L({ en: `Unlock full report — ₹${PDF_PRICE}`, hi: `पूरी रिपोर्ट अनलॉक करें — ₹${PDF_PRICE}` })}</span>
+              <span className="sm:hidden">{L({ en: `Unlock — ₹${PDF_PRICE}`, hi: `अनलॉक — ₹${PDF_PRICE}` })}</span>
+            </button>
+          </div>
+        </div>
+      )}
 
-      <DonateReminder enabled />
-    </div>
+      {/* The single paywall opened by every "choose Pro" button on the free page. */}
+      <ProPaywallModal
+        key={paywallPlan ?? "closed"}
+        open={paywallPlan !== null}
+        onClose={() => setPaywallPlan(null)}
+        readingId={reading.id}
+        defaultPlan={paywallPlan ?? "pro"}
+        onUnlocked={() => {
+          setPaywallPlan(null);
+          unlockPro();
+        }}
+      />
+    </>
   );
 }

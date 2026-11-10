@@ -15,8 +15,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 const PLAN_NOTE: Record<PaidPlan, string> = {
   pro: "Hast Rekha AI — Pro report",
-  diwali: "Hast Rekha AI — Pro report + Diwali Puja PDF",
-  bundle: "Hast Rekha AI — Pro report + Dhandayak book",
+  diwali: "Hast Rekha AI — legacy Diwali plan (not sold)",
+  bundle: "Hast Rekha AI — Pro report + Pro PDF + 900+ books",
   ultra: "Hast Rekha AI — Ultra Pro (report + book)",
   membership: "Hast Rekha AI — 30-day membership",
 };
@@ -49,10 +49,26 @@ export async function POST(req: Request) {
   const plan = isPaidPlan(body.plan) ? body.plan : null;
   const readingId = typeof body.readingId === "string" ? body.readingId : "";
   const whatsappOptIn = body.whatsappOptIn === true;
-  const coupon = findCoupon(body.coupon);
+  const couponCode = typeof body.coupon === "string" ? body.coupon.trim() : "";
+  const coupon = findCoupon(couponCode);
 
   if (!plan) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // A code that no longer resolves (expired campaign or typo) must not quietly
+  // create a full-price order. Reject so the visitor knows the discount is gone.
+  if (couponCode && !coupon) {
+    return NextResponse.json(
+      { error: "This coupon has expired or is not valid." },
+      { status: 400 },
+    );
+  }
+
+  // The Diwali campaign is over. Old orders still verify and fulfil, but no new
+  // Diwali plan can be created.
+  if (plan === "diwali") {
+    return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
   }
 
   const isMembership = plan === "membership";
@@ -77,9 +93,6 @@ export async function POST(req: Request) {
 
     if (plan === "pro" && row.premium) {
       return NextResponse.json({ error: "This report is already unlocked" }, { status: 409 });
-    }
-    if (plan === "diwali" && row.diwaliPdf) {
-      return NextResponse.json({ error: "The Diwali Puja PDF is already unlocked" }, { status: 409 });
     }
     if ((plan === "bundle" || plan === "ultra") && row.ultra) {
       return NextResponse.json({ error: "The book is already unlocked" }, { status: 409 });

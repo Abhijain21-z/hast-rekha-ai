@@ -98,7 +98,7 @@ export default function RashifalPanel({
           </div>
           {showFullLink && (
             <Link
-              href={`/rashifal?sign=${rashi.key}`}
+              href={`/rashifal/${rashi.key}`}
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-gold-400/35 bg-gold-400/10 px-4 py-2 text-sm text-gold-200 transition hover:border-gold-400/60 hover:bg-gold-400/15"
             >
               {L(UI.full)} <ArrowRight className="h-4 w-4" />
@@ -212,7 +212,7 @@ export default function RashifalPanel({
 
             {showFullLink && !showHeading && (
               <Link
-                href={`/rashifal?sign=${rashi.key}`}
+                href={`/rashifal/${rashi.key}`}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-gold-300 transition hover:text-gold-200"
               >
                 {L(UI.full)} <ArrowRight className="h-3.5 w-3.5" />

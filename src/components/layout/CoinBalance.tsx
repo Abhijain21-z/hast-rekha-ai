@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 import { Coins } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
+import { CHAT_GUEST_COINS } from "@/lib/chat-billing-rules";
 
 /**
  * Live coin balance in the top-right corner.
  *
- * Signed-in readers see their real wallet; guests see the 50-coin signup offer.
- * Chat dispatches `hr:coins` after every billed minute, so the number moves
+ * Signed-in readers see their real wallet; guests see the free-coin signup offer
+ * (the same number the signup bonus actually credits).
+ * Chat dispatches `hr:coins` after every billed message, so the number moves
  * without a full page reload. Focus also refreshes it after a wallet credit.
  */
 export default function CoinBalance({
@@ -58,11 +60,14 @@ export default function CoinBalance({
     return (
       <Link
         href="/register"
-        title={L({ en: "Create an account and get 50 free coins", hi: "अकाउंट बनाएँ और 50 फ्री कॉइन पाएँ" })}
+        title={L({
+          en: `Create an account and get ${CHAT_GUEST_COINS} free coins`,
+          hi: `अकाउंट बनाएँ और ${CHAT_GUEST_COINS} फ्री कॉइन पाएँ`,
+        })}
         className="flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-1.5 text-xs font-semibold text-gold-100 transition hover:border-gold-400/60 hover:bg-gold-400/15"
       >
         <Coins className="h-3.5 w-3.5 text-gold-300" />
-        <span>50</span>
+        <span>{CHAT_GUEST_COINS}</span>
         <span className={cn("text-gold-200/80", compact ? "sr-only" : "hidden lg:inline")}>
           {L({ en: "free", hi: "फ्री" })}
         </span>

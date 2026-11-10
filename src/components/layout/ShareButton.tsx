@@ -3,6 +3,7 @@
 import { Share2 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { useToast } from "@/components/providers/ToastProvider";
+import { copyToClipboard } from "@/lib/clipboard";
 
 /**
  * Share the current page. Uses the native share sheet when the device has one,
@@ -21,9 +22,9 @@ export default function ShareButton({ compact }: { compact?: boolean }) {
         await navigator.share({ title: t.brand, text: t.top.shareText, url });
         return;
       }
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        toast(t.top.shareCopied);
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        const ok = await copyToClipboard(text);
+        toast(ok ? t.top.shareCopied : "Copy failed. Please copy the address bar link.");
         return;
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");

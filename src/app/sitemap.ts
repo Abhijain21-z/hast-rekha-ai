@@ -13,12 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /login and /register are deliberately noindex, so they must not be in the
   // sitemap (Google reports indexable/noindex conflicts as crawl noise).
   const staticPages = [
-    "", "/rashifal", "/chat", "/rashi", "/reading", "/pricing", "/diwali-2026", "/blog", "/reviews", ...(BOOK_PROMO ? ["/upay"] : []), "/about", "/contact", "/privacy-policy", "/terms", "/refund-policy", "/disclaimer",
+    "", "/rashifal", "/chat", "/rashi", "/reading", "/pricing", "/sample-pro-pdf", "/blog", "/reviews", ...(BOOK_PROMO ? ["/upay"] : []), "/about", "/contact", "/privacy-policy", "/terms", "/refund-policy", "/disclaimer",
   ].map((p) => ({
     url: `${BASE}${p}`,
-    lastModified: p === "" || p === "/blog" || p === "/rashifal" || p === "/diwali-2026" ? now : STATIC_UPDATED,
-    changeFrequency: (p === "" || p === "/blog" || p === "/rashifal" || p === "/diwali-2026" ? "daily" : "weekly") as MetadataRoute.Sitemap[number]["changeFrequency"],
-    priority: p === "" ? 1 : p === "/diwali-2026" ? 0.95 : p === "/reading" || p === "/blog" || p === "/rashifal" ? 0.9 : 0.7,
+    lastModified: p === "" || p === "/blog" || p === "/rashifal" ? now : STATIC_UPDATED,
+    changeFrequency: (p === "" || p === "/blog" || p === "/rashifal" ? "daily" : "weekly") as MetadataRoute.Sitemap[number]["changeFrequency"],
+    priority: p === "" ? 1 : p === "/reading" || p === "/blog" || p === "/rashifal" ? 0.9 : 0.7,
   }));
   const blogPages = BLOGS.map((b) => ({
     url: `${BASE}/blog/${b.slug}`,
@@ -47,5 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.82,
   }));
-  return [...staticPages, ...rashiPages, ...palmPages, ...blogPages];
+  // Daily per-sign rashifal. The content changes every day, so the sitemap
+  // advertises a fresh lastModified and a daily crawl hint.
+  const rashifalPages = RASHIS.map((r) => ({
+    url: `${BASE}/rashifal/${r.key}`,
+    lastModified: now,
+    changeFrequency: "daily" as const,
+    priority: 0.85,
+  }));
+  return [...staticPages, ...rashifalPages, ...rashiPages, ...palmPages, ...blogPages];
 }

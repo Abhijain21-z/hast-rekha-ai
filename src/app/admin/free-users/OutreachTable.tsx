@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Check, Copy, Download, MessageCircle, Search } from "lucide-react";
 import { buildProFollowUpMessage, buildWhatsAppChatUrl } from "@/lib/outreach";
+import { copyToClipboard } from "@/lib/clipboard";
 
 export interface FreeReader {
   id: string;
@@ -72,13 +73,13 @@ export default function OutreachTable({
   }
 
   async function copyPhone(reader: FreeReader) {
-    try {
-      await navigator.clipboard.writeText(reader.phone);
-      setCopied(reader.id);
-      setTimeout(() => setCopied(null), 1500);
-    } catch {
+    const ok = await copyToClipboard(reader.phone);
+    if (!ok) {
       setCopied(null);
+      return;
     }
+    setCopied(reader.id);
+    setTimeout(() => setCopied(null), 1500);
   }
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Clock3, Loader2, XCircle } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui";
@@ -25,10 +25,20 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   const [checking, setChecking] = useState(true);
   const polls = useRef(0);
 
+  // If the URL has no order_id (Cashfree sometimes redirects without it), fall
+  // back to the order id saved in sessionStorage when checkout was opened.
+  const resolvedOrderId = useMemo(() => {
+    if (orderId) return orderId;
+    if (typeof sessionStorage !== "undefined") {
+      return sessionStorage.getItem("hr_order_id") || undefined;
+    }
+    return undefined;
+  }, [orderId]);
+
   const check = useCallback(async () => {
-    if (!orderId) return;
+    if (!resolvedOrderId) return;
     try {
-      const res = await fetch(`/api/payments/cashfree/verify?order_id=${encodeURIComponent(orderId)}`, { cache: "no-store" });
+      const res = await fetch(`/api/payments/cashfree/verify?order_id=${encodeURIComponent(resolvedOrderId)}`, { cache: "no-store" });
       const data = (await res.json().catch(() => ({}))) as VerifyResponse;
       setResult(data);
     } catch {
@@ -36,7 +46,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
     } finally {
       setChecking(false);
     }
-  }, [orderId]);
+  }, [resolvedOrderId]);
 
   useEffect(() => {
     // Deferred by a tick: the effect only starts the request, state lands async.
@@ -45,7 +55,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   }, [check]);
 
   useEffect(() => {
-    if (!orderId || checking) return;
+    if (!resolvedOrderId || checking) return;
     if (result?.status === "PAID" || result?.status === "MISMATCH") return;
     if (polls.current >= MAX_POLLS) return;
     const timer = window.setTimeout(() => {
@@ -53,9 +63,20 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
       void check();
     }, POLL_MS);
     return () => window.clearTimeout(timer);
-  }, [orderId, checking, result, check]);
+  }, [resolvedOrderId, checking, result, check]);
 
   const paid = result?.status === "PAID";
+
+  // A paid report must open immediately. Use a full navigation (not a Next
+  // <Link>) so the client router can never replay the pre-payment cached
+  // reading, and pass `download=1` so the reading page starts the PDF download.
+  useEffect(() => {
+    if (!paid || !result?.readingId) return;
+    const timer = window.setTimeout(() => {
+      window.location.replace(`/reading/${result.readingId}?paid=1&download=1`);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [paid, result?.readingId]);
   const failed = result?.status === "MISMATCH" || result?.status === "EXPIRED" || result?.status === "TERMINATED" || result?.status === "failed";
   const isMembership = result?.plan === "membership";
 
@@ -64,19 +85,18 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
         en: "Payment received — your 30-day membership is active. New readings unlock automatically.",
         hi: "भुगतान मिल गया — आपकी 30-दिन की मेंबरशिप सक्रिय है। नई रीडिंग अपने आप अनलॉक होंगी।",
       })
-    : result?.plan === "diwali"
+    : result?.plan === "bundle" || result?.plan === "ultra"
       ? L({
-          en: "Payment received — the Diwali Puja PDF is unlocked on this report.",
-          hi: "भुगतान मिल गया — इस रिपोर्ट पर दिवाली पूजा PDF अनलॉक है।",
+          en: "Payment received — Pro, the complete Pro PDF and 900+ books are unlocked.",
+          hi: "भुगतान मिल गया — प्रो, पूरी प्रो PDF और 900+ पुस्तकें अनलॉक हैं।",
         })
-      : result?.plan === "bundle" || result?.plan === "ultra"
-        ? L({
-            en: "Payment received — Pro and the Dhandayak book are unlocked.",
-            hi: "भुगतान मिल गया — प्रो और धनदायक पुस्तक अनलॉक हैं।",
-          })
-        : t.payReturn.success;
+      : t.payReturn.success;
 
-  const ctaHref = isMembership ? "/membership" : result?.readingId ? `/reading/${result.readingId}` : "/dashboard";
+  const ctaHref = isMembership
+    ? "/membership"
+    : result?.readingId
+      ? `/reading/${result.readingId}?paid=1&download=1`
+      : "/dashboard";
   const ctaLabel = isMembership
     ? L({ en: "View my membership", hi: "मेरी मेंबरशिप देखें" })
     : result?.readingId
@@ -86,7 +106,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   return (
     <section className="mx-auto max-w-xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="glass-strong rounded-3xl border border-gold-400/25 p-7 text-center sm:p-10">
-        {!orderId ? (
+        {!resolvedOrderId ? (
           <>
             <XCircle className="mx-auto h-12 w-12 text-rose-300" />
             <h1 className="mt-4 font-display text-2xl text-white sm:text-3xl">{t.payReturn.title}</h1>
@@ -101,9 +121,9 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
             <h1 className="mt-4 font-display text-2xl text-white sm:text-3xl">{t.payReturn.title}</h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-200">{successMessage}</p>
             <div className="mt-7 flex flex-col gap-3">
-              <Link href={ctaHref} className="btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
+              <a href={ctaHref} className="btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
                 {ctaLabel}
-              </Link>
+              </a>
               <Link href="/" className="text-sm text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline">
                 {t.payReturn.home}
               </Link>
@@ -123,7 +143,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
               {checking ? t.payReturn.checking : failed ? t.payReturn.failed : t.payReturn.pending}
             </p>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              {t.payReturn.help} <span className="font-mono text-slate-400">{orderId}</span>
+              {t.payReturn.help} <span className="font-mono text-slate-400">{resolvedOrderId}</span>
             </p>
             <div className="mt-7 flex flex-col items-center gap-3">
               {!checking && (
@@ -133,7 +153,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
                     details={{
                       readingId: result?.readingId,
                       plan: result?.plan,
-                      orderId,
+                      orderId: resolvedOrderId,
                       issue: "return_page",
                     }}
                   />

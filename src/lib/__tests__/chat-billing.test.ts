@@ -25,14 +25,14 @@ function billing(overrides: Partial<ChatBillingSummary> = {}): ChatBillingSummar
 }
 
 describe("coin rules", () => {
-  it("gives guests and new accounts 50 coins", () => {
-    expect(CHAT_GUEST_COINS).toBe(50);
-    expect(SIGNUP_TOKEN_BONUS).toBe(50);
+  it("gives guests and new accounts 20 coins", () => {
+    expect(CHAT_GUEST_COINS).toBe(20);
+    expect(SIGNUP_TOKEN_BONUS).toBe(20);
   });
 
-  it("prices chat at 10 coins per message and Pro at 50 included messages", () => {
+  it("prices chat at 10 coins per message and Pro at 20 included messages", () => {
     expect(CHAT_COINS_PER_MESSAGE).toBe(10);
-    expect(CHAT_PRO_INCLUDED_MESSAGES).toBe(50);
+    expect(CHAT_PRO_INCLUDED_MESSAGES).toBe(20);
   });
 
 });

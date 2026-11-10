@@ -44,4 +44,12 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "astrology-podcast-trend-2026": { hero: "/images/blog/astrology-podcast-trend-2026.svg", inline: "/images/blog/astrology-podcast-trend-2026-inline.svg" },
   "heart-line-relationship-style": { hero: "/images/blog/heart-line-relationship-style.svg", inline: "/images/blog/heart-line-relationship-style-inline.svg" },
   "rahu-ketu-karmic-axis": { hero: "/images/blog/rahu-ketu-karmic-axis.svg", inline: "/images/blog/rahu-ketu-karmic-axis-inline.svg" },
+  "angutha-se-vyaktitva": { hero: "/images/blog/angutha-se-vyaktitva.svg", inline: "/images/blog/angutha-se-vyaktitva-inline.svg" },
+  "shukra-parvat-prem-dhan": { hero: "/images/blog/shukra-parvat-prem-dhan.svg", inline: "/images/blog/shukra-parvat-prem-dhan-inline.svg" },
+  "x-mark-wealth": { hero: "/images/blog/x-mark-wealth.svg", inline: "/images/blog/x-mark-wealth-inline.svg" },
+  "money-triangle-wealth": { hero: "/images/blog/money-triangle-wealth.svg", inline: "/images/blog/money-triangle-wealth-inline.svg" },
+  "hath-ki-rekha-kaise-dekhe-with-photo": { hero: "/images/blog/hath-ki-rekha-kaise-dekhe-with-photo.svg", inline: "/images/blog/hath-ki-rekha-kaise-dekhe-with-photo-inline.svg" },
+  "hast-rekha-gyan": { hero: "/images/blog/hast-rekha-gyan.svg", inline: "/images/blog/hast-rekha-gyan-inline.svg" },
+  "palm-moles-meaning": { hero: "/images/blog/palm-moles-meaning.svg", inline: "/images/blog/palm-moles-meaning-inline.svg" },
+  "government-job-line": { hero: "/images/blog/government-job-line.svg", inline: "/images/blog/government-job-line-inline.svg" },
 };

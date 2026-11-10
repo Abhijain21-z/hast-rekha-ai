@@ -30,9 +30,16 @@ const RASHI_ALIASES: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // The report PDF is generated in Node routes (payment webhook/verify and the
+  // download endpoint). Vercel's file tracing must include the embedded
+  // Devanagari font, which is read from disk at runtime.
+  outputFileTracingIncludes: {
+    "/api/**/*": ["./src/assets/fonts/**/*"],
+  },
   async redirects() {
     return [
-      { source: "/how-it-works", destination: "/#how-it-works", permanent: true },
+      // Older spelling variants of the life-line post.
+      { source: "/blog/lifeline-meaning-palmistry", destination: "/blog/jeevan-rekha-ke-rahasya", permanent: true },
       ...Object.entries(RASHI_ALIASES).map(([alias, sign]) => ({
         source: `/rashi/${alias}`,
         destination: `/rashi/${sign}`,
@@ -40,6 +47,35 @@ const nextConfig: NextConfig = {
       })),
       { source: "/rashi/desh-shani", destination: "/blog/sade-sati-upay", permanent: true },
       { source: "/blog/life-line-meaning-palmistry", destination: "/blog/jeevan-rekha-ke-rahasya", permanent: true },
+      // Older English URLs still crawled by Google. They 404 today; each one
+      // now points at the live page that carries the same intent.
+      { source: "/astrology-guide", destination: "/blog/barah-rashiyon-ka-swabhav", permanent: true },
+      { source: "/palm-reading", destination: "/hast-rekha-palmistry", permanent: true },
+      { source: "/zodiac", destination: "/rashi", permanent: true },
+      { source: "/blog/ai-palmistry-revolution", destination: "/blog/ai-palmistry-future", permanent: true },
+      { source: "/blog/complete-guide-palmistry-astrology", destination: "/hast-rekha-palmistry", permanent: true },
+      { source: "/blog/hastrekha-vigyan-history", destination: "/blog/hast-rekha-shastra-kya-hai", permanent: true },
+      { source: "/blog/lucky-numbers-colors", destination: "/blog/numerology-palm-combo", permanent: true },
+      { source: "/blog/marriage-prediction-astrology", destination: "/blog/marriage-line-timing", permanent: true },
+      // Former high-impression posts that no longer exist as separate URLs.
+      // Each one keeps its crawl equity on the live page that answers the
+      // same query, instead of dead-ending at a 404.
+      { source: "/blog/marriage-line-age", destination: "/blog/marriage-line-timing", permanent: true },
+      { source: "/blog/heart-line-love-life", destination: "/blog/hridaya-rekha-prem-vivah", permanent: true },
+      { source: "/blog/missing-fate-line", destination: "/fate-line", permanent: true },
+      { source: "/blog/understanding-palm-lines", destination: "/blog/palm-reading-guide-beginners", permanent: true },
+      { source: "/blog/vedic-astrology-beginners", destination: "/blog/barah-rashiyon-ka-swabhav", permanent: true },
+      // Colloquial sign spellings for the new daily rashifal pages, matching
+      // the existing /rashi aliases.
+      ...Object.entries(RASHI_ALIASES).map(([alias, sign]) => ({
+        source: `/rashifal/${alias}`,
+        destination: `/rashifal/${sign}`,
+        permanent: true,
+      })),
+      // The Diwali campaign is over: retire the festival hub and the seasonal
+      // puja guide, consolidating their crawl equity onto the live pages.
+      { source: "/diwali-2026", destination: "/rashifal", permanent: true },
+      { source: "/blog/diwali-pujan-vidhi", destination: "/blog", permanent: true },
     ];
   },
 };

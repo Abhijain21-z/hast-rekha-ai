@@ -1,5 +1,5 @@
 import { SITE_URL } from "./site";
-import { BUNDLE_PRICE, DIWALI_PRICE, PDF_PRICE } from "./flags";
+import { BUNDLE_PRICE, PDF_PRICE } from "./flags";
 
 /**
  * Pro-plan follow-up copy shared by the owner's one-tap WhatsApp page and the
@@ -35,11 +35,9 @@ export function buildProFollowUpMessage(name: string): string {
     "• पूरी PDF रिपोर्ट डाउनलोड",
     "• 200 AI पंडितजी चैट टोकन",
     "",
-    `📚 ₹${BUNDLE_PRICE} Plan — Pro + पुस्तक`,
-    "• Pro की सभी सुविधाएँ",
+    `📚 ₹${BUNDLE_PRICE} Plan — Pro + 900+ पुस्तकें`,
+    "• Pro की सभी सुविधाएँ और पूरी Pro PDF",
     "• 900+ तंत्र-मंत्र-साधना पुस्तकें (रुद्रयामल तंत्र, रावण संहिता, शाबर मंत्र, भैरव सिद्धि...)",
-    "",
-    `🎁 ₹${DIWALI_PRICE} Plan — Pro + दिवाली पूजा PDF`,
     "",
     `पूरी जानकारी और पेमेंट के लिए यहाँ देखें 👉 ${link}`,
     "",

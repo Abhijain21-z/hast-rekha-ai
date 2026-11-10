@@ -120,7 +120,6 @@ export default function Footer() {
               <li><Link href="/rashi" className="hover:text-white">{t.nav.rashi}</Link></li>
               <li><Link href="/rashifal" className="hover:text-white">{t.nav.rashifal}</Link></li>
               <li><Link href="/chat" className="hover:text-white">{t.nav.chat}</Link></li>
-              <li><Link href="/diwali-2026" className="hover:text-white">Diwali 2026 Rashifal</Link></li>
             </ul>
           </div>
           <div>
@@ -137,6 +136,7 @@ export default function Footer() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gold-300">{t.footer.resources}</p>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li><Link href="/reading" className="hover:text-white">{t.nav.getReading}</Link></li>
+              <li><Link href="/sample-pro-pdf" className="hover:text-white">{L({ en: "Sample Pro PDF", hi: "सैंपल Pro PDF" })}</Link></li>
               <li><Link href="/rashi#compatibility" className="hover:text-white">{t.rashiPage.compat}</Link></li>
               <li><Link href="/about" className="hover:text-white">{t.nav.about}</Link></li>
               <li><Link href="/contact" className="hover:text-white">{t.nav.contact}</Link></li>

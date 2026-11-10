@@ -76,16 +76,16 @@ const UI = {
   readingCta: { en: "Start a free reading first", hi: "पहले मुफ़्त रीडिंग शुरू करें" },
   planTitle: { en: "Chat pricing", hi: "चैट शुल्क" },
   freePlan: { en: "Free / guest", hi: "फ्री / गेस्ट" },
-  freePlanValue: { en: "50 free coins", hi: "50 मुफ़्त कॉइन" },
+  freePlanValue: { en: "20 free coins", hi: "20 मुफ़्त कॉइन" },
   freePlanNote: {
-    en: "10 coins per message. About 5 free messages; no payment or card needed.",
-    hi: "हर मैसेज पर 10 कॉइन। लगभग 5 मुफ़्त मैसेज; कोई भुगतान या कार्ड नहीं।",
+    en: "10 coins per message. About 2 free messages; no payment or card needed.",
+    hi: "हर मैसेज पर 10 कॉइन। लगभग 2 मुफ़्त मैसेज; कोई भुगतान या कार्ड नहीं।",
   },
   proPlan: { en: "Pro plan", hi: "प्रो प्लान" },
-  proPlanValue: { en: "50 messages", hi: "50 मैसेज" },
+  proPlanValue: { en: "20 messages", hi: "20 मैसेज" },
   proPlanNote: {
-    en: `50 chat messages included with the ₹${PREMIUM_PRICE} Pro report, along with the 5-year roadmap and PDF.`,
-    hi: `₹${PREMIUM_PRICE} की Pro रिपोर्ट के साथ 50 चैट मैसेज, 5 साल के रोडमैप और PDF सहित।`,
+    en: `20 chat messages included with the ₹${PREMIUM_PRICE} Pro report, along with the 5-year roadmap and PDF.`,
+    hi: `₹${PREMIUM_PRICE} की Pro रिपोर्ट के साथ 20 चैट मैसेज, 5 साल के रोडमैप और PDF सहित।`,
   },
   planSeparate: {
     en: "Pro messages are used first. Coins are charged only after them.",

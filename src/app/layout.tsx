@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import StarField from "@/components/layout/StarField";
 import AmbientMusic from "@/components/layout/AmbientMusic";
+import AffiliateLoader from "@/components/layout/AffiliateLoader";
 import FloatingHand from "@/components/layout/FloatingHand";
 import { LANGS } from "@/lib/lang-overrides";
 import { SITE_URL } from "@/lib/site";
@@ -98,7 +99,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   };
 
   return (
-    <html lang={lang} data-lang={lang} data-theme={theme} dir={lang === "ur" ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={lang} data-lang={lang} data-theme={theme} data-scroll-behavior="smooth" dir={lang === "ur" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         {/* Google AdSense — site verification + ads */}
         <meta name="google-adsense-account" content="ca-pub-1067207431102415" />
@@ -131,6 +132,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <FloatingHand />
             <div className="relative z-10">{children}</div>
             <AmbientMusic />
+            <AffiliateLoader />
             <Analytics />
           </ToastProvider>
         </LanguageProvider>

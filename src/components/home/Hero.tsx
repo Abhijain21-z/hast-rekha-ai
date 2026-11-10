@@ -17,7 +17,7 @@ export default function Hero() {
     { v: "12", l: t.hero.stat1 },
     { v: "27", l: t.hero.stat2 },
     { v: "2", l: t.hero.stat3 },
-    { v: "0", l: t.hero.stat4 },
+    { v: "100%", l: t.hero.stat4 },
   ];
 
   // Keyword-bearing entry points so a first-time visitor (and a crawler) can

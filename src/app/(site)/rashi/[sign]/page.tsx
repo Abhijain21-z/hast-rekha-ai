@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Activity, ArrowRight, Briefcase, CalendarDays, CheckCircle2, Coins, Heart, Sparkles, Star } from "lucide-react";
+import { Activity, ArrowRight, Briefcase, CalendarDays, CheckCircle2, Coins, Heart, Sparkles, Star, Sunrise } from "lucide-react";
 import RashiGuideJsonLd, { type RashiFaqItem } from "@/components/rashi/RashiGuideJsonLd";
 import ShareRow from "@/components/layout/ShareRow";
 import { RASHIS, compatibility } from "@/lib/content";
+import { formatRashifalDate, rashifalFor } from "@/lib/rashifal";
 import { RASHI_GUIDES, rashiGuideByKey, type RashiGuide } from "@/content/rashi-guides";
 import { SITE_URL } from "@/lib/site";
 
@@ -93,6 +94,8 @@ export default async function RashiDetailPage({ params }: { params: Promise<{ si
   if (!r || !guide) notFound();
 
   const index = RASHIS.findIndex((x) => x.key === r.key);
+  const today = rashifalFor(index, "today");
+  const todayText = formatRashifalDate(today.dateKey, "hi", { weekday: true, year: true });
   const faqs = buildFaqs(r, guide);
   const matches = RASHIS.map((other, i) => ({ other, i, ...compatibility(index, i) }))
     .filter((m) => m.i !== index)
@@ -150,6 +153,22 @@ export default async function RashiDetailPage({ params }: { params: Promise<{ si
           ))}
         </dl>
       </header>
+
+      <section className="mt-10">
+        <Link
+          href={`/rashifal/${r.key}`}
+          className="glass-strong block rounded-3xl border border-gold-400/20 p-5 transition hover:border-gold-400/45 sm:p-6"
+        >
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300/90">
+            <Sunrise className="h-4 w-4" /> आज का {r.short.hi} राशिफल
+          </p>
+          <p className="mt-1 text-xs text-slate-400">{todayText}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-200">{today.message.hi}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-gold-300">
+            पूरा राशिफल पढ़ें <ArrowRight className="h-3.5 w-3.5" />
+          </p>
+        </Link>
+      </section>
 
       <section className="mt-14">
         <h2 className="font-display text-3xl text-white">स्वभाव और व्यक्तित्व</h2>
@@ -254,11 +273,8 @@ export default async function RashiDetailPage({ params }: { params: Promise<{ si
           <Link href="/reading" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm">
             फ्री रीडिंग शुरू करें <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link href={`/rashifal?sign=${r.key}`} className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-6 py-3 text-sm text-gold-200 transition hover:border-gold-400/70 hover:text-gold-100">
+          <Link href={`/rashifal/${r.key}`} className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-6 py-3 text-sm text-gold-200 transition hover:border-gold-400/70 hover:text-gold-100">
             आज का राशिफल
-          </Link>
-          <Link href="/diwali-2026" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-slate-200 transition hover:border-gold-400/40 hover:text-white">
-            Diwali 2026
           </Link>
         </div>
       </section>

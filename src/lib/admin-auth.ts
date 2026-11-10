@@ -38,3 +38,9 @@ export function isAdminKey(value: string | null | undefined): boolean {
   if (safeEqual(sha256(provided), OUTREACH_KEY_SHA256)) return true;
   return ownerKeys().some((key) => safeEqual(provided, key));
 }
+
+/** Shared auth for the new JSON admin APIs (header or ?key=). */
+export function isAdminRequest(req: Request): boolean {
+  const url = new URL(req.url);
+  return isAdminKey(req.headers.get("x-admin-key")) || isAdminKey(url.searchParams.get("key"));
+}

@@ -71,17 +71,6 @@ export default function PublicReviews({ initial }: { initial: ReviewRow[] }) {
         </p>
       )}
 
-      {/* Write + read in one place: this page is the single reviews home. */}
-      <div className="glass-strong mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 className="flex items-center gap-2 font-display text-xl text-white">
-          <PenLine className="h-4 w-4 text-gold-300" /> {t.reviews.write}
-        </h2>
-        <p className="mt-1.5 text-sm text-slate-400">{t.reviews.postSub}</p>
-        <div className="mt-6">
-          <ReviewForm onSaved={(review) => setItems((all) => [review as ReviewRow, ...all])} />
-        </div>
-      </div>
-
       {items.length === 0 ? (
         <p className="glass mt-10 rounded-3xl p-10 text-center text-sm text-slate-400">{t.reviews.allEmpty}</p>
       ) : (
@@ -134,6 +123,18 @@ export default function PublicReviews({ initial }: { initial: ReviewRow[] }) {
           ))}
         </div>
       )}
+
+      {/* Write after reading: the list comes first so a visitor can see real
+          reviews before the form. The home page links straight to #write-review. */}
+      <div id="write-review" className="glass-strong mt-10 scroll-mt-24 rounded-3xl p-6 sm:p-8">
+        <h2 className="flex items-center gap-2 font-display text-xl text-white">
+          <PenLine className="h-4 w-4 text-gold-300" /> {t.reviews.write}
+        </h2>
+        <p className="mt-1.5 text-sm text-slate-400">{t.reviews.postSub}</p>
+        <div className="mt-6">
+          <ReviewForm onSaved={(review) => setItems((all) => [review as ReviewRow, ...all])} />
+        </div>
+      </div>
     </div>
   );
 }

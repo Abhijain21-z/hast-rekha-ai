@@ -7,7 +7,7 @@
  *
  * Rules:
  *   - Every message costs CHAT_COINS_PER_MESSAGE coins (10 by default).
- *   - Pro messages are free up to CHAT_PRO_INCLUDED_MESSAGES (50 by default).
+ *   - Pro messages are free up to CHAT_PRO_INCLUDED_MESSAGES (20 by default).
  *   - Coins are deducted only when the provider call succeeds.
  */
 import { and, eq, or } from "drizzle-orm";
@@ -24,7 +24,7 @@ import {
 /**
  * A reader is Pro for chat if the open reading is Pro/Ultra, or if their
  * account has unlocked any Pro/Ultra report before. A guest with a Pro reading
- * link therefore gets the 50 included messages for that report.
+ * link therefore gets the 20 included messages for that report.
  */
 export async function resolveChatPlan(
   userId: string | null,

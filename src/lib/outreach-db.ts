@@ -22,10 +22,13 @@ export async function ensureOutreachTables(): Promise<void> {
       provider_message_id text,
       status varchar(20) NOT NULL,
       error text,
+      reading_id uuid,
       sent_at timestamptz NOT NULL DEFAULT now()
     );
+    ALTER TABLE outreach_sends ADD COLUMN IF NOT EXISTS reading_id uuid;
     CREATE INDEX IF NOT EXISTS outreach_sends_phone_idx ON outreach_sends (phone);
     CREATE INDEX IF NOT EXISTS outreach_sends_sent_idx ON outreach_sends (sent_at);
+    CREATE INDEX IF NOT EXISTS outreach_sends_reading_idx ON outreach_sends (reading_id);
 
     CREATE TABLE IF NOT EXISTS outreach_sync_runs (
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import RashiExplorer from "@/components/rashi/RashiExplorer";
@@ -23,7 +24,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RashiPage() {
+export default async function RashiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sign?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const sign = Array.isArray(params.sign) ? params.sign[0] : params.sign;
+  if (sign) redirect(`/rashi/${sign}`);
   return (
     <>
       <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center"><Spinner /></div>}>

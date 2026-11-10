@@ -24,6 +24,7 @@ export default function ReadingForm({ loggedIn }: Props) {
 
   const [fullName, setFullName] = useState(params.get("name") ?? "");
   const [whatsappPhone, setWhatsappPhone] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
   const [dailyRashifal, setDailyRashifal] = useState(true);
   const [marketingOptIn, setMarketingOptIn] = useState(true);
   const [birthDate, setBirthDate] = useState(params.get("dob") ?? "");
@@ -170,7 +171,7 @@ export default function ReadingForm({ loggedIn }: Props) {
         gender,
         married: married === "yes",
         focus: focus || null,
-        whatsappPhone: waDigits,
+        whatsappPhone: countryCode + waDigits,
         dailyRashifalOptIn: dailyRashifal,
         marketingOptIn: marketingOptIn,
       }),
@@ -199,7 +200,7 @@ export default function ReadingForm({ loggedIn }: Props) {
         <source src="/assets/krsn.mp4" type="video/mp4" />
       </video>
       <div className="relative z-10">
-      <CalculatingOverlay progress={progress} />
+      <CalculatingOverlay progress={progress} palmScan={Boolean(palm)} />
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">✦ Kundli</p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-white md:text-5xl">{t.form.title}</h1>
@@ -240,21 +241,39 @@ export default function ReadingForm({ loggedIn }: Props) {
             <Label htmlFor="wa-phone">
               {t.form.whatsapp} <span className="text-rose-300" aria-hidden="true">*</span>
             </Label>
-            <div className="relative">
-              <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-              <Input
-                id="wa-phone"
-                value={whatsappPhone}
-                onChange={(e) => setWhatsappPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                placeholder={t.pro.cfPhonePh}
-                className="pl-10"
-                inputMode="numeric"
-                autoComplete="tel"
-                maxLength={10}
-                required
-                aria-required="true"
-                aria-invalid={!!errors.whatsappPhone}
-              />
+            <div className="relative flex items-center">
+              <select
+                id="wa-country-code"
+                value={countryCode}
+                onChange={(e) => setCountryCode(e.target.value)}
+                className="bg-white/5 border border-white/10 text-slate-100 text-sm rounded-l-xl w-16 md:w-20 px-2 py-2.5 focus:border-gold-400/80 outline-none"
+              >
+                <option value="+91">+91 India</option>
+                <option value="+1">+1 USA/Canada</option>
+                <option value="+44">+44 UK</option>
+                <option value="+971">+971 UAE</option>
+                <option value="+974">+974 Qatar</option>
+                <option value="+966">+966 Saudi Arabia</option>
+                <option value="+92">+92 Pakistan</option>
+                <option value="+94">+94 Sri Lanka</option>
+                <option value="+880">+880 Bangladesh</option>
+              </select>
+              <div className="flex-1 relative">
+                <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Input
+                  id="wa-phone"
+                  value={whatsappPhone}
+                  onChange={(e) => setWhatsappPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  placeholder={t.pro.cfPhonePh}
+                  className="pl-10 pr-3"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  maxLength={10}
+                  required
+                  aria-required="true"
+                  aria-invalid={!!errors.whatsappPhone}
+                />
+              </div>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{t.form.whatsappHint}</p>
             <label

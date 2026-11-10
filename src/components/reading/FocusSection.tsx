@@ -8,9 +8,25 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { focusOption } from "@/lib/focus";
 import type { PalmReport } from "@/lib/palm";
 import { Meter } from "./ReportCharts";
-import { ProReadMore, ProText, firstSentence } from "./ProTeaser";
+import { ProReadMore, ProText } from "./ProTeaser";
 import { ProPaywallModal, type ProPlan } from "./ProPaywall";
 import SamplePredictionModal from "./SamplePredictionModal";
+import SamplePdfLink from "./SamplePdfLink";
+
+/** Split a paragraph after `count` sentences: the head stays readable, the tail is the locked teaser. */
+function firstSentences(text: string, count: number): { head: string; tail: string } {
+  const clean = text.trim();
+  if (!clean) return { head: "", tail: "" };
+  const parts =
+    clean
+      .match(/[^।.!?]+[।.!?]+["'”’)\]]?|[^।.!?]+$/g)
+      ?.map((s) => s.trim())
+      .filter(Boolean) ?? [clean];
+  return {
+    head: parts.slice(0, count).join(" "),
+    tail: parts.slice(count).join(" "),
+  };
+}
 
 /**
  * The reader told us the one problem that brought them here. This card is the
@@ -89,21 +105,34 @@ export default function FocusSection({
                 </>
               ) : (
                 <>
-                  {/* Free version: one line only, then the Pro ask. */}
-                  <p className="line-clamp-1 text-sm leading-relaxed text-slate-100 sm:text-[15px]">
-                    {firstSentence(L(primary.paragraphs[0]))}
-                  </p>
+                  {/* Free version: the first two lines build trust, the rest stays blurred. */}
+                  {(() => {
+                    const para = firstSentences(L(primary.paragraphs[0]), 2);
+                    return (
+                      <p className="text-sm leading-relaxed text-slate-100 sm:text-[15px]">
+                        {para.head}
+                        {para.tail ? (
+                          <>
+                            {" "}
+                            <span aria-hidden className="select-none blur-[6px]">
+                              {para.tail}
+                            </span>
+                          </>
+                        ) : null}
+                      </p>
+                    );
+                  })()}
                   <div className="mt-4 rounded-2xl border border-gold-400/35 bg-gold-400/[0.08] p-4">
-                    <p className="text-sm font-semibold text-gold-100">
+                    <p className="text-sm font-bold leading-relaxed text-gold-100">
                       {L({
-                        en: "The Pro plan gives you the vistrat (detailed) analysis of this problem.",
-                        hi: "प्रो प्लान में इस समस्या का विस्तृत (detailed) विश्लेषण मिलेगा।",
+                        en: `🔒 In your kundli, the biggest turning point for “${L(option.label)}” is waiting to be read — its exact time, reason and the way out are in your Pro report.`,
+                        hi: `🔒 आपकी कुंडली में “${L(option.label)}” का सबसे बड़ा मोड़ कब आएगा, किस कारण से और उससे बाहर कैसे निकलें — यह सब आपकी Pro रिपोर्ट में है।`,
                       })}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
                       {L({
-                        en: "5-year predictions, exact timing, personal upay and remedies — all based on your own chart. Do you want to see Pro?",
-                        hi: "5 साल की भविष्यवाणी, सटीक समय, व्यक्तिगत उपाय और रत्न — सब आपकी कुंडली के अनुसार। क्या आप प्रो देखना चाहते हैं?",
+                        en: "Exact timing, the dasha behind it, personal upay and priority remedies — all from your own chart.",
+                        hi: "सटीक समय, उसके पीछे की दशा, व्यक्तिगत उपाय और प्राथमिक रत्न — सब आपकी ही कुंडली से।",
                       })}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -113,7 +142,7 @@ export default function FocusSection({
                         className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                       >
                         <Crown className="h-4 w-4" />
-                        {L({ en: "Yes, show me Pro — ₹51", hi: "हाँ, प्रो दिखाएँ — ₹51" })}
+                        {L({ en: "Unlock this turning point — ₹101", hi: "इस मोड़ को अनलॉक करें — ₹101" })}
                       </button>
                       <button
                         type="button"
@@ -123,6 +152,7 @@ export default function FocusSection({
                         <Sparkles className="h-4 w-4" />
                         {L({ en: "Sample prediction", hi: "सैंपल भविष्यवाणी देखें" })}
                       </button>
+                      <SamplePdfLink className="self-center px-1" />
                     </div>
                   </div>
                 </>
@@ -139,7 +169,7 @@ export default function FocusSection({
               })}
             </p>
             <Link
-              href="#sec-detailed"
+              href={unlocked ? "#sec-detailed" : "#sec-life"}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-5 py-2.5 text-sm font-medium text-gold-100 transition hover:border-gold-400/70 hover:bg-gold-400/20"
             >
               {unlocked

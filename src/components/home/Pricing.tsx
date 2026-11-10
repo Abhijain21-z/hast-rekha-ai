@@ -7,7 +7,6 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { SectionHeading, Badge } from "@/components/ui";
 import { PREMIUM_PERKS } from "@/lib/premium";
 import { BUNDLE_PRICE, BUNDLE_TEST, MEMBERSHIP_PRICE, PDF_PRICE, ULTRA_PRICE } from "@/lib/flags";
-import DiwaliPujaPromo from "@/components/offers/DiwaliPujaPromo";
 import SevaPledge from "@/components/offers/SevaPledge";
 
 export default function Pricing({ heading = true }: { heading?: boolean }) {
@@ -15,9 +14,10 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
 
   const bundlePerks = [
     ...PREMIUM_PERKS.slice(0, 5),
+    { en: "Complete Pro PDF — print & download", hi: "पूरी प्रो PDF — प्रिंट व डाउनलोड" },
     { en: "The complete Dhandayak (Gupt Khazana) book", hi: "पूरी धनदायक (गुप्त खजाना) पुस्तक" },
     { en: "900+ library & book PDF access (included in bundle)", hi: "900+ पुस्तकालय और पुस्तक PDF एक्सेस (बंडल में शामिल)" },
-    { en: "Book link stays private to this report", hi: "पुस्तक का लिंक सिर्फ़ इसी रिपोर्ट पर" },
+    { en: "Library link stays private to this report", hi: "लाइब्रेरी का लिंक सिर्फ़ इसी रिपोर्ट पर" },
   ];
 
   const membershipPerks = [
@@ -65,10 +65,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
               <p><span className="gold-text font-display text-3xl font-bold leading-none">₹{PDF_PRICE}</span> <span className="text-xs text-slate-300">{t.pricing.premSub}</span></p>
             </div>
             <ul className="relative mt-5 flex-1 space-y-3">
-              {[
-                ...t.pricing.premList,
-                L({ en: "Complete Diwali Puja PDF — Diwali gift", hi: "संपूर्ण दिवाली पूजा PDF — दिवाली गिफ्ट" }),
-              ].map((f) => (
+              {t.pricing.premList.map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm text-gold-50">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-400/25 text-gold-200"><Check className="h-3 w-3" /></span>
                   {f}
@@ -86,14 +83,22 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
             <div className="mandala-bg pointer-events-none absolute inset-0 opacity-50" />
             <div className="relative flex items-center justify-between gap-2">
               <p className="font-display text-xl text-mystic-300">
-                {BUNDLE_TEST ? L({ en: "Pro + Book", hi: "प्रो + पुस्तक" }) : t.pricing.ultra}
+                {BUNDLE_TEST ? L({ en: "Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें" }) : t.pricing.ultra}
               </p>
-              <Badge className="px-2.5 py-1 text-[10px]"><BookOpen className="h-3 w-3" /> {BUNDLE_TEST ? L({ en: "Launch", hi: "लॉन्च" }) : t.pricing.ultraBadge}</Badge>
+              <Badge className="px-2.5 py-1 text-[10px]"><BookOpen className="h-3 w-3" /> {BUNDLE_TEST ? L({ en: "Best value", hi: "सर्वोत्तम मूल्य" }) : t.pricing.ultraBadge}</Badge>
             </div>
             <p className="relative mt-3">
               <span className="gold-text font-display text-3xl font-bold leading-none">₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE}</span>{" "}
-              <span className="text-xs text-slate-300">{L({ en: "one-time · Pro report + book", hi: "एक बार · प्रो रिपोर्ट + पुस्तक" })}</span>
+              <span className="text-xs text-slate-300">{L({ en: "one-time · Pro report + Pro PDF + 900+ books", hi: "एक बार · प्रो रिपोर्ट + प्रो PDF + 900+ पुस्तकें" })}</span>
             </p>
+            {BUNDLE_TEST && (
+              <p className="relative mt-3 rounded-xl border border-gold-400/40 bg-gold-400/15 px-3 py-2 text-center text-[11px] font-semibold leading-relaxed text-gold-100">
+                {L({
+                  en: "Just ₹10 more unlocks ₹5,000+ worth of 900+ rare astrology books — free!",
+                  hi: "सिर्फ़ ₹10 अतिरिक्त में ₹5,000+ मूल्य की 900+ दुर्लभ पुस्तकें मुफ़्त!",
+                })}
+              </p>
+            )}
             <ul className="relative mt-5 flex-1 space-y-3">
               {bundlePerks.map((f) => (
                 <li key={f.en} className="flex items-start gap-2.5 text-sm text-slate-100">
@@ -103,10 +108,10 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
               ))}
             </ul>
             <Link href="/reading" className="btn-gold relative mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm">
-              <BookOpen className="h-4 w-4" /> {L({ en: "Get Pro + book", hi: "प्रो + पुस्तक लें" })}
+              <BookOpen className="h-4 w-4" /> {L({ en: "Get Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें लें" })}
             </Link>
             <p className="relative mt-3 text-center text-[11px] leading-relaxed text-slate-300">
-              {L({ en: "The book link appears on your report after payment.", hi: "भुगतान के बाद पुस्तक का लिंक आपकी रिपोर्ट पर दिखेगा।" })}
+              {L({ en: "The 900+ books library link appears on your report after payment.", hi: "भुगतान के बाद 900+ पुस्तकों की लाइब्रेरी का लिंक आपकी रिपोर्ट पर दिखेगा।" })}
             </p>
           </motion.div>
 
@@ -143,13 +148,14 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
           <p className="text-xs text-slate-400 text-center mb-6">✓ = शामिल | ✗ = नहीं मिलता</p>
           <div className="space-y-3">
             {[
-              { label: "12 जीवन-क्षेत्र", free: true, pro: true, bundle: true, tag: "सभी" },
+              { label: "राशि, नक्षत्र, लग्न, पंचांग", free: true, pro: true, bundle: true, tag: "सभी" },
+              { label: "2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य)", free: true, pro: true, bundle: true, tag: "सभी" },
+              { label: "सभी 12 जीवन-क्षेत्र", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "5 साल की भविष्यवाणी", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "साथी की भविष्यवाणी", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "व्यक्तिगत उपाय", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "PDF डाउनलोड", free: false, pro: true, bundle: true, tag: "प्रो+" },
-              { label: "दिवाली पूजा PDF", free: false, pro: true, bundle: true, tag: "प्रो+" },
-              { label: "धनदायक पुस्तक + 900+ पुस्तक PDF", free: false, pro: false, bundle: true, tag: "बंडल" },
+              { label: BUNDLE_TEST ? "धनदायक पुस्तक + 900+ पुस्तक PDF" : "धनदायक पुस्तक", free: false, pro: false, bundle: true, tag: BUNDLE_TEST ? "बंडल" : "अल्ट्रा" },
               { label: "200 AI टोकन (चैट)", free: false, pro: true, bundle: true, tag: "प्रो+" },
             ].map((row, i) => (
               <div key={row.label} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition ${i % 2 === 0 ? 'bg-white/[0.04] border-white/10' : 'bg-gold-400/[0.04] border-gold-400/15'}`}>
@@ -159,24 +165,20 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
                     फ्री {row.free ? '✓' : '✗'}
                   </span>
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.pro ? 'bg-gold-400/20 text-gold-200' : 'bg-rose-500/20 text-rose-300'}`}>
-                    ₹51 {row.pro ? '✓' : '✗'}
+                    ₹101 {row.pro ? '✓' : '✗'}
                   </span>
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.bundle ? 'bg-mystic-400/20 text-mystic-200' : 'bg-rose-500/20 text-rose-300'}`}>
-                    ₹199 {row.bundle ? '✓' : '✗'}
+                    ₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE} {row.bundle ? '✓' : '✗'}
                   </span>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-slate-500 text-center">फ्री = निःशुल्क | ₹51 = प्रो (दिवाली पूजा PDF शामिल) | ₹199 = प्रो + पुस्तक (900+ लाइब्रेरी)</p>
+          <p className="mt-3 text-[11px] text-slate-500 text-center">फ्री = निःशुल्क | ₹{PDF_PRICE} = प्रो (पूरी प्रो PDF सहित) | ₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE} = {BUNDLE_TEST ? "प्रो + पूरी प्रो PDF + 900+ पुस्तकें" : "अल्ट्रा प्रो + पूरी पुस्तक"}</p>
         </div>
 
         <div className="mt-8">
           <SevaPledge />
-        </div>
-
-        <div className="mt-5">
-          <DiwaliPujaPromo compact />
         </div>
       </div>
     </section>

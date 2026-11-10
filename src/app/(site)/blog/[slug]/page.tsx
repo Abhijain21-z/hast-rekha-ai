@@ -10,6 +10,7 @@ import ShareRow from "@/components/layout/ShareRow";
 import { BLOGS, blogImage, blogInlineImage, CAT_META, getBlog, relatedBlogs } from "@/lib/blogs";
 import { blogDeepLinks } from "@/lib/blog-links";
 import { dictionaries, pick, type Lang } from "@/lib/i18n";
+import { clampText, seoTitle } from "@/lib/seo";
 import { BOOK_PROMO } from "@/lib/flags";
 
 /**
@@ -28,7 +29,7 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { slug } = await params;
   const blog = getBlog(slug);
   // Unknown slug: throw notFound() here, not only in the page component. Metadata
@@ -36,31 +37,47 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // status instead of the 200 "soft 404" the (site)/loading.tsx boundary would
   // produce (which Google logs as "Excluded by 'noindex'").
   if (!blog) notFound();
-  const title = `${blog.title.hi} | ${blog.title.en}`;
-  const description = `${blog.excerpt.hi} ${blog.excerpt.en}`;
+  // One language per response. The old title glued the Hindi and English
+  // versions together, so Google cut both and the snippet read like two
+  // half-sentences — the main reason these pages sat at <1% CTR.
+  const sp = await searchParams;
+  const lang: Lang = sp.lang === "en" ? "en" : (await cookies()).get("hr_lang")?.value === "en" ? "en" : "hi";
+  const title = seoTitle(blog.title[lang], lang === "en" ? "Hastrekha AI" : "हस्तरेखा AI");
+  const description = clampText(blog.excerpt[lang], 158);
   const image = blogImage(blog);
   return {
     title,
     description,
     keywords: [...blog.tags.hi, ...blog.tags.en].join(", "),
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: {
+      canonical: lang === "en" ? `/blog/${slug}?lang=en` : `/blog/${slug}`,
+      languages: {
+        "hi-IN": `/blog/${slug}`,
+        "en-IN": `/blog/${slug}?lang=en`,
+        "x-default": `/blog/${slug}`,
+      },
+    },
     openGraph: {
       type: "article",
       title,
       description,
       url: `/blog/${slug}`,
-      images: [{ url: image, width: 1200, height: 675, alt: blog.title.hi }],
+      images: [{ url: image, width: 1200, height: 675, alt: blog.title[lang] }],
+      locale: lang === "hi" ? "hi_IN" : "en_IN",
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { slug } = await params;
   const blog = getBlog(slug);
   if (!blog) notFound();
+  const sp = await searchParams;
   const store = await cookies();
-  const lang: Lang = store.get("hr_lang")?.value === "en" ? "en" : "hi";
+  // `?lang=en` wins over the cookie so the metadata above and the rendered
+  // article always describe the same language.
+  const lang: Lang = sp.lang === "en" ? "en" : store.get("hr_lang")?.value === "en" ? "en" : "hi";
   const t = dictionaries[lang];
   const L = (v: { en: string; hi: string }) => pick(lang, v);
   const cl = lang === "hi" ? "hi" : "en";

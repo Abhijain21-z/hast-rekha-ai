@@ -91,9 +91,24 @@ export default function RashifalExplorer({ initialIndex = 0 }: { initialIndex?: 
         <RashifalPanel rashiIndex={selected} showHeading={false} showFullLink={false} />
       </div>
 
+      <nav
+        aria-label="Rashifal by rashi"
+        className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] text-slate-400"
+      >
+        {RASHIS.map((r) => (
+          <Link
+            key={r.key}
+            href={`/rashifal/${r.key}`}
+            className="rounded-full px-2 py-0.5 transition hover:bg-white/5 hover:text-gold-200"
+          >
+            {L(r.short)} राशिफल
+          </Link>
+        ))}
+      </nav>
+
       <div className="mt-5 flex justify-center">
         <ShareRow
-          path={`/rashifal?sign=${RASHIS[selected].key}`}
+          path={`/rashifal/${RASHIS[selected].key}`}
           text={`${RASHIS[selected].short.hi} (${RASHIS[selected].short.en}) ka aaj ka rashifal — Hast Rekha AI`}
         />
       </div>

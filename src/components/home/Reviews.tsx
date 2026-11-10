@@ -102,7 +102,7 @@ export default function Reviews() {
         <SectionHeading eyebrow="✦ Reviews" title={t.reviews.title} sub={t.reviews.sub} />
         <div className="-mt-4 mb-6 flex justify-center">
           <Link
-            href="/reviews"
+            href="/reviews#write-review"
             className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-5 py-2.5 text-sm font-medium text-gold-200 transition hover:border-gold-400/70 hover:bg-gold-400/10"
           >
             {t.reviews.write}

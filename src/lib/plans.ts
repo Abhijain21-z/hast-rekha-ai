@@ -22,16 +22,19 @@ export {
 
 export type PaidPlan = "pro" | "diwali" | "bundle" | "ultra" | "membership";
 export type ReportPlan = Exclude<PaidPlan, "membership">;
+/** Report plans a new visitor can buy. `diwali` is legacy-only. */
+export type PurchasableReportPlan = Exclude<ReportPlan, "diwali">;
 
 export const PLAN_PRICES: Record<PaidPlan, number> = {
   pro: PDF_PRICE,
+  // Legacy price for old Diwali orders; the plan itself is no longer sold.
   diwali: DIWALI_PRICE,
   bundle: BUNDLE_PRICE,
   ultra: ULTRA_PRICE,
   membership: MEMBERSHIP_PRICE,
 };
 
-export const REPORT_PLANS: readonly ReportPlan[] = ["pro", "diwali", "bundle", "ultra"];
+export const REPORT_PLANS: readonly ReportPlan[] = ["pro", "bundle", "ultra"];
 
 export function isPaidPlan(value: unknown): value is PaidPlan {
   return typeof value === "string" && value in PLAN_PRICES;
@@ -51,7 +54,10 @@ export function includesBook(plan: PaidPlan): boolean {
   return plan === "bundle" || plan === "ultra";
 }
 
-/** Plans that unlock the Diwali Puja PDF (now included with every report plan). */
+/**
+ * Legacy Diwali PDF entitlement. Fulfilment gates this by payment date so only
+ * pre-campaign payments (and old add-on orders) keep it; new orders do not.
+ */
 export function includesDiwaliPdf(plan: PaidPlan): boolean {
   return plan !== "membership";
 }

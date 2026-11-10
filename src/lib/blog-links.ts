@@ -28,6 +28,12 @@ const PALM_GUIDES: Record<string, string[]> = {
   "palm-reading-guide-beginners": ["learn-palmistry", "which-hand-to-read", "hast-rekha-palmistry"],
   "simian-line-rare-mark": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
   "heart-line-relationship-style": ["heart-line", "marriage-line", "hast-rekha-palmistry"],
+  "x-mark-wealth": ["palm-signs", "money-line", "hast-rekha-palmistry"],
+  "money-triangle-wealth": ["money-line", "fate-line", "hast-rekha-palmistry"],
+  "hath-ki-rekha-kaise-dekhe-with-photo": ["learn-palmistry", "which-hand-to-read", "hast-rekha-palmistry"],
+  "hast-rekha-gyan": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
+  "palm-moles-meaning": ["palm-signs", "hast-rekha-palmistry", "learn-palmistry"],
+  "government-job-line": ["career-line", "fate-line", "sun-line"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */

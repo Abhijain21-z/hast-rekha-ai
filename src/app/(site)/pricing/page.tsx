@@ -22,11 +22,11 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
   const canonical = en ? `${url}?lang=en` : url;
 
   const title = en
-    ? "Hast Rekha Price — Free Reading, ₹51 Pro & Membership | Hastrekha AI"
-    : "हस्त रेखा Price — फ्री रीडिंग, ₹51 प्रो और मेंबरशिप | Hastrekha AI";
+    ? "Hast Rekha Price — Free Reading, ₹101 Pro & Membership | Hastrekha AI"
+    : "हस्त रेखा Price — फ्री रीडिंग, ₹101 प्रो और मेंबरशिप | Hastrekha AI";
   const description = en
-    ? "The core palm reading is free — no login, no card. Pro is ₹51 one time and now includes the Diwali Puja PDF, Pro + book is ₹199, or a ₹1,000 30-day family membership. Printing is a Pro feature."
-    : "मूल हस्तरेखा रीडिंग फ्री — बिना लॉगिन, बिना कार्ड। प्रो ₹51 (अब दिवाली पूजा PDF शामिल), प्रो + पुस्तक ₹199, या ₹1,000 का 30-दिन पारिवारिक मेंबरशिप। प्रिंटिंग प्रो सुविधा है।";
+    ? "The core palm reading is free — no login, no card. Pro is ₹101 one time with the complete Pro PDF, Pro + 900+ books is ₹111, or a ₹1,000 30-day family membership. Printing is a Pro feature."
+    : "मूल हस्तरेखा रीडिंग फ्री — बिना लॉगिन, बिना कार्ड। प्रो ₹101 (पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें ₹111, या ₹1,000 का 30-दिन पारिवारिक मेंबरशिप। प्रिंटिंग प्रो सुविधा है।";
 
   return {
     title,
@@ -36,7 +36,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
       "hast rekha price",
       "palm reading price india",
       "free palm reading",
-      "₹51 report",
+      "₹101 report",
       "hastrekha ai pricing",
       "palmistry report price",
     ],
@@ -55,7 +55,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
       title,
       description,
       locale: en ? "en_IN" : "hi_IN",
-      images: [{ url: OG_IMAGE, alt: "Hastrekha AI pricing — free reading, ₹51 Pro and membership" }],
+      images: [{ url: OG_IMAGE, alt: "Hastrekha AI pricing — free reading, ₹101 Pro and membership" }],
     },
     twitter: {
       card: "summary_large_image",

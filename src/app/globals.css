@@ -42,9 +42,26 @@
     from { background-position: -200% 0; }
     to { background-position: 200% 0; }
   }
+
+  @keyframes flag-wave {
+    0%   { transform: rotate(0deg) skewX(0deg) scale(1); }
+    25%  { transform: rotate(2deg) skewX(4deg) scale(1.01); }
+    50%  { transform: rotate(-1deg) skewX(-3deg) scale(1); }
+    75%  { transform: rotate(1deg) skewX(2deg) scale(1.005); }
+    100% { transform: rotate(0deg) skewX(0deg) scale(1); }
+  }
 }
 
 html { scroll-behavior: smooth; }
+
+.flag-wave {
+  animation: flag-wave 5s ease-in-out infinite;
+  transform-origin: left center;
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave { animation: none; }
+}
 html[dir="rtl"] body { text-align: right; }
 html[data-lang="hi"] body, html[data-lang="mr"] body, html[data-lang="sa"] body { font-family: "Noto Sans Devanagari", "Poppins", system-ui, sans-serif; }
 html[data-lang="gu"] body { font-family: "Noto Sans Gujarati", "Poppins", system-ui, sans-serif; }
@@ -401,6 +418,10 @@ html[data-theme="light"] [class*="bg-black/30"] {
 .print-only,
 .print-only-inline { display: none; }
 
+/* An unpaid reading must never print. The `beforeprint` hook puts
+   `print-locked` on <body>, which swaps the report for this notice. */
+.print-locked-notice { display: none; }
+
 /* Zodiac symbols must render as text, not as coloured emoji tiles. */
 .zodiac-glyph {
   font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Poppins", sans-serif;
@@ -463,6 +484,42 @@ html[data-theme="light"] [class*="bg-black/30"] {
   .print-only { display: block !important; }
   .print-only-inline { display: inline !important; }
   .starfield, .cosmic-backdrop, .mandala-bg { display: none !important; }
+
+  /* Unpaid report: print a paywall page instead of the reading. */
+  body.print-locked .report-shell,
+  body.print-locked header,
+  body.print-locked footer,
+  body.print-locked [role="dialog"],
+  body.print-locked .fixed,
+  body.print-locked .sticky { display: none !important; }
+  body.print-locked .print-locked-notice {
+    display: block !important;
+    padding: 30mm 20mm;
+    font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+    color: #111;
+  }
+  body.print-locked .print-locked-kicker {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: #9a7412;
+  }
+  body.print-locked .print-locked-title {
+    margin-top: 10mm;
+    font-size: 22pt;
+    line-height: 1.25;
+  }
+  body.print-locked .print-locked-text {
+    margin-top: 6mm;
+    font-size: 11pt;
+    line-height: 1.65;
+  }
+  body.print-locked .print-locked-url {
+    margin-top: 12mm;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #9a7412;
+  }
 
   body.hast-print {
     page: report;
@@ -795,4 +852,23 @@ html[data-theme="light"] [class*="bg-black/30"] {
   body.hast-print #sec-detailed svg line { stroke: #d1d5db !important; }
   body.hast-print #sec-scores svg polygon[fill="none"] { stroke: #d1d5db !important; }
   body.hast-print #sec-graph svg line[stroke="#fff"] { stroke: #111 !important; }
+}
+
+/* ---------- Sticky buy bar vs. corner widgets ---------- */
+/* The locked-report CTA bar sits on the bottom edge. Lift the ambient-music
+   button above it, otherwise the music pill covers the bar's price and label
+   (and eats the tap on mobile). */
+body[data-sticky-cta="1"] .music-fab {
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  body[data-sticky-cta="1"] .music-fab {
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Any open dialog owns the screen: the floating music button must not sit on
+   top of the paywall or the feedback card. */
+body:has([role="dialog"]) .music-fab {
+  display: none;
 }

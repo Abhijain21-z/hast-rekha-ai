@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Sparkles, LayoutDashboard, LogOut, Globe, ChevronDown, Heart } from "lucide-react";
+import { Menu, X, Sparkles, LayoutDashboard, LogOut, Globe, ChevronDown, Heart, FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { LANGS } from "@/lib/lang-overrides";
 import { BOOK_PROMO } from "@/lib/flags";
@@ -90,7 +90,7 @@ export function Logo({ className }: { className?: string }) {
 }
 
 export default function Navbar({ user }: { user: NavUser }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -109,6 +109,7 @@ export default function Navbar({ user }: { user: NavUser }) {
     { href: home ? "#features" : "/#features", label: t.nav.features },
     { href: home ? "#how-it-works" : "/#how-it-works", label: t.nav.how },
     { href: "/pricing", label: t.nav.pricing },
+    { href: "/pro-users", label: t.nav.proUsers },
     { href: "/reviews", label: t.nav.reviews },
     { href: "/rashi", label: t.nav.rashi },
     ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
@@ -135,6 +136,13 @@ export default function Navbar({ user }: { user: NavUser }) {
               <Globe className="h-3.5 w-3.5 text-gold-300" />
               <span className="text-slate-200">{t.top.choose}:</span>
             </span>
+            <Link
+              href="/sample-pro-pdf"
+              className="hidden items-center gap-1 rounded-full border border-gold-400/30 bg-gold-400/[0.08] px-2.5 py-1 text-[11px] font-semibold text-gold-100 transition hover:bg-gold-400/20 sm:flex"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              {lang === "en" ? "Sample Pro PDF" : "सैंपल Pro PDF"}
+            </Link>
             <LangToggle compact />
             <ThemeToggle compact />
             <CoinBalance signedIn={Boolean(user)} initialBalance={user?.tokenBalance ?? null} />
@@ -223,6 +231,13 @@ export default function Navbar({ user }: { user: NavUser }) {
                 className="pandit-blink mb-2 flex items-center gap-2 rounded-xl border px-4 py-3 text-base font-semibold text-gold-100"
               >
                 <Sparkles className="h-4 w-4" /> {t.nav.chat}
+              </Link>
+              <Link
+                href="/sample-pro-pdf"
+                onClick={() => setOpen(false)}
+                className="mb-2 flex items-center gap-2 rounded-xl border border-gold-400/30 bg-gold-400/[0.06] px-4 py-3 text-base font-semibold text-gold-100"
+              >
+                <FileText className="h-4 w-4" /> {lang === "en" ? "Sample Pro PDF" : "सैंपल Pro PDF"}
               </Link>
               {links.map((l, i) => (
                 <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>

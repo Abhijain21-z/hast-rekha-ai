@@ -24,7 +24,7 @@ function fill(text: string, vars: Record<string, string | number>) {
 /**
  * The free prediction ends with a locked "gupt mantra" card. The actual mantra
  * is never put in the DOM until Pro is unlocked, so it cannot be copied from
- * the page source. Clicking the card opens the same ₹51 Cashfree paywall.
+ * the page source. Clicking the card opens the same ₹101 Cashfree paywall.
  */
 export default function MantraSection({
   reading,

@@ -3,17 +3,15 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { AlertTriangle, BookOpen, Briefcase, CalendarDays, Check, Crown, Flame, Gem, Gift, HeartHandshake, Lock, Orbit, ScrollText, Sparkles } from "lucide-react";
+import { AlertTriangle, BookOpen, Briefcase, CalendarDays, Check, Crown, Flame, Gem, HeartHandshake, Lock, Orbit, ScrollText, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, cn } from "@/components/ui";
 import { buildPremiumReport, BOOK_COPY, PREMIUM_PERKS, PREMIUM_PRICE, UPI_ID } from "@/lib/premium";
 import { BUNDLE_PRICE, BUNDLE_TEST, MANUAL_UPI_ENABLED, MEMBERSHIP_PRICE, PDF_PRICE_ANCHOR, PRO_PAY_MODE, ULTRA_PRICE } from "@/lib/flags";
 import { buildPartnerReport, prefersDevanagari } from "@/lib/partner";
 import type { ReadingDTO } from "@/lib/dto";
-import { DIWALI_OFFER } from "@/lib/diwali-offer";
 import { byLang } from "@/lib/i18n";
 import BookCard from "./BookCard";
-import DiwaliPujaCard from "./DiwaliPujaCard";
 import { ProGateButton, ProPaywallModal, type ProPlan } from "./ProPaywall";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
@@ -61,15 +59,6 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                   <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-mystic-400" /> {t.partner.teaser}
                 </p>
               )}
-              <div className="mt-4 flex items-start gap-3 rounded-2xl border border-gold-400/35 bg-gold-400/10 px-4 py-3">
-                <Gift className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
-                <div>
-                  <p className="text-sm font-semibold text-gold-100">
-                    {L(DIWALI_OFFER.badge)} · {L(DIWALI_OFFER.title)}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-200">{L(DIWALI_OFFER.sub)}</p>
-                </div>
-              </div>
             </div>
             <div className="glass-strong flex flex-col items-center rounded-3xl p-7 text-center">
               <Lock className="h-8 w-8 text-gold-300" />
@@ -84,7 +73,7 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                 onClick={() => setPayOpen("bundle")}
                 className="mt-3 w-full rounded-full border border-gold-400/40 px-4 py-2.5 text-xs font-medium text-gold-200 transition hover:border-gold-400/70 hover:bg-gold-400/10"
               >
-                {BUNDLE_TEST ? `Pro + Dhandayak book · ₹${BUNDLE_PRICE}` : `${t.pricing.ultra} · ₹${ULTRA_PRICE} · ${t.pro.ultraTag}`}
+                {BUNDLE_TEST ? `Pro + 900+ books · ₹${BUNDLE_PRICE}` : `${t.pricing.ultra} · ₹${ULTRA_PRICE} · ${t.pro.ultraTag}`}
               </button>
               <Link href="/membership" className="mt-3 text-xs font-medium text-slate-300 underline-offset-4 hover:text-gold-200 hover:underline">
                 {L({ en: `Membership · ₹${MEMBERSHIP_PRICE} / 30 days`, hi: `मेंबरशिप · ₹${MEMBERSHIP_PRICE} / 30 दिन` })}
@@ -210,9 +199,7 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                 {L(report.closing)}
               </motion.p>
 
-              {/* The Diwali Puja PDF is a ₹99 add-on; Pro buyers see it here. */}
-              <DiwaliPujaCard key={String(reading.diwaliPdf)} readingId={reading.id} onBuy={() => setPayOpen("diwali")} />
-
+              {/* The 900+ books library is the bundle add-on; Pro buyers see it here. */}
               {/* Book owners get the link; everyone else gets a clear upsell. */}
               {reading.ultra ? (
                 <BookCard readingId={reading.id} />
@@ -221,12 +208,12 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">✦ {L({ en: "Add-on", hi: "ऐड-ऑन" })}</p>
                   <h3 className="mt-2 font-display text-2xl text-white">
                     <BookOpen className="mr-2 inline h-6 w-6 text-gold-300" />
-                    {L({ en: "Dhandayak (Gupt Khazana) book", hi: "धनदायक पुस्तक (गुप्त खजाना)" })}
+                    {L({ en: "900+ books library (Dhandayak included)", hi: "900+ पुस्तकों की लाइब्रेरी (धनदायक शामिल)" })}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-200">
                     {L({
-                      en: "Your Pro report is complete. If you want the traditional Dhandayak book as well, add it to this report — the link opens right here.",
-                      hi: "आपकी प्रो रिपोर्ट पूरी है। अगर आप पारंपरिक धनदायक पुस्तक भी चाहते हैं, तो इसे इसी रिपोर्ट में जोड़ें — लिंक यहीं खुलेगा।",
+                      en: "Your Pro report is complete. If you want the complete 900+ books library as well — including the traditional Dhandayak book — add it to this report. The link opens right here.",
+                      hi: "आपकी प्रो रिपोर्ट पूरी है। अगर आप 900+ पुस्तकों की पूरी लाइब्रेरी भी चाहते हैं — पारंपरिक धनदायक पुस्तक सहित — तो इसे इसी रिपोर्ट में जोड़ें। लिंक यहीं खुलेगा।",
                     })}
                   </p>
                   <button
@@ -236,7 +223,7 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                   >
                     <BookOpen className="h-4 w-4" />
                     {BUNDLE_TEST
-                      ? L({ en: `Add the book — ₹${BUNDLE_PRICE}`, hi: `पुस्तक जोड़ें — ₹${BUNDLE_PRICE}` })
+                      ? L({ en: `Add 900+ books — ₹${BUNDLE_PRICE}`, hi: `900+ पुस्तकें जोड़ें — ₹${BUNDLE_PRICE}` })
                       : L({ en: `Ultra Pro — ₹${ULTRA_PRICE}`, hi: `अल्ट्रा प्रो — ₹${ULTRA_PRICE}` })}
                   </button>
                   <p className="mt-2 text-xs italic text-slate-400">{L(BOOK_COPY.private)}</p>
@@ -271,7 +258,7 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
         open={payOpen !== null}
         onClose={() => setPayOpen(null)}
         readingId={reading.id}
-        defaultPlan={payOpen ?? (unlocked ? "diwali" : "pro")}
+        defaultPlan={payOpen ?? (unlocked ? "bundle" : "pro")}
         alreadyPro={unlocked}
         onUnlocked={() => {
           setPayOpen(null);

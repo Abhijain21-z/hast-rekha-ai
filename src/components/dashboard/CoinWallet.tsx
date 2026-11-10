@@ -22,7 +22,7 @@ const REASON_LABEL: Record<string, { en: string; hi: string }> = {
 
 /**
  * The reader's coin wallet: live balance, how chat billing works, and the
- * last few ledger entries. Coins are only for AI chat — never for the ₹51
+ * last few ledger entries. Coins are only for AI chat — never for the ₹101
  * report, which is always paid in real money.
  */
 export default function CoinWallet({ balance, ledger }: { balance: number; ledger: LedgerRow[] }) {
@@ -46,13 +46,13 @@ export default function CoinWallet({ balance, ledger }: { balance: number; ledge
             </div>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
               {L({
-                en: "Every account starts with 50 welcome coins. AI Panditji chat costs 10 coins per message — your balance covers about",
-                hi: "हर अकाउंट में 50 स्वागत कॉइन मिलते हैं। AI पंडितजी चैट हर मैसेज पर 10 कॉइन लेती है — आपका बैलेंस लगभग",
+                en: "Every account starts with 20 welcome coins. AI Panditji chat costs 10 coins per message — your balance covers about",
+                hi: "हर अकाउंट में 20 स्वागत कॉइन मिलते हैं। AI पंडितजी चैट हर मैसेज पर 10 कॉइन लेती है — आपका बैलेंस लगभग",
               })}{" "}
               <b className="text-gold-200">
                 {messages} {L({ en: messages === 1 ? "message" : "messages", hi: "मैसेज" })}
               </b>
-              . {L({ en: "Coins are never accepted for the ₹51 Pro report.", hi: "₹51 की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।" })}
+              . {L({ en: "Coins are never accepted for the ₹101 Pro report.", hi: "₹101 की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।" })}
             </p>
           </div>
           <Link

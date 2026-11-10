@@ -16,11 +16,12 @@ import {
   PRO_PAY_MODE,
   ULTRA_PRICE,
 } from "@/lib/flags";
-import { PLAN_PRICES, type ReportPlan } from "@/lib/plans";
-import { COUPON_STORAGE_KEY, couponPrice, findCoupon, type Coupon } from "@/lib/coupons";
+import { PLAN_PRICES, type PurchasableReportPlan } from "@/lib/plans";
 import type { Bi } from "@/lib/i18n";
 import { getCashfree } from "@/lib/cashfree-client";
+import { copyToClipboard } from "@/lib/clipboard";
 import { PaymentHelpModal } from "./PaymentHelp";
+import SamplePdfLink from "./SamplePdfLink";
 
 /** Fill `{placeholders}` in a translated template. */
 function tpl(text: string, vars: Record<string, string | number>) {
@@ -29,6 +30,9 @@ function tpl(text: string, vars: Record<string, string | number>) {
 
 /** The report prints through the print stylesheet — the browser's "Save as PDF". */
 function printReport() {
+  // A paid report must print even if the unpaid print-lock class is still on
+  // <body> from a previous render.
+  document.body.classList.remove("print-locked");
   document.body.classList.add("hast-print");
   window.setTimeout(() => {
     window.print();
@@ -37,10 +41,25 @@ function printReport() {
 }
 
 /**
- * Report plans. The ₹351 Ultra Pro stays in the type for existing buyers and
- * for the flag-off path; new visitors see the ₹199 launch bundle instead.
+ * Download the paid report as a real PDF. The server route re-checks the
+ * `premium` flag, so this can never hand out a PDF for an unpaid reading.
  */
-export type ProPlan = ReportPlan;
+export function downloadReport(readingId: string) {
+  const link = document.createElement("a");
+  link.href = `/api/readings/${encodeURIComponent(readingId)}/pdf`;
+  link.download = "hast-rekha-pro-report.pdf";
+  link.rel = "noopener";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/**
+ * Report plans a visitor can buy. The ₹351 Ultra Pro stays in the type for
+ * existing buyers and for the flag-off path; new visitors see the ₹111 launch
+ * bundle instead.
+ */
+export type ProPlan = PurchasableReportPlan;
 
 type CashfreeOrderResult = {
   ok: boolean;
@@ -49,31 +68,24 @@ type CashfreeOrderResult = {
   error?: string;
 };
 
-const DIWALI_PERK: Bi = {
-  en: "Complete Diwali Puja PDF — vidhi, samagri, mantra & aarti",
-  hi: "संपूर्ण दिवाली पूजा PDF — विधि, सामग्री, मंत्र व आरती",
+const BUNDLE_PERK: Bi = {
+  en: "900+ tantra-mantra-sadhana books — full library access",
+  hi: "900+ तंत्र-मंत्र-साधना पुस्तकें — पूरी लाइब्रेरी एक्सेस",
 };
 
 const PLAN_INFO: Record<ProPlan, { title: Bi; sub: Bi }> = {
   pro: {
     title: { en: "Pro report", hi: "प्रो रिपोर्ट" },
     sub: {
-      en: "5-year roadmap, complete PDF, partner report, upay, Diwali Puja PDF & 50 chat minutes",
-      hi: "5-वर्षीय रोडमैप, पूरी PDF, जीवनसाथी रिपोर्ट, उपाय, दिवाली पूजा PDF और 50 चैट मिनट",
-    },
-  },
-  diwali: {
-    title: { en: "Pro + Diwali PDF", hi: "प्रो + दिवाली PDF" },
-    sub: {
-      en: "Everything in Pro plus the complete Diwali Puja PDF",
-      hi: "प्रो की हर चीज़ और संपूर्ण दिवाली पूजा PDF",
+      en: "5-year roadmap, complete Pro PDF, partner report, upay & 200 AI chat tokens",
+      hi: "5-वर्षीय रोडमैप, पूरी प्रो PDF, जीवनसाथी रिपोर्ट, उपाय और 200 AI चैट टोकन",
     },
   },
   bundle: {
-    title: { en: "Pro + Dhandayak book", hi: "प्रो + धनदायक पुस्तक" },
+    title: { en: "Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें" },
     sub: {
-      en: "Everything in Pro plus the complete Dhandayak book",
-      hi: "प्रो की हर चीज़ और पूरी धनदायक पुस्तक",
+      en: "Everything in Pro plus the complete Pro PDF and 900+ books library",
+      hi: "प्रो की हर चीज़, पूरी प्रो PDF और 900+ पुस्तकों की लाइब्रेरी",
     },
   },
   ultra: {
@@ -136,88 +148,92 @@ export function ProPaywallModal({
     return saved && /^[6-9]\d{9}$/.test(saved) ? saved : "";
   });
   const [waOptIn, setWaOptIn] = useState(false);
-  const [coupon, setCoupon] = useState<Coupon | null>(null);
-  const [couponInput, setCouponInput] = useState("");
-  const [couponErr, setCouponErr] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpIssue, setHelpIssue] = useState<"checkout_closed" | "not_unlocked">("checkout_closed");
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
   const prefetchRef = useRef<{ key: string; at: number; promise: Promise<CashfreeOrderResult> } | null>(null);
+  // Direct checkout guard + a stable handle so the auto-pay effect never needs
+  // to re-run when unrelated state (busy, errors) changes.
+  const autoPayRef = useRef(false);
+  // Phone saved by the reading form at mount time. The modal is keyed by open
+  // state, so this is the number the reader arrived with — typing a new number
+  // in the form below must not auto-charge.
+  const autoPhoneRef = useRef(phone);
+  const payRef = useRef<() => Promise<void>>(async () => {});
 
   const listPrice = PLAN_PRICES[plan];
-  const price = couponPrice(listPrice, coupon);
+  const price = listPrice;
   const perks =
-    plan === "bundle" || plan === "ultra"
-      ? [...PREMIUM_PERKS, ...BOOK_PERKS, DIWALI_PERK]
-      : [...PREMIUM_PERKS, DIWALI_PERK];
+    plan === "bundle"
+      ? [...PREMIUM_PERKS, ...BOOK_PERKS, BUNDLE_PERK]
+      : plan === "ultra"
+        ? [...PREMIUM_PERKS, ...BOOK_PERKS]
+        : [...PREMIUM_PERKS];
   const deepLink = useMemo(() => upiDeepLink(readingId, price), [readingId, price]);
 
-  // The manual UPI panel confirms ₹51 Pro without a reference, so every other
-  // plan needs a UTR to avoid a free unlock. (The panel is off while Cashfree
-  // is live; this keeps the emergency fallback safe.)
-  const needsUtr = plan !== "pro";
+  // The manual UPI fallback always asks for a UTR. A "payment done" button with
+  // no reference would be a free unlock, so that path no longer exists.
   const manualUpi = MANUAL_UPI_ENABLED && PRO_PAY_MODE === "upi";
 
-  const anchor = alreadyPro ? null : coupon ? listPrice : plan === "pro" ? PDF_PRICE_ANCHOR : plan === "bundle" ? ULTRA_PRICE : null;
+  const anchor = alreadyPro ? null : plan === "pro" ? PDF_PRICE_ANCHOR : plan === "bundle" ? ULTRA_PRICE : null;
   const saved = anchor ? anchor - price : 0;
-  const percentOff = coupon ? coupon.percentOff : anchor ? Math.round((1 - price / anchor) * 100) : 0;
+  const percentOff = anchor ? Math.round((1 - price / anchor) * 100) : 0;
+  const bundleUpsell = plan === "bundle";
 
-  const cmpRows: { label: Bi; free: boolean; pro: boolean; bundle: boolean; diwali: boolean }[] = [
+  const cmpRows: { label: Bi; free: boolean; pro: boolean; bundle: boolean }[] = [
     {
-      label: { en: "Full reading on screen — 12 life areas, kundli & palm analysis", hi: "स्क्रीन पर पूरी रीडिंग — 12 जीवन-क्षेत्र, कुंडली व हस्तरेखा विश्लेषण" },
+      label: { en: "Basic kundli, past trust-check & 2 life areas", hi: "बेसिक कुंडली, अतीत ट्रस्ट-चेक और 2 जीवन-क्षेत्र" },
       free: true,
       pro: true,
       bundle: true,
-      diwali: true,
+    },
+    {
+      label: { en: "All 12 life areas — full predictions", hi: "सभी 12 जीवन-क्षेत्रों की पूरी भविष्यवाणी" },
+      free: false,
+      pro: true,
+      bundle: true,
     },
     {
       label: { en: "Year-by-year predictions for the next 5 years", hi: "आने वाले 5 वर्षों की वर्ष-दर-वर्ष भविष्यवाणी" },
       free: false,
       pro: true,
       bundle: true,
-      diwali: true,
     },
     {
       label: { en: "Future life-partner prediction (if unmarried)", hi: "होने वाले जीवनसाथी की भविष्यवाणी (अविवाहित हैं तो)" },
       free: false,
       pro: true,
       bundle: true,
-      diwali: true,
     },
     {
       label: { en: "Personal upay, stotra & gemstone method", hi: "व्यक्तिगत उपाय, स्तोत्र व रत्न विधि" },
       free: false,
       pro: true,
       bundle: true,
-      diwali: true,
     },
     {
       label: { en: "Complete Pro PDF — print & download", hi: "पूरी प्रो PDF — प्रिंट व डाउनलोड" },
       free: false,
       pro: true,
       bundle: true,
-      diwali: true,
     },
     {
-      label: { en: "50 AI Panditji chat minutes", hi: "50 AI पंडितजी चैट मिनट" },
+      label: { en: "200 AI Panditji chat tokens (20 messages)", hi: "200 AI पंडितजी चैट टोकन (20 मैसेज)" },
       free: false,
       pro: true,
       bundle: true,
-      diwali: true,
-    },
-    {
-      label: { en: "Complete Diwali Puja PDF", hi: "संपूर्ण दिवाली पूजा PDF" },
-      free: false,
-      pro: true,
-      bundle: true,
-      diwali: true,
     },
     {
       label: { en: "Dhandayak (Gupt Khazana) book", hi: "धनदायक पुस्तक (गुप्त खजाना)" },
       free: false,
       pro: false,
       bundle: true,
-      diwali: false,
+    },
+    {
+      label: { en: "900+ tantra-mantra-sadhana books library", hi: "900+ तंत्र-मंत्र-साधना पुस्तकों की लाइब्रेरी" },
+      free: false,
+      pro: false,
+      bundle: BUNDLE_TEST,
     },
   ];
 
@@ -228,62 +244,7 @@ export function ProPaywallModal({
       .catch(() => setQr(null));
   }, [open, deepLink, manualUpi]);
 
-  // A code saved by the offer popup, `?coupon=` in the URL, or a WhatsApp
-  // follow-up click is applied here. The approved template's button carries
-  // utm_source=whatsapp & utm_campaign=pro_followup, so that traffic gets
-  // SAVE50 without changing the approved template.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const fromUrl = params.get("coupon");
-    const fromWhatsApp =
-      params.get("utm_source") === "whatsapp" &&
-      params.get("utm_campaign") === "pro_followup";
-    const found =
-      findCoupon(fromUrl) ??
-      (fromWhatsApp ? findCoupon("SAVE50") : null) ??
-      findCoupon(window.localStorage.getItem(COUPON_STORAGE_KEY));
-    if (!found) return;
-    if (fromWhatsApp) {
-      try {
-        window.localStorage.setItem(COUPON_STORAGE_KEY, found.code);
-      } catch {}
-    }
-    // Defer the state update out of the effect body: reading the URL and
-    // localStorage is the external-system work; React only needs the result.
-    const timer = window.setTimeout(() => {
-      setCoupon(found);
-      setCouponInput(found.code);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  function applyCouponCode() {
-    const found = findCoupon(couponInput);
-    if (!found) {
-      setCouponErr(
-        L({ en: "This code is not valid or has expired.", hi: "यह कोड सही नहीं है या खत्म हो गया है।" }),
-      );
-      return;
-    }
-    setCouponErr("");
-    setCoupon(found);
-    setCouponInput(found.code);
-    prefetchRef.current = null;
-    try {
-      window.localStorage.setItem(COUPON_STORAGE_KEY, found.code);
-    } catch {}
-  }
-
-  function removeCoupon() {
-    setCoupon(null);
-    setCouponInput("");
-    setCouponErr("");
-    prefetchRef.current = null;
-    try {
-      window.localStorage.removeItem(COUPON_STORAGE_KEY);
-    } catch {}
-  }
+  // The price is always the fixed ₹101 (or ₹111 bundle) — no coupons.
 
   // Warm up Cashfree's checkout script while the visitor is choosing a plan and
   // typing their number, so tapping Pay opens the gateway immediately.
@@ -293,16 +254,15 @@ export function ProPaywallModal({
   }, [open]);
 
   async function copyUpi() {
-    try {
-      await navigator.clipboard.writeText(UPI_ID);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {}
+    const ok = await copyToClipboard(UPI_ID);
+    if (!ok) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   }
 
   async function unlock() {
     setErr("");
-    if (needsUtr && !/^\d{8,20}$/.test(utr.trim())) {
+    if (!/^\d{8,20}$/.test(utr.trim())) {
       setErr(t.premium.errUtr);
       return;
     }
@@ -310,7 +270,7 @@ export function ProPaywallModal({
     const res = await fetch(`/api/readings/${readingId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(needsUtr ? { premiumUtr: utr.trim(), plan } : { confirmPaid: true, plan: "pro" }),
+      body: JSON.stringify({ premiumUtr: utr.trim(), plan }),
     });
     setBusy(false);
     if (res.ok) {
@@ -322,7 +282,7 @@ export function ProPaywallModal({
     }
   }
 
-  function fetchOrder(planKey: ProPlan, phoneDigits: string, optIn: boolean, couponCode: string): Promise<CashfreeOrderResult> {
+  function fetchOrder(planKey: ProPlan, phoneDigits: string, optIn: boolean): Promise<CashfreeOrderResult> {
     return fetch("/api/payments/cashfree/order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -331,7 +291,6 @@ export function ProPaywallModal({
         plan: planKey,
         phone: phoneDigits,
         whatsappOptIn: optIn,
-        coupon: couponCode || undefined,
       }),
     })
       .then(async (res) => {
@@ -341,9 +300,9 @@ export function ProPaywallModal({
       .catch(() => ({ ok: false }));
   }
 
-  /** The key is plan + phone + consent + coupon, because each one changes the order row. */
-  function orderKey(planKey: ProPlan, phoneDigits: string, optIn: boolean, couponCode: string) {
-    return `${planKey}:${phoneDigits}:${optIn ? "wa" : "no-wa"}:${couponCode}`;
+  /** The key is plan + phone + consent, because each one changes the order row. */
+  function orderKey(planKey: ProPlan, phoneDigits: string, optIn: boolean) {
+    return `${planKey}:${phoneDigits}:${optIn ? "wa" : "no-wa"}`;
   }
 
   /**
@@ -351,12 +310,12 @@ export function ProPaywallModal({
    * click handler below awaits the same promise, so most visitors skip the
    * server round-trip entirely.
    */
-  function prefetchOrder(planKey: ProPlan, phoneDigits: string, optIn: boolean, couponCode: string) {
+  function prefetchOrder(planKey: ProPlan, phoneDigits: string, optIn: boolean) {
     if (!CASHFREE_ENABLED || !/^[6-9]\d{9}$/.test(phoneDigits)) return;
-    const key = orderKey(planKey, phoneDigits, optIn, couponCode);
+    const key = orderKey(planKey, phoneDigits, optIn);
     const cached = prefetchRef.current;
     if (cached?.key === key && Date.now() - cached.at < ORDER_TTL_MS) return;
-    prefetchRef.current = { key, at: Date.now(), promise: fetchOrder(planKey, phoneDigits, optIn, couponCode) };
+    prefetchRef.current = { key, at: Date.now(), promise: fetchOrder(planKey, phoneDigits, optIn) };
   }
 
   /**
@@ -375,14 +334,13 @@ export function ProPaywallModal({
       return;
     }
     setCfBusy(true);
-    const couponCode = coupon?.code ?? "";
-    const key = orderKey(plan, phoneDigits, waOptIn, couponCode);
+    const key = orderKey(plan, phoneDigits, waOptIn);
     try {
       const cached = prefetchRef.current;
       const request =
         cached?.key === key && Date.now() - cached.at < ORDER_TTL_MS
           ? cached.promise
-          : fetchOrder(plan, phoneDigits, waOptIn, couponCode);
+          : fetchOrder(plan, phoneDigits, waOptIn);
       prefetchRef.current = { key, at: Date.now(), promise: request };
       const data = await request;
       if (!data.ok || !data.paymentSessionId || !data.orderId) {
@@ -393,6 +351,10 @@ export function ProPaywallModal({
         return;
       }
       setLastOrderId(data.orderId);
+      if (typeof sessionStorage !== "undefined") {
+        sessionStorage.setItem("hr_order_id", data.orderId);
+        sessionStorage.setItem("hr_order_plan", plan);
+      }
       const cashfree = await getCashfree(CASHFREE_MODE);
       const result = await cashfree.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
 
@@ -428,14 +390,44 @@ export function ProPaywallModal({
     }
   }
 
+  // Keep the auto-pay handle fresh without making it an effect dependency.
+  useEffect(() => {
+    payRef.current = payWithCashfree;
+  });
+
+  /**
+   * Direct Cashfree checkout. Every ₹101/₹111 CTA opens this paywall with a
+   * saved phone — instead of asking the reader to confirm the same price again,
+   * start the Cashfree payment immediately. Without a saved phone the compact
+   * form below asks for one number, then the same checkout starts.
+   */
+  useEffect(() => {
+    if (!open) {
+      autoPayRef.current = false;
+      return;
+    }
+    if (!CASHFREE_ENABLED || alreadyPro || autoPayRef.current) return;
+    if (!/^[6-9]\d{9}$/.test(autoPhoneRef.current.replace(/\D/g, ""))) return;
+    autoPayRef.current = true;
+    const timer = window.setTimeout(() => {
+      void payRef.current();
+    }, 200);
+    return () => {
+      // StrictMode runs mount → cleanup → mount. Reset here so the second pass
+      // schedules the timer instead of being blocked by the first one.
+      autoPayRef.current = false;
+      window.clearTimeout(timer);
+    };
+  }, [open, alreadyPro]);
+
   function planTitle(key: ProPlan) {
-    if (alreadyPro && key === "bundle") return L({ en: "Dhandayak book", hi: "धनदायक पुस्तक" });
+    if (alreadyPro && key === "bundle") return L({ en: "900+ books", hi: "900+ पुस्तकें" });
     return L(PLAN_INFO[key].title);
   }
 
   function planSub(key: ProPlan) {
     if (alreadyPro && key === "bundle")
-      return L({ en: "Add the complete book to this Pro report", hi: "इस प्रो रिपोर्ट में पूरी पुस्तक जोड़ें" });
+      return L({ en: "Add the complete 900+ books library to this Pro report", hi: "इस प्रो रिपोर्ट में 900+ पुस्तकों की पूरी लाइब्रेरी जोड़ें" });
     return L(PLAN_INFO[key].sub);
   }
 
@@ -470,7 +462,7 @@ export function ProPaywallModal({
           </p>
         )}
 
-        {/* Plan switch — the ₹51 Pro report (Diwali PDF included) and the book bundle. */}
+        {/* Plan switch — the ₹101 Pro report and the ₹111 Pro + 900+ books bundle. */}
         <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-gold-300">{t.pro.planTitle}</p>
         <div className={cn("mt-2 grid gap-3", planOptions.length === 1 ? "sm:grid-cols-1" : planOptions.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
           {planOptions.map((key) => {
@@ -498,59 +490,34 @@ export function ProPaywallModal({
           })}
         </div>
 
-        {/* Coupon: validated on the server, so the discounted amount is never trusted from the client. */}
-        <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.07] px-4 py-3">
-          {coupon ? (
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="flex items-center gap-2 text-sm text-emerald-100">
-                <Check className="h-4 w-4 shrink-0 text-emerald-300" />
-                <span>
-                  <b>{coupon.code}</b> — {L(coupon.label)}{" "}
-                  {L({ en: "applied", hi: "लागू हो गया" })}
-                </span>
-              </p>
-              <button
-                type="button"
-                onClick={removeCoupon}
-                className="text-xs text-slate-300 underline underline-offset-4 hover:text-white"
-              >
-                {L({ en: "Remove", hi: "हटाएँ" })}
-              </button>
-            </div>
-          ) : (
-            <>
-              <label htmlFor="hr-coupon" className="text-xs font-semibold uppercase tracking-wider text-emerald-200">
-                {L({ en: "Have a coupon code?", hi: "कूपन कोड है?" })}
-              </label>
-              <div className="mt-2 flex gap-2">
-                <input
-                  id="hr-coupon"
-                  value={couponInput}
-                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      applyCouponCode();
-                    }
-                  }}
-                  placeholder="SAVE50"
-                  autoComplete="off"
-                  className="min-w-0 flex-1 rounded-xl border border-white/15 bg-cosmic-900/70 px-3 py-2 text-sm uppercase tracking-wider text-white placeholder:text-slate-500 focus:border-emerald-400/60 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={applyCouponCode}
-                  className="shrink-0 rounded-xl border border-emerald-400/50 bg-emerald-400/15 px-4 py-2 text-sm font-medium text-emerald-100 transition hover:bg-emerald-400/25"
-                >
-                  {L({ en: "Apply", hi: "लागू करें" })}
-                </button>
-              </div>
-            </>
-          )}
-          {couponErr && <p className="mt-2 text-xs text-rose-300">{couponErr}</p>}
-        </div>
+        {/* One-click ₹10 bundle upsell: ticking it moves the order from ₹101 to ₹111. */}
+        {!alreadyPro && BUNDLE_TEST && (
+          <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-3.5 transition hover:bg-gold-400/[0.12]">
+            <input
+              type="checkbox"
+              checked={bundleUpsell}
+              onChange={(e) => {
+                setPlan(e.target.checked ? "bundle" : "pro");
+                prefetchRef.current = null;
+              }}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
+            />
+            <span className="text-sm leading-relaxed text-gold-50">
+              <b className="text-gold-200">
+                {L({
+                  en: "✅ Yes! Add just ₹10 more (total ₹111)",
+                  hi: "✅ हाँ! सिर्फ़ ₹10 और जोड़ें (कुल ₹111)",
+                })}
+              </b>{" "}
+              {L({
+                en: "and get the Dhandayak (Gupt Khazana) book plus the full library of 900+ rare astrology books worth ₹5,000+ — free with your Pro report.",
+                hi: "और प्रो रिपोर्ट के साथ 'धनदायक गुप्त खजाना' व ₹5,000+ मूल्य की 900+ दुर्लभ ज्योतिष पुस्तकों की पूरी लाइब्रेरी भी मुफ़्त पाएँ।",
+              })}
+            </span>
+          </label>
+        )}
 
-        {/* Price block: the ₹51 and ₹199 offers keep a struck-through anchor. */}
+        {/* Price block: the ₹101 and ₹111 offers keep a struck-through anchor. */}
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-gold-400/30 bg-gold-400/10 px-5 py-4">
           {anchor && (
             <div>
@@ -565,6 +532,12 @@ export function ProPaywallModal({
                 ? L({ en: "one-time · add-on", hi: "एक बार · ऐड-ऑन" })
                 : t.pro.once}
             </p>
+            <p className="mt-2 text-xs font-semibold text-gold-300">
+              {L({
+                en: "Without Guru Dakshina knowledge is incomplete. Give dakshina and receive the Pro report.",
+                hi: "गुरु दक्षिणा के बिना ज्ञान अधूरा है। दक्षिणा दें और प्रो रिपोर्ट प्राप्त करें।",
+              })}
+            </p>
           </div>
           <div className="ml-auto flex flex-col items-end gap-1">
             {anchor ? (
@@ -578,17 +551,36 @@ export function ProPaywallModal({
               <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-200">
                 {alreadyPro
                   ? L({ en: "Add-on", hi: "ऐड-ऑन" })
-                  : plan === "diwali"
-                    ? L({ en: "Pro + PDF", hi: "प्रो + PDF" })
+                  : plan === "bundle"
+                    ? L({ en: "Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें" })
                     : t.pro.ultraTag}
               </span>
             )}
           </div>
         </div>
 
+        {!alreadyPro && (
+          <div className="mt-3 flex justify-center">
+            <SamplePdfLink />
+          </div>
+        )}
+
         <div className="mt-5 border-t border-white/10 pt-5">
           {CASHFREE_ENABLED && (
             <div>
+              {!alreadyPro && (
+                <p className="mb-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-2 text-center text-xs leading-relaxed text-emerald-100">
+                  {cfBusy
+                    ? L({
+                        en: "Opening the secure Cashfree payment page…",
+                        hi: "सुरक्षित Cashfree पेमेंट पेज खुल रहा है…",
+                      })
+                    : L({
+                        en: "One tap opens the secure Cashfree payment page. No coupon needed.",
+                        hi: "एक टैप में सुरक्षित Cashfree पेमेंट पेज खुलेगा। किसी कूपन की ज़रूरत नहीं।",
+                      })}
+                </p>
+              )}
               <div className="mb-3">
                 <Label htmlFor="cf-phone">{t.pro.cfPhoneLabel}</Label>
                 <Input
@@ -599,7 +591,7 @@ export function ProPaywallModal({
                     setPhone(digits);
                     if (digits.length === 10) {
                       window.localStorage.setItem("hr-whatsapp", digits);
-                      prefetchOrder(plan, digits, waOptIn, coupon?.code ?? "");
+                      prefetchOrder(plan, digits, waOptIn);
                     }
                   }}
                   placeholder={t.pro.cfPhonePh}
@@ -679,12 +671,8 @@ export function ProPaywallModal({
                 </div>
               </div>
               <div className="mt-5 border-t border-white/10 pt-5">
-                {needsUtr && (
-                  <>
-                    <Label>{t.premium.utrLabel}</Label>
-                    <Input value={utr} onChange={(e) => setUtr(e.target.value)} placeholder={t.premium.utrPh} inputMode="numeric" maxLength={20} />
-                  </>
-                )}
+                <Label>{t.premium.utrLabel}</Label>
+                <Input value={utr} onChange={(e) => setUtr(e.target.value)} placeholder={t.premium.utrPh} inputMode="numeric" maxLength={20} />
                 <Button className="mt-4 w-full" loading={busy} onClick={unlock} icon={<Crown className="h-4 w-4" />}>
                   {busy ? t.premium.verifying : tpl(t.premium.confirmPay, { p: price })}
                 </Button>
@@ -715,12 +703,8 @@ export function ProPaywallModal({
                   <span className="block text-[10px] font-normal normal-case tracking-normal text-slate-400">₹{PLAN_PRICES.pro}</span>
                 </th>
                 <th className="px-2 py-2.5 text-center font-medium text-gold-200">
-                  + PDF
-                  <span className="block text-[10px] font-normal normal-case tracking-normal text-slate-400">₹{PLAN_PRICES.diwali}</span>
-                </th>
-                <th className="px-2 py-2.5 text-center font-medium text-gold-200">
-                  + Book
-                  <span className="block text-[10px] font-normal normal-case tracking-normal text-slate-400">₹{PLAN_PRICES.bundle}</span>
+                  {BUNDLE_TEST ? "+ 900+ books" : "+ Book"}
+                  <span className="block text-[10px] font-normal normal-case tracking-normal text-slate-400">₹{BUNDLE_TEST ? PLAN_PRICES.bundle : PLAN_PRICES.ultra}</span>
                 </th>
               </tr>
             </thead>
@@ -728,7 +712,7 @@ export function ProPaywallModal({
               {cmpRows.map((row) => (
                 <tr key={row.label.en} className="border-t border-white/10 text-xs text-slate-200">
                   <td className="px-3 py-2.5 leading-relaxed">{L(row.label)}</td>
-                  {[row.free, row.pro, row.diwali, row.bundle].map((has, i) => (
+                  {[row.free, row.pro, row.bundle].map((has, i) => (
                     <td key={i} className="px-2 py-2.5 text-center align-middle">
                       {has ? <Check className="mx-auto h-4 w-4 text-gold-300" /> : <X className="mx-auto h-3.5 w-3.5 text-slate-500" />}
                     </td>
@@ -759,7 +743,7 @@ export function ProPaywallModal({
           <span>
             {L({
               en: "Membership: 30 Pro reports in 30 days for ₹1,000, with 5 family profiles. A 30-day pass — it simply expires, nothing to cancel.",
-              hi: "मेंबरशिप: ₹1,000 में 30 दिनों में 10 प्रो रिपोर्ट और 5 पारिवारिक प्रोफ़ाइल। 30-दिन का पास — समय पर ख़त्म, कुछ रद्द करने की ज़रूरत नहीं।",
+              hi: "मेंबरशिप: ₹1,000 में 30 दिनों में 30 प्रो रिपोर्ट और 5 पारिवारिक प्रोफ़ाइल। 30-दिन का पास — समय पर ख़त्म, कुछ रद्द करने की ज़रूरत नहीं।",
             })}{" "}
             <a href="/membership" className="font-semibold underline underline-offset-4 hover:text-white">
               {L({ en: "See membership", hi: "मेंबरशिप देखें" })}
@@ -788,7 +772,7 @@ export function ProPaywallModal({
 }
 
 /**
- * A button that is either a paid report action (once unlocked) or the ₹51 gate.
+ * A button that is either a paid report action (once unlocked) or the ₹101 gate.
  * Nothing prints for free: the label advertises the download, the lock does the gating.
  */
 export function ProGateButton({
@@ -810,12 +794,13 @@ export function ProGateButton({
 }) {
   const [open, setOpen] = useState(false);
   const ActionIcon = icon === "print" ? Printer : Download;
+  const runPaidAction = () => (icon === "print" ? printReport() : downloadReport(readingId));
 
   return (
     <>
       <button
         type="button"
-        onClick={() => (unlocked ? printReport() : setOpen(true))}
+        onClick={() => (unlocked ? runPaidAction() : setOpen(true))}
         className={cn(
           "no-print inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-2 text-sm font-medium text-gold-200 transition hover:border-gold-400/70 hover:bg-gold-400/20",
           className,
@@ -833,7 +818,6 @@ export function ProGateButton({
         onUnlocked={() => {
           onUnlocked();
           setOpen(false);
-          printReport();
         }}
       />
     </>

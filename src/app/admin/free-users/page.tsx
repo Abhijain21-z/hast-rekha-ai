@@ -117,5 +117,15 @@ export default async function FreeUsersPage({
     />
   );
 
-  return <OutreachTable readers={readers} adminKey={key ?? ""} automation={automation} />;
+  return (
+    <>
+      <OutreachTable readers={readers} adminKey={key ?? ""} automation={automation} />
+      <a
+        href={`/admin/inbox?key=${encodeURIComponent(key ?? "")}`}
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-2 text-sm font-medium text-emerald-200 shadow-lg backdrop-blur transition hover:bg-emerald-500/25"
+      >
+        💬 WhatsApp Inbox
+      </a>
+    </>
+  );
 }

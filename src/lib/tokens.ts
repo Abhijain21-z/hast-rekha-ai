@@ -2,10 +2,10 @@
  * Coin wallet.
  *
  * Product rules (owner-confirmed):
- *   - Every new account starts with 50 coins.
+ *   - Every new account starts with 20 coins.
  *   - Chat with Panditji costs 10 coins per message; a Pro report
- *     includes 50 messages before coins are used.
- *   - Coins are never accepted as payment for the ₹51 Pro report.
+ *     includes 20 messages before coins are used.
+ *   - Coins are never accepted as payment for the ₹101 Pro report.
  *
  * The ledger is append-only and every mutation runs in a transaction with a
  * row lock, so two simultaneous chat minutes cannot spend the same balance.

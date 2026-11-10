@@ -10,6 +10,7 @@ import {
   normalizeWhatsAppPhone,
   rashifalWeekdays,
   toIndiaTenDigits,
+  toWhatsAppSheetNumber,
   verifyMetaSignature,
 } from "@/lib/whatsapp";
 
@@ -31,6 +32,15 @@ describe("WhatsApp rashifal reminder helpers", () => {
     expect(toIndiaTenDigits("9876543210")).toBe("9876543210");
     expect(toIndiaTenDigits("123")).toBeNull();
     expect(toIndiaTenDigits(undefined)).toBeNull();
+  });
+
+  it("formats sheet numbers with the 91 country code exactly once", () => {
+    expect(toWhatsAppSheetNumber("9876543210")).toBe("919876543210");
+    expect(toWhatsAppSheetNumber("+91 98765 43210")).toBe("919876543210");
+    expect(toWhatsAppSheetNumber("09876543210")).toBe("919876543210");
+    expect(toWhatsAppSheetNumber("919876543210")).toBe("919876543210");
+    expect(toWhatsAppSheetNumber("12345")).toBeNull();
+    expect(toWhatsAppSheetNumber(null)).toBeNull();
   });
 
   it("rejects non-string runtime inputs instead of throwing", () => {

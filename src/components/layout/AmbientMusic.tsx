@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Music, VolumeX } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { AmbientEngine } from "@/lib/ambient-audio";
 import { cn } from "@/components/ui";
@@ -11,6 +12,7 @@ const PREF_KEY = "hr_music";
 
 export default function AmbientMusic() {
   const { t } = useLang();
+  const pathname = usePathname();
   const engineRef = useRef<AmbientEngine | null>(null);
   const [playing, setPlaying] = useState(false);
   const [armed, setArmed] = useState(false); // waiting for first user gesture
@@ -70,10 +72,10 @@ export default function AmbientMusic() {
     }
   }
 
-  if (!supported) return null;
+  if (!supported || pathname.startsWith("/admin")) return null;
 
   return (
-    <div className="no-print fixed bottom-4 left-4 z-[60] flex items-center gap-2 sm:bottom-6 sm:left-6">
+    <div className="music-fab no-print fixed bottom-4 left-4 z-[60] flex items-center gap-2 sm:bottom-6 sm:left-6">
       <button
         onClick={toggle}
         aria-pressed={playing}

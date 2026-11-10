@@ -21,7 +21,16 @@ export interface Blog {
 
 const EXTRA = extraJson as Record<string, { h: Bi; p: Bi[] }>;
 
-export const BLOGS: Blog[] = (blogsJson as Blog[]).map((b) => ({ ...b, extra: EXTRA[b.slug], mins: b.mins + 3 }));
+/**
+ * Retired posts stay in the JSON archive but are not published: the Diwali
+ * guide is seasonal and its campaign is over. Filtering here removes it from
+ * the index, the sitemap, related-post lists and direct routes in one place.
+ */
+const RETIRED_BLOG_SLUGS = new Set<string>(["diwali-pujan-vidhi"]);
+
+export const BLOGS: Blog[] = (blogsJson as Blog[])
+  .filter((b) => !RETIRED_BLOG_SLUGS.has(b.slug))
+  .map((b) => ({ ...b, extra: EXTRA[b.slug], mins: b.mins + 3 }));
 
 export const CAT_META: Record<BlogCat, { label: Bi; image: string }> = {
   palm: { label: { en: "Hast Rekha", hi: "हस्तरेखा" }, image: "/images/blog-palm.svg" },

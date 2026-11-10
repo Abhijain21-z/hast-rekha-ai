@@ -23,8 +23,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Is it free?", hi: "क्या यह निःशुल्क है?" },
     a: {
-      en: "The core reading is free: Rashi, Nakshatra, Lagna, palm analysis, all 12 life-area predictions and charts, with no card and no login. The optional Pro report costs ₹51 one time and adds the 5-year roadmap, the partner report, upay and a printable PDF. Printing the full report is a Pro feature — the free report is read on screen.",
-      hi: "मूल रीडिंग फ्री है: राशि, नक्षत्र, लग्न, हस्तरेखा विश्लेषण, सभी 12 जीवन-क्षेत्र भविष्यवाणियाँ और ग्राफ़ — न कार्ड, न लॉगिन। वैकल्पिक प्रो रिपोर्ट का एक बार ₹51 लगता है, जिसमें 5-वर्षीय रोडमैप, जीवनसाथी रिपोर्ट, उपाय और प्रिंट करने योग्य PDF जुड़ती है। पूरी रिपोर्ट की प्रिंटिंग प्रो सुविधा है — फ्री रिपोर्ट स्क्रीन पर पढ़ी जाती है।",
+      en: "Yes — your first reading is free. You will see your exact Rashi, Nakshatra, Lagna and Panchang, a past-accuracy check, two full life-area readings (nature + basic health), your Life and Head lines, and previews of your main problem, partner report and 5-year roadmap. The complete report — all 12 life areas, the exact turning point of your main problem, the full partner report, the 5-year roadmap, personal upay and a printable PDF — is ₹101 one time, with 200 AI chat tokens included.",
+      hi: "हाँ — आपकी पहली रीडिंग फ्री है। आप देखेंगे अपनी सटीक राशि, नक्षत्र, लग्न और पंचांग, अतीत की सटीकता जाँच, दो पूरे जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य), जीवन और मस्तिष्क रेखा, और मुख्य समस्या, जीवनसाथी रिपोर्ट व 5-वर्षीय रोडमैप की झलक। पूरी रिपोर्ट — सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक मोड़, पूरी जीवनसाथी रिपोर्ट, 5-वर्षीय रोडमैप, व्यक्तिगत उपाय और प्रिंट करने योग्य PDF — एक बार ₹101 में, साथ में 200 AI चैट टोकन।",
     },
   },
   {
@@ -44,8 +44,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Do I have to upload a photo of my hand?", hi: "क्या हाथ की फ़ोटो डालना ज़रूरी है?" },
     a: {
-      en: "No, it is optional. Birth details alone give you the complete reading. If you add a palm photo, the hand-line part (lines, mounts, marks) becomes more detailed.",
-      hi: "नहीं, यह वैकल्पिक है। सिर्फ़ जन्म विवरण से भी पूरी रीडिंग मिल जाती है। अगर आप हथेली की फ़ोटो जोड़ते हैं तो हस्तरेखा वाला हिस्सा (रेखाएँ, पर्वत, चिह्न) और विस्तृत हो जाता है।",
+      en: "No — but it makes the palm section much stronger. Birth details already give you the full free reading and the Pro report. When you add a palm photo, the hand-line part becomes personal: Life, Head, Heart and Fate lines, the money triangle, marriage lines and the raj-yoga signs on your own hand.",
+      hi: "नहीं — लेकिन इससे हस्तरेखा वाला हिस्सा कहीं ज़्यादा मज़बूत होता है। जन्म विवरण से ही पूरी फ्री रीडिंग और प्रो रिपोर्ट मिल जाती है। हथेली की फ़ोटो जोड़ने पर रेखा-पाठ व्यक्तिगत हो जाता है: जीवन, मस्तिष्क, हृदय और भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ और आपकी ही हथेली के राज योग चिह्न।",
     },
   },
   {
@@ -84,31 +84,31 @@ export const FAQS: FaqItem[] = [
     },
   },
   {
-    q: { en: "What is in the ₹51 premium report?", hi: "₹51 प्रीमियम रिपोर्ट में क्या मिलता है?" },
+    q: { en: "What is in the ₹101 premium report?", hi: "₹101 प्रीमियम रिपोर्ट में क्या मिलता है?" },
     a: {
       en: "A year-by-year 5-year roadmap: what is likely to happen, the mistakes to avoid, a simple remedy and a mantra for each year, the right field of work, gemstone method — plus the full PDF. If you are unmarried, it also predicts your future life partner: name syllable, nature, looks, money, business or job, direction and how the meeting happens.",
       hi: "साल-दर-साल 5-वर्षीय रोडमैप: क्या होने की संभावना है, किन गलतियों से बचें, हर साल के लिए सरल उपाय और मंत्र, सही कार्य-क्षेत्र, रत्न विधि — और पूरी PDF। अगर आप अविवाहित हैं तो इसमें होने वाले जीवनसाथी की भविष्यवाणी भी मिलती है: नाम-अक्षर, स्वभाव, रूप, धन, बिज़नेस या जॉब, दिशा और मुलाक़ात कैसे होगी।",
     },
   },
   {
-    q: { en: "Is the ₹51 report compulsory?", hi: "क्या ₹51 रिपोर्ट लेना ज़रूरी है?" },
+    q: { en: "Why should I take the ₹101 Pro report?", hi: "₹101 की प्रो रिपोर्ट क्यों लें?" },
     a: {
-      en: "Not at all. The full reading on screen — all 12 life areas, palm analysis and charts — stays free. ₹51 is only for readers who want the 5-year roadmap, the partner report and a printable PDF. Nothing is charged unless you choose it.",
-      hi: "बिल्कुल नहीं। स्क्रीन पर दिखने वाली पूरी रीडिंग — सभी 12 जीवन-क्षेत्र, हस्तरेखा विश्लेषण और ग्राफ़ — फ्री रहती है। ₹51 सिर्फ़ उनके लिए है जिन्हें 5 साल का रोडमैप, जीवनसाथी रिपोर्ट और प्रिंट करने योग्य PDF चाहिए। बिना आपकी पसंद के कुछ नहीं लिया जाता।",
+      en: "Because the free reading is the proof, not the full answer. Pro opens all 12 life areas, the exact timing and reason behind your main problem, the full partner report, the five-year roadmap with the mistakes to avoid and upay for every year, the complete palm reading (fate line, money triangle, marriage lines, raj-yoga signs) and a printable PDF — plus 200 AI chat tokens. It is a one-time ₹101, not a subscription.",
+      hi: "क्योंकि फ्री रीडिंग सबूत है, पूरा जवाब नहीं। प्रो में खुलते हैं सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक समय और कारण, पूरी जीवनसाथी रिपोर्ट, हर साल की गलतियों और उपायों के साथ पाँच वर्ष का रोडमैप, संपूर्ण हस्तरेखा पाठ (भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ, राज योग चिह्न) और प्रिंट करने योग्य PDF — साथ में 200 AI चैट टोकन। यह एक बार का ₹101 है, कोई सब्सक्रिप्शन नहीं।",
     },
   },
   {
     q: { en: "How do I pay for the premium report?", hi: "प्रीमियम रिपोर्ट का भुगतान कैसे करें?" },
     a: {
-      en: "Open any report and tap the Pro button: checkout runs through Cashfree with UPI, cards or net banking, and the report unlocks as soon as the payment is confirmed. Pro is ₹51 (Diwali Puja PDF included), Pro + Dhandayak book is ₹199, and the 30-day membership is ₹1,000. A manual UPI QR stays available as a fallback.",
-      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: चेकआउट Cashfree से चलता है — UPI, कार्ड या नेट बैंकिंग — और भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है। प्रो ₹51 (दिवाली पूजा PDF शामिल), प्रो + धनदायक पुस्तक ₹199, और 30-दिन मेंबरशिप ₹1,000 है। मैन्युअल UPI QR आपातकालीन विकल्प के रूप में उपलब्ध रहता है।",
+      en: "Open any report and tap the Pro button: checkout runs through Cashfree with UPI, cards or net banking, and the report unlocks as soon as the payment is confirmed. Pro is ₹101 (complete Pro PDF included), Pro + 900+ books is ₹111, and the 30-day membership is ₹1,000. A manual UPI QR stays available as a fallback.",
+      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: चेकआउट Cashfree से चलता है — UPI, कार्ड या नेट बैंकिंग — और भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है। प्रो ₹101 (पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें ₹111, और 30-दिन मेंबरशिप ₹1,000 है। मैन्युअल UPI QR आपातकालीन विकल्प के रूप में उपलब्ध रहता है।",
     },
   },
   {
     q: { en: "What is the ₹351 Ultra Pro plan?", hi: "₹351 का अल्ट्रा प्रो प्लान क्या है?" },
     a: {
-      en: "Ultra Pro includes everything in Pro plus full access to the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book. It is the original ₹351 book plan and stays available for existing buyers; new visitors usually see the ₹199 launch bundle instead, which includes the same Pro report and book.",
-      hi: "अल्ट्रा प्रो में प्रो की हर चीज़ के साथ 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक की पूरी एक्सेस मिलती है। यह मूल ₹351 वाला पुस्तक प्लान है और मौजूदा खरीदारों के लिए उपलब्ध रहता है; नए विज़िटर को आमतौर पर ₹199 का लॉन्च बंडल दिखता है, जिसमें वही प्रो रिपोर्ट और पुस्तक शामिल है।",
+      en: "Ultra Pro includes everything in Pro plus full access to the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book. It is the original ₹351 book plan and stays available for existing buyers; new visitors usually see the ₹111 launch bundle instead, which includes the same Pro report, the complete Pro PDF and the full 900+ books library.",
+      hi: "अल्ट्रा प्रो में प्रो की हर चीज़ के साथ 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक की पूरी एक्सेस मिलती है। यह मूल ₹351 वाला पुस्तक प्लान है और मौजूदा खरीदारों के लिए उपलब्ध रहता है; नए विज़िटर को आमतौर पर ₹111 का लॉन्च बंडल दिखता है, जिसमें वही प्रो रिपोर्ट, पूरी प्रो PDF और 900+ पुस्तकों की पूरी लाइब्रेरी शामिल है।",
     },
   },
   {
@@ -128,8 +128,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Is this real astrology or just an AI guess?", hi: "क्या यह असली ज्योतिष है या सिर्फ़ AI का अंदाज़ा?" },
     a: {
-      en: "The predictions are built on classical palmistry and Vedic rules plus real astronomical calculations (Lahiri ayanamsa) — not a random AI guess. AI was used only as a helping hand to build and design the website.",
-      hi: "भविष्यवाणियाँ शास्त्रीय हस्तरेखा और वैदिक नियमों तथा वास्तविक खगोलीय गणना (लाहिड़ी अयनांश) पर बनी हैं — किसी रैंडम AI अंदाज़े पर नहीं। AI का उपयोग केवल वेबसाइट बनाने और डिज़ाइन में मदद के लिए हुआ है।",
+      en: "The predictions are built on classical palmistry and Vedic rules plus real astronomical calculations (Lahiri ayanamsa). Your reading is generated from your own birth details and palm photo — not a generic template. AI is used only as a tool for building the website and for the optional AI Panditji chat.",
+      hi: "भविष्यवाणियाँ शास्त्रीय हस्तरेखा और वैदिक नियमों तथा वास्तविक खगोलीय गणना (लाहिड़ी अयनांश) पर बनी हैं। आपकी रीडिंग आपके ही जन्म विवरण और हथेली की फोटो से बनती है — किसी सामान्य टेम्पलेट से नहीं। AI का उपयोग केवल वेबसाइट बनाने और वैकल्पिक AI पंडितजी चैट में होता है।",
     },
   },
   {

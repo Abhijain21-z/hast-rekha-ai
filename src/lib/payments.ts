@@ -11,6 +11,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { payments, readings, users, type Payment } from "@/db/schema";
 import { extendMembership } from "./membership";
+import { DIWALI_ENTITLEMENT_CUTOFF } from "./flags";
 import { includesBook, includesDiwaliPdf, includesProReport, type PaidPlan } from "./plans";
 import { sendProReportWhatsApp } from "./whatsapp-report";
 import { tokenLedger } from "@/db/schema";
@@ -55,11 +56,17 @@ export async function fulfillCashfreePayment(
         updates.premiumAt = new Date();
         proUnlockedNow = true;
       }
-      // Never downgrade or re-date: the book and the Diwali PDF are separate,
-      // additive entitlements, and an add-on purchase must not reset the
-      // original Pro timestamp (the Diwali grandfathering cutoff uses it).
+      // Never downgrade or re-date: the book and the legacy Diwali PDF are
+      // separate, additive entitlements, and an add-on purchase must not reset
+      // the original Pro timestamp (the Diwali grandfathering cutoff uses it).
       if (includesBook(plan) && !existing.ultra) updates.ultra = true;
-      if (includesDiwaliPdf(plan) && !existing.diwaliPdf) updates.diwaliPdf = true;
+      // The Diwali campaign is over: only payments created before the cutoff
+      // keep the legacy PDF entitlement. Existing unlocked readings already
+      // carry the flag and are never downgraded.
+      const legacyDiwali = payment.createdAt.getTime() < DIWALI_ENTITLEMENT_CUTOFF.getTime();
+      if (legacyDiwali && includesDiwaliPdf(plan) && !existing.diwaliPdf) {
+        updates.diwaliPdf = true;
+      }
 
       [reading] = await db
         .update(readings)
@@ -99,14 +106,20 @@ export async function fulfillCashfreePayment(
     });
   }
 
-  // Pro users get 200 AI chat tokens (instead of 50 minutes).
+  // Pro users get 200 AI chat tokens (20 messages instead of 50 minutes).
   if (proUnlockedNow && reading?.userId) {
     try {
+      const [u] = await db
+        .select({ balance: users.tokenBalance })
+        .from(users)
+        .where(eq(users.id, reading.userId))
+        .limit(1);
+      const before = u?.balance ?? 0;
       await db.insert(tokenLedger).values({
         userId: reading.userId,
         delta: 200,
         reason: "pro_bonus",
-        balanceAfter: 200,
+        balanceAfter: before + 200,
         readingId: reading.id,
         metadata: { note: "Pro report unlocked — 200 AI tokens bonus" },
       } as any);

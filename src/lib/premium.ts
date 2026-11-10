@@ -47,7 +47,7 @@ const DASHA_THEME: Record<string, Bi> = {
 
 export const UPI_ID = "9522333669@jio";
 export const UPI_PAYEE_NAME = "Hast Rekha AI";
-/** Single source of truth for the ₹51 price — defined in `flags.ts`. */
+/** Single source of truth for the ₹101 price — defined in `flags.ts`. */
 export const PREMIUM_PRICE = PDF_PRICE;
 
 /** Copy shown on the Ultra Pro book card. */

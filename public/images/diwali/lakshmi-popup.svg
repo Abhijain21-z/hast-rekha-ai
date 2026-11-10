@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#4a1420"/>
+      <stop offset="58%" stop-color="#25080f"/>
+      <stop offset="100%" stop-color="#12040a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="48%" stop-color="#f5c242"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="sari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c62b45"/>
+      <stop offset="100%" stop-color="#7a1226"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d3a8"/>
+      <stop offset="100%" stop-color="#d9a06c"/>
+    </linearGradient>
+    <radialGradient id="lotus" cx="50%" cy="60%" r="60%">
+      <stop offset="0%" stop-color="#ff9ec1"/>
+      <stop offset="100%" stop-color="#b3245a"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd77a" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#f5c242" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5c242" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="300" cy="300" r="299" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="286" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="300" cy="300" r="270" fill="none" stroke="#f5c242" stroke-width="1.4" opacity="0.45" stroke-dasharray="3 9"/>
+
+  <circle cx="300" cy="228" r="134" fill="url(#halo)"/>
+  <circle cx="300" cy="228" r="124" fill="none" stroke="#f5c242" stroke-width="2" opacity="0.55"/>
+  <circle cx="300" cy="228" r="140" fill="none" stroke="#f5c242" stroke-width="12" stroke-dasharray="1 16" opacity="0.32"/>
+
+  <path d="M110,120 Q300,38 490,120" fill="none" stroke="#e8791f" stroke-width="2.6" opacity="0.42" stroke-dasharray="1 12" stroke-linecap="round"/>
+
+  <!-- back arms and lotuses -->
+  <path d="M262,318 C230,300 205,272 190,250" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M338,318 C370,300 395,272 410,250" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+  <g transform="translate(182,242)" stroke="url(#gold)" fill="none" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,6 C-14,-8 -10,-30 0,-40 C10,-30 14,-8 0,6 Z" fill="url(#lotus)"/>
+    <path d="M0,8 C-24,0 -34,-16 -31,-30 C-16,-26 -6,-10 0,4 Z" fill="url(#lotus)"/>
+    <path d="M0,8 C24,0 34,-16 31,-30 C16,-26 6,-10 0,4 Z" fill="url(#lotus)"/>
+    <path d="M-30,8 Q0,26 30,8" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(418,242)" stroke="url(#gold)" fill="none" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,6 C-14,-8 -10,-30 0,-40 C10,-30 14,-8 0,6 Z" fill="url(#lotus)"/>
+    <path d="M0,8 C-24,0 -34,-16 -31,-30 C-16,-26 -6,-10 0,4 Z" fill="url(#lotus)"/>
+    <path d="M0,8 C24,0 34,-16 31,-30 C16,-26 6,-10 0,4 Z" fill="url(#lotus)"/>
+    <path d="M-30,8 Q0,26 30,8" stroke-width="2.4"/>
+  </g>
+
+  <!-- hair and face -->
+  <path d="M258,228 C258,168 342,168 342,228 C342,270 330,302 300,302 C270,302 258,270 258,228 Z" fill="#1b0a08" stroke="url(#gold)" stroke-width="2"/>
+  <ellipse cx="300" cy="232" rx="36" ry="43" fill="url(#skin)"/>
+  <circle cx="262" cy="238" r="5" fill="url(#skin)"/>
+  <circle cx="338" cy="238" r="5" fill="url(#skin)"/>
+  <circle cx="260" cy="252" r="6" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="340" cy="252" r="6" fill="none" stroke="url(#gold)" stroke-width="2"/>
+
+  <!-- crown -->
+  <path d="M264,198 L274,158 L290,182 L300,144 L310,182 L326,158 L336,198 Z" fill="url(#gold)" stroke="#8a5a0b" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="300" cy="190" r="5" fill="#c62b45"/>
+  <circle cx="274" cy="170" r="3" fill="#c62b45"/>
+  <circle cx="326" cy="170" r="3" fill="#c62b45"/>
+
+  <!-- face features -->
+  <path d="M280,232 Q287,227 294,232" fill="none" stroke="#5a2a12" stroke-width="2" stroke-linecap="round"/>
+  <path d="M306,232 Q313,227 320,232" fill="none" stroke="#5a2a12" stroke-width="2" stroke-linecap="round"/>
+  <path d="M300,236 C300,242 297,246 294,248" fill="none" stroke="#c08a5a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M291,258 Q300,264 309,258" fill="none" stroke="#a34a4a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="300" cy="218" r="3" fill="#c62b45"/>
+
+  <!-- neck and torso -->
+  <path d="M286,272 L286,292 L314,292 L314,272" fill="url(#skin)"/>
+  <path d="M252,330 C252,300 272,286 300,286 C328,286 348,300 348,330 L362,420 L238,420 Z" fill="url(#sari)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M270,300 Q300,326 330,300" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="300" cy="322" r="5" fill="#f5c242" stroke="#8a5a0b" stroke-width="1.5"/>
+  <path d="M256,352 Q300,382 344,352" fill="none" stroke="#f5c242" stroke-width="1.4" opacity="0.55"/>
+  <path d="M238,420 Q300,446 362,420" fill="none" stroke="url(#gold)" stroke-width="3"/>
+
+  <!-- front arms -->
+  <path d="M262,330 C244,356 232,382 228,404" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M338,330 C356,356 368,382 372,404" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="226" cy="412" r="11" fill="url(#skin)" stroke="url(#gold)" stroke-width="1.5"/>
+  <circle cx="374" cy="412" r="11" fill="url(#skin)" stroke="url(#gold)" stroke-width="1.5"/>
+  <path d="M236,392 Q244,399 252,392" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M348,392 Q356,399 364,392" fill="none" stroke="url(#gold)" stroke-width="3"/>
+
+  <!-- lotus seat -->
+  <g transform="translate(300,455)">
+    <ellipse cx="0" cy="38" rx="142" ry="28" fill="#3a0a16"/>
+    <g stroke="url(#gold)" stroke-width="2" stroke-linejoin="round">
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(24)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(-24)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(48)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(-48)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(72)"/>
+      <path d="M0,18 C-22,-8 -16,-44 0,-62 C16,-44 22,-8 0,18 Z" fill="url(#lotus)" transform="rotate(-72)"/>
+    </g>
+    <path d="M-142,26 Q0,86 142,26" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  </g>
+
+  <!-- diyas -->
+  <g transform="translate(142,512)">
+    <path d="M-32,0 Q0,22 32,0" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M0,-4 C-7,-18 -3,-30 0,-38 C3,-30 7,-18 0,-4 Z" fill="#ffb35e" stroke="#ffe9a8" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(458,512)">
+    <path d="M-32,0 Q0,22 32,0" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M0,-4 C-7,-18 -3,-30 0,-38 C3,-30 7,-18 0,-4 Z" fill="#ffb35e" stroke="#ffe9a8" stroke-width="1.5"/>
+  </g>
+
+  <g opacity="0.8" fill="none" stroke-linejoin="round">
+    <path transform="translate(92,208)" d="M0,-10 C2.6,-2.6 2.6,-2.6 10,0 C2.6,2.6 2.6,2.6 0,10 C-2.6,2.6 -2.6,2.6 -10,0 C-2.6,-2.6 -2.6,-2.6 0,-10 Z" stroke="#ffe9a8" stroke-width="1.8"/>
+    <path transform="translate(508,208)" d="M0,-10 C2.6,-2.6 2.6,-2.6 10,0 C2.6,2.6 2.6,2.6 0,10 C-2.6,2.6 -2.6,2.6 -10,0 C-2.6,-2.6 -2.6,-2.6 0,-10 Z" stroke="#ffe9a8" stroke-width="1.8"/>
+    <path transform="translate(300,88)" d="M0,-8 C2.08,-2.08 2.08,-2.08 8,0 C2.08,2.08 2.08,2.08 0,8 C-2.08,2.08 -2.08,2.08 -8,0 C-2.08,-2.08 -2.08,-2.08 0,-8 Z" stroke="#f5c242" stroke-width="1.6"/>
+  </g>
+</svg>

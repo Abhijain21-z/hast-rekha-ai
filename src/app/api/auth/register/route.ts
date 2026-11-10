@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       })
       .returning();
 
-    // Every new account starts with 50 coins: enough for five chat minutes.
+    // Every new account starts with 20 coins: enough for two chat messages.
     await tx.insert(tokenLedger).values({
       userId: created.id,
       delta: SIGNUP_TOKEN_BONUS,

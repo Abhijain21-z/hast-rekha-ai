@@ -5,27 +5,27 @@
  * (reading-page card, /upay page + navbar "उपाय" link, and the promo section
  * inside every blog).
  *
- * PDF_PAID gates the ₹51 "Download Complete PDF" flow (the button under every
+ * PDF_PAID gates the ₹101 "Download Complete PDF" flow (the button under every
  * prediction section, the paywall popup, and the gated print/PDF route).
  * Free visitors keep the whole on-screen reading; only the PDF download is paid.
  */
 export const BOOK_PROMO = true;
 export const PDF_PAID = true;
 
-/** One-time price of the complete PDF report, in INR. */
-export const PDF_PRICE = 51;
-
 /**
- * Anchor price rendered struck through right next to PDF_PRICE, so the offer
- * reads "₹901 → ₹51". Purely presentational — nothing is ever charged ₹901.
+ * Value anchor: the Pro report is presented as a ₹901 value, available for
+ * ₹101. The anchor is display-only; the payable amount is always ₹101.
  */
 export const PDF_PRICE_ANCHOR = 901;
 
+/** Fixed one-time price of the complete Pro report, in INR. */
+export const PDF_PRICE = 101;
+
 /**
- * How the ₹51 Pro gate collects payment.
+ * How the ₹101 Pro gate collects payment.
  *
  * - `"upi"` — shows the UPI QR + UPI ID with a one-tap confirm unlock for the
- *   ₹51 Pro report (no UTR), and the reference-number (UTR) form for the ₹351
+ *   ₹101 Pro report (no UTR), and the reference-number (UTR) form for the ₹351
  *   Ultra Pro plan so the book link is only issued against a payment reference.
  * - `"coming-soon"` — the paywall shows the full offer (anchor price, perks,
  *   close button) but the pay button only reports that payment options are
@@ -66,14 +66,23 @@ export const MANUAL_UPI_ENABLED = !CASHFREE_ENABLED;
  */
 export const ULTRA_PRICE = 351;
 
-/** ₹99 add-on: the complete Diwali Puja PDF (Pro report + PDF). */
+/**
+ * Legacy ₹99 Diwali add-on price. The plan is no longer sold; the price stays
+ * in the catalogue so old orders and support messages still resolve.
+ */
 export const DIWALI_PRICE = 99;
 
-/** ₹199 launch bundle: Pro report + the Dhandayak book. */
-export const BUNDLE_PRICE = 199;
+/**
+ * Payments created before this instant keep the legacy Diwali PDF entitlement
+ * during fulfilment repairs. New payments never grant it.
+ */
+export const DIWALI_ENTITLEMENT_CUTOFF = new Date("2026-11-09T00:00:00+05:30");
+
+/** ₹111 bundle: Pro report + complete Pro PDF + 900+ books library. */
+export const BUNDLE_PRICE = 111;
 
 /**
- * Show the ₹199 bundle instead of the ₹351 Ultra Pro card. The two offers
+ * Show the ₹111 bundle instead of the ₹351 Ultra Pro card. The two offers
  * overlap, so only one is shown at a time; existing Ultra buyers keep access.
  */
 export const BUNDLE_TEST = true;

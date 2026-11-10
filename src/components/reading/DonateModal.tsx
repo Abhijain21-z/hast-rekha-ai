@@ -7,6 +7,7 @@ import QRCode from "qrcode";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Modal, cn } from "@/components/ui";
 import { UPI_ID, UPI_PAYEE_NAME } from "@/lib/premium";
+import { copyToClipboard } from "@/lib/clipboard";
 
 const AMOUNTS = [21, 51, 101, 501];
 
@@ -29,11 +30,10 @@ export default function DonateModal({ open, onClose }: { open: boolean; onClose:
   }, [open, deepLink]);
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(UPI_ID);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {}
+    const ok = await copyToClipboard(UPI_ID);
+    if (!ok) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
   }
 
   return (

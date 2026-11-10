@@ -2,7 +2,7 @@ import { and, desc, eq, or, sql } from "drizzle-orm";
 import { db, pool } from "@/db";
 import { payments, readings, users } from "@/db/schema";
 import { NAKSHATRAS, RASHIS } from "@/lib/content";
-import { toIndiaTenDigits } from "@/lib/whatsapp";
+import { toIndiaTenDigits, toWhatsAppSheetNumber } from "@/lib/whatsapp";
 import { ensureOutreachTables } from "./outreach-db";
 
 /**
@@ -25,6 +25,23 @@ export interface GoogleSheetsConfig {
   sheetUrl: string;
   configured: boolean;
 }
+
+/** Name of the Pro Users tab in the spreadsheet. */
+export const PRO_USERS_SHEET_NAME = "Pro Users";
+
+export const PRO_USERS_SHEET_HEADERS = [
+  "Synced (IST)",
+  "Created (IST)",
+  "Name",
+  "WhatsApp (10-digit)",
+  "Email",
+  "Birth Date",
+  "Birth Time",
+  "Place",
+  "Plan",
+  "Report Download Link",
+  "Reading ID",
+] as const;
 
 export function getGoogleSheetsConfig(): GoogleSheetsConfig {
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() ?? "";
@@ -82,6 +99,16 @@ function ist(value: Date | string | null | undefined): string {
 function sheetSafe(value: string | null | undefined): string {
   const text = value ?? "";
   return /^[=+\-@]/.test(text) ? ` ${text}` : text;
+}
+
+/**
+ * Sheet value for Make.com / Meta WhatsApp: country code + 10-digit Indian
+ * number, digits only (e.g. 919876543210). The sheet headers still say
+ * "WhatsApp (10-digit)" so existing Make.com mappings do not break; only the
+ * values gain the 91 country code.
+ */
+function whatsappSheetNumber(phone: string | null | undefined): string {
+  return toWhatsAppSheetNumber(phone) ?? "";
 }
 
 function rashiLabel(index: unknown): string {
@@ -205,7 +232,7 @@ export async function buildFreeUsersSheetData(): Promise<FreeUsersSheetData> {
       syncedAt,
       ist(row.createdAt),
       sheetSafe(row.name),
-      phone ?? "",
+      whatsappSheetNumber(phone),
       sheetSafe(row.email),
       row.birthDate ?? "",
       row.birthTime ?? "",
@@ -315,6 +342,221 @@ export async function syncFreeUsersToSheet(
       body: JSON.stringify({
         secret: config.secret,
         sheetName: FREE_USERS_SHEET_NAME,
+        headers: data.headers,
+        rows: data.rows,
+        syncedAt,
+      }),
+      signal: AbortSignal.timeout(45_000),
+    });
+
+    const json = (await res.json().catch(() => null)) as
+      | { ok?: boolean; count?: number; error?: string }
+      | null;
+
+    if (!res.ok || !json?.ok) {
+      throw new Error(json?.error || `Google Sheet webhook returned ${res.status}`);
+    }
+
+    if (runId) {
+      await pool
+        .query(
+          `UPDATE outreach_sync_runs SET status='success', row_count=$1, finished_at=now() WHERE id=$2`,
+          [data.rows.length, runId],
+        )
+        .catch(() => {});
+    }
+
+    return { ...base, ok: true };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (runId) {
+      await pool
+        .query(
+          `UPDATE outreach_sync_runs SET status='error', row_count=$1, error=$2, finished_at=now() WHERE id=$3`,
+          [data.rows.length, message.slice(0, 1000), runId],
+        )
+        .catch(() => {});
+    }
+    return { ...base, ok: false, error: message };
+  }
+}
+
+export interface ProUsersSheetData {
+  headers: string[];
+  rows: string[][];
+  totalPro: number;
+}
+
+/**
+ * Build the Pro / Ultra buyer table. One row per reading that has been
+ * unlocked to Pro/Ultra (or has a paid payment). Each row includes a permanent
+ * PDF download link (`/api/report/<token>`) when a report PDF token exists.
+ */
+export async function buildProUsersSheetData(): Promise<ProUsersSheetData> {
+  const [proReadings, paidRows, chunkRows] = await Promise.all([
+    db
+      .select({
+        id: readings.id,
+        userId: readings.userId,
+        name: readings.fullName,
+        phone: readings.whatsappPhone,
+        email: users.email,
+        birthDate: readings.birthDate,
+        birthTime: readings.birthTime,
+        placeName: readings.placeName,
+        premium: readings.premium,
+        ultra: readings.ultra,
+        createdAt: readings.createdAt,
+      })
+      .from(readings)
+      .leftJoin(users, eq(users.id, readings.userId))
+      .where(or(eq(readings.premium, true), eq(readings.ultra, true)))
+      .orderBy(desc(readings.createdAt))
+      .limit(10_000),
+    db
+      .select({
+        readingId: payments.readingId,
+        plan: payments.plan,
+        status: payments.status,
+      })
+      .from(payments)
+      .where(eq(payments.status, "paid")),
+    db
+      .select({
+        readingId: sql<string>`c.reading_id`,
+        token: sql<string>`c.token`,
+      })
+      .from(sql`reading_report_chunks c`),
+  ]);
+
+  const paidByReading = new Map<string, string>();
+  for (const row of paidRows) {
+    if (row.readingId && row.status === "paid" && !paidByReading.has(row.readingId)) {
+      paidByReading.set(row.readingId, row.plan);
+    }
+  }
+
+  const tokenByReading = new Map<string, string>();
+  for (const row of chunkRows) {
+    if (row.readingId && row.token && !tokenByReading.has(row.readingId)) {
+      tokenByReading.set(row.readingId, row.token);
+    }
+  }
+
+  const seen = new Set<string>();
+  const rows: string[][] = [];
+  const syncedAt = ist(new Date());
+
+  for (const row of proReadings) {
+    const plan = row.ultra ? "Ultra" : paidByReading.get(row.id) === "ultra" ? "Ultra" : "Pro";
+    const token = tokenByReading.get(row.id);
+    const downloadLink = token ? `https://hastrekhaai.online/api/report/${token}` : "";
+    const key = row.userId ?? row.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    rows.push([
+      syncedAt,
+      ist(row.createdAt),
+      sheetSafe(row.name),
+      whatsappSheetNumber(row.phone),
+      sheetSafe(row.email),
+      row.birthDate ?? "",
+      row.birthTime ?? "",
+      sheetSafe(row.placeName),
+      plan,
+      downloadLink,
+      row.id,
+    ]);
+  }
+
+  return {
+    headers: [...PRO_USERS_SHEET_HEADERS],
+    rows,
+    totalPro: rows.length,
+  };
+}
+
+export interface ProSheetSyncResult {
+  ok: boolean;
+  configured: boolean;
+  dryRun: boolean;
+  rowCount: number;
+  totalPro: number;
+  syncedAt: string;
+  sheetUrl: string;
+  /** Dry run only: the reading ids behind the rows, for owner-side support. */
+  readingIds?: string[];
+  error?: string;
+}
+
+/**
+ * POST the Pro/Ultra buyer table to the Apps Script webhook under the
+ * "Pro Users" tab. Clears + rewrites that tab so retries never duplicate rows.
+ */
+export async function syncProUsersToSheet(
+  options: { dryRun?: boolean } = {},
+): Promise<ProSheetSyncResult> {
+  const config = getGoogleSheetsConfig();
+  const syncedAt = new Date().toISOString();
+  const dryRun = options.dryRun === true;
+
+  let data: ProUsersSheetData;
+  try {
+    data = await buildProUsersSheetData();
+  } catch (error) {
+    return {
+      ok: false,
+      configured: config.configured,
+      dryRun,
+      rowCount: 0,
+      totalPro: 0,
+      syncedAt,
+      sheetUrl: config.sheetUrl,
+      error: `database: ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+
+  const base: Omit<ProSheetSyncResult, "ok" | "error"> = {
+    configured: config.configured,
+    dryRun,
+    rowCount: data.rows.length,
+    totalPro: data.totalPro,
+    syncedAt,
+    sheetUrl: config.sheetUrl,
+  };
+
+  if (dryRun) return { ...base, ok: true, readingIds: data.rows.map((row) => row[10]) };
+
+  if (!config.configured) {
+    return {
+      ...base,
+      ok: false,
+      error: "GOOGLE_SHEETS_WEBHOOK_URL / GOOGLE_SHEETS_WEBHOOK_SECRET is not set",
+    };
+  }
+
+  let runId: string | null = null;
+  try {
+    await ensureOutreachTables();
+    const inserted = await pool.query<{ id: string }>(
+      `INSERT INTO outreach_sync_runs (status) VALUES ('running') RETURNING id`,
+    );
+    runId = inserted.rows[0]?.id ?? null;
+  } catch (error) {
+    console.error(
+      "[google-sheets] could not start Pro sync log:",
+      error instanceof Error ? error.message : error,
+    );
+  }
+
+  try {
+    const res = await fetch(config.webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret: config.secret,
+        sheetName: PRO_USERS_SHEET_NAME,
         headers: data.headers,
         rows: data.rows,
         syncedAt,

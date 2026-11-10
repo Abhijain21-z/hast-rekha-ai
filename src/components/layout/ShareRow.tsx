@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy, MessageCircle, Send, Share2 } from "lucide-react";
 import { useToast } from "@/components/providers/ToastProvider";
 import { SITE_URL } from "@/lib/site";
+import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/components/ui";
 
 /**
@@ -41,14 +42,14 @@ export default function ShareRow({
   const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(tagged("facebook"))}`;
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(tagged("copy", "clipboard"));
-      setCopied(true);
-      toast("Link copied — share it with someone who needs it.");
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
+    const ok = await copyToClipboard(tagged("copy", "clipboard"));
+    if (!ok) {
       toast("Copy failed. Please copy the address bar link.", "error");
+      return;
     }
+    setCopied(true);
+    toast("Link copied — share it with someone who needs it.");
+    setTimeout(() => setCopied(false), 2200);
   }
 
   const pill =

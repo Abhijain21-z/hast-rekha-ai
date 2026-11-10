@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
     "@types/bcryptjs": "^2.4.6",
@@ -23,13 +24,16 @@
     "bcryptjs": "^3.0.3",
     "dotenv": "17.3.1",
     "drizzle-orm": "0.45.2",
+    "fontkit": "^2.0.4",
     "framer-motion": "^13.2.0",
     "lucide-react": "^1.46.0",
     "next": "16.2.6",
+    "pdf-lib": "^1.17.1",
     "pg": "8.20.0",
     "qrcode": "^1.5.4",
     "react": "19.2.6",
     "react-dom": "19.2.6",
+    "regenerator-runtime": "^0.14.1",
     "three": "^0.186.0"
   },
   "devDependencies": {

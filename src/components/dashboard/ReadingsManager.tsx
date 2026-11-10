@@ -138,6 +138,9 @@ export default function ReadingsManager({ initial }: { initial: ReadingSummaryDT
                       <button onClick={() => setDeleteId(r.id)} className="rounded-full p-2 text-slate-500 transition hover:bg-rose-500/15 hover:text-rose-300" title={t.dash.delete}>
                         <Trash2 className="h-4 w-4" />
                       </button>
+                      <Link href={`/dashboard/readings/${r.id}?edit=1`} className="rounded-full p-2 text-slate-500 transition hover:bg-white/10 hover:text-gold-300" title={t.dash.edit}>
+                        <Pencil className="h-4 w-4" />
+                      </Link>
                     </div>
                     <Link href={`/dashboard/readings/${r.id}`} className="inline-flex items-center gap-1.5 text-sm text-gold-300 hover:text-gold-200">
                       {t.dash.open} <ArrowRight className="h-4 w-4" />

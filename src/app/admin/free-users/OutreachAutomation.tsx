@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   CheckCircle2,
+  Crown,
   ExternalLink,
   Loader2,
   RefreshCw,
@@ -55,11 +56,11 @@ export default function OutreachAutomation({
   sheetConfigured: boolean;
 }) {
   const router = useRouter();
-  const [busy, setBusy] = useState<"sync" | "send" | "dry" | null>(null);
+  const [busy, setBusy] = useState<"sync" | "syncPro" | "send" | "dry" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function call(label: "sync" | "send" | "dry", url: string, init?: RequestInit) {
+  async function call(label: "sync" | "syncPro" | "send" | "dry", url: string, init?: RequestInit) {
     setBusy(label);
     setMessage(null);
     setError(null);
@@ -96,6 +97,19 @@ export default function OutreachAutomation({
       setError("Google Sheet webhook abhi connect nahi hai. Setup steps follow karein.");
     } else {
       setError(String(data.error || "Sheet sync failed."));
+    }
+    router.refresh();
+  }
+
+  async function syncProSheet() {
+    const data = await call("syncPro", "/api/admin/sync-pro-users", { method: "POST" });
+    if (!data) return;
+    if (data.ok) {
+      setMessage(`Pro Users tab updated — ${data.rowCount ?? 0} rows.`);
+    } else if (data.configured === false) {
+      setError("Google Sheet webhook abhi connect nahi hai. Setup steps follow karein.");
+    } else {
+      setError(String(data.error || "Pro sheet sync failed."));
     }
     router.refresh();
   }
@@ -144,6 +158,19 @@ export default function OutreachAutomation({
               <RefreshCw className="h-4 w-4" />
             )}
             Sheet sync
+          </button>
+          <button
+            type="button"
+            onClick={() => void syncProSheet()}
+            disabled={busy !== null}
+            className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-2 text-xs font-medium text-gold-100 transition hover:border-gold-400/70 hover:text-gold-200 disabled:opacity-50"
+          >
+            {busy === "syncPro" ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Crown className="h-4 w-4" />
+            )}
+            Pro Users Sheet sync
           </button>
           <button
             type="button"

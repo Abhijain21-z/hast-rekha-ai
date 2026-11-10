@@ -310,8 +310,8 @@ export const EXTRA_LINE_PAGES: PalmPage[] = [
             hi: "अविवाहित पाठक के लिए काम के सवाल व्यावहारिक होते हैं: साथी की दिशा या पारिवारिक पृष्ठभूमि कैसी बार-बार दिखती है, स्वभाव शांत है या अभिव्यक्त करने वाला, और दोनों साथ काम करेंगे या अलग-अलग क्षेत्रों में। इसके लिए हाथ की रेखाएँ, पर्वत और कुंडली का सप्तम भाव साथ पढ़े जाते हैं।",
           },
           {
-            en: "Hastrekha AI's ₹51 Pro report collects exactly this: the likely name syllable, nature, looks, direction, business-versus-job tendency and how the meeting is likely to happen — presented as indications to plan around, never as certainties.",
-            hi: "हस्तरेखा AI की ₹51 वाली प्रो रिपोर्ट यही सब इकट्ठा करती है: नाम का संभावित अक्षर, स्वभाव, रूप, दिशा, नौकरी या व्यापार की प्रवृत्ति और मुलाक़ात कैसे हो सकती है — यह सब संकेत के रूप में, पक्की बात के रूप में कभी नहीं।",
+            en: "Hastrekha AI's ₹101 Pro report collects exactly this: the likely name syllable, nature, looks, direction, business-versus-job tendency and how the meeting is likely to happen — presented as indications to plan around, never as certainties.",
+            hi: "हस्तरेखा AI की ₹101 वाली प्रो रिपोर्ट यही सब इकट्ठा करती है: नाम का संभावित अक्षर, स्वभाव, रूप, दिशा, नौकरी या व्यापार की प्रवृत्ति और मुलाक़ात कैसे हो सकती है — यह सब संकेत के रूप में, पक्की बात के रूप में कभी नहीं।",
           },
         ],
       },

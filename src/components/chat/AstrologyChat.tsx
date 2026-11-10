@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Coins, Crown, Loader2, MessageCircle, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Coins, Crown, Loader2, Lock, MessageCircle, Send, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, cn } from "@/components/ui";
 import { chatQuotaHelpUrl } from "@/lib/support";
@@ -82,29 +82,41 @@ const UI = {
     hi: "{n} मैसेज बाकी",
   },
   proLeft: {
-    en: "{n} of 50 Pro messages left",
-    hi: "50 में से {n} प्रो मैसेज बाकी",
+    en: "{n} of 20 Pro messages left",
+    hi: "20 में से {n} प्रो मैसेज बाकी",
   },
   proDone: {
-    en: "50 Pro messages complete · now 10 coins/message",
-    hi: "50 प्रो मैसेज पूरे · अब 10 कॉइन/मैसेज",
+    en: "20 Pro messages complete · now 10 coins/message",
+    hi: "20 प्रो मैसेज पूरे · अब 10 कॉइन/मैसेज",
   },
   outOfCoinsTitle: { en: "Your chat coins are used up", hi: "आपके चैट कॉइन पूरे हो गए" },
-  proMinutesTitle: { en: "Your 50 Pro messages are complete", hi: "आपके 50 प्रो मैसेज पूरे हो गए" },
+  proMinutesTitle: { en: "Your 20 Pro messages are complete", hi: "आपके 20 प्रो मैसेज पूरे हो गए" },
   outOfCoinsSignedIn: {
     en: "Chat costs 10 coins per message. Your balance is in the dashboard — if you run out, message our team and we will help.",
     hi: "चैट पर हर मैसेज के 10 कॉइन लगते हैं। आपका बैलेंस डैशबोर्ड में है — कॉइन ख़त्म हों तो हमारी टीम को संदेश भेजें, हम मदद करेंगे।",
   },
   outOfCoinsGuest: {
-    en: "Chat costs 10 coins per message. Create a free account and get 50 welcome coins — no card needed.",
-    hi: "चैट पर हर मैसेज के 10 कॉइन लगते हैं। मुफ़्त अकाउंट बनाएँ और 50 वेलकम कॉइन पाएँ — कार्ड की ज़रूरत नहीं।",
+    en: "Chat costs 10 coins per message. Create a free account and get 20 welcome coins — no card needed.",
+    hi: "चैट पर हर मैसेज के 10 कॉइन लगते हैं। मुफ़्त अकाउंट बनाएँ और 20 वेलकम कॉइन पाएँ — कार्ड की ज़रूरत नहीं।",
   },
   outOfCoinsPro: {
-    en: "Your 50 included Pro messages are done. Every new message costs 10 coins. Check your balance in the dashboard, or message our team.",
-    hi: "आपके 50 शामिल प्रो मैसेज पूरे हो गए। हर नए मैसेज पर 10 कॉइन लगेंगे। डैशबोर्ड में अपना बैलेंस देखें, या हमारी टीम को संदेश भेजें।",
+    en: "Your 20 included Pro messages are done. Every new message costs 10 coins. Check your balance in the dashboard, or message our team.",
+    hi: "आपके 20 शामिल प्रो मैसेज पूरे हो गए। हर नए मैसेज पर 10 कॉइन लगेंगे। डैशबोर्ड में अपना बैलेंस देखें, या हमारी टीम को संदेश भेजें।",
   },
   walletCta: { en: "Open coin wallet", hi: "कॉइन वॉलेट खोलें" },
-  registerCta: { en: "Create account · +50 coins", hi: "अकाउंट बनाएँ · +50 कॉइन" },
+  registerCta: { en: "Create account · +20 coins", hi: "अकाउंट बनाएँ · +20 कॉइन" },
+  proUnlockCta: {
+    en: "Unlock Pro + 200 chat tokens — ₹101",
+    hi: "₹101 में प्रो + 200 चैट टोकन अनलॉक करें",
+  },
+  secondQuestionTitle: {
+    en: "You have used your 2 free questions",
+    hi: "आपके 2 मुफ़्त सवाल पूरे हो गए",
+  },
+  secondQuestionSub: {
+    en: "Panditji's next answers — with your full kundli, palm and main problem attached — are part of the ₹101 Pro report. It also adds 200 AI chat tokens (20 messages).",
+    hi: "पंडितजी के आगे के जवाब — आपकी पूरी कुंडली, हथेली और मुख्य समस्या के साथ — ₹101 की प्रो रिपोर्ट में हैं। इसमें 200 AI चैट टोकन (20 मैसेज) भी मिलते हैं।",
+  },
   supportCta: { en: "Chat with our team", hi: "हमारी टीम से बात करें" },
   proCta: { en: "See the Pro plan", hi: "प्रो प्लान देखें" },
   minuteNote: {
@@ -274,6 +286,8 @@ export default function AstrologyChat({
   const includedLeft = billing?.includedMessagesLeft ?? 0;
   const showProBar = pro && billing !== null;
   const proDone = pro && includedLeft <= 0;
+  const userMessages = messages.filter((message) => message.role === "user").length;
+  const chatProHref = readingId ? `/reading/${readingId}` : "/pricing";
 
   return (
     <section
@@ -331,7 +345,7 @@ export default function AstrologyChat({
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-gold-500 via-gold-300 to-gold-200 transition-all duration-500"
-                  style={{ width: `${Math.round((includedLeft / 50) * 100)}%` }}
+                  style={{ width: `${Math.round((includedLeft / 20) * 100)}%` }}
                 />
               </div>
             ) : (
@@ -398,6 +412,31 @@ export default function AstrologyChat({
             </span>
           </div>
         )}
+
+        {/* Second-question upsell: always surfaced, even if the reader still has coins. */}
+        {!pro && userMessages >= 2 && !needsCoins && (
+          <div className="rounded-2xl border border-gold-400/35 bg-gradient-to-br from-gold-400/12 via-cosmic-900/60 to-mystic-700/15 p-4">
+            <p className="flex items-center gap-2 font-display text-base text-white">
+              <Crown className="h-4 w-4 text-gold-300" />
+              {L({
+                en: "Want Panditji to keep guiding you?",
+                hi: "पंडितजी से आगे का मार्गदर्शन चाहते हैं?",
+              })}
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              {L({
+                en: "The ₹101 Pro report attaches your full kundli, palm and main problem — and adds 200 AI chat tokens (20 messages).",
+                hi: "₹101 की प्रो रिपोर्ट में आपकी पूरी कुंडली, हथेली और मुख्य समस्या जुड़ती है — साथ में 200 AI चैट टोकन (20 मैसेज)।",
+              })}
+            </p>
+            <Link
+              href={chatProHref}
+              className="btn-gold mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
+            >
+              <Crown className="h-4 w-4" /> {L(UI.proUnlockCta)} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
 
       {messages.length === 0 && !needsCoins && (
@@ -419,46 +458,58 @@ export default function AstrologyChat({
       <div className="border-t border-white/10 p-4 sm:p-6">
         {needsCoins ? (
           <div className="rounded-2xl border border-gold-400/30 bg-gradient-to-br from-gold-400/12 via-cosmic-900/60 to-mystic-700/20 p-4 sm:p-5">
-            <p className="flex items-center gap-2 font-display text-lg text-white">
-              <Coins className="h-5 w-5 text-gold-300" />
-              {L(proDone ? UI.proMinutesTitle : UI.outOfCoinsTitle)}
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              {L(
-                proDone
-                  ? UI.outOfCoinsPro
-                  : billing?.signedIn
-                    ? UI.outOfCoinsSignedIn
-                    : UI.outOfCoinsGuest,
-              )}
-            </p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <Link
-                href={billing?.signedIn ? "/dashboard#wallet" : "/register"}
-                className="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
-              >
-                <Coins className="h-4 w-4" />
-                {L(billing?.signedIn ? UI.walletCta : UI.registerCta)}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              {proDone ? (
-                <a
-                  href={chatQuotaHelpUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-slate-200 transition hover:bg-white/10"
-                >
-                  <MessageCircle className="h-4 w-4" /> {L(UI.supportCta)}
-                </a>
-              ) : (
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-slate-200 transition hover:bg-white/10"
-                >
-                  <Crown className="h-4 w-4 text-gold-300" /> {L(UI.proCta)}
-                </Link>
-              )}
-            </div>
+            {!pro ? (
+              <>
+                <p className="flex items-center gap-2 font-display text-lg text-white">
+                  <Lock className="h-5 w-5 text-gold-300" />
+                  {L(userMessages >= 2 ? UI.secondQuestionTitle : UI.outOfCoinsTitle)}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">{L(UI.secondQuestionSub)}</p>
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <Link
+                    href={chatProHref}
+                    className="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                  >
+                    <Crown className="h-4 w-4" />
+                    {L(UI.proUnlockCta)}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href={billing?.signedIn ? "/dashboard#wallet" : "/register"}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-slate-200 transition hover:bg-white/10"
+                  >
+                    <Coins className="h-4 w-4 text-gold-300" />
+                    {L(billing?.signedIn ? UI.walletCta : UI.registerCta)}
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="flex items-center gap-2 font-display text-lg text-white">
+                  <Coins className="h-5 w-5 text-gold-300" />
+                  {L(UI.proMinutesTitle)}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">{L(UI.outOfCoinsPro)}</p>
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <Link
+                    href="/dashboard#wallet"
+                    className="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                  >
+                    <Coins className="h-4 w-4" />
+                    {L(UI.walletCta)}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={chatQuotaHelpUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-slate-200 transition hover:bg-white/10"
+                  >
+                    <MessageCircle className="h-4 w-4" /> {L(UI.supportCta)}
+                  </a>
+                </div>
+              </>
+            )}
           </div>
         ) : (
           <>

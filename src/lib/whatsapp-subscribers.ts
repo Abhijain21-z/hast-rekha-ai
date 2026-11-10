@@ -79,3 +79,16 @@ export async function markWhatsAppOptedOut(phone: string): Promise<boolean> {
     .returning({ id: whatsappSubscribers.id });
   return rows.length > 0;
 }
+
+/** Reverse `markWhatsAppOptedOut` when the reader replies START. */
+export async function markWhatsAppOptedIn(phone: string): Promise<boolean> {
+  const ten = toIndiaTenDigits(phone);
+  if (!ten) return false;
+  const now = new Date();
+  const rows = await db
+    .update(whatsappSubscribers)
+    .set({ status: "opted_in", optedInAt: now, optedOutAt: null, updatedAt: now })
+    .where(eq(whatsappSubscribers.phone, ten))
+    .returning({ id: whatsappSubscribers.id });
+  return rows.length > 0;
+}

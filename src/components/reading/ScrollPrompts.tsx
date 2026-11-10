@@ -17,10 +17,10 @@ function tpl(text: string, vars: Record<string, string | number>) {
 /**
  * Scroll-triggered asks while the visitor reads the prediction:
  *
- * - after every 10th scroll — "download the complete PDF?" → ₹51 Pro paywall
+ * - after every 10th scroll — "download the complete PDF?" → ₹101 Pro paywall
  *   (stops as soon as the report is unlocked);
  * - once, after the 10th scroll — the Dhandayak book → SuperProfile buy link,
- *   with the Pro + book plan for unpaid visitors. That plan is the ₹199 test
+ *   with the Pro + 900+ books plan for unpaid visitors. That plan is the ₹111 test
  *   bundle while BUNDLE_TEST is on, and Ultra Pro (₹351) otherwise.
  *
  * One "scroll" = one continuous finger-swipe / mouse-wheel gesture. A burst of
@@ -96,7 +96,7 @@ export default function ScrollPrompts({
 
   return (
     <>
-      {/* The ₹51 / ₹199 / ₹351 paywall, opened by both asks */}
+      {/* The ₹101 / ₹111 / ₹351 paywall, opened by both asks */}
       <ProPaywallModal
         key={payPlan ?? "closed"}
         open={payPlan !== null}

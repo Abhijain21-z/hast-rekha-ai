@@ -10,6 +10,7 @@ import { AgeRange, DecadeBars, LifeGraph, Meter, RadarChart, Tilt } from "./Repo
 import { PdfDividerButton, ProPaywallModal, type ProPlan } from "./ProPaywall";
 import { ProReadMore, ProText, firstSentence } from "./ProTeaser";
 import SamplePredictionModal from "./SamplePredictionModal";
+import SamplePdfLink from "./SamplePdfLink";
 
 const ICONS: Record<string, LucideIcon> = { UserRound, Heart, Gem, Coins, Briefcase, Activity, Plane, Users, Sparkles, Landmark, Flame };
 const AREA_COLORS: Record<string, string> = { career: "#fbbf24", love: "#fb7185", health: "#34d399", wealth: "#f5c242", family: "#60a5fa", spirituality: "#c084fc", travel: "#22d3ee", fame: "#f97316" };
@@ -133,7 +134,7 @@ export default function DetailedSections({
                                   className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                                 >
                                   <Crown className="h-4 w-4" />
-                                  {L({ en: "Yes, show me Pro — ₹51", hi: "हाँ, प्रो दिखाएँ — ₹51" })}
+                                  {L({ en: "Yes, show me Pro — ₹101", hi: "हाँ, प्रो दिखाएँ — ₹101" })}
                                 </button>
                                 <button
                                   type="button"
@@ -143,6 +144,7 @@ export default function DetailedSections({
                                   <Sparkles className="h-4 w-4" />
                                   {L({ en: "Sample prediction", hi: "सैंपल भविष्यवाणी देखें" })}
                                 </button>
+                                <SamplePdfLink className="self-center px-1" />
                               </div>
                             </div>
                           </>

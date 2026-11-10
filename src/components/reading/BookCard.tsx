@@ -6,7 +6,8 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { BOOK_COPY } from "@/lib/premium";
 
 /**
- * Ultra Pro extra: the Dhandayak (Gupt Khazana) book.
+ * Pro / Ultra Pro extra: the 900+ books library, including the Dhandayak
+ * (Gupt Khazana) book.
  *
  * The link is fetched from /api/readings/[id]/book, which only answers for an
  * Ultra-unlocked reading, so the URL never reaches anyone else's browser and
@@ -39,7 +40,7 @@ export default function BookCard({ readingId }: { readingId: string }) {
 
   return (
     <div className="no-print mt-6 rounded-[2rem] border-2 border-mystic-400/45 bg-cosmic-950/75 bg-gradient-to-br from-gold-400/12 via-cosmic-800/60 to-mystic-600/20 p-6 backdrop-blur-md">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">✦ Ultra Pro</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">✦ {L({ en: "900+ books", hi: "900+ पुस्तकें" })}</p>
       <h3 className="mt-2 font-display text-2xl text-white">
         <BookOpen className="mr-2 inline h-6 w-6 text-gold-300" />
         {L(BOOK_COPY.title)}

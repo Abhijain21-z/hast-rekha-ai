@@ -73,10 +73,32 @@ async function run(req: Request) {
 
   // A missing Sheet webhook is a warning, not a reason to fail the cron: the
   // WhatsApp batch can still run while the owner finishes the sheet setup.
-  const ok = whatsapp.errors === 0 && (sheet.ok || !sheet.configured);
+  //
+  // Re-sync after sending so the "Follow-up Sent" column reflects this run
+  // immediately. Without this, Make.com can read yesterday's "No" values and
+  // message the same readers again.
+  let sheetAfterSend: Awaited<ReturnType<typeof syncFreeUsersToSheet>> | null = null;
+  if (!dryRun && whatsapp.sent > 0) {
+    sheetAfterSend = await syncFreeUsersToSheet().catch((error) => ({
+      ok: false,
+      configured: false,
+      dryRun: false,
+      rowCount: 0,
+      totalReadings: 0,
+      skippedPaid: 0,
+      syncedAt: new Date().toISOString(),
+      sheetUrl: "",
+      error: error instanceof Error ? error.message : String(error),
+    }));
+  }
+
+  const sheetOk =
+    (sheet.ok || !sheet.configured) &&
+    (!sheetAfterSend || sheetAfterSend.ok || !sheetAfterSend.configured);
+  const ok = whatsapp.errors === 0 && sheetOk;
 
   return NextResponse.json(
-    { ok, dryRun, live, sheet, whatsapp },
+    { ok, dryRun, live, sheet, whatsapp, sheetAfterSend },
     { status: ok ? 200 : 502 },
   );
 }

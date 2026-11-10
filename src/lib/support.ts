@@ -13,8 +13,8 @@ export type SupportPlan = PaidPlan;
 
 const PLAN_LABEL: Record<PaidPlan, string> = {
   pro: "Pro report",
-  diwali: "Pro report + Diwali Puja PDF",
-  bundle: "Pro report + Dhandayak book",
+  diwali: "Pro report + PDF (legacy plan)",
+  bundle: "Pro report + Pro PDF + 900+ books",
   ultra: "Ultra Pro",
   membership: "30-day membership",
 };
@@ -33,11 +33,11 @@ export function supportWhatsAppNumber() {
   return SUPPORT_WHATSAPP;
 }
 
-/** Used when a Pro reader has used all 50 included AI Panditji chat messages. */
+/** Used when a Pro reader has used all 20 included AI Panditji chat messages. */
 export function chatQuotaHelpUrl() {
   const text = [
     "Namaste Hast Rekha AI team 🙏",
-    "Mere Pro plan ke 50 AI Panditji chat messages poore ho gaye hain.",
+    "Mere Pro plan ke 20 AI Panditji chat messages poore ho gaye hain.",
     "Aage chat ke liye 10 coins per message lagte hain.",
     "Kripya batayein ki aur chat coins kaise le sakta hoon.",
   ].join("\n");

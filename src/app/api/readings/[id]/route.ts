@@ -28,30 +28,14 @@ export async function PATCH(req: Request, { params }: Ctx) {
     palmImage?: string | null;
     palmHand?: string | null;
     premiumUtr?: string;
-    /** Pro unlock by confirmation — the paywall asks for no UTR (₹51). */
-    confirmPaid?: boolean;
-    /** Which plan the UPI reference was paid for. Defaults to Pro (₹51). */
-    plan?: "pro" | "diwali" | "bundle" | "ultra";
+    /** Which plan the UPI reference was paid for. Defaults to Pro. */
+    plan?: "pro" | "bundle" | "ultra";
   };
-
-  // Pro unlock by confirmation (no UTR) belonged to the manual UPI panel. That
-  // panel is on hold while Cashfree is live, so this path stays closed — Ultra
-  // was always excluded so the book needs a payment reference.
-  if (body.confirmPaid === true && body.plan !== "ultra") {
-    if (!MANUAL_UPI_ENABLED || PRO_PAY_MODE !== "upi") {
-      return NextResponse.json({ error: "Manual UPI is disabled" }, { status: 403 });
-    }
-    const [row] = await db
-      .update(readings)
-      .set({ premium: true, diwaliPdf: true, premiumAt: new Date(), updatedAt: new Date() })
-      .where(eq(readings.id, id))
-      .returning();
-    if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    return NextResponse.json({ reading: toReadingDTO(row) });
-  }
 
   // Premium activation by UPI reference — available to the reading owner and to guests
   // who hold the reading link (the id is an unguessable UUID).
+  // A reference number is always required: there is no "I have paid" shortcut,
+  // so no reading can unlock without a payment reference.
   if (typeof body.premiumUtr === "string" && /^\d{8,20}$/.test(body.premiumUtr.trim())) {
     // Manual UPI is on hold while the gateway is live: nothing may unlock from a
     // hand-made request that skips the verified checkout.
@@ -73,10 +57,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
       .update(readings)
       .set({
         premium: true,
-        // Never downgrade a book or PDF unlock: each entitlement is additive.
+        // Never downgrade a book unlock: each entitlement is additive.
         ...(body.plan === "ultra" || body.plan === "bundle" ? { ultra: true } : {}),
-        // Every report plan now includes the Diwali Puja PDF.
-        diwaliPdf: true,
         premiumUtr: utr,
         premiumAt: new Date(),
         updatedAt: new Date(),

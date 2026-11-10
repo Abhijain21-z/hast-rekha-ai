@@ -50,7 +50,7 @@ export default function About() {
             </div>
             <div className="glass-strong absolute -bottom-6 -right-4 hidden rounded-2xl px-5 py-4 sm:block">
               <p className="font-display text-2xl text-gold-300">100%</p>
-              <p className="text-xs text-slate-400">Rule-based · No AI API</p>
+              <p className="text-xs text-slate-400">Lahiri ayanamsa · Classical rules</p>
             </div>
           </motion.div>
 
