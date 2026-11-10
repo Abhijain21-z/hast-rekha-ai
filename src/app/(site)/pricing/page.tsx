@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import PricingPage from "@/components/pricing/PricingPage";
 import PricingFaq from "@/components/pricing/PricingFaq";
 import PricingJsonLd from "@/components/pricing/PricingJsonLd";
+import BookPromo from "@/components/reading/BookPromo";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -78,6 +79,7 @@ export default async function PricingRoute({ searchParams }: { searchParams: Pri
   return (
     <>
       <PricingPage />
+      <BookPromo className="mx-auto mt-10 max-w-md" />
       <PricingFaq pinnedLang={pinnedLang} />
       <PricingJsonLd lang={jsonLang} />
     </>

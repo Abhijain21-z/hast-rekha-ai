@@ -37,6 +37,7 @@ import NaturePurposeBlock from "./NaturePurposeBlock";
 import PastSection from "./PastSection";
 import SamplePdfLink from "./SamplePdfLink";
 import SocialProofToast from "./SocialProofToast";
+import BookPromo from "./BookPromo";
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -780,6 +781,10 @@ export default function FreeReading({
       {/* Social-proof "payment received" toast — floats near the top while
           scrolling, rotating through sample Pro buyers every ~30s. */}
       <SocialProofToast />
+
+      {/* Book promotion at the end of the free reading */}
+      <BookPromo className="mx-auto mt-12 max-w-2xl" />
+
     </>
   );
 }

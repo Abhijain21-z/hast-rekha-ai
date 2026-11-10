@@ -7,6 +7,7 @@
  */
 import {
   BUNDLE_PRICE,
+  BOOK_PRICE,
   DIWALI_PRICE,
   MEMBERSHIP_PRICE,
   PDF_PRICE,
@@ -20,8 +21,8 @@ export {
   MEMBERSHIP_REPORT_LIMIT,
 } from "./flags";
 
-export type PaidPlan = "pro" | "diwali" | "bundle" | "ultra" | "membership";
-export type ReportPlan = Exclude<PaidPlan, "membership">;
+export type PaidPlan = "pro" | "diwali" | "bundle" | "ultra" | "membership" | "book";
+export type ReportPlan = Exclude<PaidPlan, "membership" | "book">;
 /** Report plans a new visitor can buy. `diwali` is legacy-only. */
 export type PurchasableReportPlan = Exclude<ReportPlan, "diwali">;
 
@@ -32,6 +33,8 @@ export const PLAN_PRICES: Record<PaidPlan, number> = {
   bundle: BUNDLE_PRICE,
   ultra: ULTRA_PRICE,
   membership: MEMBERSHIP_PRICE,
+  // The Dhandayak Tantrik Prayog book — standalone ₹21 purchase.
+  book: BOOK_PRICE,
 };
 
 export const REPORT_PLANS: readonly ReportPlan[] = ["pro", "bundle", "ultra"];

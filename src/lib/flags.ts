@@ -90,6 +90,24 @@ export const BUNDLE_TEST = true;
 /** ₹1,000 membership: a 30-day pass, not an auto-renewing subscription. */
 export const MEMBERSHIP_PRICE = 1000;
 export const MEMBERSHIP_DAYS = 30;
+
+/** Standalone Dhandayak book price, in INR. */
+export const BOOK_PRICE = 21;
+
+/** Google Drive link for the Dhandayak Tantrik Prayog book PDF (opens in browser). */
+export const BOOK_DRIVE_URL =
+  "https://drive.google.com/file/d/1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt/view?usp=sharing";
+
+/** Direct Google Drive download URL for the book PDF. */
+export const BOOK_DOWNLOAD_URL =
+  "https://drive.google.com/uc?export=download&id=1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt";
+
+/** Google Drive thumbnail for the book cover (clickable in the promo card). */
+export const BOOK_COVER_URL =
+  "https://drive.google.com/thumbnail?id=1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt&sz=w1000";
+
+/** Local copy of the book PDF for reliable download (same file as Google Drive). */
+export const BOOK_LOCAL_PDF = "/dhandayak-book.pdf";
 /** Fair use: at most this many Pro reports in a rolling 30-day window. */
 export const MEMBERSHIP_REPORT_LIMIT = 30;
 /** Saved profiles: self + four consented family members. */

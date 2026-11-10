@@ -6,6 +6,7 @@ import AstrologyChat from "@/components/chat/AstrologyChat";
 import PanditjiAvatar from "@/components/chat/PanditjiAvatar";
 import { getChatConfig } from "@/lib/ai-chat";
 import { PREMIUM_PRICE } from "@/lib/premium";
+import BookPromo from "@/components/reading/BookPromo";
 import { SITE_URL } from "@/lib/site";
 
 export type ChatSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -190,6 +191,7 @@ export default async function ChatPage({ searchParams }: { searchParams: ChatSea
               <p className="flex items-center gap-2 text-sm font-semibold text-white">
                 <MessageCircle className="h-4 w-4 text-gold-300" /> {L(UI.sideTitle)}
               </p>
+              <BookPromo className="mt-6 w-full" />
               <ul className="mt-4 space-y-3">
                 {UI.questions.map((q) => (
                   <li key={q.en} className="flex items-start gap-2 text-sm leading-relaxed text-slate-300">

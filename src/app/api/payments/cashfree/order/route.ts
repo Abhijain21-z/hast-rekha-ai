@@ -19,6 +19,7 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
   bundle: "Hast Rekha AI — Pro report + Pro PDF + 900+ books",
   ultra: "Hast Rekha AI — Ultra Pro (report + book)",
   membership: "Hast Rekha AI — 30-day membership",
+  book: "Hast Rekha AI — Dhandayak Tantrik Prayog Book (₹21)",
 };
 
 /**
@@ -27,7 +28,8 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
  * code is re-resolved here too, so a tampered request cannot invent a price.
  *
  * Report plans unlock one reading. The membership is a standalone 30-day pass:
- * it needs a signed-in account but no reading.
+ * it needs a signed-in account but no reading. The book is a standalone ₹21
+ * product: no reading, no login — just a phone number.
  */
 export async function POST(req: Request) {
   if (!cashfreeConfigured()) {
@@ -47,7 +49,9 @@ export async function POST(req: Request) {
     coupon?: unknown;
   };
   const plan = isPaidPlan(body.plan) ? body.plan : null;
-  const readingId = typeof body.readingId === "string" ? body.readingId : "";
+  const readingId =
+    typeof body.readingId === "string" && body.readingId.length > 0 ? body.readingId : null;
+  const phone = typeof body.phone === "string" ? body.phone.replace(/\D/g, "") : "";
   const whatsappOptIn = body.whatsappOptIn === true;
   const couponCode = typeof body.coupon === "string" ? body.coupon.trim() : "";
   const coupon = findCoupon(couponCode);
@@ -71,22 +75,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
   }
 
+  const isBook = plan === "book";
   const isMembership = plan === "membership";
-  if (!isMembership && !UUID_RE.test(readingId)) {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
-  }
 
-  // Cashfree requires the payer's phone on every order. It powers the checkout
-  // header and the UPI app request, so it must be the visitor's real number.
-  const phone = typeof body.phone === "string" ? body.phone.replace(/\D/g, "") : "";
+  // Cashfree requires the payer's phone on every order.
   if (!/^[6-9]\d{9}$/.test(phone)) {
     return NextResponse.json({ error: "Enter a valid 10-digit mobile number" }, { status: 400 });
   }
 
-  const user = await getCurrentUser().catch(() => null);
+  // A membership belongs to an account, so there must be a signed-in buyer.
+  if (isMembership && !(await getCurrentUser())) {
+    return NextResponse.json({ error: "Please sign in to buy membership" }, { status: 401 });
+  }
 
+  // The book is a standalone product — no reading needed. Reports need one.
   let reading: typeof readings.$inferSelect | null = null;
-  if (!isMembership) {
+  if (!isBook && !isMembership) {
+    if (!readingId || !UUID_RE.test(readingId)) {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    }
     const [row] = await db.select().from(readings).where(eq(readings.id, readingId)).limit(1);
     if (!row) return NextResponse.json({ error: "Reading not found" }, { status: 404 });
     reading = row;
@@ -97,11 +104,6 @@ export async function POST(req: Request) {
     if ((plan === "bundle" || plan === "ultra") && row.ultra) {
       return NextResponse.json({ error: "The book is already unlocked" }, { status: 409 });
     }
-  }
-
-  // A membership belongs to an account, so there must be a signed-in buyer.
-  if (isMembership && !user) {
-    return NextResponse.json({ error: "Please sign in to buy membership" }, { status: 401 });
   }
 
   const listPrice = PLAN_PRICES[plan];
@@ -116,14 +118,21 @@ export async function POST(req: Request) {
   const returnUrl = `${isLocal ? siteUrl : requestOrigin}/payment/return`;
   const notifyUrl = `${isLocal ? siteUrl : requestOrigin}/api/webhooks/cashfree`;
 
+  // The book is standalone: no reading, no logged-in user needed. Use a stable
+  // customer id derived from the phone so Cashfree can reference the payer.
+  const user = await getCurrentUser().catch(() => null);
+  const customerId = isBook ? `book_${phone}` : reading?.id ?? user!.id;
+  const customerName = isBook ? "Dhandayak Book Buyer" : reading?.fullName ?? user!.name;
+  const customerEmail = isBook ? null : user?.email ?? null;
+
   try {
     const order = await createCashfreeOrder({
       orderId,
       amount,
-      customerId: reading?.id ?? user!.id,
+      customerId,
       customerPhone: phone,
-      customerName: reading?.fullName ?? user!.name,
-      customerEmail: user?.email ?? null,
+      customerName,
+      customerEmail,
       returnUrl,
       notifyUrl,
       note: PLAN_NOTE[plan],

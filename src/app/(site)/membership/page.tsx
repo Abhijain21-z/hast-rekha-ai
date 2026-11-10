@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { getMembership } from "@/lib/membership";
 import MembershipPage from "@/components/membership/MembershipPage";
+import BookPromo from "@/components/reading/BookPromo";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -27,19 +28,22 @@ export default async function MembershipRoute() {
   const status = user ? await getMembership(user.id).catch(() => null) : null;
 
   return (
-    <MembershipPage
-      signedIn={Boolean(user)}
-      status={
-        status
-          ? {
-              active: status.active,
-              until: status.until ? status.until.toISOString() : null,
-              daysLeft: status.daysLeft,
-              reportsUsed: status.reportsUsed,
-              reportsLeft: status.reportsLeft,
-            }
-          : null
-      }
-    />
+    <>
+      <MembershipPage
+        signedIn={Boolean(user)}
+        status={
+          status
+            ? {
+                active: status.active,
+                until: status.until ? status.until.toISOString() : null,
+                daysLeft: status.daysLeft,
+                reportsUsed: status.reportsUsed,
+                reportsLeft: status.reportsLeft,
+              }
+            : null
+        }
+      />
+      <BookPromo className="mx-auto mt-10 max-w-md" />
+    </>
   );
 }
