@@ -7,7 +7,6 @@ import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import StarField from "@/components/layout/StarField";
 import AmbientMusic from "@/components/layout/AmbientMusic";
-import AffiliateLoader from "@/components/layout/AffiliateLoader";
 import FloatingHand from "@/components/layout/FloatingHand";
 import { LANGS } from "@/lib/lang-overrides";
 import { SITE_URL } from "@/lib/site";
@@ -132,7 +131,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <FloatingHand />
             <div className="relative z-10">{children}</div>
             <AmbientMusic />
-            <AffiliateLoader />
             <Analytics />
           </ToastProvider>
         </LanguageProvider>
