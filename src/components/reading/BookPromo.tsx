@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, ExternalLink, Lock, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input } from "@/components/ui";
-import { BOOK_PRICE, BOOK_COVER_URL, BOOK_DRIVE_URL, BOOK_LOCAL_PDF } from "@/lib/flags";
+import { BOOK_PRICE, BOOK_COVER_URL, BOOK_DOWNLOAD_URL, BOOK_DRIVE_URL } from "@/lib/flags";
 /**
  * BookPromo — promotes the ₹21 "Dhandayak Tantrik Prayog" book anywhere on the
  * site. Clicking the cover or the download button opens Cashfree checkout for
@@ -91,7 +91,7 @@ export default function BookPromo({ className }: { className?: string }) {
 
   function downloadBook() {
     const a = document.createElement("a");
-    a.href = BOOK_LOCAL_PDF;
+    a.href = BOOK_DOWNLOAD_URL;
     a.download = "dhandayak-tantrik-prayog-book.pdf";
     document.body.appendChild(a);
     a.click();

@@ -105,9 +105,6 @@ export const BOOK_DOWNLOAD_URL =
 /** Google Drive thumbnail for the book cover (clickable in the promo card). */
 export const BOOK_COVER_URL =
   "https://drive.google.com/thumbnail?id=1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt&sz=w1000";
-
-/** Local copy of the book PDF for reliable download (same file as Google Drive). */
-export const BOOK_LOCAL_PDF = "/dhandayak-book.pdf";
 /** Fair use: at most this many Pro reports in a rolling 30-day window. */
 export const MEMBERSHIP_REPORT_LIMIT = 30;
 /** Saved profiles: self + four consented family members. */
