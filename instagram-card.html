@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0d0820; font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif; }
+  .card {
+    width: 1080px; height: 1080px;
+    background: radial-gradient(1200px 800px at 20% -10%, #3b1d5e 0%, transparent 60%),
+                radial-gradient(900px 700px at 110% 110%, #4a2370 0%, transparent 55%),
+                linear-gradient(160deg, #170b30 0%, #1a1030 55%, #241240 100%);
+    color: #f3eaff; padding: 64px 72px; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .om { position: absolute; top: 44px; left: 72px; font-size: 30px; color: #f5c242; opacity: .9; }
+  .brand { position: absolute; top: 44px; right: 72px; font-size: 28px; font-weight: 700; color: #f5c242; letter-spacing: .5px; }
+  .brand small { display: block; font-size: 15px; font-weight: 400; color: #b9a3d9; text-align: right; letter-spacing: 2px; }
+  .head { margin-top: 84px; text-align: center; }
+  .date { font-size: 26px; color: #b9a3d9; letter-spacing: 1px; }
+  h1 { font-size: 74px; font-weight: 800; margin-top: 6px; color: #f5c242; text-shadow: 0 0 30px rgba(245,194,66,.25); }
+  h1 span { color: #f3eaff; font-size: 52px; font-weight: 700; }
+  .line { height: 3px; width: 220px; margin: 22px auto 0; background: linear-gradient(90deg, transparent, #f5c242, transparent); border-radius: 3px; }
+  .quote { text-align: center; font-size: 30px; line-height: 1.5; color: #efe6ff; margin: 30px auto 0; max-width: 860px; }
+  .bars { display: flex; gap: 26px; justify-content: center; margin-top: 44px; }
+  .bar { width: 216px; text-align: center; }
+  .bar .lbl { font-size: 24px; color: #b9a3d9; margin-bottom: 10px; }
+  .bar .pct { font-size: 58px; font-weight: 800; color: #f3eaff; }
+  .bar .pct em { font-style: normal; font-size: 30px; color: #f5c242; }
+  .track { height: 12px; background: rgba(255,255,255,.12); border-radius: 8px; margin-top: 12px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, #f5c242, #e8894a); }
+  .chips { display: flex; gap: 20px; justify-content: center; margin-top: 46px; }
+  .chip { border: 1.5px solid rgba(245,194,66,.45); background: rgba(245,194,66,.09); border-radius: 999px; padding: 12px 30px; font-size: 25px; color: #f5e9c8; }
+  .chip b { color: #f5c242; }
+  .upay { margin-top: 44px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 26px 34px; }
+  .upay .t { font-size: 22px; color: #f5c242; letter-spacing: 2px; font-weight: 700; }
+  .upay .d { font-size: 27px; margin-top: 8px; line-height: 1.5; color: #efe6ff; }
+  .foot { margin-top: auto; text-align: center; }
+  .foot .u { font-size: 27px; font-weight: 700; color: #f5c242; }
+  .foot .s { font-size: 20px; color: #b9a3d9; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="om">ॐ</div>
+  <div class="brand">हस्तरेखा AI<small>DAILY RASHIFAL</small></div>
+  <div class="head">
+    <div class="date">रविवार, 15 नवंबर 2026</div>
+    <h1>मेष <span>राशि — आज का राशिफल</span></h1>
+    <div class="line"></div>
+  </div>
+  <p class="quote">"धन संबंधी मामलों पर दोबारा नज़र डालें — अभी की छोटी सुधार, बाद की बड़ी परेशानी बचाएगी।"</p>
+  <div class="bars">
+    <div class="bar"><div class="lbl">करियर</div><div class="pct">73<em>%</em></div><div class="track"><div class="fill" style="width:73%"></div></div></div>
+    <div class="bar"><div class="lbl">प्रेम</div><div class="pct">77<em>%</em></div><div class="track"><div class="fill" style="width:77%"></div></div></div>
+    <div class="bar"><div class="lbl">स्वास्थ्य</div><div class="pct">69<em>%</em></div><div class="track"><div class="fill" style="width:69%"></div></div></div>
+    <div class="bar"><div class="lbl">धन</div><div class="pct">87<em>%</em></div><div class="track"><div class="fill" style="width:87%"></div></div></div>
+  </div>
+  <div class="chips">
+    <div class="chip">शुभ अंक <b>5</b></div>
+    <div class="chip">शुभ रंग <b>लाल</b></div>
+    <div class="chip">शुभ दिन <b>मंगलवार</b></div>
+  </div>
+  <div class="upay">
+    <div class="t">आज का उपाय</div>
+    <div class="d">सोने से पहले तीन बार "ॐ शांति" का जाप करें।</div>
+  </div>
+  <div class="foot">
+    <div class="u">www.hastrekhaai.online</div>
+    <div class="s">सभी 12 राशियों का पूरा राशिफल + फ्री हस्तरेखा</div>
+  </div>
+</div>
+</body>
+</html>

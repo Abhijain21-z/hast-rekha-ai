@@ -5,9 +5,9 @@ import type { Bi } from "@/lib/i18n";
  *
  * Kept next to the other pricing UI so the visible FAQ block, the FAQPage
  * structured data and any future edit all read from one list. Answers state the
- * current reality plainly: the core reading is free, paid plans run through
- * Cashfree (with a manual UPI fallback), the membership is a 30-day pass, and
- * nothing is a guarantee.
+ * current reality plainly: the core reading is free, paid report plans open the
+ * reader's UPI app directly (no gateway while Cashfree is unavailable), the
+ * membership is a 30-day pass, and nothing is a guarantee.
  */
 
 export interface PricingFaqItem {
@@ -42,8 +42,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "क्या पेड रिपोर्ट अभी ख़रीदी जा सकती है?",
     },
     a: {
-      en: "Yes — secure checkout is live through Cashfree. Open any report and tap the Pro button: you can pay by UPI, card or net banking. Pro is ₹101 (with the complete Pro PDF), Pro + 900+ books is ₹111, and the 30-day membership is ₹1,000. A manual UPI QR stays available as a fallback. The report unlocks as soon as the payment is confirmed.",
-      hi: "हाँ — Cashfree से सुरक्षित चेकआउट चालू है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: UPI, कार्ड या नेट बैंकिंग से भुगतान कर सकते हैं। प्रो ₹101 (पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें ₹111, और 30-दिन मेंबरशिप ₹1,000 है। मैन्युअल UPI QR आपातकालीन विकल्प के रूप में उपलब्ध रहता है। भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है।",
+      en: "Yes — the ₹101 Pro report can be bought right now with UPI. Open any report and tap the Pro button: your UPI app opens with the exact amount (GPay, PhonePe, Paytm or BHIM). Pro is ₹101 (with the complete Pro PDF and the Dhandayak book). The ₹201 47 Upay e-book bundle is paused until that e-book is ready, so it is not sold right now. The report unlocks on the same page within about 40 seconds. The ₹1,000 membership needs a payment gateway and will return when one is available.",
+      hi: "हाँ — ₹101 की प्रो रिपोर्ट अभी UPI से खरीदी जा सकती है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ आपका UPI ऐप खुलेगा (GPay, PhonePe, Paytm या BHIM)। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, इसलिए अभी नहीं बिकता। रिपोर्ट उसी पेज पर लगभग 40 सेकंड में अनलॉक हो जाती है। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
     },
   },
   {
@@ -52,8 +52,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "₹351 वाले अल्ट्रा प्रो प्लान में अलग क्या है?",
     },
     a: {
-      en: "Ultra Pro (₹351) includes everything in the Pro report plus access to the Dhandayak (also called Gupt Khazana) book. It is the original book plan, kept for existing buyers; new visitors usually see the ₹111 Pro + 900+ books bundle, which delivers the same report, the complete Pro PDF and the full library. The book link appears only on a paid, unlocked report page. All report plans are one-time, per report — no subscription.",
-      hi: "अल्ट्रा प्रो (₹351) में पूरी प्रो रिपोर्ट के साथ धनदायक (गुप्त खज़ाना) पुस्तक की एक्सेस मिलती है। यह मूल पुस्तक प्लान है, मौजूदा खरीदारों के लिए रखा गया; नए विज़िटर को आमतौर पर ₹111 का प्रो + 900+ पुस्तकें बंडल दिखता है, जिसमें वही रिपोर्ट, पूरी प्रो PDF और पूरी लाइब्रेरी मिलती है। पुस्तक का लिंक सिर्फ़ भुगतान वाली अनलॉक रिपोर्ट पर दिखता है। सभी रिपोर्ट प्लान एक बार के हैं, प्रति रिपोर्ट — कोई सब्सक्रिप्शन नहीं।",
+      en: "Ultra Pro (₹351) is the original book plan, kept only for existing buyers — it is not offered to new visitors. The ₹101 Pro report now already includes the Dhandayak (Gupt Khazana) book and the OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The book link appears only on a paid, unlocked report page. All report plans are one-time, per report — no subscription.",
+      hi: "अल्ट्रा प्रो (₹351) मूल पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹101 की प्रो रिपोर्ट में अब धनदायक (गुप्त खज़ाना) पुस्तक और ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। पुस्तक का लिंक सिर्फ़ भुगतान वाली अनलॉक रिपोर्ट पर दिखता है। सभी रिपोर्ट प्लान एक बार के हैं, प्रति रिपोर्ट — कोई सब्सक्रिप्शन नहीं।",
     },
   },
   {
@@ -62,8 +62,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "भुगतान के बाद रिपोर्ट unlock कैसे होती है?",
     },
     a: {
-      en: "Cashfree confirms the payment and the report unlocks on the same page — usually within seconds. If the gateway window closes before confirmation, the return page re-checks the order and shows the result; you can also reopen the report from your account. No separate app or email is needed, and the report keeps its own private page so you can return to it with the link.",
-      hi: "Cashfree भुगतान की पुष्टि करता है और रिपोर्ट उसी पेज पर अनलॉक हो जाती है — आमतौर पर कुछ सेकंड में। अगर पुष्टि से पहले गेटवे विंडो बंद हो जाए, तो रिटर्न पेज ऑर्डर दोबारा जाँचकर परिणाम दिखाता है; आप अकाउंट से भी रिपोर्ट दोबारा खोल सकते हैं। कोई अलग ऐप या ईमेल ज़रूरी नहीं, और रिपोर्ट का अपना निजी पेज रहता है जिसे आप लिंक से फिर खोल सकते हैं।",
+      en: "Tap the Pro button and your UPI app opens with the amount already filled. Complete the payment there; when you return to the report page, it unlocks automatically within about 40 seconds. No UTR, screenshot or separate app is needed. The report keeps its own private page, so you can reopen it later with the same link.",
+      hi: "प्रो बटन दबाएँ और राशि भरी हुई आपके UPI ऐप में खुल जाएगी। वहाँ भुगतान पूरा करें; रिपोर्ट पेज पर लौटने पर लगभग 40 सेकंड में रिपोर्ट अपने आप अनलॉक हो जाती है। UTR, स्क्रीनशॉट या अलग ऐप की ज़रूरत नहीं। रिपोर्ट का अपना निजी पेज रहता है, जिसे आप बाद में उसी लिंक से फिर खोल सकते हैं।",
     },
   },
   {
@@ -72,8 +72,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "20% की सेवा राशि कहाँ जाती है?",
     },
     a: {
-      en: "20% of what you pay for a paid plan — Pro (₹101, complete Pro PDF included), Pro + 900+ books (₹111) or the ₹1,000 membership — is set aside for animal welfare and greenery: feed for cows, monkeys and stray animals, and tree planting. It comes out of the plan price, so you pay nothing extra, and the free reading is unaffected. This is a voluntary commitment by the site owner, not a separate charity collection.",
-      hi: "पेड प्लान — प्रो (₹101, पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें (₹111) या ₹1,000 की मेंबरशिप — में दी गई राशि का 20% बेज़ुबान जानवरों की सेवा और हरियाली के लिए अलग रखा जाता है: गाय, बंदर और आवारा जानवरों का भोजन, और पेड़-पौधे लगाना। यह प्लान की कीमत में से जाता है, आपको अलग से कुछ नहीं देना है, और फ्री रीडिंग पर इसका कोई असर नहीं। यह साइट मालिक की स्वैच्छिक प्रतिबद्धता है, अलग से कोई चैरिटी वसूली नहीं।",
+      en: "20% of what you pay for a paid plan — Pro (₹101, complete Pro PDF included) or the ₹1,000 membership — is set aside for animal welfare and greenery: feed for cows, monkeys and stray animals, and tree planting. It comes out of the plan price, so you pay nothing extra, and the free reading is unaffected. This is a voluntary commitment by the site owner, not a separate charity collection.",
+      hi: "पेड प्लान — प्रो (₹101, पूरी प्रो PDF सहित) या ₹1,000 की मेंबरशिप — में दी गई राशि का 20% बेज़ुबान जानवरों की सेवा और हरियाली के लिए अलग रखा जाता है: गाय, बंदर और आवारा जानवरों का भोजन, और पेड़-पौधे लगाना। यह प्लान की कीमत में से जाता है, आपको अलग से कुछ नहीं देना है, और फ्री रीडिंग पर इसका कोई असर नहीं। यह साइट मालिक की स्वैच्छिक प्रतिबद्धता है, अलग से कोई चैरिटी वसूली नहीं।",
     },
   },
   {

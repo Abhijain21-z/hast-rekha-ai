@@ -9,7 +9,7 @@ import {
   type ChartInput,
 } from "@/lib/astrology";
 import { buildPalmReport, AREAS } from "@/lib/palm";
-import { buildPremiumReport, upiDeepLink, PREMIUM_PRICE } from "@/lib/premium";
+import { buildPremiumReport } from "@/lib/premium";
 
 const BIRTH: ChartInput = {
   date: "1990-05-15",
@@ -139,13 +139,5 @@ describe("premium report engine", () => {
     expect(a.years).toHaveLength(5);
     expect(a.years[0].calendarYear).toBe(2027);
     expect(a.years[4].calendarYear).toBe(2031);
-  });
-
-  it("encodes the UPI deep link with the correct amount", () => {
-    const link = upiDeepLink("abcdefgh-1234-5678");
-    expect(link.startsWith("upi://pay?")).toBe(true);
-    expect(link).toContain(`am=${PREMIUM_PRICE.toFixed(2)}`);
-    expect(link).toContain("cu=INR");
-    expect(link).toContain("9522333669%40jio");
   });
 });

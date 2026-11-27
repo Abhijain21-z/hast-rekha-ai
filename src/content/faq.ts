@@ -100,15 +100,15 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "How do I pay for the premium report?", hi: "प्रीमियम रिपोर्ट का भुगतान कैसे करें?" },
     a: {
-      en: "Open any report and tap the Pro button: checkout runs through Cashfree with UPI, cards or net banking, and the report unlocks as soon as the payment is confirmed. Pro is ₹101 (complete Pro PDF included), Pro + 900+ books is ₹111, and the 30-day membership is ₹1,000. A manual UPI QR stays available as a fallback.",
-      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: चेकआउट Cashfree से चलता है — UPI, कार्ड या नेट बैंकिंग — और भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है। प्रो ₹101 (पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें ₹111, और 30-दिन मेंबरशिप ₹1,000 है। मैन्युअल UPI QR आपातकालीन विकल्प के रूप में उपलब्ध रहता है।",
+      en: "Open any report and tap the Pro button: your UPI app opens with the exact amount filled in (GPay, PhonePe, Paytm or BHIM), and the report unlocks on the same page within about 40 seconds. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership needs a payment gateway and will return when one is available.",
+      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि भरी हुई आपके UPI ऐप में खुल जाएगी (GPay, PhonePe, Paytm या BHIM), और रिपोर्ट उसी पेज पर लगभग 40 सेकंड में अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
     },
   },
   {
     q: { en: "What is the ₹351 Ultra Pro plan?", hi: "₹351 का अल्ट्रा प्रो प्लान क्या है?" },
     a: {
-      en: "Ultra Pro includes everything in Pro plus full access to the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book. It is the original ₹351 book plan and stays available for existing buyers; new visitors usually see the ₹111 launch bundle instead, which includes the same Pro report, the complete Pro PDF and the full 900+ books library.",
-      hi: "अल्ट्रा प्रो में प्रो की हर चीज़ के साथ 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक की पूरी एक्सेस मिलती है। यह मूल ₹351 वाला पुस्तक प्लान है और मौजूदा खरीदारों के लिए उपलब्ध रहता है; नए विज़िटर को आमतौर पर ₹111 का लॉन्च बंडल दिखता है, जिसमें वही प्रो रिपोर्ट, पूरी प्रो PDF और 900+ पुस्तकों की पूरी लाइब्रेरी शामिल है।",
+      en: "Ultra Pro is the original ₹351 book plan, kept only for existing buyers — it is not offered to new visitors. The ₹101 Pro report already includes the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book, the complete Pro PDF and the 300+ text OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
+      hi: "अल्ट्रा प्रो मूल ₹351 वाला पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹101 की प्रो रिपोर्ट में 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक, पूरी प्रो PDF और 300+ ग्रंथों वाली ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
     },
   },
   {

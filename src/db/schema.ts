@@ -8,6 +8,7 @@ import {
   boolean,
   varchar,
   integer,
+  bigint,
   index,
   uniqueIndex,
   check,
@@ -65,6 +66,9 @@ export const readings = pgTable(
     tzOffset: real("tz_offset").notNull().default(5.5),
     result: jsonb("result").$type<AstroResult>().notNull(),
     palmImage: text("palm_image"), // data URL (downscaled on client)
+    /** Hash of the palm image captured at creation; lets the client rebuild the
+     *  identical report without shipping the image in the reading payload. */
+    palmSeed: bigint("palm_seed", { mode: "number" }),
     palmHand: varchar("palm_hand", { length: 10 }),
     /** Required for new readings; older rows may still be null. Never exposed in the public DTO. */
     whatsappPhone: text("whatsapp_phone"),
@@ -369,6 +373,28 @@ export const reviewArchive = pgTable(
     index("review_archive_created_idx").on(t.createdAt),
     index("review_archive_archived_idx").on(t.archivedAt),
   ],
+);
+
+/**
+ * Back-button feedback from free readers (owner-only).
+ *
+ * Kept separate from `reviews`: these are private conversion feedback, not
+ * testimonials, so they never appear on the public reviews wall.
+ */
+export const exitFeedback = pgTable(
+  "exit_feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    readingId: uuid("reading_id").references(() => readings.id, { onDelete: "set null" }),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    name: varchar("name", { length: 80 }),
+    /** 0 = reader left a comment without picking a star. */
+    rating: real("rating").notNull().default(0),
+    text: text("text").notNull().default(""),
+    lang: varchar("lang", { length: 2 }).notNull().default("hi"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("exit_feedback_created_idx").on(t.createdAt)],
 );
 
 export const contactMessages = pgTable("contact_messages", {

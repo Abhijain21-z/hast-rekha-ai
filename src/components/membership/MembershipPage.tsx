@@ -6,9 +6,10 @@ import { useState } from "react";
 import { CalendarDays, Check, Clock3, Crown, Bookmark, Loader2, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Label } from "@/components/ui";
-import { CASHFREE_ENABLED, CASHFREE_MODE, MEMBERSHIP_PRICE } from "@/lib/flags";
+import { CASHFREE_ENABLED, CASHFREE_MODE, GATEWAY_ENABLED, MEMBERSHIP_PRICE, PAYU_ENABLED } from "@/lib/flags";
 import { MEMBERSHIP_PROFILE_LIMIT, MEMBERSHIP_REPORT_LIMIT } from "@/lib/plans";
 import { getCashfree } from "@/lib/cashfree-client";
+import { submitPayuCheckout } from "@/lib/payu-client";
 
 export interface MembershipView {
   active: boolean;
@@ -93,7 +94,7 @@ export default function MembershipPage({
       setError(L({ en: "Enter a valid 10-digit mobile number.", hi: "सही 10 अंकों का मोबाइल नंबर डालें।" }));
       return;
     }
-    if (!CASHFREE_ENABLED) {
+    if (!GATEWAY_ENABLED) {
       setError(
         L({
           en: "Membership checkout opens with the payment gateway. Please check back shortly.",
@@ -106,6 +107,29 @@ export default function MembershipPage({
     setBusy(true);
     try {
       window.localStorage.setItem("hr-whatsapp", digits);
+
+      if (PAYU_ENABLED) {
+        const res = await fetch("/api/payments/payu/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan: "membership", phone: digits }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          action?: string;
+          fields?: Record<string, string>;
+          orderId?: string;
+          error?: string;
+        };
+        if (!res.ok || !data.action || !data.fields || !data.orderId) {
+          setError(data.error || L({ en: "Could not start the payment. Please try again.", hi: "भुगतान शुरू नहीं हो सका। कृपया दोबारा कोशिश करें।" }));
+          return;
+        }
+        window.sessionStorage.setItem("hr_order_id", data.orderId);
+        window.sessionStorage.setItem("hr_order_plan", "membership");
+        submitPayuCheckout(data.action, data.fields);
+        return; // The browser is heading to PayU; the return page verifies.
+      }
+
       const res = await fetch("/api/payments/cashfree/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -265,7 +289,7 @@ export default function MembershipPage({
                     maxLength={10}
                   />
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                    {L({ en: "Cashfree uses this for the payment receipt. No marketing message is sent without consent.", hi: "Cashfree इसका उपयोग भुगतान रसीद के लिए करता है। बिना सहमति कोई मार्केटिंग संदेश नहीं भेजा जाता।" })}
+                    {L({ en: "This number is used for the payment receipt. No marketing message is sent without consent.", hi: "यह नंबर भुगतान रसीद के लिए उपयोग होता है। बिना सहमति कोई मार्केटिंग संदेश नहीं भेजा जाता।" })}
                   </p>
                 </div>
 
@@ -279,8 +303,12 @@ export default function MembershipPage({
                 <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
                   {L({
-                    en: "Secure Cashfree checkout. The pass is added after payment is confirmed; buying again extends it from the current expiry.",
-                    hi: "सुरक्षित Cashfree चेकआउट। भुगतान की पुष्टि के बाद पास जुड़ता है; दोबारा खरीदने पर मौजूदा समाप्ति से आगे बढ़ता है।",
+                    en: GATEWAY_ENABLED
+                      ? "Secure checkout. The pass is added after payment is confirmed; buying again extends it from the current expiry."
+                      : "Checkout is paused while the payment gateway is unavailable. The ₹101 Pro report can still be bought with UPI from any report.",
+                    hi: GATEWAY_ENABLED
+                      ? "सुरक्षित चेकआउट। भुगतान की पुष्टि के बाद पास जुड़ता है; दोबारा खरीदने पर मौजूदा समाप्ति से आगे बढ़ता है।"
+                      : "पेमेंट गेटवे उपलब्ध न होने तक चेकआउट बंद है। ₹101 की प्रो रिपोर्ट अभी किसी भी रिपोर्ट से UPI द्वारा खरीदी जा सकती है।",
                   })}
                 </p>
               </div>

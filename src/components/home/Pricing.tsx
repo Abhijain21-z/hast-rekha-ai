@@ -4,9 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { BookOpen, CalendarDays, Check, Crown, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
-import { SectionHeading, Badge } from "@/components/ui";
+import { SectionHeading, Badge, cn } from "@/components/ui";
 import { PREMIUM_PERKS } from "@/lib/premium";
-import { BUNDLE_PRICE, BUNDLE_TEST, MEMBERSHIP_PRICE, PDF_PRICE, ULTRA_PRICE } from "@/lib/flags";
+import { BUNDLE_ENABLED, BUNDLE_PRICE, MEMBERSHIP_PRICE, PDF_PRICE } from "@/lib/flags";
 import SevaPledge from "@/components/offers/SevaPledge";
 
 export default function Pricing({ heading = true }: { heading?: boolean }) {
@@ -16,7 +16,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
     ...PREMIUM_PERKS.slice(0, 5),
     { en: "Complete Pro PDF — print & download", hi: "पूरी प्रो PDF — प्रिंट व डाउनलोड" },
     { en: "The complete Dhandayak (Gupt Khazana) book", hi: "पूरी धनदायक (गुप्त खजाना) पुस्तक" },
-    { en: "900+ library & book PDF access (included in bundle)", hi: "900+ पुस्तकालय और पुस्तक PDF एक्सेस (बंडल में शामिल)" },
+    { en: "Dhandayak Achuk Tantrik 47 Upay e-book access (included in bundle)", hi: "धनदायक आचुंक तांत्रिक 47 उपाय e-book एक्सेस (बंडल में शामिल)" },
     { en: "Library link stays private to this report", hi: "लाइब्रेरी का लिंक सिर्फ़ इसी रिपोर्ट पर" },
   ];
 
@@ -33,7 +33,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {heading && <SectionHeading eyebrow={t.pricing.eyebrow} title={t.pricing.title} sub={t.pricing.sub} />}
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className={cn("grid gap-5", BUNDLE_ENABLED ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3")}>
           {/* Free */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6 }} className="glass flex flex-col rounded-3xl p-6">
             <div className="flex items-center justify-between">
@@ -78,42 +78,42 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
             <p className="relative mt-3 text-center text-[11px] leading-relaxed text-slate-300">{t.pricing.payNote}</p>
           </motion.div>
 
-          {/* Bundle (test) or legacy Ultra Pro */}
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, delay: 0.16 }} className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-mystic-400/55 bg-gradient-to-br from-mystic-600/25 via-cosmic-800/85 to-gold-400/10 p-6">
-            <div className="mandala-bg pointer-events-none absolute inset-0 opacity-50" />
-            <div className="relative flex items-center justify-between gap-2">
-              <p className="font-display text-xl text-mystic-300">
-                {BUNDLE_TEST ? L({ en: "Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें" }) : t.pricing.ultra}
+          {/* ₹201 bundle — hidden until the 47 Upay e-book is actually ready. */}
+          {BUNDLE_ENABLED && (
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, delay: 0.16 }} className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-mystic-400/55 bg-gradient-to-br from-mystic-600/25 via-cosmic-800/85 to-gold-400/10 p-6">
+              <div className="mandala-bg pointer-events-none absolute inset-0 opacity-50" />
+              <div className="relative flex items-center justify-between gap-2">
+                <p className="font-display text-xl text-mystic-300">
+                  {L({ en: "Pro + 47 Upay e-book", hi: "प्रो + 47 उपाय e-book" })}
+                </p>
+                <Badge className="px-2.5 py-1 text-[10px]"><BookOpen className="h-3 w-3" /> {L({ en: "Best value", hi: "सर्वोत्तम मूल्य" })}</Badge>
+              </div>
+              <p className="relative mt-3">
+                <span className="gold-text font-display text-3xl font-bold leading-none">₹{BUNDLE_PRICE}</span>{" "}
+                <span className="text-xs text-slate-300">{L({ en: "one-time · Pro report + Pro PDF + Dhandayak Achuk 47 Upay e-book", hi: "एक बार · प्रो रिपोर्ट + प्रो PDF + धनदायक आचुंक 47 उपाय e-book" })}</span>
               </p>
-              <Badge className="px-2.5 py-1 text-[10px]"><BookOpen className="h-3 w-3" /> {BUNDLE_TEST ? L({ en: "Best value", hi: "सर्वोत्तम मूल्य" }) : t.pricing.ultraBadge}</Badge>
-            </div>
-            <p className="relative mt-3">
-              <span className="gold-text font-display text-3xl font-bold leading-none">₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE}</span>{" "}
-              <span className="text-xs text-slate-300">{L({ en: "one-time · Pro report + Pro PDF + 900+ books", hi: "एक बार · प्रो रिपोर्ट + प्रो PDF + 900+ पुस्तकें" })}</span>
-            </p>
-            {BUNDLE_TEST && (
-              <p className="relative mt-3 rounded-xl border border-gold-400/40 bg-gold-400/15 px-3 py-2 text-center text-[11px] font-semibold leading-relaxed text-gold-100">
+              <p className="relative mt-3 rounded-xl border border-gold-400/40 bg-gold-400/15 px-3 py-2 text-center text-xs font-semibold leading-relaxed text-gold-100">
                 {L({
-                  en: "Just ₹10 more unlocks ₹5,000+ worth of 900+ rare astrology books — free!",
-                  hi: "सिर्फ़ ₹10 अतिरिक्त में ₹5,000+ मूल्य की 900+ दुर्लभ पुस्तकें मुफ़्त!",
+                  en: "Just ₹100 more unlocks the Dhandayak Achuk Tantrik 47 Upay e-book — a special tantra guide.",
+                  hi: "सिर्फ़ ₹100 अतिरिक्त में धनदायक आचुंक तांत्रिक 47 उपाय e-book — विशेष तंत्र गाइड।",
                 })}
               </p>
-            )}
-            <ul className="relative mt-5 flex-1 space-y-3">
-              {bundlePerks.map((f) => (
-                <li key={f.en} className="flex items-start gap-2.5 text-sm text-slate-100">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mystic-400/25 text-mystic-300"><Check className="h-3 w-3" /></span>
-                  {L(f)}
-                </li>
-              ))}
-            </ul>
-            <Link href="/reading" className="btn-gold relative mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm">
-              <BookOpen className="h-4 w-4" /> {L({ en: "Get Pro + 900+ books", hi: "प्रो + 900+ पुस्तकें लें" })}
-            </Link>
-            <p className="relative mt-3 text-center text-[11px] leading-relaxed text-slate-300">
-              {L({ en: "The 900+ books library link appears on your report after payment.", hi: "भुगतान के बाद 900+ पुस्तकों की लाइब्रेरी का लिंक आपकी रिपोर्ट पर दिखेगा।" })}
-            </p>
-          </motion.div>
+              <ul className="relative mt-5 flex-1 space-y-3">
+                {bundlePerks.map((f) => (
+                  <li key={f.en} className="flex items-start gap-2.5 text-sm text-slate-100">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mystic-400/25 text-mystic-300"><Check className="h-3 w-3" /></span>
+                    {L(f)}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/reading" className="btn-gold relative mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm">
+                <BookOpen className="h-4 w-4" /> {L({ en: "Get Pro + 47 Upay e-book", hi: "प्रो + 47 उपाय e-book लें" })}
+              </Link>
+              <p className="relative mt-3 text-center text-xs leading-relaxed text-slate-300">
+                {L({ en: "The 47 Upay e-book link appears on your report after payment.", hi: "भुगतान के बाद 47 उपाय e-book का लिंक आपकी रिपोर्ट पर दिखेगा।" })}
+              </p>
+            </motion.div>
+          )}
 
           {/* Membership */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, delay: 0.24 }} className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-emerald-400/40 bg-gradient-to-br from-emerald-400/10 via-cosmic-800/85 to-mystic-700/20 p-6">
@@ -155,9 +155,9 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
               { label: "साथी की भविष्यवाणी", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "व्यक्तिगत उपाय", free: false, pro: true, bundle: true, tag: "प्रो+" },
               { label: "PDF डाउनलोड", free: false, pro: true, bundle: true, tag: "प्रो+" },
-              { label: BUNDLE_TEST ? "धनदायक पुस्तक + 900+ पुस्तक PDF" : "धनदायक पुस्तक", free: false, pro: false, bundle: true, tag: BUNDLE_TEST ? "बंडल" : "अल्ट्रा" },
+              { label: "धनदायक आचुंक तांत्रिक 47 उपाय e-book", free: false, pro: false, bundle: true, tag: "बंडल" },
               { label: "200 AI टोकन (चैट)", free: false, pro: true, bundle: true, tag: "प्रो+" },
-            ].map((row, i) => (
+            ].filter((row) => BUNDLE_ENABLED || !row.label.includes("47 उपाय")).map((row, i) => (
               <div key={row.label} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition ${i % 2 === 0 ? 'bg-white/[0.04] border-white/10' : 'bg-gold-400/[0.04] border-gold-400/15'}`}>
                 <span className="font-medium text-slate-100">{row.label}</span>
                 <div className="flex gap-2 flex-wrap">
@@ -167,14 +167,19 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.pro ? 'bg-gold-400/20 text-gold-200' : 'bg-rose-500/20 text-rose-300'}`}>
                     ₹101 {row.pro ? '✓' : '✗'}
                   </span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.bundle ? 'bg-mystic-400/20 text-mystic-200' : 'bg-rose-500/20 text-rose-300'}`}>
-                    ₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE} {row.bundle ? '✓' : '✗'}
-                  </span>
+                  {BUNDLE_ENABLED && (
+                    <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.bundle ? 'bg-mystic-400/20 text-mystic-200' : 'bg-rose-500/20 text-rose-300'}`}>
+                      ₹{BUNDLE_PRICE} {row.bundle ? '✓' : '✗'}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-slate-500 text-center">फ्री = निःशुल्क | ₹{PDF_PRICE} = प्रो (पूरी प्रो PDF सहित) | ₹{BUNDLE_TEST ? BUNDLE_PRICE : ULTRA_PRICE} = {BUNDLE_TEST ? "प्रो + पूरी प्रो PDF + 900+ पुस्तकें" : "अल्ट्रा प्रो + पूरी पुस्तक"}</p>
+          <p className="mt-3 text-xs text-slate-500 text-center">
+            फ्री = निःशुल्क | ₹{PDF_PRICE} = प्रो (पूरी प्रो PDF सहित)
+            {BUNDLE_ENABLED ? ` | ₹${BUNDLE_PRICE} = प्रो + पूरी प्रो PDF + 47 उपाय e-book` : ""}
+          </p>
         </div>
 
         <div className="mt-8">

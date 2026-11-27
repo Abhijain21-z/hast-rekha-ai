@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Crown, FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Modal } from "@/components/ui";
-import { BUNDLE_PRICE, BUNDLE_TEST, ULTRA_PRICE } from "@/lib/flags";
+import { BOOK_PROMO, BUNDLE_ENABLED, BUNDLE_PRICE } from "@/lib/flags";
 import { PREMIUM_PRICE } from "@/lib/premium";
 import { UPAY_BOOK_URL } from "@/components/upay/UpayBookPromo";
 import { ProPaywallModal, type ProPlan } from "./ProPaywall";
@@ -19,9 +19,9 @@ function tpl(text: string, vars: Record<string, string | number>) {
  *
  * - after every 10th scroll — "download the complete PDF?" → ₹101 Pro paywall
  *   (stops as soon as the report is unlocked);
- * - once, after the 10th scroll — the Dhandayak book → SuperProfile buy link,
- *   with the Pro + 900+ books plan for unpaid visitors. That plan is the ₹111 test
- *   bundle while BUNDLE_TEST is on, and Ultra Pro (₹351) otherwise.
+ * - once, after the 10th scroll — the Dhandayak book → SuperProfile buy link.
+ *   This ask is gated by BOOK_PROMO (off during the AdSense review). While the
+ *   ₹201 bundle is enabled it also offers that plan to unpaid visitors.
  *
  * One "scroll" = one continuous finger-swipe / mouse-wheel gesture. A burst of
  * scroll events counts once; bursts are separated by BURST_GAP_MS of silence.
@@ -73,7 +73,7 @@ export default function ScrollPrompts({
         if (!anyModalOpen()) {
           c.gestures += 1;
           const n = c.gestures;
-          if (n >= BOOK_AT && !a.book && !latest.current.ultra) {
+          if (BOOK_PROMO && n >= BOOK_AT && !a.book && !latest.current.ultra) {
             a.book = true;
             setAskBook(true);
           } else if (n % PDF_EVERY === 0 && !latest.current.unlocked && a.pdf < MAX_PDF_ASKS) {
@@ -96,7 +96,7 @@ export default function ScrollPrompts({
 
   return (
     <>
-      {/* The ₹101 / ₹111 / ₹351 paywall, opened by both asks */}
+      {/* The ₹101 / ₹201 / ₹351 paywall, opened by both asks */}
       <ProPaywallModal
         key={payPlan ?? "closed"}
         open={payPlan !== null}
@@ -151,19 +151,17 @@ export default function ScrollPrompts({
           >
             <BookOpen className="h-4 w-4" /> {t.asks.bookYes}
           </a>
-          {!unlocked && (
+          {BUNDLE_ENABLED && !unlocked && (
             <Button
               variant="outline"
               className="w-full"
               icon={<Crown className="h-4 w-4" />}
               onClick={() => {
                 setAskBook(false);
-                setPayPlan(BUNDLE_TEST ? "bundle" : "ultra");
+                setPayPlan("bundle");
               }}
             >
-              {BUNDLE_TEST
-                ? tpl(t.asks.bookBundle, { p: BUNDLE_PRICE })
-                : tpl(t.asks.bookUltra, { p: ULTRA_PRICE })}
+              {tpl(t.asks.bookBundle, { p: BUNDLE_PRICE })}
             </Button>
           )}
           <Button variant="ghost" className="w-full" onClick={() => setAskBook(false)}>

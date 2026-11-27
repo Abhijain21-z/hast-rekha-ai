@@ -7,7 +7,7 @@
  * delivery is transactional, Pro-only and deliberately non-blocking: a failed
  * message never rolls back a payment or leaves a report locked.
  */
-import { eq, sql } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { payments, readings, users, type Payment } from "@/db/schema";
 import { extendMembership } from "./membership";
@@ -20,13 +20,15 @@ export async function fulfillCashfreePayment(
   orderId: string,
   info: { cfPaymentId?: string | null; method?: string | null; raw?: unknown } = {},
 ) {
-  const [payment] = await db.select().from(payments).where(eq(payments.orderId, orderId)).limit(1);
+  let [payment] = await db.select().from(payments).where(eq(payments.orderId, orderId)).limit(1);
   if (!payment) return null;
 
-  const firstPayment = payment.status !== "paid";
-
-  if (firstPayment) {
-    await db
+  // Claim the paid transition atomically. The webhook, the return page and the
+  // direct-UPI confirm route can all arrive at once; only the request that
+  // actually flips `created` → `paid` may send WhatsApp or grant tokens twice.
+  let firstPayment = false;
+  if (payment.status !== "paid") {
+    const claimed = await db
       .update(payments)
       .set({
         status: "paid",
@@ -35,7 +37,12 @@ export async function fulfillCashfreePayment(
         raw: (info.raw ?? payment.raw) as Payment["raw"],
         updatedAt: new Date(),
       })
-      .where(eq(payments.orderId, orderId));
+      .where(and(eq(payments.orderId, orderId), ne(payments.status, "paid")))
+      .returning();
+    if (claimed[0]) {
+      payment = claimed[0];
+      firstPayment = true;
+    }
   }
 
   const plan = payment.plan as PaidPlan;
@@ -107,7 +114,7 @@ export async function fulfillCashfreePayment(
   }
 
   // Pro users get 200 AI chat tokens (20 messages instead of 50 minutes).
-  if (proUnlockedNow && reading?.userId) {
+  if (firstPayment && proUnlockedNow && reading?.userId) {
     try {
       const [u] = await db
         .select({ balance: users.tokenBalance })

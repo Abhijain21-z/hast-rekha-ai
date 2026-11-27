@@ -35,7 +35,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   }
 
   try {
-    const reading = toReadingDTO({ ...row, result: ensureAdvanced(row) });
+    const reading = { ...toReadingDTO({ ...row, result: ensureAdvanced(row) }), palmImage: row.palmImage };
     const pdfBytes = await generateReportPdf(reading);
     const safeName = row.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "report";
 

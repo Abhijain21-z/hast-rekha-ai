@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -9,7 +9,7 @@ import Pricing from "@/components/home/Pricing";
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
 
 /**
- * The /pricing page: the same two plans the home page shows (so there is one
+ * The /pricing page: the same plans the home page shows (so there is one
  * source of truth for the lists), plus a highlight for the part unmarried
  * readers most often ask about — the life-partner prediction inside Pro.
  */
@@ -22,10 +22,10 @@ export default function PricingPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">{t.pricing.eyebrow}</p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">{t.pricing.h1}</h1>
         <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300/90">{t.pricing.sub}</p>
-        <p className="mx-auto mt-3 max-w-2xl text-xs text-slate-400">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
           {L({
-            en: "One clear price: ₹101 for the complete Pro report. Add the 900+ books library for just ₹10 more (₹111 total).",
-            hi: "एक स्पष्ट कीमत: पूरी प्रो रिपोर्ट ₹101। सिर्फ़ ₹10 अधिक देकर 900+ पुस्तकों की लाइब्रेरी भी पाएँ (कुल ₹111)।",
+            en: "One clear price: ₹101 for the complete Pro report, including the full Pro PDF and the Dhandayak book. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
+            hi: "एक स्पष्ट कीमत: पूरी प्रो रिपोर्ट ₹101 — पूरी प्रो PDF और धनदायक पुस्तक सहित। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
           })}
         </p>
       </section>

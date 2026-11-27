@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Download, ExternalLink, Lock, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input } from "@/components/ui";
-import { BOOK_PRICE, BOOK_COVER_URL, BOOK_DOWNLOAD_URL, BOOK_DRIVE_URL } from "@/lib/flags";
+import { BOOK_COVER_URL, BOOK_DOWNLOAD_URL, BOOK_DRIVE_URL, GATEWAY_ENABLED, PAYU_ENABLED } from "@/lib/flags";
+import { submitPayuCheckout } from "@/lib/payu-client";
 /**
  * BookPromo — promotes the ₹21 "Dhandayak Tantrik Prayog" book anywhere on the
  * site. Clicking the cover or the download button opens Cashfree checkout for
@@ -15,7 +17,7 @@ import { BOOK_PRICE, BOOK_COVER_URL, BOOK_DOWNLOAD_URL, BOOK_DRIVE_URL } from "@
  * server-side; the client only passes the phone number.
  */
 export default function BookPromo({ className }: { className?: string }) {
-  const { t } = useLang();
+  const { t, L } = useLang();
   const book = t.book as {
     title: string;
     sub: string;
@@ -45,12 +47,27 @@ export default function BookPromo({ className }: { className?: string }) {
     setErr("");
     setBusy(true);
     try {
-      const res = await fetch("/api/payments/cashfree/order", {
+      const res = await fetch(PAYU_ENABLED ? "/api/payments/payu/order" : "/api/payments/cashfree/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan: "book", phone }),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => ({}))) as {
+        paymentSessionId?: string;
+        action?: string;
+        fields?: Record<string, string>;
+        orderId?: string;
+        error?: string;
+      };
+      if (PAYU_ENABLED) {
+        if (!res.ok || !data.action || !data.fields || !data.orderId) {
+          setErr(data.error || "Could not start payment. Please try again.");
+          return;
+        }
+        orderRef.current = data.orderId;
+        submitPayuCheckout(data.action, data.fields);
+        return; // The browser is heading to PayU; the return page verifies.
+      }
       if (!res.ok || !data.paymentSessionId || !data.orderId) {
         setErr(data.error || "Could not start payment. Please try again.");
         return;
@@ -101,7 +118,15 @@ export default function BookPromo({ className }: { className?: string }) {
   return (
     <section className={className}>
       <div className="relative overflow-hidden rounded-3xl border border-gold-400/30 bg-gold-400/10 p-6 sm:p-8 shadow-2xl">
-        <div className="relative mb-6 cursor-pointer group" onClick={createOrder} role="button" tabIndex={0} aria-label={book.buyBtn}>
+        <div
+          className="relative mb-6 cursor-pointer group"
+          onClick={() => {
+            if (GATEWAY_ENABLED) void createOrder();
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label={book.buyBtn}
+        >
           <img
             src={BOOK_COVER_URL}
             alt={book.coverAlt}
@@ -117,7 +142,22 @@ export default function BookPromo({ className }: { className?: string }) {
         <h2 className="text-center font-display text-2xl text-white sm:text-3xl">{book.title}</h2>
         <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-slate-300">{book.sub}</p>
 
-        {!paid ? (
+        {!GATEWAY_ENABLED ? (
+          <div className="mt-6 text-center">
+            <p className="mx-auto max-w-md text-sm leading-relaxed text-slate-300">
+              {L({
+                en: "The ₹21 standalone checkout is paused. This book is included free with the ₹101 Pro report.",
+                hi: "₹21 का अलग चेकआउट अभी बंद है। यह पुस्तक ₹101 की प्रो रिपोर्ट में मुफ़्त शामिल है।",
+              })}
+            </p>
+            <Link
+              href="/pricing"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-200 underline decoration-gold-400/40 underline-offset-4 transition hover:text-gold-100"
+            >
+              {L({ en: "See the ₹101 Pro report", hi: "₹101 की प्रो रिपोर्ट देखें" })}
+            </Link>
+          </div>
+        ) : !paid ? (
           <>
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3">
               <span className="text-xs text-slate-400">{book.phoneHint}</span>

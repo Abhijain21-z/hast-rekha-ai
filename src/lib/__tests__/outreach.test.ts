@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { buildProFollowUpMessage, proFollowUpUrl } from "../outreach";
 
 describe("pro follow-up copy", () => {
-  it("offers Pro at ₹101 and the 900+ books bundle at ₹111", () => {
+  it("offers the ₹101 Pro report and does not advertise the paused ₹201 bundle", () => {
     const message = buildProFollowUpMessage("Aarav Sharma");
     expect(message).toContain("₹101");
-    expect(message).toContain("₹111");
-    expect(message).toContain("900+");
-    expect(message).toContain("पूरी Pro PDF");
+    expect(message).not.toContain("₹201");
+    expect(message).not.toContain("47 उपाय");
+    expect(message).toContain("300+");
+    expect(message).toContain("पूरी PDF");
     expect(message).toContain("नमस्ते Aarav जी");
   });
 

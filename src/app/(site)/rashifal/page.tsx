@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Aaj Ka Rashifal, Kal Ka Rashifal Aur Weekly Rashifal | Hast Rekha AI",
   description:
-    "Aaj ka rashifal, kal ka rashifal aur is hafte ka rashifal apni rashi ke hisaab se padhein. Mesha se Meena tak 12 rashiyon ke liye daily, tomorrow aur weekly horoscope — career, love, health, finance, lucky number aur simple upay ke saath.",
+    "Aaj, kal aur is hafte ka rashifal apni rashi ke hisaab se - Mesha se Meena tak 12 rashiyon ke liye career, love, health, finance aur lucky number ke saath.",
   keywords: [
     "aaj ka rashifal",
     "kal ka rashifal",

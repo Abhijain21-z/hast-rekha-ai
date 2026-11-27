@@ -115,6 +115,12 @@ export default async function BlogPostPage({ params, searchParams }: { params: P
         ))}
       </div>
 
+      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-slate-400">
+        <span>{L({ en: "By Sachin Jain · Hast Rekha AI Editorial Team", hi: "सचिन जैन · हस्तरेखा AI संपादकीय टीम" })}</span>
+        <span aria-hidden="true" className="text-slate-600">·</span>
+        <span>{L({ en: "Checked against classical sources", hi: "शास्त्रीय स्रोतों से जाँचा गया" })}</span>
+      </p>
+
       <ShareRow className="mt-5" path={`/blog/${slug}`} text={`${L(blog.title)} — Hast Rekha AI`} />
 
       <div className="mt-8 space-y-4">

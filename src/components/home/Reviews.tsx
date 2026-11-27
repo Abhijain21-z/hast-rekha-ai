@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BadgeCheck, CalendarDays, ChevronLeft, ChevronRight, Quote, Star, Users } from "lucide-react";
-import testimonialsJson from "@/content/testimonials.json";
+import { CalendarDays, ChevronLeft, ChevronRight, Quote, Star, Users } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Avatar, SectionHeading, cn } from "@/components/ui";
 import { formatReviewDateTime } from "@/lib/review-date";
@@ -21,11 +20,13 @@ interface ReviewItem {
   expiresAt?: string | null;
 }
 
-const SEED = testimonialsJson as { name: string; location: Bi; rating: number; quote: Bi }[];
-
 export default function Reviews() {
   const { t, L, lang } = useLang();
-  const [items, setItems] = useState<ReviewItem[]>(SEED);
+  // Real, visitor-written reviews only. No seeded "testimonials": showing
+  // invented reviews next to a "verified" badge is a trust/misrepresentation
+  // problem, and the /reviews page would contradict this carousel.
+  const [items, setItems] = useState<ReviewItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(1);
@@ -60,9 +61,10 @@ export default function Reviews() {
             createdAt: r.createdAt,
             expiresAt: r.expiresAt,
           }));
-        setItems([...userReviews, ...SEED]);
+        setItems(userReviews);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -96,6 +98,10 @@ export default function Reviews() {
 
   const go = (d: number) => setIndex((i) => Math.min(max, Math.max(0, i + d)));
 
+  // Nothing real to show yet: hide the whole section instead of an empty
+  // carousel. It appears automatically once the first review is published.
+  if (!loaded || liveItems.length === 0) return null;
+
   return (
     <section id="reviews" className="relative scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -128,13 +134,13 @@ export default function Reviews() {
                         <p className="text-sm font-semibold text-white">{r.name}</p>
                         <p className="text-xs text-slate-400">{L(r.location)}</p>
                         {r.createdAt && (
-                          <time dateTime={r.createdAt} className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500">
+                          <time dateTime={r.createdAt} className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
                             <CalendarDays className="h-3 w-3" /> {formatReviewDateTime(r.createdAt, lang)}
                           </time>
                         )}
                       </div>
                       <span className="ml-auto inline-flex items-center gap-1 text-xs text-emerald-300">
-                        {r.user ? <Users className="h-3.5 w-3.5" /> : <BadgeCheck className="h-3.5 w-3.5" />} {r.user ? t.reviews.community : t.reviews.verified}
+                        <Users className="h-3.5 w-3.5" /> {t.reviews.community}
                       </span>
                     </div>
                   </div>
@@ -144,13 +150,20 @@ export default function Reviews() {
           </div>
 
           <div className="mt-8 flex items-center justify-center gap-4">
-            <button onClick={() => go(-1)} disabled={idx === 0} className="rounded-full border border-white/10 p-2.5 text-slate-200 transition hover:border-gold-400/50 hover:text-gold-300 disabled:opacity-30" aria-label="Previous"><ChevronLeft className="h-5 w-5" /></button>
-            <div className="flex max-w-[50vw] gap-2 overflow-hidden">
+            <button onClick={() => go(-1)} disabled={idx === 0} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-200 transition hover:border-gold-400/50 hover:text-gold-300 disabled:opacity-30" aria-label="Previous"><ChevronLeft className="h-5 w-5" /></button>
+            <div className="flex max-w-[50vw] gap-1 overflow-hidden">
               {Array.from({ length: max + 1 }).map((_, i) => (
-                <button key={i} onClick={() => setIndex(i)} className={cn("h-2 shrink-0 rounded-full transition-all", i === idx ? "w-7 bg-gold-400" : "w-2 bg-white/20 hover:bg-white/40")} aria-label={`Go to ${i + 1}`} />
+                <button
+                  key={i}
+                  onClick={() => setIndex(i)}
+                  className="flex h-11 min-w-11 shrink-0 items-center justify-center"
+                  aria-label={`Go to ${i + 1}`}
+                >
+                  <span className={cn("h-2 rounded-full transition-all", i === idx ? "w-7 bg-gold-400" : "w-2 bg-white/20 hover:bg-white/40")} />
+                </button>
               ))}
             </div>
-            <button onClick={() => go(1)} disabled={idx === max} className="rounded-full border border-white/10 p-2.5 text-slate-200 transition hover:border-gold-400/50 hover:text-gold-300 disabled:opacity-30" aria-label="Next"><ChevronRight className="h-5 w-5" /></button>
+            <button onClick={() => go(1)} disabled={idx === max} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-200 transition hover:border-gold-400/50 hover:text-gold-300 disabled:opacity-30" aria-label="Next"><ChevronRight className="h-5 w-5" /></button>
           </div>
 
           <div className="mt-6 text-center">

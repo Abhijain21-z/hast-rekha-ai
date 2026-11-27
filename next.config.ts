@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   // download endpoint). Vercel's file tracing must include the embedded
   // Devanagari font, which is read from disk at runtime.
   outputFileTracingIncludes: {
-    "/api/**/*": ["./src/assets/fonts/**/*"],
+    "/api/**/*": ["./src/assets/fonts/**/*", "./src/assets/books/**/*"],
   },
   async redirects() {
     return [

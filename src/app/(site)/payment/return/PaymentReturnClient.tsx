@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Clock3, Loader2, XCircle } from "lucide-react";
+import { CheckCircle2, Clock3, Download, ExternalLink, Loader2, XCircle } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui";
+import { BOOK_DOWNLOAD_URL, BOOK_DRIVE_URL } from "@/lib/flags";
 import type { PaidPlan } from "@/lib/plans";
 import { PaymentHelpButton } from "@/components/reading/PaymentHelp";
 
@@ -38,7 +39,12 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   const check = useCallback(async () => {
     if (!resolvedOrderId) return;
     try {
-      const res = await fetch(`/api/payments/cashfree/verify?order_id=${encodeURIComponent(resolvedOrderId)}`, { cache: "no-store" });
+      // PayU and Cashfree orders have different id prefixes; each provider has
+      // its own authoritative status endpoint.
+      const endpoint = resolvedOrderId.startsWith("hrp_")
+        ? `/api/payments/payu/status?order_id=${encodeURIComponent(resolvedOrderId)}`
+        : `/api/payments/cashfree/verify?order_id=${encodeURIComponent(resolvedOrderId)}`;
+      const res = await fetch(endpoint, { cache: "no-store" });
       const data = (await res.json().catch(() => ({}))) as VerifyResponse;
       setResult(data);
     } catch {
@@ -79,18 +85,24 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   }, [paid, result?.readingId]);
   const failed = result?.status === "MISMATCH" || result?.status === "EXPIRED" || result?.status === "TERMINATED" || result?.status === "failed";
   const isMembership = result?.plan === "membership";
+  const isBook = result?.plan === "book";
 
-  const successMessage = isMembership
+  const successMessage = isBook
     ? L({
-        en: "Payment received — your 30-day membership is active. New readings unlock automatically.",
-        hi: "भुगतान मिल गया — आपकी 30-दिन की मेंबरशिप सक्रिय है। नई रीडिंग अपने आप अनलॉक होंगी।",
+        en: "Payment received — your Dhandayak Tantrik Prayog book is ready. Download it below or open it in Google Drive.",
+        hi: "भुगतान मिल गया — आपकी धनदायक तांत्रिक प्रयोग पुस्तक तैयार है। नीचे से डाउनलोड करें या Google Drive में खोलें।",
       })
-    : result?.plan === "bundle" || result?.plan === "ultra"
+    : isMembership
       ? L({
-          en: "Payment received — Pro, the complete Pro PDF and 900+ books are unlocked.",
-          hi: "भुगतान मिल गया — प्रो, पूरी प्रो PDF और 900+ पुस्तकें अनलॉक हैं।",
+          en: "Payment received — your 30-day membership is active. New readings unlock automatically.",
+          hi: "भुगतान मिल गया — आपकी 30-दिन की मेंबरशिप सक्रिय है। नई रीडिंग अपने आप अनलॉक होंगी।",
         })
-      : t.payReturn.success;
+      : result?.plan === "bundle" || result?.plan === "ultra"
+        ? L({
+            en: "Payment received — Pro, the complete Pro PDF and the OmniRush Granth library are unlocked.",
+            hi: "भुगतान मिल गया — प्रो, पूरी प्रो PDF और ओमनीरश ग्रंथालय अनलॉक हैं।",
+          })
+        : t.payReturn.success;
 
   const ctaHref = isMembership
     ? "/membership"
@@ -120,10 +132,32 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
             <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-300" />
             <h1 className="mt-4 font-display text-2xl text-white sm:text-3xl">{t.payReturn.title}</h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-200">{successMessage}</p>
+            {isBook && (
+              <div className="mt-6 flex flex-col gap-3">
+                <a
+                  href={BOOK_DOWNLOAD_URL}
+                  className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm"
+                >
+                  <Download className="h-4 w-4" />
+                  {L({ en: "Download the book (PDF)", hi: "पुस्तक डाउनलोड करें (PDF)" })}
+                </a>
+                <a
+                  href={BOOK_DRIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-gold-400/50 hover:text-gold-100"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  {L({ en: "Open in Google Drive", hi: "Google Drive में खोलें" })}
+                </a>
+              </div>
+            )}
             <div className="mt-7 flex flex-col gap-3">
-              <a href={ctaHref} className="btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
-                {ctaLabel}
-              </a>
+              {!isBook && (
+                <a href={ctaHref} className="btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
+                  {ctaLabel}
+                </a>
+              )}
               <Link href="/" className="text-sm text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline">
                 {t.payReturn.home}
               </Link>

@@ -7,7 +7,7 @@ import type { Bi, Lang } from "./i18n";
 import type { PalmReport } from "./palm";
 import { hashString, rashiAt } from "./content";
 import type { AstroResult } from "./astrology";
-import { PDF_PRICE, ULTRA_PRICE } from "./flags";
+import { PDF_PRICE } from "./flags";
 
 interface YearBlock { theme: Bi; events: Bi; mistakes: Bi; upay: Bi; stotra: Bi }
 interface PremiumContent {
@@ -45,8 +45,6 @@ const DASHA_THEME: Record<string, Bi> = {
   ketu: { en: "detachment, research and inner work", hi: "वैराग्य, शोध और आंतरिक साधना" },
 };
 
-export const UPI_ID = "9522333669@jio";
-export const UPI_PAYEE_NAME = "Hast Rekha AI";
 /** Single source of truth for the ₹101 price — defined in `flags.ts`. */
 export const PREMIUM_PRICE = PDF_PRICE;
 
@@ -82,18 +80,6 @@ export interface PremiumReport {
 function fill(t: Bi, vars: Record<Lang, Record<string, string>>): Bi {
   const rep = (s: string, lang: Lang) => s.replace(/\{(\w+)\}/g, (_, k: string) => vars[lang][k] ?? "");
   return { en: rep(t.en, "en"), hi: rep(t.hi, "hi") };
-}
-
-export function upiDeepLink(readingId: string, amount: number = PREMIUM_PRICE) {
-  const plan = amount >= ULTRA_PRICE ? "Ultra Pro" : "Pro Report";
-  const params = new URLSearchParams({
-    pa: UPI_ID,
-    pn: UPI_PAYEE_NAME,
-    am: amount.toFixed(2),
-    cu: "INR",
-    tn: `${plan} ${readingId.slice(0, 8)}`,
-  });
-  return `upi://pay?${params.toString()}`;
 }
 
 export function buildPremiumReport(input: { result: AstroResult; seed: number; fullName: string; birthYear: number; now?: Date }): PremiumReport {

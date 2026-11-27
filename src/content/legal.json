@@ -5,8 +5,8 @@
    "hi": "गोपनीयता नीति"
   },
   "updated": {
-   "en": "Last updated: 27 October 2026",
-   "hi": "????? ??????: 27 ??????? 2026"
+   "en": "Last updated: 24 November 2026",
+   "hi": "अंतिम अपडेट: 24 नवंबर 2026"
   },
   "intro": {
    "en": "Hast Rekha AI (\"we\", \"our\") respects your privacy. This policy explains what we collect, why we collect it, and how you remain in control. By using https://www.hastrekhaai.online you agree to this policy.",
@@ -20,8 +20,8 @@
     },
     "p": [
      {
-      "en": "Account data: name, email and a hashed password when you register. Reading data: the birth details you enter (name, date, time, place) and any palm photo you upload. Payment data: name, mobile/WhatsApp number, Cashfree order and payment IDs, amount, status and payment method. Card numbers, UPI PINs and bank credentials are handled by Cashfree; we never see or store them. We store the WhatsApp number you provide for payment and, if you opt in, the consent time, so we can send payment links, reminders and your report link. Reply STOP or write to us to opt out at any time.",
-      "hi": "खाता डेटा: पंजीकरण पर नाम, ईमेल और हैश्ड पासवर्ड। रीडिंग डेटा: आपके दर्ज जन्म विवरण (नाम, तिथि, समय, स्थान) और आपकी अपलोड की गई हथेली की फ़ोटो। भुगतान डेटा: नाम, मोबाइल/WhatsApp नंबर, Cashfree ऑर्डर व भुगतान ID, राशि, स्थिति और भुगतान विधि। कार्ड नंबर, UPI PIN और बैंक विवरण Cashfree संभालता है; हम उन्हें कभी नहीं देखते या सहेजते। भुगतान के लिए दिया गया WhatsApp नंबर हम सहेजते हैं और सहमति देने पर सहमति का समय भी, ताकि payment link, reminder और report link भेज सकें। कभी भी STOP लिखकर या हमें लिखकर सहमति वापस ले सकते हैं।"
+      "en": "Account data: name, email and a hashed password when you register. Reading data: the birth details you enter (name, date, time, place) and any palm photo you upload. Payment data: name, mobile/WhatsApp number, payment provider order and payment IDs, amount, status and payment method. Card numbers, UPI PINs and bank credentials are handled by the payment provider; we never see or store them. We store the WhatsApp number you provide for payment and, if you opt in, the consent time, so we can send payment links, reminders and your report link. Reply STOP or write to us to opt out at any time.",
+      "hi": "खाता डेटा: पंजीकरण पर नाम, ईमेल और हैश्ड पासवर्ड। रीडिंग डेटा: आपके दर्ज जन्म विवरण (नाम, तिथि, समय, स्थान) और आपकी अपलोड की गई हथेली की फ़ोटो। भुगतान डेटा: नाम, मोबाइल/WhatsApp नंबर, भुगतान प्रदाता के ऑर्डर व भुगतान ID, राशि, स्थिति और भुगतान विधि। कार्ड नंबर, UPI PIN और बैंक विवरण भुगतान प्रदाता संभालता है; हम उन्हें कभी नहीं देखते या सहेजते। भुगतान के लिए दिया गया WhatsApp नंबर हम सहेजते हैं और सहमति देने पर सहमति का समय भी, ताकि payment link, reminder और report link भेज सकें। कभी भी STOP लिखकर या हमें लिखकर सहमति वापस ले सकते हैं।"
      }
     ]
    },
@@ -32,8 +32,8 @@
     },
     "p": [
      {
-      "en": "Birth details are used solely to compute your reading on our servers. Palm photos are resized inside your browser and stored only with your reading so you can revisit them; we do not analyse the photo with computer vision — the palm reading is a rule-based interpretation of the hand you select. We do not sell or rent personal data. We share only what is necessary with the service providers described below: Cashfree for payments, Meta for WhatsApp delivery, our AI provider for the optional chat, and Vercel for hosting and aggregate analytics. We use no advertising trackers of our own.",
-      "hi": "जन्म विवरण का उपयोग केवल हमारे सर्वर पर आपकी रीडिंग गणना हेतु होता है। हथेली की फ़ोटो आपके ब्राउज़र में छोटी होती है और केवल आपकी रीडिंग के साथ सहेजी जाती है ताकि आप दोबारा देख सकें; हम फ़ोटो का कंप्यूटर विज़न से विश्लेषण नहीं करते — हस्तरेखा आपके चुने हुए हाथ की नियम-आधारित व्याख्या है। हम व्यक्तिगत डेटा बेचते या किराए पर नहीं देते। हम केवल आवश्यक जानकारी नीचे बताए सेवा प्रदाताओं के साथ साझा करते हैं: भुगतान के लिए Cashfree, WhatsApp delivery के लिए Meta, वैकल्पिक चैट के लिए हमारा AI provider, और hosting व aggregate analytics के लिए Vercel। हम अपनी ओर से कोई विज्ञापन ट्रैकर उपयोग नहीं करते।"
+      "en": "Birth details are used solely to compute your reading on our servers. Palm photos are resized inside your browser and stored only with your reading so you can revisit them; we do not analyse the photo with computer vision — the palm reading is a rule-based interpretation of the hand you select. We do not sell or rent personal data. We share only what is necessary with the service providers described below: our payment provider for payments, Meta for WhatsApp delivery, our AI provider for the optional chat, and Vercel for hosting and aggregate analytics. Google AdSense may set third-party advertising cookies, as explained in the advertising section below.",
+      "hi": "जन्म विवरण का उपयोग केवल हमारे सर्वर पर आपकी रीडिंग गणना हेतु होता है। हथेली की फ़ोटो आपके ब्राउज़र में छोटी होती है और केवल आपकी रीडिंग के साथ सहेजी जाती है ताकि आप दोबारा देख सकें; हम फ़ोटो का कंप्यूटर विज़न से विश्लेषण नहीं करते — हस्तरेखा आपके चुने हुए हाथ की नियम-आधारित व्याख्या है। हम व्यक्तिगत डेटा बेचते या किराए पर नहीं देते। हम केवल आवश्यक जानकारी नीचे बताए सेवा प्रदाताओं के साथ साझा करते हैं: भुगतान के लिए हमारा भुगतान प्रदाता, WhatsApp delivery के लिए Meta, वैकल्पिक चैट के लिए हमारा AI provider, और hosting व aggregate analytics के लिए Vercel। Google AdSense तृतीय-पक्ष विज्ञापन कुकीज़ सेट कर सकता है, जैसा नीचे विज्ञापन अनुभाग में बताया गया है।"
      },
      {
       "en": "We use Vercel Analytics to measure aggregate page views and referrers. It is cookieless and does not identify individual visitors.",
@@ -128,8 +128,8 @@
     },
     "p": [
      {
-      "en": "Passwords are stored only as bcrypt hashes; sessions are random tokens in httpOnly cookies. Premium payments are processed by Cashfree. Our servers never store card numbers, UPI PINs or bank credentials.",
-      "hi": "पासवर्ड केवल bcrypt हैश के रूप में सहेजे जाते हैं; सत्र httpOnly कुकीज़ में यादृच्छिक टोकन हैं। प्रीमियम भुगतान Cashfree संभालता है। हमारे सर्वर कार्ड नंबर, UPI PIN या बैंक विवरण कभी नहीं सहेजते।"
+      "en": "Passwords are stored only as bcrypt hashes; sessions are random tokens in httpOnly cookies. Premium payments are collected over UPI (GPay, PhonePe, Paytm or BHIM). Our servers never store card numbers, UPI PINs or bank credentials.",
+      "hi": "पासवर्ड केवल bcrypt हैश के रूप में सहेजे जाते हैं; सत्र httpOnly कुकीज़ में यादृच्छिक टोकन हैं। प्रीमियम भुगतान UPI (GPay, PhonePe, Paytm या BHIM) से लिए जाते हैं। हमारे सर्वर कार्ड नंबर, UPI PIN या बैंक विवरण कभी नहीं सहेजते।"
      }
     ]
    },
@@ -153,8 +153,8 @@
    "hi": "अस्वीकरण"
   },
   "updated": {
-   "en": "Last updated: 27 October 2026",
-   "hi": "????? ??????: 27 ??????? 2026"
+   "en": "Last updated: 24 November 2026",
+   "hi": "अंतिम अपडेट: 24 नवंबर 2026"
   },
   "intro": {
    "en": "Hast Rekha AI is provided for entertainment and self-reflection purposes only.",
@@ -208,8 +208,8 @@
     },
     "p": [
      {
-      "en": "Paid reports are one-time digital purchases: the ₹101 Pro report (complete Pro PDF included), the ₹111 Pro + 900+ books bundle, the ₹351 Ultra Pro report for existing buyers, and the ₹1,000 30-day membership pass. Prices are shown in Indian Rupees and include applicable taxes. Payments are processed by Cashfree (UPI, cards and net banking); the manual UPI QR is an emergency fallback. A membership is a pass, not a recurring subscription — it does not auto-renew and simply expires. Refunds are covered by our Refund & Cancellation Policy.",
-      "hi": "सशुल्क रिपोर्ट एक बार की डिजिटल खरीद हैं: ₹101 प्रो रिपोर्ट (पूरी प्रो PDF सहित), ₹111 प्रो + 900+ पुस्तकें बंडल, मौजूदा खरीदारों के लिए ₹351 अल्ट्रा प्रो रिपोर्ट, और ₹1,000 का 30-दिन मेंबरशिप पास। कीमतें भारतीय रुपये में हैं और लागू कर सहित हैं। भुगतान Cashfree (UPI, कार्ड व नेट बैंकिंग) से होता है; मैन्युअल UPI QR आपातकालीन विकल्प है। मेंबरशिप एक पास है, आवर्ती सब्सक्रिप्शन नहीं — यह अपने आप रिन्यू नहीं होता और समय पर ख़त्म हो जाता है। रिफंड हमारी रिफंड व रद्दीकरण नीति के अनुसार हैं।"
+      "en": "Paid reports are one-time digital purchases. The current paid plan is the ₹101 Pro report (complete Pro PDF included). The ₹201 Pro + 47 Upay e-book bundle is paused until that e-book is ready, and the ₹351 Ultra Pro report is kept only for existing buyers. The ₹1,000 30-day membership pass is offered when a payment gateway is active. Prices are shown in Indian Rupees and include applicable taxes. Payments are collected securely over UPI (GPay, PhonePe, Paytm or BHIM). A membership is a pass, not a recurring subscription — it does not auto-renew and simply expires. Refunds are covered by our Refund & Cancellation Policy.",
+      "hi": "सशुल्क रिपोर्ट एक बार की डिजिटल खरीद हैं। वर्तमान सशुल्क प्लान ₹101 प्रो रिपोर्ट है (पूरी प्रो PDF सहित)। ₹201 प्रो + 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, और ₹351 अल्ट्रा प्रो रिपोर्ट सिर्फ़ मौजूदा खरीदारों के लिए रखी गई है। ₹1,000 का 30-दिन मेंबरशिप पास तब उपलब्ध होता है जब पेमेंट गेटवे सक्रिय हो। कीमतें भारतीय रुपये में हैं और लागू कर सहित हैं। भुगतान UPI (GPay, PhonePe, Paytm या BHIM) से सुरक्षित रूप से लिए जाते हैं। मेंबरशिप एक पास है, आवर्ती सब्सक्रिप्शन नहीं — यह अपने आप रिन्यू नहीं होता और समय पर ख़त्म हो जाता है। रिफंड हमारी रिफंड व रद्दीकरण नीति के अनुसार हैं।"
      }
     ]
    },
@@ -355,10 +355,13 @@
    },
    {
     "label": {
-     "en": "UPI / Payments & Donations",
-     "hi": "UPI / भुगतान व दान"
+     "en": "UPI / Payments",
+     "hi": "UPI / भुगतान"
     },
-    "value": "9522333669@jio"
+    "value": {
+     "en": "Secure UPI checkout on this site (GPay, PhonePe, Paytm or BHIM)",
+     "hi": "इस साइट पर सुरक्षित UPI चेकआउट (GPay, PhonePe, Paytm या BHIM)"
+    }
    },
    {
     "label": {
@@ -378,12 +381,12 @@
    "hi": "रिफंड और रद्दीकरण नीति"
   },
   "updated": {
-   "en": "Last updated: 27 October 2026",
-   "hi": "????? ??????: 27 ??????? 2026"
+   "en": "Last updated: 27 November 2026",
+   "hi": "अंतिम अपडेट: 27 नवंबर 2026"
   },
   "intro": {
-   "en": "This policy explains refunds and cancellations for the paid digital products on Hast Rekha AI (https://www.hastrekhaai.online): the ₹101 Pro report (complete Pro PDF included), the ₹111 Pro + 900+ books bundle, the ₹351 Ultra Pro report, and the ₹1,000 30-day membership pass. Every purchase is one-time. The membership is a pass, not a recurring subscription, and it does not auto-renew.",
-   "hi": "यह नीति हस्त रेखा AI (https://www.hastrekhaai.online) के सशुल्क डिजिटल उत्पादों — ₹101 प्रो रिपोर्ट (पूरी प्रो PDF सहित), ₹111 प्रो + 900+ पुस्तकें बंडल, ₹351 अल्ट्रा प्रो रिपोर्ट और ₹1,000 का 30-दिन मेंबरशिप पास — के रिफंड व रद्दीकरण के बारे में बताती है। हर खरीद एक बार की है। मेंबरशिप एक पास है, आवर्ती सब्सक्रिप्शन नहीं, और यह अपने आप रिन्यू नहीं होता।"
+   "en": "This policy explains refunds and cancellations for the paid digital products on Hast Rekha AI (https://www.hastrekhaai.online): the ₹101 Pro report (complete Pro PDF included), the ₹1,000 30-day membership pass, and legacy purchases such as the ₹201 Pro + 47 Upay e-book bundle and the ₹351 Ultra Pro report. Every purchase is one-time. The membership is a pass, not a recurring subscription, and it does not auto-renew.",
+   "hi": "यह नीति हस्त रेखा AI (https://www.hastrekhaai.online) के सशुल्क डिजिटल उत्पादों — ₹101 प्रो रिपोर्ट (पूरी प्रो PDF सहित), ₹1,000 का 30-दिन मेंबरशिप पास, और पुरानी खरीद जैसे ₹201 प्रो + 47 उपाय e-book बंडल व ₹351 अल्ट्रा प्रो रिपोर्ट — के रिफंड व रद्दीकरण के बारे में बताती है। हर खरीद एक बार की है। मेंबरशिप एक पास है, आवर्ती सब्सक्रिप्शन नहीं, और यह अपने आप रिन्यू नहीं होता।"
   },
   "sections": [
    {
@@ -411,6 +414,26 @@
      {
       "en": "We verify the payment with our payment provider and, when it qualifies, refund it to the original payment method.",
       "hi": "हम भुगतान की पुष्टि अपने पेमेंट प्रोवाइडर से करते हैं और पात्र होने पर उसे उसी भुगतान विधि में वापस करते हैं।"
+     },
+     {
+      "en": "UPI payments reach our UPI ID directly. Card, net-banking and wallet payments (when offered) are handled by our payment gateway. Either way, an approved refund goes back to the same method you paid from — never to a different account.",
+      "hi": "UPI भुगतान सीधे हमारे UPI ID पर आते हैं। कार्ड, नेट-बैंकिंग और वॉलेट भुगतान (जब उपलब्ध हों) हमारे पेमेंट गेटवे से होते हैं। दोनों ही स्थितियों में स्वीकृत रिफंड उसी विधि में वापस जाता है जिससे भुगतान किया गया था — किसी दूसरे खाते में नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How long a refund takes",
+     "hi": "रिफंड में कितना समय लगता है"
+    },
+    "p": [
+     {
+      "en": "After we confirm that a refund is due, we start it within 2 working days. The money usually reaches your account in 5–7 working days; the exact time depends on your bank or UPI app, and in some cases it can take up to 10 working days.",
+      "hi": "रिफंड तय होने के बाद हम 2 कार्यदिवसों में प्रक्रिया शुरू कर देते हैं। पैसा आमतौर पर 5–7 कार्यदिवसों में आपके खाते में पहुँच जाता है; सही समय आपके बैंक या UPI ऐप पर निर्भर करता है और कुछ मामलों में 10 कार्यदिवस तक लग सकते हैं।"
+     },
+     {
+      "en": "A failed or cancelled payment is not charged in the first place. If your bank shows a temporary hold for such a payment, it is released by the bank on its own and we cannot speed that up.",
+      "hi": "असफल या रद्द किया गया भुगतान पहले ही नहीं कटता। अगर बैंक ऐसे भुगतान के लिए अस्थायी hold दिखाता है, तो उसे बैंक स्वयं छोड़ देता है — इसे तेज़ करना हमारे हाथ में नहीं है।"
      }
     ]
    },
@@ -423,10 +446,6 @@
      {
       "en": "Once a report has unlocked successfully, the digital product is delivered and is generally non-refundable. Refunds are not given for a change of mind, or because you disagree with the predictions — readings are for entertainment and self-reflection (see our Disclaimer).",
       "hi": "रिपोर्ट सफलतापूर्वक अनलॉक होने के बाद डिजिटल उत्पाद मिल चुका होता है और सामान्यतः गैर-वापसी योग्य है। मन बदलने या भविष्यवाणियों से सहमत न होने पर रिफंड नहीं दिया जाता — रीडिंग मनोरंजन और आत्म-चिंतन के लिए हैं (हमारा डिस्क्लेमर देखें)।"
-     },
-     {
-      "en": "Optional donations are voluntary and non-refundable.",
-      "hi": "वैकल्पिक दान स्वैच्छिक हैं और गैर-वापसी योग्य हैं।"
      },
      {
       "en": "Membership: a 30-day pass that has already unlocked one or more Pro reports is generally non-refundable, because access has been delivered. If a pass was charged but never activated on your account, contact us within 24 hours and we will refund it.",
@@ -466,8 +485,8 @@
    "hi": "सेवा की शर्तें"
   },
   "updated": {
-   "en": "Last updated: 27 October 2026",
-   "hi": "????? ??????: 27 ??????? 2026"
+   "en": "Last updated: 24 November 2026",
+   "hi": "अंतिम अपडेट: 24 नवंबर 2026"
   },
   "intro": {
    "en": "Welcome to Hast Rekha AI (https://www.hastrekhaai.online). By using this website, you agree to these Terms of Service. Please read them carefully before using our astrology and palmistry services.",
@@ -533,56 +552,56 @@
     },
     "p": [
      {
-      "en": "Certain advanced features require payment. Prices are displayed in Indian Rupees (INR) and are inclusive of applicable taxes. Payments are processed securely by Cashfree (UPI, cards and net banking); a manual UPI QR is available as a fallback. The paid options are the ₹101 Pro report (complete Pro PDF included), the ₹111 Pro + 900+ books bundle, the ₹351 Ultra Pro report, and the ₹1,000 30-day membership pass. All paid reports are delivered digitally and, given their instant nature, are generally non-refundable once generated. If you were charged but did not receive your report, contact us at abhijain.technical@gmail.com and we will resolve it.",
-      "hi": "कुछ उन्नत सुविधाओं के लिए भुगतान आवश्यक हो सकता है। कीमतें भारतीय रुपये (INR) में प्रदर्शित होती हैं और लागू कर सहित हैं। भुगतान Cashfree (UPI, कार्ड व नेट बैंकिंग) से सुरक्षित रूप से होता है; मैन्युअल UPI QR आपातकालीन विकल्प है। सशुल्क विकल्प हैं ₹101 प्रो रिपोर्ट (पूरी प्रो PDF सहित), ₹111 प्रो + 900+ पुस्तकें बंडल, ₹351 अल्ट्रा प्रो रिपोर्ट और ₹1,000 का 30-दिन मेंबरशिप पास। सभी सशुल्क रिपोर्ट डिजिटल रूप से वितरित होती हैं और उनकी त्वरित प्रकृति के कारण एक बार बनने के बाद सामान्यतः गैर-धनवापसी योग्य होती हैं। यदि भुगतान हुआ परंतु रिपोर्ट नहीं मिली, तो abhijain.technical@gmail.com पर संपर्क करें।"
+      "en": "Certain advanced features require payment. Prices are displayed in Indian Rupees (INR) and are inclusive of applicable taxes. Payments are collected securely over UPI (GPay, PhonePe, Paytm or BHIM). The current paid plan is the ₹101 Pro report (complete Pro PDF included); the ₹201 Pro + 47 Upay e-book bundle is paused until that e-book is ready, and the ₹351 Ultra Pro report is kept only for existing buyers. The ₹1,000 30-day membership pass is offered when a payment gateway is active. All paid reports are delivered digitally and, given their instant nature, are generally non-refundable once generated. If you were charged but did not receive your report, contact us at abhijain.technical@gmail.com and we will resolve it.",
+      "hi": "कुछ उन्नत सुविधाओं के लिए भुगतान आवश्यक हो सकता है। कीमतें भारतीय रुपये (INR) में प्रदर्शित होती हैं और लागू कर सहित हैं। भुगतान UPI (GPay, PhonePe, Paytm या BHIM) से सुरक्षित रूप से लिए जाते हैं। वर्तमान सशुल्क प्लान ₹101 प्रो रिपोर्ट है (पूरी प्रो PDF सहित); ₹201 प्रो + 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, और ₹351 अल्ट्रा प्रो रिपोर्ट सिर्फ़ मौजूदा खरीदारों के लिए रखी गई है। ₹1,000 का 30-दिन मेंबरशिप पास तब उपलब्ध होता है जब पेमेंट गेटवे सक्रिय हो। सभी सशुल्क रिपोर्ट डिजिटल रूप से वितरित होती हैं और उनकी त्वरित प्रकृति के कारण एक बार बनने के बाद सामान्यतः गैर-धनवापसी योग्य होती हैं। यदि भुगतान हुआ परंतु रिपोर्ट नहीं मिली, तो abhijain.technical@gmail.com पर संपर्क करें।"
      }
     ]
    },
    {
     "h": {
      "en": "Membership pass",
-     "hi": "???????? ???"
+     "hi": "मेंबरशिप पास"
     },
     "p": [
      {
       "en": "A membership is a 30-day pass tied to your account. It is not a recurring subscription: it does not auto-renew, no mandate is created, and access simply ends on the expiry date. Buying again extends the pass from the later of the current date or the existing expiry.",
-      "hi": "???????? ???? ???? ?? ????? 30-??? ?? ??? ??? ?? ?????? ???????????? ???? ??: ?? ???? ?? ?????? ???? ????, ??? ?????? ???? ????, ?? ?????? ??????? ???? ?? ????? ??? ?? ???? ??? ?????? ?????? ?? ??? ?????? ???? ?? ???? ?? ?? ??? ??????? ? ?? ??? ??? ?? ? ?? ??? ????? ???"
+      "hi": "मेंबरशिप आपके खाते से जुड़ा 30-दिन का पास है। यह आवर्ती सब्सक्रिप्शन नहीं है: यह अपने आप रिन्यू नहीं होता, कोई मैंडेट नहीं बनता, और अवधि समाप्त होने पर पहुँच स्वतः समाप्त हो जाती है। दोबारा खरीदने पर पास वर्तमान तिथि या मौजूदा समाप्ति तिथि — जो बाद में हो — से आगे बढ़ जाता है।"
      }
     ]
    },
    {
     "h": {
      "en": "Fair use",
-     "hi": "????-????"
+     "hi": "फेयर यूज़"
     },
     "p": [
      {
       "en": "A membership includes up to 30 Pro reports in a rolling 30-day window and up to 5 saved birth profiles. These limits keep the pass affordable and prevent abuse. Reaching the report limit does not cancel the pass or delete anything; you can still buy individual reports at the normal price, and the pass keeps working for profiles.",
-      "hi": "???????? ??? ?????? 30 ????? ?? ???? ??? ?????? 30 ???? ??????? ?? ?????? 5 ????? ???? ????????? ????? ???? ?? ?????? ??? ?? ???????? ???? ??? ?? ???????? ????? ???? ??????? ???? ???? ???? ?? ??? ???? ???? ???? ?? ??? ?? ???? ?????; ?? ??????? ???? ?? ??? ?? ??????? ???? ???? ???, ?? ??? ????????? ?? ??? ???? ???? ???"
+      "hi": "मेंबरशिप में 30-दिन की रोलिंग अवधि में अधिकतम 30 प्रो रिपोर्ट और अधिकतम 5 सहेजे गए जन्म प्रोफ़ाइल शामिल हैं। ये सीमाएँ पास को किफ़ायती रखती हैं और दुरुपयोग रोकती हैं। रिपोर्ट सीमा तक पहुँचने पर पास रद्द नहीं होता और कुछ भी मिटता नहीं; आप सामान्य कीमत पर अलग-अलग रिपोर्ट खरीद सकते हैं, और प्रोफ़ाइल के लिए पास काम करता रहता है।"
      }
     ]
    },
    {
     "h": {
      "en": "Family profiles and consent",
-     "hi": "????????? ????????? ?? ?????"
+     "hi": "पारिवारिक प्रोफ़ाइल और सहमति"
     },
     "p": [
      {
       "en": "You may save birth details for family members only with their permission. By saving a profile you confirm that you have that permission, and we record the time of confirmation. Do not use the service to profile someone who has objected or who is not aware. You can edit or delete any profile at any time, and the person concerned can ask us to delete their details by writing to abhijain.technical@gmail.com.",
-      "hi": "?? ?????????? ?? ???? ??????? ???? ???? ?????? ?? ???? ???? ???? ????????? ?????? ?? ?????? ???? ??? ?? ???? ??? ?? ?????? ??, ?? ?? ?????? ?? ??? ???? ???? ???? ???? ??? ??????? ?? ????????? ? ????? ????? ?????? ?? ?? ?? ???? ???? ??????? ? ??? ?? ??? ?? ????????? ??? ?? ??????? ?? ??? ???? ???, ?? ??????? ??????? abhijain.technical@gmail.com ?? ????? ???? ??????? ????? ?? ??? ?? ???? ???"
+      "hi": "आप परिवार के सदस्यों का जन्म विवरण केवल उनकी अनुमति से सहेज सकते हैं। प्रोफ़ाइल सहेजकर आप पुष्टि करते हैं कि आपके पास यह अनुमति है, और हम पुष्टि का समय दर्ज करते हैं। जिस व्यक्ति ने आपत्ति की हो या जो इस बारे में जानता न हो, उसकी प्रोफ़ाइल बनाने के लिए सेवा का उपयोग न करें। आप किसी भी प्रोफ़ाइल को कभी भी संपादित या हटा सकते हैं, और संबंधित व्यक्ति abhijain.technical@gmail.com पर लिखकर अपना विवरण हटाने के लिए कह सकता है।"
      }
     ]
    },
    {
     "h": {
      "en": "Abuse",
-     "hi": "????????"
+     "hi": "दुरुपयोग"
     },
     "p": [
      {
       "en": "Sharing one account to generate reports for strangers, automated bulk generation, reselling report access, or using another person's details without consent is not allowed. If we detect this, we may suspend the pass or the account. Reports already bought individually are unaffected.",
-      "hi": "???????? ?? ??? ??????? ????? ???? ?? ???? ???? ????, ???????? ??? ???????, ??????? ?????? ?? ??? ?????, ?? ???? ???? ??????? ?? ??????? ???? ????? ?? ????? ???? ????? ???? ??? ??? ??? ???? ?? ?? ??? ?? ???? ??????? ?? ???? ???? ??? ?? ????? ?? ??????? ?? ???? ??? ???? ?????"
+      "hi": "अजनबियों के लिए रिपोर्ट बनाने हेतु एक खाता साझा करना, स्वचालित बल्क निर्माण, रिपोर्ट एक्सेस को दोबारा बेचना, या बिना सहमति किसी अन्य व्यक्ति के विवरण का उपयोग करना अनुमत नहीं है। यदि हमें इसका पता चलता है, तो हम पास या खाता निलंबित कर सकते हैं। पहले से अलग-अलग खरीदी गई रिपोर्ट प्रभावित नहीं होतीं।"
      }
     ]
    },

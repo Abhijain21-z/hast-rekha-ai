@@ -34,22 +34,40 @@ const PALM_GUIDES: Record<string, string[]> = {
   "hast-rekha-gyan": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
   "palm-moles-meaning": ["palm-signs", "hast-rekha-palmistry", "learn-palmistry"],
   "government-job-line": ["career-line", "fate-line", "sun-line"],
+  "ai-palm-report-reality": ["hast-rekha-palmistry", "learn-palmistry", "which-hand-to-read"],
+  "love-marriage-signs-palm": ["heart-line", "marriage-line", "hast-rekha-palmistry"],
+  "santan-yog-palm": ["marriage-line", "hast-rekha-palmistry", "learn-palmistry"],
+  "business-yog-palm": ["career-line", "money-line", "hast-rekha-palmistry"],
+  "videsh-yatra-yog-palm": ["fate-line", "hast-rekha-palmistry", "learn-palmistry"],
+  "education-line-palm": ["career-line", "learn-palmistry", "hast-rekha-palmistry"],
+  "health-line-palm": ["health-line", "life-line", "hast-rekha-palmistry"],
+  "broken-lines-palm-meaning": ["learn-palmistry", "hast-rekha-palmistry", "life-line"],
+  "palm-mounts-guide": ["hast-rekha-palmistry", "palm-signs", "learn-palmistry"],
+  "finger-length-personality": ["hast-rekha-palmistry", "learn-palmistry", "which-hand-to-read"],
+  "swastik-temple-signs-palm": ["palm-signs", "hast-rekha-palmistry", "learn-palmistry"],
+  "ungliyon-se-roshni-dhan-hani": ["money-line", "fate-line", "palm-signs"],
+  "machhli-nishan-hath-ki-rekha": ["money-line", "palm-signs", "hast-rekha-palmistry"],
+  "naukri-kab-lagegi-hath-ki-rekha": ["career-line", "fate-line", "government-job-line"],
+  "kamal-nishan-hath-ki-rekha": ["palm-signs", "hast-rekha-palmistry", "learn-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */
 const CAT_HUBS: Record<BlogCat, { href: string; label: Bi }[]> = {
   palm: [],
   graha: [
-    { href: "/rashi", label: { en: "Explore the 12 Rashis", hi: "12 राशियाँ देखें" } },
-    { href: "/upay", label: { en: "Tantra Upay guide", hi: "तंत्र उपाय गाइड" } },
+    { href: "/graha", label: { en: "Navagraha hub", hi: "नवग्रह गाइड" } },
+    { href: "/ratna", label: { en: "Gemstone guide", hi: "रत्न गाइड" } },
+    { href: "/rashifal", label: { en: "Today's rashifal", hi: "आज का राशिफल" } },
   ],
   ratna: [
-    { href: "/upay", label: { en: "Tantra Upay guide", hi: "तंत्र उपाय गाइड" } },
+    { href: "/ratna", label: { en: "Ratna hub", hi: "रत्न गाइड" } },
+    { href: "/graha", label: { en: "Navagraha guide", hi: "नवग्रह गाइड" } },
     { href: "/rashi", label: { en: "Explore the 12 Rashis", hi: "12 राशियाँ देखें" } },
   ],
   upay: [
-    { href: "/upay", label: { en: "Tantra Upay guide", hi: "तंत्र उपाय गाइड" } },
-    { href: "/rashi", label: { en: "Explore the 12 Rashis", hi: "12 राशियाँ देखें" } },
+    { href: "/rashifal", label: { en: "Daily rashifal", hi: "आज का राशिफल" } },
+    { href: "/graha", label: { en: "Navagraha guide", hi: "नवग्रह गाइड" } },
+    { href: "/blog", label: { en: "All articles", hi: "सभी लेख" } },
   ],
   rashi: [
     { href: "/rashi", label: { en: "Explore the 12 Rashis", hi: "12 राशियाँ देखें" } },

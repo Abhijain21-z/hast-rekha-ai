@@ -3,15 +3,16 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { AlertTriangle, BookOpen, Briefcase, CalendarDays, Check, Crown, Flame, Gem, HeartHandshake, Lock, Orbit, ScrollText, Sparkles } from "lucide-react";
+import { AlertTriangle, BookOpen, BookOpenCheck, Briefcase, CalendarDays, Check, Crown, Flame, Gem, HeartHandshake, Lock, Orbit, ScrollText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, cn } from "@/components/ui";
-import { buildPremiumReport, BOOK_COPY, PREMIUM_PERKS, PREMIUM_PRICE, UPI_ID } from "@/lib/premium";
-import { BUNDLE_PRICE, BUNDLE_TEST, MANUAL_UPI_ENABLED, MEMBERSHIP_PRICE, PDF_PRICE_ANCHOR, PRO_PAY_MODE, ULTRA_PRICE } from "@/lib/flags";
+import { buildPremiumReport, BOOK_COPY, PREMIUM_PERKS, PREMIUM_PRICE } from "@/lib/premium";
+import { BUNDLE_ENABLED, BUNDLE_PRICE, MEMBERSHIP_PRICE, PDF_PRICE_ANCHOR } from "@/lib/flags";
 import { buildPartnerReport, prefersDevanagari } from "@/lib/partner";
 import type { ReadingDTO } from "@/lib/dto";
 import { byLang } from "@/lib/i18n";
 import BookCard from "./BookCard";
+import GuideCard from "./GuideCard";
 import { ProGateButton, ProPaywallModal, type ProPlan } from "./ProPaywall";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
@@ -68,19 +69,16 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
               <Button size="lg" className="mt-5 w-full" onClick={() => setPayOpen("pro")} icon={<Crown className="h-5 w-5" />}>
                 {t.premium.get}
               </Button>
-              <button
-                type="button"
-                onClick={() => setPayOpen("bundle")}
-                className="mt-3 w-full rounded-full border border-gold-400/40 px-4 py-2.5 text-xs font-medium text-gold-200 transition hover:border-gold-400/70 hover:bg-gold-400/10"
-              >
-                {BUNDLE_TEST ? `Pro + 900+ books · ₹${BUNDLE_PRICE}` : `${t.pricing.ultra} · ₹${ULTRA_PRICE} · ${t.pro.ultraTag}`}
-              </button>
+              <p className="mt-3 flex items-start gap-1.5 rounded-2xl border border-emerald-400/35 bg-emerald-400/10 px-3 py-2 text-left text-[11px] leading-relaxed text-emerald-100">
+                <BookOpenCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                {L({
+                  en: "2 books FREE (₹500 value) — Hast Rekha guide + Dhandayak",
+                  hi: "2 पुस्तकें FREE (₹500 मूल्य) — हस्तरेखा गाइड + धनदायक",
+                })}
+              </p>
               <Link href="/membership" className="mt-3 text-xs font-medium text-slate-300 underline-offset-4 hover:text-gold-200 hover:underline">
                 {L({ en: `Membership · ₹${MEMBERSHIP_PRICE} / 30 days`, hi: `मेंबरशिप · ₹${MEMBERSHIP_PRICE} / 30 दिन` })}
               </Link>
-              {MANUAL_UPI_ENABLED && PRO_PAY_MODE === "upi" && (
-                <p className="mt-3 flex items-center gap-1 text-xs text-slate-500"><Sparkles className="h-3 w-3 text-gold-300" /> UPI · QR · {UPI_ID}</p>
-              )}
             </div>
           </div>
         </motion.div>
@@ -199,36 +197,38 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                 {L(report.closing)}
               </motion.p>
 
-              {/* The 900+ books library is the bundle add-on; Pro buyers see it here. */}
-              {/* Book owners get the link; everyone else gets a clear upsell. */}
+              {/* The Hast Rekha Complete Guide ships free with every Pro purchase. */}
+              <GuideCard readingId={reading.id} />
+
+              {/* Books: Dhandayak PDF + OmniRush Granth (special offer) for every Pro
+                  buyer. The ₹201 bundle (and its 47 Upay e-book) is hidden while
+                  the e-book is not ready. */}
               {reading.ultra ? (
-                <BookCard readingId={reading.id} />
-              ) : (
+                <BookCard readingId={reading.id} onAddBundle={() => setPayOpen(BUNDLE_ENABLED ? "bundle" : "ultra")} />
+              ) : BUNDLE_ENABLED ? (
                 <div className="no-print mt-6 rounded-[2rem] border-2 border-mystic-400/45 bg-cosmic-950/75 bg-gradient-to-br from-gold-400/12 via-cosmic-800/60 to-mystic-600/20 p-6 backdrop-blur-md">
                   <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">✦ {L({ en: "Add-on", hi: "ऐड-ऑन" })}</p>
                   <h3 className="mt-2 font-display text-2xl text-white">
                     <BookOpen className="mr-2 inline h-6 w-6 text-gold-300" />
-                    {L({ en: "900+ books library (Dhandayak included)", hi: "900+ पुस्तकों की लाइब्रेरी (धनदायक शामिल)" })}
+                    {L({ en: "Dhandayak Achuk Tantrik 47 Upay — e-book", hi: "धनदायक आचुंक तांत्रिक 47 उपाय — e-book" })}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-200">
                     {L({
-                      en: "Your Pro report is complete. If you want the complete 900+ books library as well — including the traditional Dhandayak book — add it to this report. The link opens right here.",
-                      hi: "आपकी प्रो रिपोर्ट पूरी है। अगर आप 900+ पुस्तकों की पूरी लाइब्रेरी भी चाहते हैं — पारंपरिक धनदायक पुस्तक सहित — तो इसे इसी रिपोर्ट में जोड़ें। लिंक यहीं खुलेगा।",
+                      en: "Your Pro report is complete. The ₹201 bundle also includes the Dhandayak Achuk Tantrik 47 Upay — a special tantra e-book — added to this report after payment.",
+                      hi: "आपकी प्रो रिपोर्ट पूरी है। ₹201 बंडल में प्रो की हर चीज़ के साथ धनदायक आचुंक तांत्रिक 47 उपाय — एक विशेष तंत्र e-book — भी शामिल है, भुगतान के बाद इसी रिपोर्ट में जुड़ जाएगा।",
                     })}
                   </p>
                   <button
                     type="button"
-                    onClick={() => setPayOpen(BUNDLE_TEST ? "bundle" : "ultra")}
+                    onClick={() => setPayOpen("bundle")}
                     className="btn-gold mt-4 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm"
                   >
                     <BookOpen className="h-4 w-4" />
-                    {BUNDLE_TEST
-                      ? L({ en: `Add 900+ books — ₹${BUNDLE_PRICE}`, hi: `900+ पुस्तकें जोड़ें — ₹${BUNDLE_PRICE}` })
-                      : L({ en: `Ultra Pro — ₹${ULTRA_PRICE}`, hi: `अल्ट्रा प्रो — ₹${ULTRA_PRICE}` })}
+                    {L({ en: `Add 47 Upay e-book — ₹${BUNDLE_PRICE}`, hi: `47 उपाय e-book जोड़ें — ₹${BUNDLE_PRICE}` })}
                   </button>
                   <p className="mt-2 text-xs italic text-slate-400">{L(BOOK_COPY.private)}</p>
                 </div>
-              )}
+              ) : null}
 
               {/* Membership is the natural next step for someone reading often. */}
               <div className="no-print mt-6 flex flex-col gap-4 rounded-[2rem] border border-gold-400/30 bg-gradient-to-br from-gold-400/10 via-cosmic-800/60 to-mystic-700/20 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -258,7 +258,7 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
         open={payOpen !== null}
         onClose={() => setPayOpen(null)}
         readingId={reading.id}
-        defaultPlan={payOpen ?? (unlocked ? "bundle" : "pro")}
+        defaultPlan={payOpen ?? (unlocked ? (BUNDLE_ENABLED ? "bundle" : "ultra") : "pro")}
         alreadyPro={unlocked}
         onUnlocked={() => {
           setPayOpen(null);

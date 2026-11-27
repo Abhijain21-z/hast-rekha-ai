@@ -49,7 +49,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-cosmic-950/70 via-transparent to-transparent" />
             </div>
             <div className="glass-strong absolute -bottom-6 -right-4 hidden rounded-2xl px-5 py-4 sm:block">
-              <p className="font-display text-2xl text-gold-300">100%</p>
+              <p className="font-display text-2xl text-gold-300">लाहिड़ी</p>
               <p className="text-xs text-slate-400">Lahiri ayanamsa · Classical rules</p>
             </div>
           </motion.div>

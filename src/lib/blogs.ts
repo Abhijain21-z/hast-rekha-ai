@@ -73,8 +73,34 @@ export function searchBlogs(query: string, cat: BlogCat | "all"): Blog[] {
   });
 }
 
+/**
+ * Hand-picked related posts where tag overlap is too sparse for the scorer to
+ * find the right neighbours (for example a brand-new long-tail article).
+ * Slugs that no longer exist are ignored, so retiring a post cannot break a page.
+ */
+const RELATED_OVERRIDES: Record<string, string[]> = {
+  "ungliyon-se-roshni-dhan-hani": ["money-lines-palm", "money-triangle-wealth", "x-mark-wealth"],
+};
+
 export function relatedBlogs(blog: Blog, n = 3) {
-  const same = BLOGS.filter((b) => b.slug !== blog.slug && b.cat === blog.cat);
-  const others = BLOGS.filter((b) => b.slug !== blog.slug && b.cat !== blog.cat);
-  return [...same, ...others].slice(0, n);
+  const pinned = (RELATED_OVERRIDES[blog.slug] ?? [])
+    .map((slug) => BLOGS.find((b) => b.slug === slug))
+    .filter((b): b is Blog => Boolean(b));
+  if (pinned.length >= n) return pinned.slice(0, n);
+
+  const tags = new Set(
+    [...blog.tags.en.map((t) => t.toLowerCase()), ...blog.tags.hi].map((t) => t.trim())
+  );
+  const scored = BLOGS.filter((b) => b.slug !== blog.slug && !pinned.some((p) => p.slug === b.slug))
+    .map((b) => {
+      const shared = [...b.tags.en.map((t) => t.toLowerCase()), ...b.tags.hi]
+        .map((t) => t.trim())
+        .filter((t) => tags.has(t)).length;
+      const sameCat = b.cat === blog.cat ? 3 : 0;
+      const newer = b.date > blog.date ? 1 : 0;
+      return { b, score: shared * 4 + sameCat + newer };
+    })
+    .sort((x, y) => y.score - x.score || (x.b.date < y.b.date ? 1 : -1))
+    .map((x) => x.b);
+  return [...pinned, ...scored].slice(0, n);
 }

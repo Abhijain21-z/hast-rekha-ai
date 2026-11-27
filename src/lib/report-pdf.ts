@@ -16,6 +16,9 @@ import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import type { ReadingDTO } from "./dto";
+
+/** Server-side PDF input: the DTO plus the palm photo, which is never shipped to clients. */
+type PdfReading = ReadingDTO & { palmImage?: string | null };
 import { formatDate, formatTime12, tzLabel } from "./dto";
 import type { Bi } from "./i18n";
 import { buildPalmReport, AREAS, type PalmReport } from "./palm";
@@ -131,9 +134,87 @@ function runFont(run: TextRun, bold: boolean, fonts: ReportFonts): PDFFont {
   return bold ? fonts.latinBold : fonts.latin;
 }
 
+/**
+ * Width measurements are cached by text/size/weight. Measuring Devanagari
+ * text runs the full OpenType shaping pipeline in fontkit, which costs
+ * milliseconds per call; the report measures the same labels and words many
+ * times, and without this cache a single PDF took ~60 seconds to build.
+ */
+const widthCache = new Map<string, number>();
+const WIDTH_CACHE_LIMIT = 20_000;
+
 function measureRich(input: string, size: number, bold: boolean, fonts: ReportFonts): number {
-  return splitRuns(input).reduce(
+  const key = `${bold ? 1 : 0}|${size}|${input}`;
+  const cached = widthCache.get(key);
+  if (cached !== undefined) return cached;
+
+  const width = splitRuns(input).reduce(
     (sum, run) => sum + runFont(run, bold, fonts).widthOfTextAtSize(run.text, size),
+    0,
+  );
+  // The cache is process-wide; clear it wholesale if a long-lived serverless
+  // instance ever fills it, rather than growing without bound.
+  if (widthCache.size >= WIDTH_CACHE_LIMIT) widthCache.clear();
+  widthCache.set(key, width);
+  return width;
+}
+
+/**
+ * Cheap approximation of a line's width for wrapping decisions only.
+ *
+ * Exact measurement runs fontkit's full OpenType shaping, which costs about a
+ * millisecond per word. Line breaks only need a close estimate, so Devanagari
+ * runs are measured as the sum of their code-point advances instead. That is
+ * 3-8% wider than the shaped width (never narrower), so text wraps a touch
+ * early but can never overflow. Drawing still uses exact widths, so runs stay
+ * flush against each other.
+ */
+interface FontkitFont {
+  unitsPerEm: number;
+  glyphForCodePoint(cp: number): { advanceWidth: number };
+}
+
+const advanceCache = new Map<string, number>();
+
+function fontkitFont(font: PDFFont): FontkitFont | null {
+  const embedder = (font as unknown as { embedder?: { font?: FontkitFont } }).embedder;
+  return embedder?.font ?? null;
+}
+
+function approximateWidth(font: PDFFont, text: string, size: number): number {
+  const fk = fontkitFont(font);
+  if (!fk) return font.widthOfTextAtSize(text, size);
+  let total = 0;
+  for (const ch of text) {
+    const key = `${font.name}|${ch}`;
+    let advance = advanceCache.get(key);
+    if (advance === undefined) {
+      advance = fk.glyphForCodePoint(ch.codePointAt(0)!).advanceWidth;
+      if (advanceCache.size >= WIDTH_CACHE_LIMIT) advanceCache.clear();
+      advanceCache.set(key, advance);
+    }
+    total += advance;
+  }
+  return (total / fk.unitsPerEm) * size;
+}
+
+function measureRichFast(
+  input: string,
+  size: number,
+  bold: boolean,
+  fonts: ReportFonts,
+): number {
+  // clean() trims, so a whitespace-only string would measure as zero. Wrapping
+  // adds this width between words, and a zero there lets lines run off the page.
+  if (!input.trim()) {
+    return runFont({ text: " ", dev: false }, bold, fonts).widthOfTextAtSize(" ", size);
+  }
+  return splitRuns(input).reduce(
+    (sum, run) =>
+      sum +
+      (run.dev
+        ? approximateWidth(runFont(run, bold, fonts), run.text, size)
+        : runFont(run, bold, fonts).widthOfTextAtSize(run.text, size)),
     0,
   );
 }
@@ -147,25 +228,31 @@ function wrapRich(
 ): string[] {
   const words = clean(input).split(" ").filter(Boolean);
   const lines: string[] = [];
+  const spaceWidth = measureRichFast(" ", size, bold, fonts);
   let line = "";
+  let lineWidth = 0;
   for (const word of words) {
-    const candidate = line ? `${line} ${word}` : word;
-    if (measureRich(candidate, size, bold, fonts) <= maxWidth) {
-      line = candidate;
+    const wordWidth = measureRichFast(word, size, bold, fonts);
+    const candidateWidth = line ? lineWidth + spaceWidth + wordWidth : wordWidth;
+    if (candidateWidth <= maxWidth) {
+      line = line ? `${line} ${word}` : word;
+      lineWidth = candidateWidth;
       continue;
     }
     if (line) lines.push(line);
-    if (measureRich(word, size, bold, fonts) > maxWidth) {
+    if (wordWidth > maxWidth) {
       let rest = word;
       while (rest.length) {
         let cut = rest.length;
-        while (cut > 1 && measureRich(rest.slice(0, cut), size, bold, fonts) > maxWidth) cut -= 1;
+        while (cut > 1 && measureRichFast(rest.slice(0, cut), size, bold, fonts) > maxWidth) cut -= 1;
         lines.push(rest.slice(0, cut));
         rest = rest.slice(cut);
       }
       line = "";
+      lineWidth = 0;
     } else {
       line = word;
+      lineWidth = wordWidth;
     }
   }
   if (line) lines.push(line);
@@ -462,7 +549,7 @@ class Writer {
   }
 }
 
-function drawCover(doc: PDFDocument, fonts: ReportFonts, reading: ReadingDTO) {
+function drawCover(doc: PDFDocument, fonts: ReportFonts, reading: PdfReading) {
   const page = doc.addPage([PAGE_W, PAGE_H]);
   page.drawRectangle({ x: 0, y: 0, width: PAGE_W, height: PAGE_H, color: NAVY });
   page.drawCircle({ x: PAGE_W - 70, y: PAGE_H - 90, size: 180, color: rgb(0.24, 0.16, 0.42), opacity: 0.35 });
@@ -530,7 +617,7 @@ function planetName(p: PlanetPosition): string {
   return hi(p.name) || GRAHA_HI[p.key];
 }
 
-function addBasicDetails(w: Writer, reading: ReadingDTO, report: PalmReport) {
+function addBasicDetails(w: Writer, reading: PdfReading, report: PalmReport) {
   const r = reading.result;
   const rashi = rashiAt(r.moonRashi);
   const nak = nakshatraAt(r.nakshatra);
@@ -642,7 +729,7 @@ function addLifeGraph(w: Writer, report: PalmReport) {
   );
 }
 
-function addDetailedSections(w: Writer, report: PalmReport, reading: ReadingDTO) {
+function addDetailedSections(w: Writer, report: PalmReport, reading: PdfReading) {
   const rashi = rashiAt(reading.result.moonRashi);
   const rashiKey: Record<string, "career" | "love" | "health" | "finance"> = {
     career: "career",
@@ -685,7 +772,7 @@ function addDetailedSections(w: Writer, report: PalmReport, reading: ReadingDTO)
   );
 }
 
-async function addPalm(w: Writer, reading: ReadingDTO, report: PalmReport) {
+async function addPalm(w: Writer, reading: PdfReading, report: PalmReport) {
   w.heading("हस्तरेखा — क्या बता रही है", "हथेली का पूरा विश्लेषण");
   w.keyValue("हाथ का आकार", `${hi(report.shape.name)} · ${hi(report.shape.text)}`);
 
@@ -741,7 +828,7 @@ async function addPalm(w: Writer, reading: ReadingDTO, report: PalmReport) {
   w.keyValue("नाखून", hi(report.details.nails.text));
 }
 
-function addKundli(w: Writer, reading: ReadingDTO) {
+function addKundli(w: Writer, reading: PdfReading) {
   const adv: AdvancedChart | undefined = reading.result.advanced;
   w.heading("कुंडली और ग्रह गणना", "विस्तृत वैदिक गणना");
   if (!adv) {
@@ -988,7 +1075,7 @@ function addClosing(w: Writer, diwaliPdf: boolean) {
   }
 }
 
-export async function generateReportPdf(reading: ReadingDTO): Promise<Uint8Array> {
+export async function generateReportPdf(reading: PdfReading): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const source = loadFonts();

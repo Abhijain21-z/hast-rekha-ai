@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendDueProReminders } from "@/lib/pro-reminder";
+import { purgeOldPalmImages } from "@/lib/palm-retention";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -40,7 +41,20 @@ async function run(req: Request) {
   const dryRun = url.searchParams.get("dryRun") === "1";
 
   const result = await sendDueProReminders({ limit, dryRun });
-  return NextResponse.json(result);
+
+  // Daily housekeeping: drop palm photos past the retention window so the
+  // database stays inside the free tier. Reports are unaffected (they are
+  // rebuilt from palm_seed). Failures must never break the reminder run.
+  let palmsPurged: number | null = null;
+  if (!dryRun) {
+    try {
+      palmsPurged = await purgeOldPalmImages(25);
+    } catch (err) {
+      console.error("palm retention failed:", err);
+    }
+  }
+
+  return NextResponse.json({ ...result, palmsPurged });
 }
 
 export async function GET(req: Request) {

@@ -8,6 +8,7 @@ import { ToastProvider } from "@/components/providers/ToastProvider";
 import StarField from "@/components/layout/StarField";
 import AmbientMusic from "@/components/layout/AmbientMusic";
 import FloatingHand from "@/components/layout/FloatingHand";
+import AdsNotice from "@/components/layout/AdsNotice";
 import { LANGS } from "@/lib/lang-overrides";
 import { SITE_URL } from "@/lib/site";
 import { CASHFREE_ENABLED } from "@/lib/flags";
@@ -19,8 +20,17 @@ import type { Lang } from "@/lib/i18n";
 // "Duplicate without user-selected canonical". See src/lib/site.ts.
 const SITE = SITE_URL;
 
+// Google Search Console ownership proof. Set GOOGLE_SITE_VERIFICATION to the
+// token from Search Console → Settings → Ownership verification → HTML tag
+// (the `content="..."` value only), then redeploy. Left unset, no tag is
+// emitted and the site is unaffected.
+const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  ...(GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    : {}),
   title: "हस्तरेखा AI — Palmistry, Hath Ki Rekha & Kundali Vishleshan | Hast Rekha AI",
   description:
     "Palmistry और हस्तरेखा से जानें अपना भविष्य — हाथ की रेखा (hath ki rekha) का सटीक विश्लेषण, मेरे हाथ की रेखा, हस्त रेखा पढ़े, साथ में कुंडली का सटीक विश्लेषण — राशि, नक्षत्र, लग्न और विस्तृत रिपोर्ट, हिंदी व English में, तुरंत और निःशुल्क।",
@@ -130,6 +140,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <StarField />
             <FloatingHand />
             <div className="relative z-10">{children}</div>
+            <AdsNotice />
             <AmbientMusic />
             <Analytics />
           </ToastProvider>

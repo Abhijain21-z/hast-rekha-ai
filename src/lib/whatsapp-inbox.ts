@@ -15,7 +15,20 @@ import type {
  * All writes are idempotent where Meta retries: inbound messages use the
  * provider message id as a unique key, and status updates never downgrade a
  * delivered/read message.
+ *
+ * Older databases were created before those unique keys existed. PostgreSQL
+ * reports `42P10` for `ON CONFLICT` in that case, so every upsert below falls
+ * back to a read-then-write path instead of dropping the webhook. Schema
+ * migrations add the unique indexes for fresh databases; this keeps old ones
+ * working without deleting any existing row.
  */
+function isMissingConflictTarget(error: unknown): boolean {
+  return (
+    Boolean(error) &&
+    typeof error === "object" &&
+    (error as { code?: string }).code === "42P10"
+  );
+}
 
 export interface ConversationRecord {
   id: string;
@@ -151,17 +164,49 @@ export async function upsertConversation(input: {
   if (!waId) throw new Error("Invalid WhatsApp id");
   const name = input.name?.trim().slice(0, 120) || null;
 
-  const result = await pool.query<ConversationRecord>(
-    `INSERT INTO whatsapp_conversations (wa_id, phone, name)
-     VALUES ($1, $2, $3)
-     ON CONFLICT (wa_id) DO UPDATE SET
-       phone = COALESCE(EXCLUDED.phone, whatsapp_conversations.phone),
-       name = COALESCE(EXCLUDED.name, whatsapp_conversations.name),
-       updated_at = now()
-     RETURNING ${CONVERSATION_RETURNING}`,
-    [waId, phoneFromWaId(waId), name],
-  );
-  return result.rows[0];
+  const values: [string, string | null, string | null] = [
+    waId,
+    phoneFromWaId(waId),
+    name,
+  ];
+  try {
+    const result = await pool.query<ConversationRecord>(
+      `INSERT INTO whatsapp_conversations (wa_id, phone, name)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (wa_id) DO UPDATE SET
+         phone = COALESCE(EXCLUDED.phone, whatsapp_conversations.phone),
+         name = COALESCE(EXCLUDED.name, whatsapp_conversations.name),
+         updated_at = now()
+       RETURNING ${CONVERSATION_RETURNING}`,
+      values,
+    );
+    return result.rows[0];
+  } catch (error) {
+    if (!isMissingConflictTarget(error)) throw error;
+    const existing = await pool.query<ConversationRecord>(
+      `SELECT ${CONVERSATION_RETURNING} FROM whatsapp_conversations WHERE wa_id = $1`,
+      [waId],
+    );
+    if (existing.rows[0]) {
+      const updated = await pool.query<ConversationRecord>(
+        `UPDATE whatsapp_conversations
+         SET phone = COALESCE($2, phone),
+             name = COALESCE($3, name),
+             updated_at = now()
+         WHERE wa_id = $1
+         RETURNING ${CONVERSATION_RETURNING}`,
+        values,
+      );
+      return updated.rows[0];
+    }
+    const inserted = await pool.query<ConversationRecord>(
+      `INSERT INTO whatsapp_conversations (wa_id, phone, name)
+       VALUES ($1, $2, $3)
+       RETURNING ${CONVERSATION_RETURNING}`,
+      values,
+    );
+    return inserted.rows[0];
+  }
 }
 
 export async function getConversation(id: string): Promise<ConversationRecord | null> {
@@ -228,21 +273,39 @@ export async function recordInboundMessage(
   conversation: ConversationRecord,
   input: InboundMessageInput,
 ): Promise<{ inserted: boolean; id: string | null }> {
-  const result = await pool.query<{ id: string }>(
-    `INSERT INTO whatsapp_messages
-       (conversation_id, provider_message_id, direction, sender, message_type, body, status, metadata, created_at)
-     VALUES ($1, $2, 'inbound', 'user', $3, $4, 'received', $5::jsonb, $6)
-     ON CONFLICT (provider_message_id) DO NOTHING
-     RETURNING id`,
-    [
-      conversation.id,
-      input.providerMessageId,
-      input.type.slice(0, 20),
-      input.body,
-      JSON.stringify({ type: input.type, textLike: input.textLike }),
-      input.timestamp,
-    ],
-  );
+  const values = [
+    conversation.id,
+    input.providerMessageId,
+    input.type.slice(0, 20),
+    input.body,
+    JSON.stringify({ type: input.type, textLike: input.textLike }),
+    input.timestamp,
+  ];
+  let result: { rows: { id: string }[]; rowCount: number | null };
+  try {
+    result = await pool.query<{ id: string }>(
+      `INSERT INTO whatsapp_messages
+         (conversation_id, provider_message_id, direction, sender, message_type, body, status, metadata, created_at)
+       VALUES ($1, $2, 'inbound', 'user', $3, $4, 'received', $5::jsonb, $6)
+       ON CONFLICT (provider_message_id) DO NOTHING
+       RETURNING id`,
+      values,
+    );
+  } catch (error) {
+    if (!isMissingConflictTarget(error)) throw error;
+    const duplicate = await pool.query<{ id: string }>(
+      `SELECT id FROM whatsapp_messages WHERE provider_message_id = $1 LIMIT 1`,
+      [input.providerMessageId],
+    );
+    if (duplicate.rows[0]) return { inserted: false, id: null };
+    result = await pool.query<{ id: string }>(
+      `INSERT INTO whatsapp_messages
+         (conversation_id, provider_message_id, direction, sender, message_type, body, status, metadata, created_at)
+       VALUES ($1, $2, 'inbound', 'user', $3, $4, 'received', $5::jsonb, $6)
+       RETURNING id`,
+      values,
+    );
+  }
   if (!result.rowCount) return { inserted: false, id: null };
 
   await updateConversationAfterMessage(
@@ -274,37 +337,75 @@ export async function recordOutboundMessage(
 ): Promise<MessageRecord> {
   const createdAt = input.createdAt ?? new Date();
   const status = input.status ?? "sent";
-  const result = await pool.query<MessageRecord>(
-    `INSERT INTO whatsapp_messages
-       (conversation_id, provider_message_id, direction, sender, message_type, body, template_name, status, error, metadata, created_at, status_updated_at)
-     VALUES ($1, $2, 'outbound', $3, $4, $5, $6, $7, $8, $9::jsonb, $10, now())
-     ON CONFLICT (provider_message_id) DO UPDATE SET
-       body = COALESCE(EXCLUDED.body, whatsapp_messages.body),
-       template_name = COALESCE(EXCLUDED.template_name, whatsapp_messages.template_name),
-       error = COALESCE(EXCLUDED.error, whatsapp_messages.error),
-       metadata = COALESCE(whatsapp_messages.metadata, '{}'::jsonb) || COALESCE(EXCLUDED.metadata, '{}'::jsonb),
-       status = CASE
-         WHEN whatsapp_messages.status = 'failed' THEN 'failed'
-         WHEN whatsapp_messages.status = 'read' THEN 'read'
-         WHEN whatsapp_messages.status = 'delivered' AND EXCLUDED.status IN ('sent', 'failed') THEN 'delivered'
-         WHEN EXCLUDED.status = 'failed' THEN 'failed'
-         ELSE EXCLUDED.status
-       END,
-       status_updated_at = now()
-     RETURNING ${MESSAGE_RETURNING}`,
-    [
-      conversation.id,
-      input.providerMessageId,
-      input.sender,
-      (input.messageType ?? "text").slice(0, 20),
-      input.body.slice(0, 4000),
-      input.templateName?.slice(0, 120) ?? null,
-      status,
-      input.error?.slice(0, 500) ?? null,
-      input.metadata ? JSON.stringify(input.metadata) : null,
-      createdAt,
-    ],
-  );
+  const values = [
+    conversation.id,
+    input.providerMessageId,
+    input.sender,
+    (input.messageType ?? "text").slice(0, 20),
+    input.body.slice(0, 4000),
+    input.templateName?.slice(0, 120) ?? null,
+    status,
+    input.error?.slice(0, 500) ?? null,
+    input.metadata ? JSON.stringify(input.metadata) : null,
+    createdAt,
+  ];
+  let result: { rows: MessageRecord[] };
+  try {
+    result = await pool.query<MessageRecord>(
+      `INSERT INTO whatsapp_messages
+         (conversation_id, provider_message_id, direction, sender, message_type, body, template_name, status, error, metadata, created_at, status_updated_at)
+       VALUES ($1, $2, 'outbound', $3, $4, $5, $6, $7, $8, $9::jsonb, $10, now())
+       ON CONFLICT (provider_message_id) DO UPDATE SET
+         body = COALESCE(EXCLUDED.body, whatsapp_messages.body),
+         template_name = COALESCE(EXCLUDED.template_name, whatsapp_messages.template_name),
+         error = COALESCE(EXCLUDED.error, whatsapp_messages.error),
+         metadata = COALESCE(whatsapp_messages.metadata, '{}'::jsonb) || COALESCE(EXCLUDED.metadata, '{}'::jsonb),
+         status = CASE
+           WHEN whatsapp_messages.status = 'failed' THEN 'failed'
+           WHEN whatsapp_messages.status = 'read' THEN 'read'
+           WHEN whatsapp_messages.status = 'delivered' AND EXCLUDED.status IN ('sent', 'failed') THEN 'delivered'
+           WHEN EXCLUDED.status = 'failed' THEN 'failed'
+           ELSE EXCLUDED.status
+         END,
+         status_updated_at = now()
+      RETURNING ${MESSAGE_RETURNING}`,
+      values,
+    );
+  } catch (error) {
+    if (!isMissingConflictTarget(error)) throw error;
+    const existing = await pool.query<MessageRecord>(
+      `SELECT ${MESSAGE_RETURNING} FROM whatsapp_messages WHERE provider_message_id = $1 LIMIT 1`,
+      [input.providerMessageId],
+    );
+    if (existing.rows[0]) {
+      result = await pool.query<MessageRecord>(
+        `UPDATE whatsapp_messages
+         SET body = COALESCE($5, body),
+             template_name = COALESCE($6, template_name),
+             error = COALESCE($8, error),
+             metadata = COALESCE(metadata, '{}'::jsonb) || COALESCE($9::jsonb, '{}'::jsonb),
+             status = CASE
+               WHEN status = 'failed' THEN 'failed'
+               WHEN status = 'read' THEN 'read'
+               WHEN status = 'delivered' AND $7 IN ('sent', 'failed') THEN 'delivered'
+               WHEN $7 = 'failed' THEN 'failed'
+               ELSE $7
+             END,
+             status_updated_at = now()
+         WHERE provider_message_id = $2
+         RETURNING ${MESSAGE_RETURNING}`,
+        values,
+      );
+    } else {
+      result = await pool.query<MessageRecord>(
+        `INSERT INTO whatsapp_messages
+           (conversation_id, provider_message_id, direction, sender, message_type, body, template_name, status, error, metadata, created_at, status_updated_at)
+         VALUES ($1, $2, 'outbound', $3, $4, $5, $6, $7, $8, $9::jsonb, $10, now())
+         RETURNING ${MESSAGE_RETURNING}`,
+        values,
+      );
+    }
+  }
 
   await updateConversationAfterMessage(conversation.id, createdAt, input.body, "outbound", false);
   return result.rows[0];
@@ -338,16 +439,10 @@ export async function applyStatus(input: ParsedStatus): Promise<void> {
   const inserted = await pool.query<MessageRecord>(
     `INSERT INTO whatsapp_messages
        (conversation_id, provider_message_id, direction, sender, message_type, body, status, error, metadata, created_at, status_updated_at)
-     VALUES ($1, $2, 'outbound', 'make', 'template', $3, $4, $5, $6::jsonb, $7, now())
-     ON CONFLICT (provider_message_id) DO UPDATE SET
-       status = CASE
-         WHEN whatsapp_messages.status = 'failed' THEN 'failed'
-         WHEN whatsapp_messages.status = 'read' THEN 'read'
-         WHEN whatsapp_messages.status = 'delivered' AND EXCLUDED.status = 'sent' THEN 'delivered'
-         ELSE EXCLUDED.status
-       END,
-       error = COALESCE(EXCLUDED.error, whatsapp_messages.error),
-       status_updated_at = now()
+     SELECT $1, $2, 'outbound', 'make', 'template', $3, $4, $5, $6::jsonb, $7, now()
+     WHERE NOT EXISTS (
+       SELECT 1 FROM whatsapp_messages WHERE provider_message_id = $2
+     )
      RETURNING ${MESSAGE_RETURNING}`,
     [
       conversation.id,

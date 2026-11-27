@@ -4,10 +4,12 @@ import { SITE_URL } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // /login and /register are intentionally NOT disallowed: they are linked in
-      // the navbar, so a robots.txt block just makes Search Console report
-      // "Blocked by robots.txt". They carry `robots: noindex` instead.
-      { userAgent: "*", allow: "/", disallow: ["/dashboard", "/admin", "/api/"] },
+      // Only machine endpoints are disallowed. Every private HTML page
+      // (/dashboard, /admin, /login, /register, /reading/<id>, /payment/return)
+      // is crawlable and carries `robots: noindex` instead. Blocking HTML in
+      // robots.txt made Search Console report it as "Blocked by robots.txt"
+      // and hid the noindex signal, so those paths are intentionally absent.
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

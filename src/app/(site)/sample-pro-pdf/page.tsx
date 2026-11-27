@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { Check, Download, ExternalLink, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "सैंपल Pro PDF | Hast Rekha AI",
@@ -74,6 +74,47 @@ export default function SampleProPdfPage() {
         </a>
         . मोबाइल ब्राउज़र कभी-कभी PDF को पेज के अंदर नहीं दिखाते।
       </p>
+
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <section className="glass rounded-2xl p-6">
+          <h2 className="font-display text-xl text-white">इस सैंपल में क्या देखें</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+            {[
+              "जन्म कुंडली: राशि, नक्षत्र, लग्न और पंचांग — ग्रहों की स्थिति सहित।",
+              "12 जीवन-क्षेत्र: करियर, धन, विवाह, स्वास्थ्य, परिवार और शिक्षा।",
+              "मुख्य समस्या का मोड़: कब और किस दिशा में बदलाव आ सकता है।",
+              "जीवनसाथी रिपोर्ट: स्वभाव, मिलने का समय और संबंध की सलाह।",
+              "5-वर्षीय रोडमैप: वर्ष-दर-वर्ष संकेत, और रोज़मर्रा के सरल उपाय।",
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-gold-300">
+                  <Check className="h-3 w-3" />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6">
+          <h2 className="font-display text-xl text-white">असली रिपोर्ट में क्या अलग होगा</h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
+            यह सैंपल एक डेमो कुंडली पर बना है। आपकी असली रिपोर्ट आपके जन्म विवरण और हथेली की फ़ोटो से बनेगी —
+            इसलिए वर्ष, समय, जीवनसाथी का विवरण और उपाय आपके अपने होंगे। ढाँचा वही रहेगा: वही 12 जीवन-क्षेत्र,
+            वही स्पष्ट भाषा, वही PDF डाउनलोड।
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            पूरी रिपोर्ट एक बार के ₹101 में मिलती है — UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान के बाद
+            वही पेज लगभग 10 सेकंड में अनलॉक हो जाता है।
+          </p>
+          <Link
+            href="/reading"
+            className="btn-gold mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+          >
+            अपनी रिपोर्ट बनाएँ
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }

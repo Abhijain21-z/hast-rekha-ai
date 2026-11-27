@@ -25,3 +25,4 @@ skills-lock.json
 
 # Local Apps Script copy containing the webhook secret
 google-sheet-webhook.local.gs
+.neon

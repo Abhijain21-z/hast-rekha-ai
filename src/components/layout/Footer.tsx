@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { MessageCircle, Mail, Send, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Textarea, Label, SectionHeading } from "@/components/ui";
-import { DonateButton } from "@/components/reading/DonateModal";
 import { PALM_FOOTER_LINKS, PALM_UI } from "@/content/palm/ui";
 
 function ContactForm() {
@@ -74,7 +73,6 @@ export default function Footer() {
                   <p className="text-xs text-slate-500">+91 9522333669 · Mon–Sat, 10am–6pm IST</p>
                 </div>
               </div>
-              <div className="mt-4"><DonateButton /></div>
             </div>
           </div>
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
@@ -96,14 +94,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-gold-400/50 hover:text-gold-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-gold-400/50 hover:text-gold-300"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
               <a
                 href="mailto:abhijain.technical@gmail.com"
                 aria-label="Email Hast Rekha AI"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-gold-400/50 hover:text-gold-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-gold-400/50 hover:text-gold-300"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -112,14 +110,16 @@ export default function Footer() {
           <div>
             <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gold-300">{t.footer.quick}</p>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/" className="hover:text-white">{t.nav.home}</Link></li>
-              <li><Link href="/#features" className="hover:text-white">{t.nav.features}</Link></li>
-              <li><Link href="/pricing" className="hover:text-white">{t.nav.pricing}</Link></li>
-              <li><Link href="/reviews" className="hover:text-white">{t.nav.reviews}</Link></li>
-              <li><Link href="/blog" className="hover:text-white">{t.nav.blog}</Link></li>
-              <li><Link href="/rashi" className="hover:text-white">{t.nav.rashi}</Link></li>
-              <li><Link href="/rashifal" className="hover:text-white">{t.nav.rashifal}</Link></li>
-              <li><Link href="/chat" className="hover:text-white">{t.nav.chat}</Link></li>
+              <li><Link href="/" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.home}</Link></li>
+              <li><Link href="/#features" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.features}</Link></li>
+              <li><Link href="/pricing" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.pricing}</Link></li>
+              <li><Link href="/reviews" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.reviews}</Link></li>
+              <li><Link href="/blog" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.blog}</Link></li>
+              <li><Link href="/rashi" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.rashi}</Link></li>
+              <li><Link href="/graha" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.graha}</Link></li>
+              <li><Link href="/ratna" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.ratna}</Link></li>
+              <li><Link href="/rashifal" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.rashifal}</Link></li>
+              <li><Link href="/chat" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.chat}</Link></li>
             </ul>
           </div>
           <div>
@@ -127,7 +127,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-400">
               {PALM_FOOTER_LINKS.map((l) => (
                 <li key={l.slug}>
-                  <Link href={`/${l.slug}`} className="hover:text-white">{L(l.label)}</Link>
+                  <Link href={`/${l.slug}`} className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{L(l.label)}</Link>
                 </li>
               ))}
             </ul>
@@ -135,15 +135,15 @@ export default function Footer() {
           <div>
             <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gold-300">{t.footer.resources}</p>
             <ul className="space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/reading" className="hover:text-white">{t.nav.getReading}</Link></li>
-              <li><Link href="/sample-pro-pdf" className="hover:text-white">{L({ en: "Sample Pro PDF", hi: "सैंपल Pro PDF" })}</Link></li>
-              <li><Link href="/rashi#compatibility" className="hover:text-white">{t.rashiPage.compat}</Link></li>
-              <li><Link href="/about" className="hover:text-white">{t.nav.about}</Link></li>
-              <li><Link href="/contact" className="hover:text-white">{t.nav.contact}</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
-              <li><Link href="/refund-policy" className="hover:text-white">Refund Policy</Link></li>
-              <li><Link href="/disclaimer" className="hover:text-white">Disclaimer</Link></li>
+              <li><Link href="/reading" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.getReading}</Link></li>
+              <li><Link href="/sample-pro-pdf" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{L({ en: "Sample Pro PDF", hi: "सैंपल Pro PDF" })}</Link></li>
+              <li><Link href="/rashi#compatibility" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.rashiPage.compat}</Link></li>
+              <li><Link href="/about" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.about}</Link></li>
+              <li><Link href="/contact" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.contact}</Link></li>
+              <li><Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Terms of Service</Link></li>
+              <li><Link href="/refund-policy" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Refund Policy</Link></li>
+              <li><Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Disclaimer</Link></li>
             </ul>
           </div>
         </div>
@@ -151,12 +151,12 @@ export default function Footer() {
           <p>© {year} {t.brand}. {t.footer.rights}</p>
           <p className="text-slate-400">{t.footer.makers}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <Link href="/privacy-policy" className="hover:text-gold-300">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-gold-300">Terms</Link>
-            <Link href="/refund-policy" className="hover:text-gold-300">Refunds</Link>
-            <Link href="/disclaimer" className="hover:text-gold-300">Disclaimer</Link>
-            <Link href="/about" className="hover:text-gold-300">About</Link>
-            <Link href="/contact" className="hover:text-gold-300">Contact</Link>
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Privacy Policy</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Terms</Link>
+            <Link href="/refund-policy" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Refunds</Link>
+            <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Disclaimer</Link>
+            <Link href="/about" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">About</Link>
+            <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Contact</Link>
           </div>
           <p>{t.footer.made}</p>
         </div>

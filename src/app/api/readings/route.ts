@@ -1,5 +1,5 @@
 import { after, NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { readings } from "@/db/schema";
 import {
@@ -10,7 +10,7 @@ import {
   toSafeUser,
 } from "@/lib/auth";
 import { computeChart } from "@/lib/astrology";
-import { RASHIS } from "@/lib/content";
+import { hashString, RASHIS } from "@/lib/content";
 import { toReadingSummary } from "@/lib/dto";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { upsertWhatsAppSubscriber } from "@/lib/whatsapp-subscribers";
@@ -21,10 +21,17 @@ import { findOrCreatePhoneUser } from "@/lib/phone-account";
 
 export const dynamic = "force-dynamic";
 
+/** All reading columns except the base64 photo (served from the cached palm route). */
+const { palmImage: _palmImage, ...readingCols } = getTableColumns(readings);
+const readingSelect = {
+  ...readingCols,
+  hasPalm: sql<boolean>`(${readings.palmImage} IS NOT NULL)`.as("has_palm"),
+};
+
 export async function GET() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const rows = await db.select().from(readings).where(eq(readings.userId, user.id)).orderBy(desc(readings.createdAt));
+  const rows = await db.select(readingSelect).from(readings).where(eq(readings.userId, user.id)).orderBy(desc(readings.createdAt));
   return NextResponse.json({ readings: rows.map(toReadingSummary) });
 }
 
@@ -131,6 +138,7 @@ export async function POST(req: Request) {
         tzOffset,
         result,
         palmImage,
+        palmSeed: palmImage ? hashString(palmImage.slice(0, 4000) + palmImage.length) : null,
         palmHand,
         gender,
         married,

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { readings } from "@/db/schema";
+import { BOOKS_LIBRARY_URL } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     }
 
     const url = process.env.ULTRA_BOOK_URL?.trim();
-    return NextResponse.json({ url: url ? url : null }, { headers: { "Cache-Control": "no-store" } });
+
+    // The OmniRush Granth library is the SPECIAL OFFER bundled into every
+    // book-entitled plan — every ₹101 Pro buyer gets it too.
+    return NextResponse.json(
+      { url: url ? url : null, library: BOOKS_LIBRARY_URL },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
     // Missing column / database hiccup: the card falls back to its note.
     return NextResponse.json({ error: "Unavailable" }, { status: 503 });

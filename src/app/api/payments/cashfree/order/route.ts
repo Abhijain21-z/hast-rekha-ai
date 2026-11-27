@@ -8,6 +8,7 @@ import { cashfreeConfigured, createCashfreeOrder } from "@/lib/cashfree";
 import { PLAN_PRICES, isPaidPlan, type PaidPlan } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { UPI_DIRECT_ENABLED } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const PLAN_NOTE: Record<PaidPlan, string> = {
   pro: "Hast Rekha AI — Pro report",
   diwali: "Hast Rekha AI — legacy Diwali plan (not sold)",
-  bundle: "Hast Rekha AI — Pro report + Pro PDF + 900+ books",
+  bundle: "Hast Rekha AI — Pro report + Pro PDF + 47 Upay e-book",
   ultra: "Hast Rekha AI — Ultra Pro (report + book)",
   membership: "Hast Rekha AI — 30-day membership",
   book: "Hast Rekha AI — Dhandayak Tantrik Prayog Book (₹21)",
@@ -32,6 +33,15 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
  * product: no reading, no login — just a phone number.
  */
 export async function POST(req: Request) {
+  // Direct UPI is the active checkout. Keep the Cashfree code for a later
+  // gateway switch, but never create a new order while the gateway is dormant.
+  if (UPI_DIRECT_ENABLED) {
+    return NextResponse.json(
+      { error: "Cashfree checkout is paused. Please pay by UPI from the report." },
+      { status: 410 },
+    );
+  }
+
   if (!cashfreeConfigured()) {
     return NextResponse.json({ error: "Payments are not configured yet" }, { status: 503 });
   }

@@ -8,8 +8,12 @@
  * PDF_PAID gates the ₹101 "Download Complete PDF" flow (the button under every
  * prediction section, the paywall popup, and the gated print/PDF route).
  * Free visitors keep the whole on-screen reading; only the PDF download is paid.
+ *
+ * BOOK_PROMO is OFF for the AdSense review: the /upay hard-sell page, its navbar
+ * link, sitemap entry and the reading/blog promos stay hidden until the review
+ * is over. Flip it back to `true` to restore the promo everywhere.
  */
-export const BOOK_PROMO = true;
+export const BOOK_PROMO = false;
 export const PDF_PAID = true;
 
 /**
@@ -17,6 +21,12 @@ export const PDF_PAID = true;
  * ₹101. The anchor is display-only; the payable amount is always ₹101.
  */
 export const PDF_PRICE_ANCHOR = 901;
+
+/**
+ * Display-only value of the "Hast Rekha Complete Guide" PDF that now ships
+ * free with every Pro purchase. The payable amount is unchanged (₹101).
+ */
+export const PRO_GUIDE_ANCHOR = 500;
 
 /** Fixed one-time price of the complete Pro report, in INR. */
 export const PDF_PRICE = 101;
@@ -37,24 +47,53 @@ export const PDF_PRICE = 101;
 export const PRO_PAY_MODE: "coming-soon" | "upi" = "upi";
 
 /**
- * Cashfree payment gateway — the primary checkout (UPI, cards, net banking).
- * The manual UPI QR + UTR panel stays underneath as a fallback.
+ * Direct UPI checkout — the current Pro payment path.
+ *
+ * One tap opens the payee's UPI app with the exact amount. The paywall then
+ * waits ~40 seconds and unlocks the report, treating the hand-off as success
+ * (the owner's instruction while no gateway is available). The payee VPA is
+ * added by the server, so it is not rendered in the page.
+ *
+ * Set `NEXT_PUBLIC_UPI_DIRECT_ENABLED=0` to fall back to the gateway branch
+ * below once Cashfree (or another gateway) is live again.
+ */
+export const UPI_DIRECT_ENABLED = process.env.NEXT_PUBLIC_UPI_DIRECT_ENABLED !== "0";
+
+/**
+ * Cashfree payment gateway — dormant while direct UPI is the active checkout.
+ * The code stays for an easy switch back when a gateway account is available.
  *
  * `NEXT_PUBLIC_*` because the paywall renders the gateway button on the client;
  * the server keys (CASHFREE_APP_ID / CASHFREE_SECRET_KEY) stay server-only.
  */
-export const CASHFREE_ENABLED = process.env.NEXT_PUBLIC_CASHFREE_ENABLED === "1";
+export const CASHFREE_ENABLED =
+  !UPI_DIRECT_ENABLED && process.env.NEXT_PUBLIC_CASHFREE_ENABLED === "1";
 export const CASHFREE_MODE: "production" | "sandbox" =
   process.env.NEXT_PUBLIC_CASHFREE_MODE === "sandbox" ? "sandbox" : "production";
 
 /**
- * Manual UPI collection (the direct Jio ID) for report unlocks is on hold while
- * the gateway handles payments. It is disabled whenever Cashfree is live, both
- * in the paywall UI and in the server-side unlock route, so a paid report can
- * never be opened by a hand-made "I have paid" request. Turning the gateway off
- * brings the manual fallback back for emergencies.
+ * PayU hosted checkout — the gateway branch that replaces direct UPI once the
+ * merchant key and salt are configured.
+ *
+ * Turn it on with:
+ *   NEXT_PUBLIC_UPI_DIRECT_ENABLED=0
+ *   NEXT_PUBLIC_PAYU_ENABLED=1
+ *   PAYU_MERCHANT_KEY=...   (server-only)
+ *   PAYU_SALT=...           (server-only)
+ *   PAYU_MODE=live          (or "test" for the PayU sandbox)
+ *
+ * The salt never reaches the browser; only the signed checkout fields do.
  */
-export const MANUAL_UPI_ENABLED = !CASHFREE_ENABLED;
+export const PAYU_ENABLED = !UPI_DIRECT_ENABLED && process.env.NEXT_PUBLIC_PAYU_ENABLED === "1";
+
+/** Any hosted gateway that can take UPI / card / net-banking payments. */
+export const GATEWAY_ENABLED = PAYU_ENABLED || CASHFREE_ENABLED;
+
+/**
+ * The old manual UPI QR + UTR panel. It is off whenever direct UPI or a gateway
+ * is active, so a hand-made "I have paid" request can never unlock a report.
+ */
+export const MANUAL_UPI_ENABLED = !UPI_DIRECT_ENABLED && !GATEWAY_ENABLED;
 
 /**
  * One-time price of the Ultra Pro plan, in INR: everything in Pro plus the
@@ -78,14 +117,25 @@ export const DIWALI_PRICE = 99;
  */
 export const DIWALI_ENTITLEMENT_CUTOFF = new Date("2026-11-09T00:00:00+05:30");
 
-/** ₹111 bundle: Pro report + complete Pro PDF + 900+ books library. */
-export const BUNDLE_PRICE = 111;
+/**
+ * ₹201 bundle: Pro report + complete Pro PDF + the OmniRush Granth library
+ * (300+ rare tantra-mantra-sadhana books, read-only online at BOOKS_LIBRARY_URL).
+ */
+export const BUNDLE_PRICE = 201;
+
+/** 900/300-granth library added with the bundle. Public read-only website. */
+export const BOOKS_LIBRARY_URL = "https://granthalay-one.vercel.app/";
 
 /**
- * Show the ₹111 bundle instead of the ₹351 Ultra Pro card. The two offers
+ * Show the ₹201 bundle instead of the ₹351 Ultra Pro card. The two offers
  * overlap, so only one is shown at a time; existing Ultra buyers keep access.
+ *
+ * BUNDLE_TEST is the original A/B switch and stays as-is. BUNDLE_ENABLED is the
+ * current offer switch: it is OFF until the 47 Upay e-book is actually ready,
+ * so we never sell an undelivered digital product (AdSense trust review).
  */
 export const BUNDLE_TEST = true;
+export const BUNDLE_ENABLED = false;
 
 /** ₹1,000 membership: a 30-day pass, not an auto-renewing subscription. */
 export const MEMBERSHIP_PRICE = 1000;

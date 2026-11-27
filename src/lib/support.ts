@@ -14,7 +14,7 @@ export type SupportPlan = PaidPlan;
 const PLAN_LABEL: Record<PaidPlan, string> = {
   pro: "Pro report",
   diwali: "Pro report + PDF (legacy plan)",
-  bundle: "Pro report + Pro PDF + 900+ books",
+  bundle: "Pro report + Pro PDF + 47 Upay e-book (legacy bundle)",
   ultra: "Ultra Pro",
   membership: "30-day membership",
   book: "Dhandayak book",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
@@ -8,7 +9,6 @@ import HowItWorks from "@/components/home/HowItWorks";
 import ZodiacShowcase from "@/components/home/ZodiacShowcase";
 import Features from "@/components/home/Features";
 import Pricing from "@/components/home/Pricing";
-import HomePopup from "@/components/home/HomePopup";
 import Reviews from "@/components/home/Reviews";
 import FAQ from "@/components/home/FAQ";
 import BookPromo from "@/components/reading/BookPromo";
@@ -69,13 +69,6 @@ export default function HomePage() {
       <ConstellationBackdrop />
       <div className="relative">
         <Hero />
-        <HomePopup />
-        <div className="relative z-10 mx-auto max-w-3xl px-4 text-center mt-1">
-          <p className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-medium text-emerald-100 inline-flex items-center gap-2 shadow-[0_0_20px_-5px] shadow-emerald-400/20 animate-pulse">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            अभी से वेबसाइट के उपयोग में आने वाली सभी समस्याओं का समाधान कर लिया गया है।
-          </p>
-        </div>
         <PanditjiPromo />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="section-divider mt-6" /></div>
         <PalmLines />
@@ -93,12 +86,12 @@ export default function HomePage() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
+                "machhli-nishan-hath-ki-rekha",
+                "naukri-kab-lagegi-hath-ki-rekha",
+                "shanivar-ke-upay",
+                "ungliyon-se-roshni-dhan-hani",
                 "bhagya-rekha-dhan-lakshmi",
-                "jeevan-rekha-ke-rahasya",
-                "mercury-line-career",
-                "saturn-return-2026",
-                "hast-rekha-shastra-kya-hai",
-                "ai-palmistry-future",
+                "kamal-nishan-hath-ki-rekha",
               ].map((slug) => {
                 const b = BLOGS.find((x) => x.slug === slug);
                 if (!b) return null;
@@ -110,6 +103,13 @@ export default function HomePage() {
                     className="glass group flex flex-col overflow-hidden rounded-3xl border border-white/10 transition hover:border-gold-400/50 hover:shadow-xl hover:shadow-gold-400/10"
                   >
                     <div className="relative aspect-[16/9] overflow-hidden">
+                      <Image
+                        src={blogImage(b)}
+                        alt={b.title.hi}
+                        fill
+                        sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                       <span className="absolute left-3 top-3 rounded-full border border-gold-400/40 bg-cosmic-950/70 px-3 py-1 text-xs text-gold-200 backdrop-blur">
                         {byLang<string[]>(b.tags, lang).slice(0, 1)[0]}
                       </span>

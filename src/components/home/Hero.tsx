@@ -56,7 +56,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="mt-6 font-display text-3xl font-bold leading-[1.2] text-white sm:text-4xl lg:text-5xl xl:text-6xl"
           >
-            <span className="block">{t.hero.title1}</span>
+            <span className="block">{t.hero.title1}</span>{" "}
             <span className="gold-text block animate-shimmer">{t.hero.title2}</span>
           </motion.h1>
 
@@ -72,6 +72,13 @@ export default function Hero() {
               {t.hero.cta2}
             </Link>
           </motion.div>
+
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.5 }} className="mt-3 text-center text-xs text-slate-400">
+            Pehle se account hai?{" "}
+            <Link href="/login" className="text-gold-300 hover:text-gold-200 underline-offset-2 hover:underline font-medium">
+              Login karein
+            </Link>
+          </motion.p>
 
           <motion.div
             initial={{ opacity: 0 }}

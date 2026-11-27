@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Sparkles, LayoutDashboard, LogOut, Globe, ChevronDown, Heart, FileText } from "lucide-react";
+import { Menu, X, Sparkles, LayoutDashboard, LogOut, Globe, ChevronDown, FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { LANGS } from "@/lib/lang-overrides";
 import { BOOK_PROMO } from "@/lib/flags";
@@ -89,6 +89,85 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
+function KnowledgeMenu() {
+  const { t } = useLang();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const items = [
+    { href: "/rashi", label: t.nav.rashi },
+    { href: "/graha", label: t.nav.graha },
+    { href: "/ratna", label: t.nav.ratna },
+    { href: "/rashifal", label: t.nav.rashifal },
+    ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
+  ];
+  const active = items.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={cn(
+          "flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2.5 text-[13px] transition-colors hover:bg-white/6 hover:text-white",
+          active ? "text-gold-300" : "text-slate-300",
+        )}
+      >
+        {t.nav.knowledge}
+        <ChevronDown className={cn("h-3 w-3 text-slate-400 transition-transform", open && "rotate-180")} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="menu"
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.15 }}
+            className="glass-strong absolute left-0 z-[80] mt-1 w-48 rounded-2xl p-1.5 shadow-2xl"
+          >
+            {items.map((item) => {
+              const itemActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <li key={item.href}>
+                  <Link
+                    role="menuitem"
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "block rounded-xl px-3 py-2 text-sm transition",
+                      itemActive ? "bg-gold-400/20 text-gold-100" : "text-slate-200 hover:bg-white/8",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Navbar({ user }: { user: NavUser }) {
   const { t, lang } = useLang();
   const pathname = usePathname();
@@ -104,20 +183,30 @@ export default function Navbar({ user }: { user: NavUser }) {
   }, []);
 
   const home = pathname === "/";
-  const links = [
+  const primaryLinks = [
     { href: "/", label: t.nav.home },
     { href: home ? "#features" : "/#features", label: t.nav.features },
     { href: home ? "#how-it-works" : "/#how-it-works", label: t.nav.how },
     { href: "/pricing", label: t.nav.pricing },
     { href: "/pro-users", label: t.nav.proUsers },
     { href: "/reviews", label: t.nav.reviews },
-    { href: "/rashi", label: t.nav.rashi },
-    ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
+  ];
+  const secondaryLinks = [
     { href: "/blog", label: t.nav.blog },
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
-  const donateLink = { href: "/#pricing", label: t.nav.donate };
+  // Mobile has room for the flat list, so the knowledge links stay visible
+  // without an extra tap. Desktop collapses them into the Learn menu.
+  const mobileLinks = [
+    ...primaryLinks,
+    { href: "/rashi", label: t.nav.rashi },
+    { href: "/graha", label: t.nav.graha },
+    { href: "/ratna", label: t.nav.ratna },
+    { href: "/rashifal", label: t.nav.rashifal },
+    ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
+    ...secondaryLinks,
+  ];
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -154,12 +243,28 @@ export default function Navbar({ user }: { user: NavUser }) {
         <Logo />
 
         <ul className="hidden items-center gap-0.5 xl:flex">
-          {links.map((l) => (
+          {primaryLinks.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-1.5 py-2 text-[12.5px] text-slate-300 transition-colors hover:bg-white/6 hover:text-white",
+                  "whitespace-nowrap rounded-full px-1.5 py-2.5 text-[13px] text-slate-300 transition-colors hover:bg-white/6 hover:text-white",
+                  pathname === l.href && l.href !== "/" && "text-gold-300",
+                )}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <KnowledgeMenu />
+          </li>
+          {secondaryLinks.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-1.5 py-2.5 text-[13px] text-slate-300 transition-colors hover:bg-white/6 hover:text-white",
                   pathname === l.href && l.href !== "/" && "text-gold-300",
                 )}
               >
@@ -173,7 +278,7 @@ export default function Navbar({ user }: { user: NavUser }) {
             <Link
               href="/chat"
               className={cn(
-                "pandit-blink ml-1 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12.5px] font-semibold text-gold-100 transition hover:bg-gold-400/25 hover:text-white",
+                "pandit-blink ml-1 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 text-[13px] font-semibold text-gold-100 transition hover:bg-gold-400/25 hover:text-white",
                 pathname === "/chat" && "text-white",
               )}
             >
@@ -183,9 +288,6 @@ export default function Navbar({ user }: { user: NavUser }) {
         </ul>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <Link href={donateLink.href} className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-300/30 px-3 py-2 text-[13px] text-rose-200 transition hover:border-rose-300/60 hover:bg-rose-400/10">
-            <Heart className="h-3.5 w-3.5" /> {donateLink.label}
-          </Link>
           {user ? (
             <>
               <Link href="/dashboard" className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 text-[13px] text-slate-100 hover:bg-white/10">
@@ -239,7 +341,7 @@ export default function Navbar({ user }: { user: NavUser }) {
               >
                 <FileText className="h-4 w-4" /> {lang === "en" ? "Sample Pro PDF" : "सैंपल Pro PDF"}
               </Link>
-              {links.map((l, i) => (
+              {mobileLinks.map((l, i) => (
                 <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}>
                   <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-base text-slate-200 hover:bg-white/6">
                     {l.label}
@@ -261,9 +363,6 @@ export default function Navbar({ user }: { user: NavUser }) {
                     {t.nav.login} / {t.nav.register}
                   </Link>
                 )}
-                <Link href={donateLink.href} onClick={() => setOpen(false)} className="flex items-center justify-center gap-1.5 rounded-full border border-rose-300/30 px-5 py-3 text-center text-sm text-rose-200 hover:bg-rose-400/10">
-                  <Heart className="h-3.5 w-3.5" /> {donateLink.label}
-                </Link>
                 <Link href="/reading" onClick={() => setOpen(false)} className="btn-gold rounded-full px-5 py-3 text-center text-sm">
                   {t.nav.getReading}
                 </Link>

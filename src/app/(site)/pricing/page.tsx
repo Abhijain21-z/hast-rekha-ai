@@ -26,8 +26,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
     ? "Hast Rekha Price — Free Reading, ₹101 Pro & Membership | Hastrekha AI"
     : "हस्त रेखा Price — फ्री रीडिंग, ₹101 प्रो और मेंबरशिप | Hastrekha AI";
   const description = en
-    ? "The core palm reading is free — no login, no card. Pro is ₹101 one time with the complete Pro PDF, Pro + 900+ books is ₹111, or a ₹1,000 30-day family membership. Printing is a Pro feature."
-    : "मूल हस्तरेखा रीडिंग फ्री — बिना लॉगिन, बिना कार्ड। प्रो ₹101 (पूरी प्रो PDF सहित), प्रो + 900+ पुस्तकें ₹111, या ₹1,000 का 30-दिन पारिवारिक मेंबरशिप। प्रिंटिंग प्रो सुविधा है।";
+    ? "Free palm reading, no login. Pro is ₹101 one time with the Pro PDF and Dhandayak book; family membership is ₹1,000 for 30 days."
+    : "मूल हस्तरेखा रीडिंग फ्री, बिना लॉगिन। प्रो ₹101 (प्रो PDF और धनदायक पुस्तक सहित), पारिवारिक मेंबरशिप ₹1,000 में 30 दिन।";
 
   return {
     title,

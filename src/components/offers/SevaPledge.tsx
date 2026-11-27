@@ -37,8 +37,8 @@ export default function SevaPledge({ className }: { className?: string }) {
             </h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200">
               {L({
-                en: "A fifth of what you pay for Pro, the Pro + 900+ books bundle or membership is set aside for animal welfare and greenery — feed for cows, monkeys and stray animals, and tree planting. It comes out of the plan price, so you pay nothing extra.",
-                hi: "प्रो, प्रो + 900+ पुस्तकें बंडल या मेंबरशिप में दिया गया 20% हिस्सा बेज़ुबान जानवरों की सेवा और हरियाली के लिए अलग रखा जाता है — गाय, बंदर और आवारा जानवरों का भोजन, और पेड़-पौधे लगाना। यह प्लान की कीमत में से जाता है, आपको अलग से कुछ नहीं देना है।",
+                en: "A fifth of what you pay for Pro or membership is set aside for animal welfare and greenery — feed for cows, monkeys and stray animals, and tree planting. It comes out of the plan price, so you pay nothing extra.",
+                hi: "प्रो या मेंबरशिप में दिया गया 20% हिस्सा बेज़ुबान जानवरों की सेवा और हरियाली के लिए अलग रखा जाता है — गाय, बंदर और आवारा जानवरों का भोजन, और पेड़-पौधे लगाना। यह प्लान की कीमत में से जाता है, आपको अलग से कुछ नहीं देना है।",
               })}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">

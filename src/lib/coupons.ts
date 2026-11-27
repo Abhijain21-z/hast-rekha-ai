@@ -1,10 +1,12 @@
 /**
  * Discount codes. Client-safe: codes, percentages and copy only.
  *
- * The two-day launch coupons (SAVE50 / SPECIAL50) are retired: the Pro report
- * is now a single fixed price of ₹101 everywhere, with the ₹111 bundle as the
- * only upgrade. The helpers stay so old localStorage values and server requests
- * fail closed instead of being trusted.
+ * The two-day launch coupons (SAVE50 / SPECIAL50) are retired. The Pro report
+ * is a fixed ₹101 everywhere, with the ₹201 bundle as the only upgrade.
+ *
+ * SAVE20 is the end-of-reading offer: 20% off (₹101 → ₹80) shown in the
+ * "Did you like your prediction?" popup with a 30-minute timer. CODE99 stays
+ * private for payment-flow testing.
  *
  * The server never trusts a client-sent price — it re-resolves the code with
  * `findCoupon()` and recomputes the amount before creating the order.
@@ -16,14 +18,34 @@ export interface Coupon {
   label: { en: string; hi: string };
   /** Optional ISO timestamp; the code stops working after it. */
   endsAt?: string;
+  /**
+   * Round the discounted amount down instead of to the nearest rupee. SAVE20
+   * uses this so ₹101 becomes exactly ₹80 (20% is ₹80.80) and ₹201 becomes
+   * ₹160, matching the price shown in the popup.
+   */
+  roundDown?: boolean;
 }
 
 /**
- * No discount codes are active. Keeping this empty means a stale coupon saved
- * in a visitor's browser, an old WhatsApp link or a hand-made API request is
- * rejected by both the paywall and the server-side order route.
+ * Active codes. CODE99 is a private payment-flow testing code (owner only):
+ * it is never advertised anywhere on the site — no banner, no hint, nothing.
+ * The only ways to use it are the hidden `?coupon=CODE99` URL parameter on a
+ * reading page or typing it into the paywall's coupon box. 98% off turns the
+ * ₹101 Pro report and the ₹201 bundle into a payable ₹2 on live Cashfree.
  */
-export const COUPONS: Record<string, Coupon> = {};
+export const COUPONS: Record<string, Coupon> = {
+  CODE99: {
+    code: "CODE99",
+    percentOff: 98,
+    label: { en: "Payment test", hi: "पेमेंट टेस्ट" },
+  },
+  SAVE20: {
+    code: "SAVE20",
+    percentOff: 20,
+    roundDown: true,
+    label: { en: "20% off — end-of-reading offer", hi: "20% छूट — रीडिंग के अंत का ऑफ़र" },
+  },
+};
 
 /** True while a code has no deadline, or its deadline has not passed yet. */
 export function couponLive(coupon: Coupon, now = Date.now()): boolean {
@@ -49,8 +71,39 @@ export function findCoupon(input: unknown, now = Date.now()): Coupon | null {
 /** Final payable amount after the discount, never below ₹1. */
 export function couponPrice(price: number, coupon: Coupon | null): number {
   if (!coupon) return price;
-  return Math.max(1, Math.round(price * (1 - coupon.percentOff / 100)));
+  const discounted = price * (1 - coupon.percentOff / 100);
+  return Math.max(1, coupon.roundDown ? Math.floor(discounted) : Math.round(discounted));
 }
 
-/** localStorage key the old popup wrote; kept so stale values can be cleared. */
+/** localStorage key the paywall reads and writes for the last coupon used. */
 export const COUPON_STORAGE_KEY = "hr-coupon";
+
+/** The end-of-reading offer code and the 30-minute window it is shown for. */
+export const SAVE20_CODE = "SAVE20";
+export const SAVE20_WINDOW_MS = 30 * 60 * 1000;
+/** When the visitor's 30-minute SAVE20 window ends (Unix ms). */
+export const SAVE20_ENDS_KEY = "hr-save20-ends";
+
+/**
+ * Read the coupon saved in this browser. SAVE20 is dropped once its 30-minute
+ * window has passed, so a stale code cannot keep discounting future visits.
+ * Client-only: returns "" during server rendering.
+ */
+export function savedCoupon(now = Date.now()): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const code = (window.localStorage.getItem(COUPON_STORAGE_KEY) ?? "").trim().toUpperCase();
+    if (!code) return "";
+    if (code === SAVE20_CODE) {
+      const endsAt = Number(window.localStorage.getItem(SAVE20_ENDS_KEY) ?? 0);
+      if (!Number.isFinite(endsAt) || endsAt <= now) {
+        window.localStorage.removeItem(COUPON_STORAGE_KEY);
+        window.localStorage.removeItem(SAVE20_ENDS_KEY);
+        return "";
+      }
+    }
+    return code;
+  } catch {
+    return "";
+  }
+}

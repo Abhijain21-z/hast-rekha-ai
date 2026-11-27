@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description:
     "हस्तरेखा AI पर दिए गए सभी पाठकों के रिव्यू और रेटिंग एक जगह — देखें कि लोगों को इंटरफ़ेस और भविष्यवाणी कैसी लगी, और अपनी समीक्षा भी लिखें।",
   alternates: { canonical: `${SITE_URL}/reviews` },
+  // Keep the page reachable for readers who want to write a review, but do not
+  // ask Google to index an empty review wall. Remove this once real reviews
+  // exist and the page is added back to the sitemap.
+  robots: { index: false, follow: true },
 };
 
 export default async function ReviewsPage() {

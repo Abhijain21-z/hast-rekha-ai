@@ -3,6 +3,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { readings } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
+import { hashString } from "@/lib/content";
 import { toReadingDTO } from "@/lib/dto";
 import { ensureAdvanced } from "@/lib/astro/hydrate";
 import { MANUAL_UPI_ENABLED, PRO_PAY_MODE } from "@/lib/flags";
@@ -78,6 +79,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (typeof body.isFavorite === "boolean") patch.isFavorite = body.isFavorite;
   if (body.palmImage !== undefined) {
     patch.palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 2_500_000 ? body.palmImage : null;
+    patch.palmSeed = patch.palmImage ? hashString(patch.palmImage.slice(0, 4000) + patch.palmImage.length) : null;
     if (!patch.palmImage) patch.palmHand = null;
   }
   if (body.palmHand === "left" || body.palmHand === "right") patch.palmHand = body.palmHand;

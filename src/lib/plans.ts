@@ -52,9 +52,14 @@ export function includesProReport(plan: PaidPlan): boolean {
   return plan !== "membership";
 }
 
-/** Plans that unlock the Dhandayak book. */
+/**
+ * Plans that unlock the book entitlement (Dhandayak + OmniRush Granth library).
+ * Pro now ships with the books too — the ₹101 report carries both free books
+ * (Hast Rekha guide ₹500 value + Dhandayak + library), so there is no longer
+ * a reason to gate them behind the bundle.
+ */
 export function includesBook(plan: PaidPlan): boolean {
-  return plan === "bundle" || plan === "ultra";
+  return plan === "pro" || plan === "bundle" || plan === "ultra";
 }
 
 /**

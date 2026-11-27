@@ -1,306 +1,498 @@
 {
- "hast-rekha-shastra-kya-hai": {
-  "h": {
-   "en": "The palm as a living manuscript",
-   "hi": "जीवित पांडुलिपि के रूप में हथेली"
+  "hast-rekha-shastra-kya-hai": {
+    "h": {
+      "en": "The palm as a living manuscript",
+      "hi": "जीवित पांडुलिपि के रूप में हथेली"
+    },
+    "p": [
+      {
+        "en": "Every palm carries three layers of information: the fixed map you were born with (deep lines, hand shape), the earned map of your choices (strengthening or fading lines), and the temporary weather of the present (colour, temperature, moisture). A skilled reader separates these three before predicting anything. This is why palmistry is called a 'living' science — the same hand read five years apart tells two different, both true, stories.",
+        "hi": "हर हथेली सूचना की तीन परतें रखती है: जन्मजात स्थिर नक्शा (गहरी रेखाएँ, हस्त आकार), आपके चुनावों से अर्जित नक्शा (मज़बूत या फीकी पड़ती रेखाएँ), और वर्तमान का अस्थायी मौसम (रंग, ताप, नमी)। कुशल पाठक भविष्यवाणी से पहले इन तीनों को अलग करता है। इसीलिए हस्तरेखा 'जीवित' विज्ञान कहलाती है — वही हाथ पाँच वर्ष के अंतराल पर पढ़ने से दो भिन्न, दोनों सत्य, कथाएँ कहता है।"
+      },
+      {
+        "en": "Practically, begin each self-reading with three questions: which line deepened since last year (your growing strength), which mount softened (where you gave energy), and whether the skin colour is rosy or pale (current vitality). These three answers alone give a surprisingly complete snapshot of your year, and they cost nothing but attention.",
+        "hi": "व्यावहारिक रूप से, हर आत्म-पठन तीन प्रश्नों से आरंभ करें: पिछले वर्ष से कौन सी रेखा गहरी हुई (आपकी बढ़ती शक्ति), कौन सा पर्वत कोमल हुआ (जहाँ आपने ऊर्जा दी), और त्वचा का रंग गुलाबी है या पीला (वर्तमान जीवन शक्ति)। ये तीन उत्तर अकेले आपके वर्ष का आश्चर्यजनक पूर्ण चित्र देते हैं, और उनकी कीमत केवल ध्यान है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Every palm carries three layers of information: the fixed map you were born with (deep lines, hand shape), the earned map of your choices (strengthening or fading lines), and the temporary weather of the present (colour, temperature, moisture). A skilled reader separates these three before predicting anything. This is why palmistry is called a 'living' science — the same hand read five years apart tells two different, both true, stories.",
-    "hi": "हर हथेली सूचना की तीन परतें रखती है: जन्मजात स्थिर नक्शा (गहरी रेखाएँ, हस्त आकार), आपके चुनावों से अर्जित नक्शा (मज़बूत या फीकी पड़ती रेखाएँ), और वर्तमान का अस्थायी मौसम (रंग, ताप, नमी)। कुशल पाठक भविष्यवाणी से पहले इन तीनों को अलग करता है। इसीलिए हस्तरेखा 'जीवित' विज्ञान कहलाती है — वही हाथ पाँच वर्ष के अंतराल पर पढ़ने से दो भिन्न, दोनों सत्य, कथाएँ कहता है।"
-   },
-   {
-    "en": "Practically, begin each self-reading with three questions: which line deepened since last year (your growing strength), which mount softened (where you gave energy), and whether the skin colour is rosy or pale (current vitality). These three answers alone give a surprisingly complete snapshot of your year, and they cost nothing but attention.",
-    "hi": "व्यावहारिक रूप से, हर आत्म-पठन तीन प्रश्नों से आरंभ करें: पिछले वर्ष से कौन सी रेखा गहरी हुई (आपकी बढ़ती शक्ति), कौन सा पर्वत कोमल हुआ (जहाँ आपने ऊर्जा दी), और त्वचा का रंग गुलाबी है या पीला (वर्तमान जीवन शक्ति)। ये तीन उत्तर अकेले आपके वर्ष का आश्चर्यजनक पूर्ण चित्र देते हैं, और उनकी कीमत केवल ध्यान है।"
-   }
-  ]
- },
- "jeevan-rekha-ke-rahasya": {
-  "h": {
-   "en": "Reading age-points on the life line",
-   "hi": "जीवन रेखा पर आयु-बिंदु पढ़ना"
+  "jeevan-rekha-ke-rahasya": {
+    "h": {
+      "en": "Reading age-points on the life line",
+      "hi": "जीवन रेखा पर आयु-बिंदु पढ़ना"
+    },
+    "p": [
+      {
+        "en": "Classical timing divides the life line: the start near the index-thumb junction represents childhood, the midpoint of the curve is roughly age 35, and the wrist end is old age. Marks, islands or brightening at a point are read against this scale. A star where the line crosses the head line, for example, often corresponds to a mental or career turning point in the mid-thirties.",
+        "hi": "शास्त्रीय समय-विभाजन जीवन रेखा को बाँटता है: तर्जनी-अंगूठे संधि के पास आरंभ बचपन, घुमाव का मध्य बिंदु लगभग 35 वर्ष, और कलाई का अंत वृद्धावस्था। किसी बिंदु पर चिह्न, द्वीप या चमक इसी मापक पर पढ़ी जाती है। उदाहरण के लिए, जहाँ रेखा मस्तिष्क रेखा को काटती है वहाँ तारा प्रायः पैंतीस के आसपास मानसिक या करियर मोड़ से मेल खाता है।"
+      },
+      {
+        "en": "Importantly, a short life line is compensated by a strong head line or a deep Mars line — vitality then comes from nerve and will rather than from the body alone. Never read a single line in isolation; the hand votes as a whole, and the majority decides.",
+        "hi": "महत्वपूर्ण यह कि छोटी जीवन रेखा की भरपाई प्रबल मस्तिष्क रेखा या गहरी मंगल रेखा करती है — तब जीवन शक्ति शरीर से नहीं, स्नायु व संकल्प से आती है। कभी भी एक रेखा को अलग न पढ़ें; हाथ समग्रता से मत देता है, और बहुमत निर्णय करता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Classical timing divides the life line: the start near the index-thumb junction represents childhood, the midpoint of the curve is roughly age 35, and the wrist end is old age. Marks, islands or brightening at a point are read against this scale. A star where the line crosses the head line, for example, often corresponds to a mental or career turning point in the mid-thirties.",
-    "hi": "शास्त्रीय समय-विभाजन जीवन रेखा को बाँटता है: तर्जनी-अंगूठे संधि के पास आरंभ बचपन, घुमाव का मध्य बिंदु लगभग 35 वर्ष, और कलाई का अंत वृद्धावस्था। किसी बिंदु पर चिह्न, द्वीप या चमक इसी मापक पर पढ़ी जाती है। उदाहरण के लिए, जहाँ रेखा मस्तिष्क रेखा को काटती है वहाँ तारा प्रायः पैंतीस के आसपास मानसिक या करियर मोड़ से मेल खाता है।"
-   },
-   {
-    "en": "Importantly, a short life line is compensated by a strong head line or a deep Mars line — vitality then comes from nerve and will rather than from the body alone. Never read a single line in isolation; the hand votes as a whole, and the majority decides.",
-    "hi": "महत्वपूर्ण यह कि छोटी जीवन रेखा की भरपाई प्रबल मस्तिष्क रेखा या गहरी मंगल रेखा करती है — तब जीवन शक्ति शरीर से नहीं, स्नायु व संकल्प से आती है। कभी भी एक रेखा को अलग न पढ़ें; हाथ समग्रता से मत देता है, और बहुमत निर्णय करता है।"
-   }
-  ]
- },
- "hridaya-rekha-prem-vivah": {
-  "h": {
-   "en": "Islands, chains and healed hearts",
-   "hi": "द्वीप, श्रृंखला और उपचे हृदय"
+  "hridaya-rekha-prem-vivah": {
+    "h": {
+      "en": "Islands, chains and healed hearts",
+      "hi": "द्वीप, श्रृंखला और उपचे हृदय"
+    },
+    "p": [
+      {
+        "en": "An island on the heart line marks a period when love turned into worry — a silent attachment, a betrayal, or a relationship that demanded more than it gave. When the line clears after the island, the heart has healed and learned. Chains along the early part show a family atmosphere where feelings were not spoken; such people take years to say 'I love you', yet mean it for a lifetime.",
+        "hi": "हृदय रेखा पर द्वीप उस काल को चिह्नित करता है जब प्रेम चिंता बन गया — मौन लगाव, विश्वासघात, या ऐसा संबंध जिसने दिया उससे अधिक माँगा। द्वीप के बाद रेखा स्पष्ट हो तो हृदय उपचकर सीख चुका है। आरंभिक भाग की श्रृंखला ऐसे पारिवारिक माहौल को दर्शाती है जहाँ भावनाएँ कही नहीं जातीं; ऐसे लोग 'मैं तुमसे प्रेम करता हूँ' कहने में वर्ष लगाते हैं, पर आजीवन निभाते हैं।"
+      },
+      {
+        "en": "A downward branch from the heart line toward the head line shows a heart ruled, for a phase, by logic — often after a hurt. Its remedy is simple and powerful: write one unsent letter, then burn it. Palmists have watched such branches fade after the feeling is finally expressed.",
+        "hi": "हृदय रेखा से मस्तिष्क रेखा की ओर नीचे जाती शाखा ऐसे दौर को दर्शाती है जब हृदय पर तर्क हावी रहा — प्रायः किसी ठेस के बाद। इसका उपाय सरल और प्रबल है: एक अनभेजा पत्र लिखें, फिर जला दें। हस्तरेखा शास्त्रियों ने भावना अंततः व्यक्त होने के बाद ऐसी शाखाएँ फीकी पड़ते देखी हैं।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "An island on the heart line marks a period when love turned into worry — a silent attachment, a betrayal, or a relationship that demanded more than it gave. When the line clears after the island, the heart has healed and learned. Chains along the early part show a family atmosphere where feelings were not spoken; such people take years to say 'I love you', yet mean it for a lifetime.",
-    "hi": "हृदय रेखा पर द्वीप उस काल को चिह्नित करता है जब प्रेम चिंता बन गया — मौन लगाव, विश्वासघात, या ऐसा संबंध जिसने दिया उससे अधिक माँगा। द्वीप के बाद रेखा स्पष्ट हो तो हृदय उपचकर सीख चुका है। आरंभिक भाग की श्रृंखला ऐसे पारिवारिक माहौल को दर्शाती है जहाँ भावनाएँ कही नहीं जातीं; ऐसे लोग 'मैं तुमसे प्रेम करता हूँ' कहने में वर्ष लगाते हैं, पर आजीवन निभाते हैं।"
-   },
-   {
-    "en": "A downward branch from the heart line toward the head line shows a heart ruled, for a phase, by logic — often after a hurt. Its remedy is simple and powerful: write one unsent letter, then burn it. Palmists have watched such branches fade after the feeling is finally expressed.",
-    "hi": "हृदय रेखा से मस्तिष्क रेखा की ओर नीचे जाती शाखा ऐसे दौर को दर्शाती है जब हृदय पर तर्क हावी रहा — प्रायः किसी ठेस के बाद। इसका उपाय सरल और प्रबल है: एक अनभेजा पत्र लिखें, फिर जला दें। हस्तरेखा शास्त्रियों ने भावना अंततः व्यक्त होने के बाद ऐसी शाखाएँ फीकी पड़ते देखी हैं।"
-   }
-  ]
- },
- "mastishk-rekha-se-career": {
-  "h": {
-   "en": "Matching careers to the head line",
-   "hi": "मस्तिष्क रेखा से करियर मिलान"
+  "mastishk-rekha-se-career": {
+    "h": {
+      "en": "Matching careers to the head line",
+      "hi": "मस्तिष्क रेखा से करियर मिलान"
+    },
+    "p": [
+      {
+        "en": "A head line that runs straight and long to the edge of the palm shows sustained concentration — researchers, auditors, programmers and surgeons carry it. A line that curves down early shows a mind that thinks in images — filmmakers, architects and novelists. A double head line (two parallel lines) is rare and shows a person who can hold two careers at once, like a doctor who is also a musician.",
+        "hi": "किनारे तक सीधी व लंबी जाती मस्तिष्क रेखा निरंतर एकाग्रता दर्शाती है — शोधकर्ता, ऑडिटर, प्रोग्रामर व सर्जन इसे धारण करते हैं। जल्दी नीचे मुड़ती रेखा चित्रों में सोचने वाला मन दिखाती है — फ़िल्मकार, वास्तुकार, उपन्यासकार। दोहरी मस्तिष्क रेखा (दो समानांतर) दुर्लभ है और एक साथ दो करियर संभालने वाला व्यक्ति दिखाती है, जैसे चिकित्सक जो संगीतकार भी हो।"
+      },
+      {
+        "en": "If your head line and fate line are joined for the first centimetre, your intellect drives your career; if they are widely separated, your career is driven by circumstance while your mind roams free — such people do their true thinking outside office hours and often publish, invent or teach on the side.",
+        "hi": "यदि मस्तिष्क रेखा व भाग्य रेखा पहले सेंटीमीटर जुड़ी हैं, तो आपकी बुद्धि करियर चलाती है; यदि दूर-दूर हैं, तो करियर परिस्थिति से चलता है जबकि मन स्वतंत्र विचरता है — ऐसे लोग अपनी सच्ची सोच कार्यालय समय से बाहर करते हैं और प्रायः लिखते, आविष्कार करते या पढ़ाते हैं।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "A head line that runs straight and long to the edge of the palm shows sustained concentration — researchers, auditors, programmers and surgeons carry it. A line that curves down early shows a mind that thinks in images — filmmakers, architects and novelists. A double head line (two parallel lines) is rare and shows a person who can hold two careers at once, like a doctor who is also a musician.",
-    "hi": "किनारे तक सीधी व लंबी जाती मस्तिष्क रेखा निरंतर एकाग्रता दर्शाती है — शोधकर्ता, ऑडिटर, प्रोग्रामर व सर्जन इसे धारण करते हैं। जल्दी नीचे मुड़ती रेखा चित्रों में सोचने वाला मन दिखाती है — फ़िल्मकार, वास्तुकार, उपन्यासकार। दोहरी मस्तिष्क रेखा (दो समानांतर) दुर्लभ है और एक साथ दो करियर संभालने वाला व्यक्ति दिखाती है, जैसे चिकित्सक जो संगीतकार भी हो।"
-   },
-   {
-    "en": "If your head line and fate line are joined for the first centimetre, your intellect drives your career; if they are widely separated, your career is driven by circumstance while your mind roams free — such people do their true thinking outside office hours and often publish, invent or teach on the side.",
-    "hi": "यदि मस्तिष्क रेखा व भाग्य रेखा पहले सेंटीमीटर जुड़ी हैं, तो आपकी बुद्धि करियर चलाती है; यदि दूर-दूर हैं, तो करियर परिस्थिति से चलता है जबकि मन स्वतंत्र विचरता है — ऐसे लोग अपनी सच्ची सोच कार्यालय समय से बाहर करते हैं और प्रायः लिखते, आविष्कार करते या पढ़ाते हैं।"
-   }
-  ]
- },
- "bhagya-rekha-dhan-lakshmi": {
-  "h": {
-   "en": "When the fate line changes direction",
-   "hi": "जब भाग्य रेखा दिशा बदलती है"
+  "bhagya-rekha-dhan-lakshmi": {
+    "h": {
+      "en": "When the fate line changes direction",
+      "hi": "जब भाग्य रेखा दिशा बदलती है"
+    },
+    "p": [
+      {
+        "en": "A fate line that shifts sideways and resumes brighter indicates a deliberate change of field — often around the ages mapped to the shift — after which income and satisfaction rise together. A fate line that ends at the Sun mount instead of Saturn shows success through creativity and public approval rather than through hierarchy; such people should never chase corporate ladders, they should build stages.",
+        "hi": "तिरछी होकर और चमकीली होकर पुनः आरंभ होती भाग्य रेक्षा जान-बूझकर क्षेत्र परिवर्तन दर्शाती है — प्रायः उस मोड़ के आयु-बिंदु के आसपास — जिसके बाद आय व संतोष साथ बढ़ते हैं। शनि की बजाय सूर्य पर्वत पर समाप्त भाग्य रेखा रचनात्मकता व जन-स्वीकृति से सफलता दिखाती है, पद-क्रम से नहीं; ऐसे लोगों को कॉर्पोरेट सीढ़ी नहीं चढ़नी चाहिए, उन्हें मंच बनाने चाहिए।"
+      },
+      {
+        "en": "Watch also the tiny rising lines from the life line toward the fate line: each is a family member or elder whose support visibly lifts your career at that age. Gratitude to them is not only dharma, it is practical astrology.",
+        "hi": "जीवन रेखा से भाग्य रेखा की ओर उठती छोटी रेखाओं पर भी ध्यान दें: प्रत्येक कोई परिवारजन या बुज़ुर्ग है जिसका सहयोग उस आयु पर आपके करियर को दृश्य रूप से उठाता है। उनके प्रति कृतज्ञता केवल धर्म नहीं, व्यावहारिक ज्योतिष भी है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "A fate line that shifts sideways and resumes brighter indicates a deliberate change of field — often around the ages mapped to the shift — after which income and satisfaction rise together. A fate line that ends at the Sun mount instead of Saturn shows success through creativity and public approval rather than through hierarchy; such people should never chase corporate ladders, they should build stages.",
-    "hi": "तिरछी होकर और चमकीली होकर पुनः आरंभ होती भाग्य रेक्षा जान-बूझकर क्षेत्र परिवर्तन दर्शाती है — प्रायः उस मोड़ के आयु-बिंदु के आसपास — जिसके बाद आय व संतोष साथ बढ़ते हैं। शनि की बजाय सूर्य पर्वत पर समाप्त भाग्य रेखा रचनात्मकता व जन-स्वीकृति से सफलता दिखाती है, पद-क्रम से नहीं; ऐसे लोगों को कॉर्पोरेट सीढ़ी नहीं चढ़नी चाहिए, उन्हें मंच बनाने चाहिए।"
-   },
-   {
-    "en": "Watch also the tiny rising lines from the life line toward the fate line: each is a family member or elder whose support visibly lifts your career at that age. Gratitude to them is not only dharma, it is practical astrology.",
-    "hi": "जीवन रेखा से भाग्य रेखा की ओर उठती छोटी रेखाओं पर भी ध्यान दें: प्रत्येक कोई परिवारजन या बुज़ुर्ग है जिसका सहयोग उस आयु पर आपके करियर को दृश्य रूप से उठाता है। उनके प्रति कृतज्ञता केवल धर्म नहीं, व्यावहारिक ज्योतिष भी है।"
-   }
-  ]
- },
- "navagraha-prabhav": {
-  "h": {
-   "en": "Grahas as psychological functions",
-   "hi": "मनोवैज्ञानिक वृत्तियों के रूप में ग्रह"
+  "navagraha-prabhav": {
+    "h": {
+      "en": "Grahas as psychological functions",
+      "hi": "मनोवैज्ञानिक वृत्तियों के रूप में ग्रह"
+    },
+    "p": [
+      {
+        "en": "Modern readers map the grahas to inner functions: Sun = identity and will, Moon = emotion and habit, Mars = assertion, Mercury = processing, Jupiter = meaning-making, Venus = bonding and beauty, Saturn = structure and limits, Rahu = appetite, Ketu = release. A horoscope then reads like a personality profile, and remedies become training plans: weak Mercury? practise precise speech and accounting. Afflicted Moon? fix sleep and water intake first.",
+        "hi": "आधुनिक पाठक ग्रहों को आंतरिक वृत्तियों से जोड़ते हैं: सूर्य = अस्मिता व संकल्प, चंद्र = भावना व आदत, मंगल = आत्म-अभिपुष्टि, बुध = प्रसंस्करण, गुरु = अर्थ-निर्माण, शुक्र = बंधन व सौंदर्य, शनि = संरचना व सीमा, राहु = तृष्णा, केतु = विसर्जन। कुंडली तब व्यक्तित्व-प्रोफ़ाइल जैसी पढ़ी जाती है, और उपाय प्रशिक्षण-योजना बन जाते हैं: कमज़ोर बुध? सटीक वाणी व लेखा-अभ्यास करें। पीड़ित चंद्र? पहले नींद व जल सुधारें।"
+      },
+      {
+        "en": "This is why two people with the same graha placement differ: one trains the function, the other blames it. The chart shows the curriculum; effort writes the marks.",
+        "hi": "इसीलिए समान ग्रह-स्थिति वाले दो व्यक्ति भिन्न होते हैं: एक वृत्ति को प्रशिक्षित करता है, दूसरा उसे कोसता है। कुंडली पाठ्यक्रम दिखाती है; अंक परिश्रम लिखता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Modern readers map the grahas to inner functions: Sun = identity and will, Moon = emotion and habit, Mars = assertion, Mercury = processing, Jupiter = meaning-making, Venus = bonding and beauty, Saturn = structure and limits, Rahu = appetite, Ketu = release. A horoscope then reads like a personality profile, and remedies become training plans: weak Mercury? practise precise speech and accounting. Afflicted Moon? fix sleep and water intake first.",
-    "hi": "आधुनिक पाठक ग्रहों को आंतरिक वृत्तियों से जोड़ते हैं: सूर्य = अस्मिता व संकल्प, चंद्र = भावना व आदत, मंगल = आत्म-अभिपुष्टि, बुध = प्रसंस्करण, गुरु = अर्थ-निर्माण, शुक्र = बंधन व सौंदर्य, शनि = संरचना व सीमा, राहु = तृष्णा, केतु = विसर्जन। कुंडली तब व्यक्तित्व-प्रोफ़ाइल जैसी पढ़ी जाती है, और उपाय प्रशिक्षण-योजना बन जाते हैं: कमज़ोर बुध? सटीक वाणी व लेखा-अभ्यास करें। पीड़ित चंद्र? पहले नींद व जल सुधारें।"
-   },
-   {
-    "en": "This is why two people with the same graha placement differ: one trains the function, the other blames it. The chart shows the curriculum; effort writes the marks.",
-    "hi": "इसीलिए समान ग्रह-स्थिति वाले दो व्यक्ति भिन्न होते हैं: एक वृत्ति को प्रशिक्षित करता है, दूसरा उसे कोसता है। कुंडली पाठ्यक्रम दिखाती है; अंक परिश्रम लिखता है।"
-   }
-  ]
- },
- "sade-sati-upay": {
-  "h": {
-   "en": "A realistic sade sati diary",
-   "hi": "यथार्थवादी साढ़े साती डायरी"
+  "sade-sati-upay": {
+    "h": {
+      "en": "A realistic sade sati diary",
+      "hi": "यथार्थवादी साढ़े साती डायरी"
+    },
+    "p": [
+      {
+        "en": "Keep a simple diary during these years: one line each evening about work, health, money and mood. After a few months the pattern reveals what Saturn is actually testing — for some it is debt discipline, for others it is learning to delegate, for others it is caring for parents. Once the lesson is named, the pressure usually eases within a cycle.",
+        "hi": "इन वर्षों में सरल डायरी रखें: हर संध्या कार्य, स्वास्थ्य, धन व मनोदशा पर एक पंक्ति। कुछ महीनों में पैटर्न बता देगा कि शनि वास्तव में क्या परख रहा है — किसी के लिए ऋण-अनुशासन, किसी के लिए काम सौंपना सीखना, किसी के लिए माता-पिता की देखभाल। पाठ का नाम लेते ही दबाव प्रायः एक चक्र में हल्का हो जाता है।"
+      },
+      {
+        "en": "Avoid three things specifically: black-marketing of any kind, exploiting workers, and delaying justice you can give. Saturn's audit is merciless on these three and generous to their opposites.",
+        "hi": "तीन बातों से विशेष बचें: किसी भी प्रकार का कालाबाज़ारी, श्रमिकों का शोषण, और देय न्याय में देरी। शनि की लेखा-परीक्षा इन तीनों पर निर्दय है और उनके विपरीत पर उदार।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Keep a simple diary during these years: one line each evening about work, health, money and mood. After a few months the pattern reveals what Saturn is actually testing — for some it is debt discipline, for others it is learning to delegate, for others it is caring for parents. Once the lesson is named, the pressure usually eases within a cycle.",
-    "hi": "इन वर्षों में सरल डायरी रखें: हर संध्या कार्य, स्वास्थ्य, धन व मनोदशा पर एक पंक्ति। कुछ महीनों में पैटर्न बता देगा कि शनि वास्तव में क्या परख रहा है — किसी के लिए ऋण-अनुशासन, किसी के लिए काम सौंपना सीखना, किसी के लिए माता-पिता की देखभाल। पाठ का नाम लेते ही दबाव प्रायः एक चक्र में हल्का हो जाता है।"
-   },
-   {
-    "en": "Avoid three things specifically: black-marketing of any kind, exploiting workers, and delaying justice you can give. Saturn's audit is merciless on these three and generous to their opposites.",
-    "hi": "तीन बातों से विशेष बचें: किसी भी प्रकार का कालाबाज़ारी, श्रमिकों का शोषण, और देय न्याय में देरी। शनि की लेखा-परीक्षा इन तीनों पर निर्दय है और उनके विपरीत पर उदार।"
-   }
-  ]
- },
- "rahu-ketu-bhram-mukti": {
-  "h": {
-   "en": "Rahu-Ketu transits in daily life",
-   "hi": "दैनिक जीवन में राहु-केतु गोचर"
+  "rahu-ketu-bhram-mukti": {
+    "h": {
+      "en": "Rahu-Ketu transits in daily life",
+      "hi": "दैनिक जीवन में राहु-केतु गोचर"
+    },
+    "p": [
+      {
+        "en": "Rahu's 18-month transit over a house floods that area with obsession and opportunity: over the 3rd it gives communication fame, over the 7th it sends magnetic but confusing relationships, over the 10th it accelerates career through unconventional doors. Ketu's transit subtracts: over the 1st it thins identity and ego, over the 5th it detaches from romance and re-attaches to creativity without craving.",
+        "hi": "किसी भाव पर राहु का 18 माह का गोचर उस क्षेत्र को आसक्ति व अवसर से भर देता है: तृतीय पर संचार-यश, सप्तम पर चुंबकीय पर भ्रामक संबंध, दशम पर अपरंपरागत द्वारों से करियर गति। केतु का गोचर घटाता है: प्रथम पर अस्मिता व अहं पतला, पंचम पर प्रेम से वैराग्य और तृष्णा-रहित रचनात्मकता से पुनः जुड़ाव।"
+      },
+      {
+        "en": "The practical rule: ride Rahu's wave with ethics, ride Ketu's wave with surrender. Fight either and the period becomes a storm; flow with it and it becomes a teacher.",
+        "hi": "व्यावहारिक नियम: राहु की लहर पर नैतिकता से सवार हों, केतु की लहर पर समर्पण से। किसी से लड़ें तो दौर तूफ़ान बन जाता है; बहें तो वह गुरु बन जाता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Rahu's 18-month transit over a house floods that area with obsession and opportunity: over the 3rd it gives communication fame, over the 7th it sends magnetic but confusing relationships, over the 10th it accelerates career through unconventional doors. Ketu's transit subtracts: over the 1st it thins identity and ego, over the 5th it detaches from romance and re-attaches to creativity without craving.",
-    "hi": "किसी भाव पर राहु का 18 माह का गोचर उस क्षेत्र को आसक्ति व अवसर से भर देता है: तृतीय पर संचार-यश, सप्तम पर चुंबकीय पर भ्रामक संबंध, दशम पर अपरंपरागत द्वारों से करियर गति। केतु का गोचर घटाता है: प्रथम पर अस्मिता व अहं पतला, पंचम पर प्रेम से वैराग्य और तृष्णा-रहित रचनात्मकता से पुनः जुड़ाव।"
-   },
-   {
-    "en": "The practical rule: ride Rahu's wave with ethics, ride Ketu's wave with surrender. Fight either and the period becomes a storm; flow with it and it becomes a teacher.",
-    "hi": "व्यावहारिक नियम: राहु की लहर पर नैतिकता से सवार हों, केतु की लहर पर समर्पण से। किसी से लड़ें तो दौर तूफ़ान बन जाता है; बहें तो वह गुरु बन जाता है।"
-   }
-  ]
- },
- "ratna-vigyan-sahi-ratna": {
-  "h": {
-   "en": "How gems are believed to work",
-   "hi": "रत्न कैसे काम करते हैं — मान्यता"
+  "ratna-vigyan-sahi-ratna": {
+    "h": {
+      "en": "How gems are believed to work",
+      "hi": "रत्न कैसे काम करते हैं — मान्यता"
+    },
+    "p": [
+      {
+        "en": "Classical theory holds that each planet emits a characteristic ray (its 'kirana'), and a crystalline lattice of the right mineral resonates with that ray, amplifying it near the skin. Whether you read this as physics, symbolism or placebo, the consistent instruction across texts is identical: purity of stone, correctness of metal and finger, and a disciplined mantra routine. Remove any one and the tradition considers the gem inert.",
+        "hi": "शास्त्रीय सिद्धांत मानता है कि हर ग्रह एक विशेष किरण उत्सर्जित करता है, और सही खनिज का क्रिस्टलीय जालक उस किरण से अनुनाद कर त्वचा के समीप उसे वर्धित करता है। आप इसे भौतिकी, प्रतीकवाद या प्लेसीबो पढ़ें, ग्रंथों का सुसंगत निर्देश एक ही है: रत्न की शुद्धता, धातु व उंगली की सटीकता, और अनुशासित मंत्र दिनचर्या। इनमें से एक हटाएँ और परंपरा रत्न को निष्क्रिय मानती है।"
+      },
+      {
+        "en": "This is also why second-hand gems are discouraged: they carry the previous owner's routine and intention. A fresh stone, energised by your own mantra, starts a clean resonance.",
+        "hi": "इसीलिए पुराने रत्न वर्जित हैं: वे पूर्व स्वामी की दिनचर्या व भावना लिए होते हैं। नया रत्न, आपके स्वयं के मंत्र से अभिमंत्रित, स्वच्छ अनुनाद आरंभ करता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Classical theory holds that each planet emits a characteristic ray (its 'kirana'), and a crystalline lattice of the right mineral resonates with that ray, amplifying it near the skin. Whether you read this as physics, symbolism or placebo, the consistent instruction across texts is identical: purity of stone, correctness of metal and finger, and a disciplined mantra routine. Remove any one and the tradition considers the gem inert.",
-    "hi": "शास्त्रीय सिद्धांत मानता है कि हर ग्रह एक विशेष किरण उत्सर्जित करता है, और सही खनिज का क्रिस्टलीय जालक उस किरण से अनुनाद कर त्वचा के समीप उसे वर्धित करता है। आप इसे भौतिकी, प्रतीकवाद या प्लेसीबो पढ़ें, ग्रंथों का सुसंगत निर्देश एक ही है: रत्न की शुद्धता, धातु व उंगली की सटीकता, और अनुशासित मंत्र दिनचर्या। इनमें से एक हटाएँ और परंपरा रत्न को निष्क्रिय मानती है।"
-   },
-   {
-    "en": "This is also why second-hand gems are discouraged: they carry the previous owner's routine and intention. A fresh stone, energised by your own mantra, starts a clean resonance.",
-    "hi": "इसीलिए पुराने रत्न वर्जित हैं: वे पूर्व स्वामी की दिनचर्या व भावना लिए होते हैं। नया रत्न, आपके स्वयं के मंत्र से अभिमंत्रित, स्वच्छ अनुनाद आरंभ करता है।"
-   }
-  ]
- },
- "ratna-dharan-vidhi": {
-  "h": {
-   "en": "Caring for your gem",
-   "hi": "अपने रत्न की देखभाल"
+  "ratna-dharan-vidhi": {
+    "h": {
+      "en": "Caring for your gem",
+      "hi": "अपने रत्न की देखभाल"
+    },
+    "p": [
+      {
+        "en": "A gem absorbs dust, sweat and negative impressions. Cleanse it monthly in raw milk or clean water, rest it on a Saturday night for Saturn's stones and a Tuesday night for Mars's, and re-chant a short mala of its mantra after cleansing. If the stone cracks, clouds or is lost, the tradition reads it as having absorbed a blow meant for you — thank it and replace only after a fresh trial.",
+        "hi": "रत्न धूल, स्वेद व नकारात्मक प्रभाव सोखता है। माह में एक बार कच्चे दूध या स्वच्छ जल से शुद्ध करें, शनि के रत्न को शनिवार रात व मंगल के रत्न को मंगलवार रात विश्राम दें, और शुद्धि के बाद उसके मंत्र की छोटी माला फिर जपें। रत्न टूटे, धुंधला हो या खो जाए, तो परंपरा इसे आपके लिए आघात सोख लेना मानती है — धन्यवाद दें और नया परीक्षण के बाद ही लें।"
+      },
+      {
+        "en": "Never wear more than three planetary gems together without chart guidance; rays that are friendly in the sky can still overstimulate in combination on the body.",
+        "hi": "कुंडली मार्गदर्शन बिना तीन से अधिक ग्रह-रत्न एक साथ कभी न पहनें; आकाश में मित्र किरणें भी शरीर पर संयोग में अति-उत्तेजित कर सकती हैं।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "A gem absorbs dust, sweat and negative impressions. Cleanse it monthly in raw milk or clean water, rest it on a Saturday night for Saturn's stones and a Tuesday night for Mars's, and re-chant a short mala of its mantra after cleansing. If the stone cracks, clouds or is lost, the tradition reads it as having absorbed a blow meant for you — thank it and replace only after a fresh trial.",
-    "hi": "रत्न धूल, स्वेद व नकारात्मक प्रभाव सोखता है। माह में एक बार कच्चे दूध या स्वच्छ जल से शुद्ध करें, शनि के रत्न को शनिवार रात व मंगल के रत्न को मंगलवार रात विश्राम दें, और शुद्धि के बाद उसके मंत्र की छोटी माला फिर जपें। रत्न टूटे, धुंधला हो या खो जाए, तो परंपरा इसे आपके लिए आघात सोख लेना मानती है — धन्यवाद दें और नया परीक्षण के बाद ही लें।"
-   },
-   {
-    "en": "Never wear more than three planetary gems together without chart guidance; rays that are friendly in the sky can still overstimulate in combination on the body.",
-    "hi": "कुंडली मार्गदर्शन बिना तीन से अधिक ग्रह-रत्न एक साथ कभी न पहनें; आकाश में मित्र किरणें भी शरीर पर संयोग में अति-उत्तेजित कर सकती हैं।"
-   }
-  ]
- },
- "dainik-upay-deep-dan-jap": {
-  "h": {
-   "en": "Building a five-minute daily sadhana",
-   "hi": "पाँच मिनट की दैनिक साधना बनाना"
+  "dainik-upay-deep-dan-jap": {
+    "h": {
+      "en": "Building a five-minute daily sadhana",
+      "hi": "पाँच मिनट की दैनिक साधना बनाना"
+    },
+    "p": [
+      {
+        "en": "Anchor remedies to existing habits: after brushing — Surya Arghya; after lunch — one minute of gratitude; before sleep — three rounds of your chosen mantra. Habit-stacking makes the practice survive busy weeks. Track it with a simple tick calendar; the visual chain itself becomes motivation.",
+        "hi": "उपायों को मौजूदा आदतों से जोड़ें: ब्रश के बाद — सूर्य अर्घ्य; भोजन के बाद — एक मिनट कृतज्ञता; निद्रा से पहले — चुने मंत्र की तीन माला। आदत-जोड़ से अभ्यास व्यस्त सप्ताहों में भी टिकता है। सरल टिक-कैलेंडर से ट्रैक करें; दृश्य श्रृंखला स्वयं प्रेरणा बन जाती है।"
+      },
+      {
+        "en": "If you miss a day, the texts say, simply continue — no guilt, no penalty. Guilt is tamasic and cancels the sattva of the remedy. Ninety days of imperfect practice beats ten days of perfect practice followed by shame.",
+        "hi": "यदि एक दिन छूट जाए, ग्रंथ कहते हैं, बस जारी रखें — न अपराध-बोध, न प्रायश्चित्त। अपराध-बोध तामसिक है और उपाय के सत्त्व को काटता है। नब्बे दिन का अपूर्ण अभ्यास दस दिन के पूर्ण अभ्यास व बाद के लज्जा-त्याग से श्रेष्ठ है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Anchor remedies to existing habits: after brushing — Surya Arghya; after lunch — one minute of gratitude; before sleep — three rounds of your chosen mantra. Habit-stacking makes the practice survive busy weeks. Track it with a simple tick calendar; the visual chain itself becomes motivation.",
-    "hi": "उपायों को मौजूदा आदतों से जोड़ें: ब्रश के बाद — सूर्य अर्घ्य; भोजन के बाद — एक मिनट कृतज्ञता; निद्रा से पहले — चुने मंत्र की तीन माला। आदत-जोड़ से अभ्यास व्यस्त सप्ताहों में भी टिकता है। सरल टिक-कैलेंडर से ट्रैक करें; दृश्य श्रृंखला स्वयं प्रेरणा बन जाती है।"
-   },
-   {
-    "en": "If you miss a day, the texts say, simply continue — no guilt, no penalty. Guilt is tamasic and cancels the sattva of the remedy. Ninety days of imperfect practice beats ten days of perfect practice followed by shame.",
-    "hi": "यदि एक दिन छूट जाए, ग्रंथ कहते हैं, बस जारी रखें — न अपराध-बोध, न प्रायश्चित्त। अपराध-बोध तामसिक है और उपाय के सत्त्व को काटता है। नब्बे दिन का अपूर्ण अभ्यास दस दिन के पूर्ण अभ्यास व बाद के लज्जा-त्याग से श्रेष्ठ है।"
-   }
-  ]
- },
- "stotra-mantra-shakti": {
-  "h": {
-   "en": "Choosing one stotra for life",
-   "hi": "जीवन भर के लिए एक स्तोत्र चुनना"
+  "stotra-mantra-shakti": {
+    "h": {
+      "en": "Choosing one stotra for life",
+      "hi": "जीवन भर के लिए एक स्तोत्र चुनना"
+    },
+    "p": [
+      {
+        "en": "Rather than collecting many stotras, the tradition advises one ishta-stotra repeated for years. Depth beats variety: a Gayatri chanted for twenty years rewires attention itself; a Hanuman Chalisa chanted through every crisis builds an unshakeable inner ally. Choose by need (health, courage, wealth, peace), then stay loyal.",
+        "hi": "अनेक स्तोत्र संग्रहने की बजाय परंपरा एक इष्ट-स्तोत्र को वर्षों दोहराने की सलाह देती है। गहराई विविधता को मात देती है: बीस वर्ष जपी गायत्री एकाग्रता को ही नया तार देती है; हर संकट में पढ़ी हनुमान चालीसा अडिग आंतरिक मित्र बनाती है। आवश्यकता से चुनें (स्वास्थ्य, साहस, धन, शांति), फिर निष्ठा रखें।"
+      },
+      {
+        "en": "Time it with the body's rhythm: sunrise stotras for solar aims (career, health), evening for lunar aims (peace, relationships). The same words at the right hour land differently — practitioners call this 'hora of the hymn'.",
+        "hi": "शरीर की लय से समय मिलाएँ: सौर लक्ष्यों (करियर, स्वास्थ्य) हेतु प्रातः स्तोत्र, चंद्र लक्ष्यों (शांति, संबंध) हेतु संध्या। सही प्रहर में वही शब्द भिन्न उतरते हैं — साधक इसे 'स्तोत्र की होरा' कहते हैं।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Rather than collecting many stotras, the tradition advises one ishta-stotra repeated for years. Depth beats variety: a Gayatri chanted for twenty years rewires attention itself; a Hanuman Chalisa chanted through every crisis builds an unshakeable inner ally. Choose by need (health, courage, wealth, peace), then stay loyal.",
-    "hi": "अनेक स्तोत्र संग्रहने की बजाय परंपरा एक इष्ट-स्तोत्र को वर्षों दोहराने की सलाह देती है। गहराई विविधता को मात देती है: बीस वर्ष जपी गायत्री एकाग्रता को ही नया तार देती है; हर संकट में पढ़ी हनुमान चालीसा अडिग आंतरिक मित्र बनाती है। आवश्यकता से चुनें (स्वास्थ्य, साहस, धन, शांति), फिर निष्ठा रखें।"
-   },
-   {
-    "en": "Time it with the body's rhythm: sunrise stotras for solar aims (career, health), evening for lunar aims (peace, relationships). The same words at the right hour land differently — practitioners call this 'hora of the hymn'.",
-    "hi": "शरीर की लय से समय मिलाएँ: सौर लक्ष्यों (करियर, स्वास्थ्य) हेतु प्रातः स्तोत्र, चंद्र लक्ष्यों (शांति, संबंध) हेतु संध्या। सही प्रहर में वही शब्द भिन्न उतरते हैं — साधक इसे 'स्तोत्र की होरा' कहते हैं।"
-   }
-  ]
- },
- "barah-rashiyon-ka-swabhav": {
-  "h": {
-   "en": "Reading people kindly",
-   "hi": "लोगों को दया से पढ़ना"
+  "barah-rashiyon-ka-swabhav": {
+    "h": {
+      "en": "Beyond the one-line sun sign summary",
+      "hi": "एक-लाइन वाली राशि सारांश से आगे"
+    },
+    "p": [
+      {
+        "en": "A twelve-sign summary is a map of tendencies, not a full chart. Fire signs — Aries, Leo and Sagittarius — are traditionally described as expressive and quick to act. Earth signs — Taurus, Virgo and Capricorn — are linked with steadiness and practical structure. Air signs — Gemini, Libra and Aquarius — are associated with ideas and exchange. Water signs — Cancer, Scorpio and Pisces — are read through feeling and intuition. These groupings help you remember the vocabulary; they do not decide how an individual behaves.",
+        "hi": "बारह राशियों का सारांश प्रवृत्तियों का नक्शा है, पूरी कुंडली नहीं। अग्नि राशियाँ — मेष, सिंह, धनु — पारंपरिक रूप से व्यक्तिप्रिय और तुरंत काम करने वाली बताई जाती हैं। पृथ्वी राशियाँ — वृषभ, कन्या, मकर — स्थिरता और व्यावहारिक ढाँचे से जुड़ी हैं। वायु राशियाँ — मिथुन, तुला, कुंभ — विचार और आदान-प्रदान से जुड़ती हैं। जल राशियाँ — कर्क, वृश्चिक, मीन — भावना और अंतःज्ञान के माध्यम से पढ़ी जाती हैं। ये समूह शब्दावली याद रखने में मदद करते हैं; किसी व्यक्ति के व्यवहार तय नहीं करते।"
+      },
+      {
+        "en": "A second useful layer is modality. Movable or char rashis start things, fixed rashis sustain them, and dual or movable-ending rashis adapt and connect. The same element reads differently in each modality: a fire sign that initiates and a fire sign that sustains are not the same description. Add the ruling graha and you have three lenses — element, mode and lord. Even then, the Moon sign, ascendant, houses and dasha remain essential in a full Jyotish reading. Use this overview as an index, then open the individual rashi guide for the detail.",
+        "hi": "दूसरी उपयोगी परत है स्वभाव-प्रकार। चर राशियाँ काम शुरू करती हैं, स्थिर राशियाँ उसे संभालती हैं, और दोहर या संधि स्वभाव वाली राशियाँ अनुकूलन और जुड़ाव बनाती हैं। एक ही तत्व अलग-अलग प्रकार में अलग पढ़ा जाता है: शुरुआत करने वाली अग्नि राशि और टिकाए रखने वाली अग्नि राशि एक जैसी वर्णना नहीं रखतीं। स्वामी ग्रह जोड़ दें तो तीन पैमाने हो गए — तत्व, प्रकार और स्वामी। इसके बावजूद पूरी ज्योतिष पढ़ाई में चंद्र राशि, लग्न, भाव और दशा ज़रूरी रहते हैं। इस सारांश को सूचकांक मानें, विवरण के लिए अलग राशि गाइड खोलें।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Element knowledge is a social superpower: give Fire signs a goal, Earth signs a plan, Air signs an idea, Water signs a feeling — and you will rarely miscommunicate. In family conflicts, most pain comes from asking a Water sign to argue like Air, or an Earth sign to dream like Fire. Name the element, and half the argument dissolves.",
-    "hi": "तत्व-ज्ञान एक सामाजिक महाशक्ति है: अग्नि को लक्ष्य, पृथ्वी को योजना, वायु को विचार, जल को भावना दें — और आप शायद ही गलत संवाद करें। पारिवारिक झगड़ों में अधिकांश पीड़ा तब होती है जब जल से वायु जैसी बहस या पृथ्वी से अग्नि जैसा स्वप्न माँगा जाए। तत्व का नाम लें, और आधा विवाद घुल जाता है।"
-   },
-   {
-    "en": "Remember that the Moon sign shows emotional defaults under stress, not destiny. Everyone can grow beyond their element; the chart shows the starting point, not the ceiling.",
-    "hi": "याद रखें कि चंद्र राशि तनाव में भावनात्मक डिफ़ॉल्ट दिखाती है, भाग्य नहीं। हर कोई अपने तत्व से आगे बढ़ सकता है; कुंडली प्रारंभ-बिंदु दिखाती है, छत नहीं।"
-   }
-  ]
- },
- "nakshatra-vyaktitva-naamkaran": {
-  "h": {
-   "en": "Nakshatra and daily electional use",
-   "hi": "नक्षत्र और दैनिक मुहूर्त उपयोग"
+  "nakshatra-vyaktitva-naamkaran": {
+    "h": {
+      "en": "Nakshatra and daily electional use",
+      "hi": "नक्षत्र और दैनिक मुहूर्त उपयोग"
+    },
+    "p": [
+      {
+        "en": "Beyond personality, nakshatras power muhurta: starting education in a Mercury or Jupiter nakshatra, signing property in an Earth-stable one, beginning a healing treatment in Ashwini. The Moon's daily nakshatra colours the mood of the day; many traditional families still plan weddings, travel and first feeds by it.",
+        "hi": "व्यक्तित्व से परे, नक्षत्र मुहूर्त को शक्ति देते हैं: बुध या गुरु नक्षत्र में शिक्षारंभ, पृथ्वी-स्थिर नक्षत्र में संपत्ति हस्ताक्षर, अश्विनी में चिकित्सा आरंभ। चंद्र का दैनिक नक्षत्र दिन की मनोदशा रंगता है; अनेक पारंपरिक परिवार आज भी विवाह, यात्रा व अन्नप्राशन इसी से तय करते हैं।"
+      },
+      {
+        "en": "A gentle personal practice: note your birth nakshatra's deity quality (healing, command, bonding, depth) and schedule your hardest work on days the Moon returns to nakshatras of the same gana — effort flows with the grain.",
+        "hi": "एक कोमल व्यक्तिगत अभ्यास: जन्म नक्षत्र के देवता-गुण (उपचार, आज्ञा, बंधन, गहराई) नोट करें, और अपना सबसे कठिन कार्य उन दिनों रखें जब चंद्र उसी गण के नक्षत्रों में लौटे — प्रयास रेशे की दिशा में बहता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Beyond personality, nakshatras power muhurta: starting education in a Mercury or Jupiter nakshatra, signing property in an Earth-stable one, beginning a healing treatment in Ashwini. The Moon's daily nakshatra colours the mood of the day; many traditional families still plan weddings, travel and first feeds by it.",
-    "hi": "व्यक्तित्व से परे, नक्षत्र मुहूर्त को शक्ति देते हैं: बुध या गुरु नक्षत्र में शिक्षारंभ, पृथ्वी-स्थिर नक्षत्र में संपत्ति हस्ताक्षर, अश्विनी में चिकित्सा आरंभ। चंद्र का दैनिक नक्षत्र दिन की मनोदशा रंगता है; अनेक पारंपरिक परिवार आज भी विवाह, यात्रा व अन्नप्राशन इसी से तय करते हैं।"
-   },
-   {
-    "en": "A gentle personal practice: note your birth nakshatra's deity quality (healing, command, bonding, depth) and schedule your hardest work on days the Moon returns to nakshatras of the same gana — effort flows with the grain.",
-    "hi": "एक कोमल व्यक्तिगत अभ्यास: जन्म नक्षत्र के देवता-गुण (उपचार, आज्ञा, बंधन, गहराई) नोट करें, और अपना सबसे कठिन कार्य उन दिनों रखें जब चंद्र उसी गण के नक्षत्रों में लौटे — प्रयास रेशे की दिशा में बहता है।"
-   }
-  ]
- },
- "guna-milan-vivah-anukoolta": {
-  "h": {
-   "en": "Remedies when gunas are low",
-   "hi": "कम गुणों के उपाय"
+  "guna-milan-vivah-anukoolta": {
+    "h": {
+      "en": "Remedies when gunas are low",
+      "hi": "कम गुणों के उपाय"
+    },
+    "p": [
+      {
+        "en": "Low Nadi is traditionally eased by worship of the couple's shared kuladevata and specific dan before marriage; low Bhakoot by Navagraha shanti and choosing a wedding muhurta that strengthens both Moons; Manglik mismatch by Kumbh-vivah symbolism or marrying after the Mars maturation age (~28). The key is conscious preparation, not cancellation.",
+        "hi": "निम्न नाड़ी को परंपरागत रूप से युगल की साझा कुलदेवता उपासना व विवाह पूर्व विशेष दान से हल्का किया जाता है; निम्न भकूट को नवग्रह शांति व दोनों चंद्रों को बल देने वाले विवाह मुहूर्त से; मांगलिक असंतुलन को कुंभ-विवाह प्रतीक या मंगल परिपक्वता आयु (~28) के बाद विवाह से। कुंजी सचेत तैयारी है, निरस्तीकरण नहीं।"
+      },
+      {
+        "en": "Modern counsellors add what texts imply: low-score couples who practise weekly honest conversations and shared rituals outperform high-score couples who never communicate. The stars load the bow; the couple draws it.",
+        "hi": "आधुनिक परामर्शदाता वह जोड़ते हैं जो ग्रंथ संकेत करते हैं: साप्ताहिक ईमानदार संवाद व साझा अनुष्ठान करने वाले निम्न-स्कोर युगल, संवाद न करने वाले उच्च-स्कोर युगलों से बेहतर निभाते हैं। सितारे धनुष तानते हैं; डोरी युगल खींचता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Low Nadi is traditionally eased by worship of the couple's shared kuladevata and specific dan before marriage; low Bhakoot by Navagraha shanti and choosing a wedding muhurta that strengthens both Moons; Manglik mismatch by Kumbh-vivah symbolism or marrying after the Mars maturation age (~28). The key is conscious preparation, not cancellation.",
-    "hi": "निम्न नाड़ी को परंपरागत रूप से युगल की साझा कुलदेवता उपासना व विवाह पूर्व विशेष दान से हल्का किया जाता है; निम्न भकूट को नवग्रह शांति व दोनों चंद्रों को बल देने वाले विवाह मुहूर्त से; मांगलिक असंतुलन को कुंभ-विवाह प्रतीक या मंगल परिपक्वता आयु (~28) के बाद विवाह से। कुंजी सचेत तैयारी है, निरस्तीकरण नहीं।"
-   },
-   {
-    "en": "Modern counsellors add what texts imply: low-score couples who practise weekly honest conversations and shared rituals outperform high-score couples who never communicate. The stars load the bow; the couple draws it.",
-    "hi": "आधुनिक परामर्शदाता वह जोड़ते हैं जो ग्रंथ संकेत करते हैं: साप्ताहिक ईमानदार संवाद व साझा अनुष्ठान करने वाले निम्न-स्कोर युगल, संवाद न करने वाले उच्च-स्कोर युगलों से बेहतर निभाते हैं। सितारे धनुष तानते हैं; डोरी युगल खींचता है।"
-   }
-  ]
- },
- "hatheli-ke-shubh-chinh": {
-  "h": {
-   "en": "How marks form and fade",
-   "hi": "चिह्न कैसे बनते और मिटते हैं"
+  "hatheli-ke-shubh-chinh": {
+    "h": {
+      "en": "How marks form and fade",
+      "hi": "चिह्न कैसे बनते और मिटते हैं"
+    },
+    "p": [
+      {
+        "en": "Marks are not permanent tattoos of fate; they are the skin's record of the nervous system's recent history. A star that appears on the Sun mount during a creative year often fades when the project ends; a square that forms over a break during a dangerous phase remains as a healed scar-sign. This is why palmists re-examine hands yearly — the markings are a diary, not a decree.",
+        "hi": "चिह्न भाग्य के स्थायी टैटू नहीं; वे तंत्रिका तंत्र के हाल के इतिहास की त्वचा की अभिलेख हैं। किसी रचनात्मक वर्ष में सूर्य पर्वत पर उभरा तारा प्रायः परियोजना समाप्त होते ही फीका पड़ जाता है; किसी खतरनाक चरण में टूट पर बना वर्ग उपचे व्रण-चिह्न के रूप में रहता है। इसीलिए हस्तरेखा शास्त्री हर वर्ष हाथ पुनः देखते हैं — चिह्न डायरी हैं, फरमान नहीं।"
+      },
+      {
+        "en": "To encourage auspicious markings, the tradition prescribes touching the relevant mount gently with a sandalwood or kumkum point each morning while affirming its quality — attention, it says, feeds the line.",
+        "hi": "शुभ चिह्नों को प्रोत्सहित करने हेतु परंपरा प्रतिदिन प्रातः संबंधित पर्वत को चंदन या कुमकुम बिंदु से कोमलता से स्पर्श करते हुए उसके गुण का ध्यान करने का विधान देती है — ध्यान, कहते हैं, रेखा को पोषित करता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Marks are not permanent tattoos of fate; they are the skin's record of the nervous system's recent history. A star that appears on the Sun mount during a creative year often fades when the project ends; a square that forms over a break during a dangerous phase remains as a healed scar-sign. This is why palmists re-examine hands yearly — the markings are a diary, not a decree.",
-    "hi": "चिह्न भाग्य के स्थायी टैटू नहीं; वे तंत्रिका तंत्र के हाल के इतिहास की त्वचा की अभिलेख हैं। किसी रचनात्मक वर्ष में सूर्य पर्वत पर उभरा तारा प्रायः परियोजना समाप्त होते ही फीका पड़ जाता है; किसी खतरनाक चरण में टूट पर बना वर्ग उपचे व्रण-चिह्न के रूप में रहता है। इसीलिए हस्तरेखा शास्त्री हर वर्ष हाथ पुनः देखते हैं — चिह्न डायरी हैं, फरमान नहीं।"
-   },
-   {
-    "en": "To encourage auspicious markings, the tradition prescribes touching the relevant mount gently with a sandalwood or kumkum point each morning while affirming its quality — attention, it says, feeds the line.",
-    "hi": "शुभ चिह्नों को प्रोत्सहित करने हेतु परंपरा प्रतिदिन प्रातः संबंधित पर्वत को चंदन या कुमकुम बिंदु से कोमलता से स्पर्श करते हुए उसके गुण का ध्यान करने का विधान देती है — ध्यान, कहते हैं, रेखा को पोषित करता है।"
-   }
-  ]
- },
- "diwali-pujan-vidhi": {
-  "h": {
-   "en": "A daily lamp (nitya deep) all through the month",
-   "hi": "पूरे माह प्रतिदिन दीपक (नित्य दीप)"
+  "diwali-pujan-vidhi": {
+    "h": {
+      "en": "A daily lamp (nitya deep) all through the month",
+      "hi": "पूरे माह प्रतिदिन दीपक (नित्य दीप)"
+    },
+    "p": [
+      {
+        "en": "Many families who do Lakshmi puja also light a single ghee diya in the evening for the full month around Diwali, and especially through the nine nights of Navratri. The small daily act of lighting one lamp and reciting the Lakshmi mantras keeps the energy of the festival alive long after the main puja is over.",
+        "hi": "जो परिवार लक्ष्मी पूजा करते हैं वे अक्सर दिवाली के आसपास पूरे एक माह, विशेषकर नवरात्रि की नौ रातों, शाम को एक घी का दीया जलाते हैं। एक दीया जलाने और लक्ष्मी मंत्रों का उच्चारण करने का छोटा दैनिक कार्य मुख्य पूजा समाप्त होने के बाद भी त्योहार की ऊर्जा को बनाए रखता है।"
+      },
+      {
+        "en": "If time is short, a steady evening lamp plus a genuine moment of gratitude is regarded as more powerful than an elaborate annual puja done in a hurry.",
+        "hi": "यदि समय कम हो, तो एक स्थिर संध्या-दीप और कृतज्ञता का सच्चा क्षण, जल्दबाज़ी में की गई विस्तृत वार्षिक पूजा से अधिक प्रबल माना जाता है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Many families who do Lakshmi puja also light a single ghee diya in the evening for the full month around Diwali, and especially through the nine nights of Navratri. The small daily act of lighting one lamp and reciting the Lakshmi mantras keeps the energy of the festival alive long after the main puja is over.",
-    "hi": "जो परिवार लक्ष्मी पूजा करते हैं वे अक्सर दिवाली के आसपास पूरे एक माह, विशेषकर नवरात्रि की नौ रातों, शाम को एक घी का दीया जलाते हैं। एक दीया जलाने और लक्ष्मी मंत्रों का उच्चारण करने का छोटा दैनिक कार्य मुख्य पूजा समाप्त होने के बाद भी त्योहार की ऊर्जा को बनाए रखता है।"
-   },
-   {
-    "en": "If time is short, a steady evening lamp plus a genuine moment of gratitude is regarded as more powerful than an elaborate annual puja done in a hurry.",
-    "hi": "यदि समय कम हो, तो एक स्थिर संध्या-दीप और कृतज्ञता का सच्चा क्षण, जल्दबाज़ी में की गई विस्तृत वार्षिक पूजा से अधिक प्रबल माना जाता है।"
-   }
-  ]
- },
- "angutha-se-vyaktitva": {
-  "h": {
-   "en": "The thumb in daily life",
-   "hi": "दैनिक जीवन में अंगूठा"
+  "angutha-se-vyaktitva": {
+    "h": {
+      "en": "The thumb in daily life",
+      "hi": "दैनिक जीवन में अंगूठा"
+    },
+    "p": [
+      {
+        "en": "Simple observation: watch how a person uses their thumb while speaking, writing or holding a phone. People with a strong will tend to point, tap or press firmly with the thumb; people with an adaptable nature use it loosely and rarely lead gestures with it. These micro-movements quietly echo the shape of the thumb itself.",
+        "hi": "सरल अवलोकन: देखें कि व्यक्ति बोलते, लिखते या फ़ोन पकड़ते समय अपने अंगूठे का उपयोग कैसे करता है। प्रबल संकल्प वाले लोग अंगूठे से दृढ़ता से इशारा करते, टैप करते या दबाते हैं; अनुकूलनशील स्वभाव वाले इसे ढीला रखते हैं और कभी-कभी ही इशारा उससे आरंभ करते हैं। ये सूक्ष्म हाव-भाव अंगूठे के आकार को चुपचाप प्रतिध्वनित करते हैं।"
+      },
+      {
+        "en": "Try one experiment today: hold a pen normally, then hold it again with only the thumb and index finger driving it. The difference in control you feel is literally the difference between will and logic in action.",
+        "hi": "आज एक प्रयोग आज़माएँ: पेन को सामान्य रूप से पकड़ें, फिर उसे केवल अंगूठे और तर्जनी से चलाते हुए पकड़ें। नियंत्रण में आप जो अंतर महसूस करते हैं वह सचमुच क्रिया में संकल्प और तर्क का अंतर है।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Simple observation: watch how a person uses their thumb while speaking, writing or holding a phone. People with a strong will tend to point, tap or press firmly with the thumb; people with an adaptable nature use it loosely and rarely lead gestures with it. These micro-movements quietly echo the shape of the thumb itself.",
-    "hi": "सरल अवलोकन: देखें कि व्यक्ति बोलते, लिखते या फ़ोन पकड़ते समय अपने अंगूठे का उपयोग कैसे करता है। प्रबल संकल्प वाले लोग अंगूठे से दृढ़ता से इशारा करते, टैप करते या दबाते हैं; अनुकूलनशील स्वभाव वाले इसे ढीला रखते हैं और कभी-कभी ही इशारा उससे आरंभ करते हैं। ये सूक्ष्म हाव-भाव अंगूठे के आकार को चुपचाप प्रतिध्वनित करते हैं।"
-   },
-   {
-    "en": "Try one experiment today: hold a pen normally, then hold it again with only the thumb and index finger driving it. The difference in control you feel is literally the difference between will and logic in action.",
-    "hi": "आज एक प्रयोग आज़माएँ: पेन को सामान्य रूप से पकड़ें, फिर उसे केवल अंगूठे और तर्जनी से चलाते हुए पकड़ें। नियंत्रण में आप जो अंतर महसूस करते हैं वह सचमुच क्रिया में संकल्प और तर्क का अंतर है।"
-   }
-  ]
- },
- "shukra-parvat-prem-dhan": {
-  "h": {
-   "en": "Reading Venus for happiness",
-   "hi": "सुख हेतु शुक्र पढ़ना"
+  "shukra-parvat-prem-dhan": {
+    "h": {
+      "en": "Reading Venus for happiness",
+      "hi": "सुख हेतु शुक्र पढ़ना"
+    },
+    "p": [
+      {
+        "en": "Classical palmists also read the Venus mount for inner happiness: a person with a well-formed mount who also practises gratitude tends to be content regardless of circumstances, while a person with a weak mount who neglects self-care tends to feel drained even when everything is going well. The mount is a map, not a verdict.",
+        "hi": "शास्त्रीय हस्तरेखा शास्त्री सुख हेतु शुक्र पर्वत को भी पढ़ते हैं: सुगठित पर्वत वाला व्यक्ति जो कृतज्ञता का अभ्यास भी करता है, परिस्थितियों के बावजूद संतुष्ट रहता है, जबकि दुर्बल पर्वत वाला व्यक्ति जो आत्म-देखभाल की उपेक्षा करता है, सब कुछ ठीक चलने पर भी थका हुआ महसूस करता है। पर्वत नक्शा है, निर्णय नहीं।"
+      },
+      {
+        "en": "The healthiest practice is simple: treat the Venus mount as a reminder to balance giving love and receiving it, and to manage money so that comfort serves happiness rather than replacing it.",
+        "hi": "सबसे स्वस्थ अभ्यास सरल है: शुक्र पर्वत को एक स्मरणक के रूप में लें — प्रेम देना और लेना संतुलित करें, और धन को इस तरह संभालें कि सुख-सुविधा खुशी की सेवा करे, न कि उसका विकल्प बने।"
+      }
+    ]
   },
-  "p": [
-   {
-    "en": "Classical palmists also read the Venus mount for inner happiness: a person with a well-formed mount who also practises gratitude tends to be content regardless of circumstances, while a person with a weak mount who neglects self-care tends to feel drained even when everything is going well. The mount is a map, not a verdict.",
-    "hi": "शास्त्रीय हस्तरेखा शास्त्री सुख हेतु शुक्र पर्वत को भी पढ़ते हैं: सुगठित पर्वत वाला व्यक्ति जो कृतज्ञता का अभ्यास भी करता है, परिस्थितियों के बावजूद संतुष्ट रहता है, जबकि दुर्बल पर्वत वाला व्यक्ति जो आत्म-देखभाल की उपेक्षा करता है, सब कुछ ठीक चलने पर भी थका हुआ महसूस करता है। पर्वत नक्शा है, निर्णय नहीं।"
-   },
-   {
-    "en": "The healthiest practice is simple: treat the Venus mount as a reminder to balance giving love and receiving it, and to manage money so that comfort serves happiness rather than replacing it.",
-    "hi": "सबसे स्वस्थ अभ्यास सरल है: शुक्र पर्वत को एक स्मरणक के रूप में लें — प्रेम देना और लेना संतुलित करें, और धन को इस तरह संभालें कि सुख-सुविधा खुशी की सेवा करे, न कि उसका विकल्प बने।"
-   }
-  ]
- }
+  "retrograde-planets-2026": {
+    "h": {
+      "en": "Retrograde is a viewing angle, not a reversal",
+      "hi": "वक्री ग्रह: यह कोण है, पलटाव नहीं"
+    },
+    "p": [
+      {
+        "en": "When a planet appears to move backwards in the sky, it has not stopped or reversed its orbit. From Earth, a faster inner planet overtakes a slower outer one and the line of sight shifts, rather like a train passing another train at a station. Jyotish calls this state vakra, and classical texts describe it as a time when the planet's themes become more introspective. Mercury turns retrograde a few times a year, Venus roughly once in a year and a half, Mars about every two years, while Jupiter and Saturn stay retrograde for longer stretches. Exact dates change each year, so the panchang for your location is the right source rather than a remembered list.",
+        "hi": "जब कोई ग्रह आकाश में पीछे की ओर चलता दिखता है, तो वह अपनी कक्षा रोकता या पलटता नहीं है। पृथ्वी से देखने पर भीतरी तेज़ ग्रह बाहरी धीरे ग्रह को पार करता है और दृष्टि-रेखा बदलती है, जैसे स्टेशन पर एक ट्रेन दूसरी ट्रेन को पार करे। ज्योतिष में इस अवस्था को वक्री कहते हैं और शास्त्रीय ग्रंथ इसे ग्रह के विषयों के भीतर मुड़ने का समय बताते हैं। बुध साल में कुछ बार, शुक्र लगभग डेढ़ वर्ष में एक बार, मंगल लगभग दो वर्ष में एक बार वक्री होता है, जबकि गुरु और शनि लंबे समय तक वक्री रहते हैं। सटीक तिथियाँ हर वर्ष बदलती हैं, इसलिए याद किए गए सूची से नहीं, अपने स्थान के पंचांग से देखना सही है।"
+      },
+      {
+        "en": "The practical use of a retrograde period is review. Mercury is linked with speech, messages and short journeys, so many people use its retrograde phase to re-read agreements, clear inbox backlogs and confirm travel details twice. Venus is linked with relationships and aesthetics, so its phase is often used for revisiting old creative work or old contacts. Mars concerns effort and assertion, so the pause is better spent checking whether the effort is aimed at the right goal rather than pushing harder. These are planning habits, not rules that guarantee an outcome.",
+        "hi": "वक्री अवधि का व्यावहारिक उपयोग समीक्षा है। बुध वाणी, संदेश और छोटी यात्राओं से जुड़ा है, इसलिए कई लोग उसके वक्री दौर में अनुबंध दोबारा पढ़ते हैं, ईमेल का बोझ घटाते हैं और यात्रा की जानकारी दो बार जाँच लेते हैं। शुक्र रिश्तों और सौंदर्य से जुड़ा है, इसलिए उस दौर में पुराना रचनात्मक काम या पुराने परिचित दोबारा देखे जाते हैं। मंगल प्रयास और आत्म-पुष्टि से जुड़ा है, इसलिए और जोर लगाने के बजाय यह जाँचना बेहतर है कि प्रयास सही लक्ष्य की ओर तो है। ये योजना की आदतें हैं, परिणाम की गारंटी देने वाले नियम नहीं।"
+      },
+      {
+        "en": "A common mistake is to stack every difficulty of the year onto the word retrograde. A delayed parcel, a misunderstood message or a tired week usually has an ordinary explanation. Classical Jyotish reads retrograde together with the house, sign, dynasty and aspects in the birth chart; it is one input among several. If a phase feels heavy, the sensible response is sleep, fewer impulsive decisions and a clear written plan, not fear-based spending on remedies.",
+        "hi": "एक आम गलती साल की हर मुश्किल को 'वक्री' शब्द से जोड़ देना है। देरी से आया पार्सल, गलत समझा गया संदेश या थका हुआ सप्ताह अक्सर सामान्य कारणों से होता है। शास्त्रीय ज्योतिष वक्री को भाव, राशि, दशा और दृष्टि के साथ मिलकर पढ़ता है; यह कई में से एक संकेत है। कोई दौर भारी लगे तो समझदारी भरी प्रतिक्रिया है — नींद, कम आवेगपूर्ण फैसले और लिखित योजना, डर के कारण उपायों पर पैसा खर्च करना नहीं।"
+      },
+      {
+        "en": "In 2026, treat the retrograde windows as calendar reminders for maintenance rather than warnings. Keep a small checklist: confirm dates, back up files, re-read terms, reply calmly and postpone non-urgent purchases you were going to make on impulse. At the end of the window, compare the list with what actually happened. That comparison is the only reliable way to learn what these periods mean in your own life, and it keeps the study grounded rather than fearful.",
+        "hi": "2026 में वक्री अवधियों को चेतावनी नहीं, रखरखाव की कैलेंडर याद दिलाने वाली घंटी मानें। एक छोटी सूची रखें: तिथियाँ दोबारा पक्की करें, फ़ाइलों का बैकअप लें, शर्तें फिर पढ़ें, शांत उत्तर दें और आवेग से की जाने वाली गैर-ज़रूरी खरीदारी टाल दें। अवधि खत्म होने पर सूची की तुलना वास्तव में हुई बातों से करें। यही तुलना सिखाती है कि ये दौर आपके जीवन में क्या मायने रखते हैं, और अध्ययन को डर के बजाय ज़मीनी रखती है।"
+      }
+    ]
+  },
+  "astrology-podcast-trend-2026": {
+    "h": {
+      "en": "Why astrology podcasts feel personal",
+      "hi": "ज्योतिष पॉडकास्ट इतने व्यक्तिगत क्यों लगते हैं"
+    },
+    "p": [
+      {
+        "en": "Short-form video and long audio have made astrology easier to encounter than ever. A listener can hear a host explain a transit during a commute, in the language they speak at home, without booking a consultation. That accessibility explains much of the growth: the subject arrives as conversation rather than as a textbook. For many young listeners, a podcast is also a way to find a community that takes intuition and tradition seriously, even when their friends do not. The trend says more about how people seek context in uncertain times than it says about the accuracy of any single prediction.",
+        "hi": "छोटे वीडियो और लंबे ऑडियो ने ज्योतिष को पहले से कहीं आसान पहुँच दी है। श्रोता यात्रा के दौरान मेज़बान को किसी गोचर की व्याख्या करते हुए सुन सकते हैं, वहाँ की भाषा में जो घर में बोली जाती है, बिना परामर्श बुक किए। यह पहुँच ही बढ़ोतरी का बड़ा कारण है: विषय किताब के बजाय बातचीत के रूप में आता है। कई युवा श्रोताओं के लिए पॉडकास्ट ऐसे समुदाय से जुड़ने का तरीका भी है जो अंतःज्ञान और परंपरा को महत्व देता है, भले ही दोस्तों को यह समझ न आए। यह रुझान किसी एक भविष्यवाणी की सटीकता से ज़्यादा इस बात को दर्शाता है कि लोग अनिश्चित समय में संदर्भ कैसे ढूँढते हैं।"
+      },
+      {
+        "en": "Not every podcast is making the same claim. Some are cultural commentary — they use planetary language to talk about habits, work and relationships. Some retell mythological stories. Some sell certainty. The first two can be useful as reflection; the third deserves caution. Before trusting a show, notice whether it states that its readings are traditional belief, whether it names sources, and whether it asks you to make a large payment based on fear. A responsible host will say plainly that astrology does not replace professional advice.",
+        "hi": "हर पॉडकास्ट एक ही दावा नहीं करता। कुछ सांस्कृतिक टिप्पणी होती हैं — ग्रहों की भाषा से आदतों, काम और रिश्तों पर बात होती है। कुछ पौराणिक कहानियाँ सुनाते हैं। कुछ निश्चितता बेचते हैं। पहले दो प्रतिबिंब के लिए उपयोगी हो सकते हैं; तीसरे पर सावधानी ज़रूरी है। किसी शो पर भरोसा करने से पहले ध्यान दें कि क्या वह अपने विश्लेषण को पारंपरिक मान्यता बताता है, स्रोतों का नाम देता है, और क्या वह डर दिखाकर बड़ा भुगतान माँगता है। ज़िम्मेदार मेज़बान साफ़ कहेंगे कि ज्योतिष पेशेवर सलाह का विकल्प नहीं है।"
+      },
+      {
+        "en": "There is also a craft side to the trend. A good episode separates the classical rule from the host's own example, explains technical terms like dasha or aspect before using them, and avoids reading one chart as if it applied to everyone born in the same month. Listeners who learn this distinction start asking better questions: which house is meant, which tradition is being followed, and what would change the reading. That curiosity is healthier than collecting predictions.",
+        "hi": "इस रुझान की एक अच्छी पक्ष भी है — शिल्प। अच्छा एपिसोड शास्त्रीय नियम को मेज़बान के अपने उदाहरण से अलग रखता है, दशा या दृष्टि जैसे तकनीकी शब्दों को इस्तेमाल करने से पहले समझाता है, और एक कुंडली को ऐसा नहीं पढ़ता मानो एक ही महीने में पैदा हर पर लागू हो। यह अंतर सीखने वाले श्रोता बेहतर सवाल पूछने लगते हैं: कौन सा भाव कह रहा है, किस परंपरा का अनुसरण हो रहा है, और क्या बदलने पर पाठ बदलेगा। यह जिज्ञासा भविष्यवाणियाँ इकट्ठा करने से कहीं स्वस्थ है।"
+      },
+      {
+        "en": "Use podcasts the way you would use any study material: listen, note one idea, and test it against your own life without treating it as a verdict. If a show leaves you anxious about an unavoidable event, pause it and return to the practical steps you can actually take. The goal is a calmer, more informed relationship with tradition — not another source of pressure. This page describes a cultural pattern and traditional beliefs; it is not a scientific claim about why people behave as they do.",
+        "hi": "पॉडकास्ट का उपयोग किसी भी अध्ययन सामग्री की तरह करें: सुनें, एक विचार नोट करें, और उसे अपने जीवन में परखें, फैसले की तरह न मानें। कोई शो किसी अनिवार्य घटना को लेकर चिंता बढ़ा दे, तो उसे रोक दें और उन व्यावहारिक कदमों पर लौटें जो वास्तव में उठा सकते हैं। लक्ष्य परंपरा के साथ अधिक शांत और जानकार संबंध है — दबाव का एक और स्रोत नहीं। यह पृष्ठ एक सांस्कृतिक रुझान और पारंपरिक मान्यताओं का वर्णन है; यह लोगों के व्यवहार के कारणों पर वैज्ञानिक दावा नहीं है।"
+      }
+    ]
+  },
+  "simian-line-rare-mark": {
+    "h": {
+      "en": "Reading a joined heart and head line",
+      "hi": "जुड़ी हृदय और मस्तिष्क रेखा को समझना"
+    },
+    "p": [
+      {
+        "en": "A simian line is a single crease across the palm where the heart line and the head line join instead of running separately. Some palmistry schools call a similar joined crease a Sydney line when it starts near the thumb web and runs straight across. Because the two major lines merge, readers give this mark more weight than an isolated small sign. It is uncommon, which is exactly why it gets more attention than it deserves in popular writing.",
+        "hi": "सिमियन रेखा हथेली की एक ही सीधी रेखा है जिसमें हृदय रेखा और मस्तिष्क रेखा अलग चलने के बजाय जुड़ जाती हैं। कुछ हस्तरेखा परंपराएँ इसी तरह की जुड़ी रेखा को सिडनी रेखा कहती हैं, खासकर जब वह अँगूठे के पास से निकलकर सीधी चली जाए। दो मुख्य रेखाओं के जुड़ने के कारण पाठक इसे अकेले छोटे चिह्न से ज़्यादा महत्व देते हैं। यह दुर्लभ है, और यही कारण है कि लोकप्रिय लेखन में इसे ज़रूरत से ज़्यादा ध्यान मिल जाता है।"
+      },
+      {
+        "en": "Classical descriptions associate the joined line with focus, intensity and a preference for clear choices rather than comfortable middle ground. In some old manuals it is linked with a decisive temperament; in others with a person who keeps feeling and thinking in the same activity. These are interpretive traditions, not measurements of character. A reader must still look at hand shape, the life line, mounts, finger length and the second hand before saying anything at all.",
+        "hi": "शास्त्रीय विवरण जुड़ी रेखा को एकाग्रता, तीव्रता और स्पष्ट विकल्प पसंद करने वाले स्वभाव से जोड़ते हैं, आरामदायक बीच के रास्ते के बजाय। कुछ पुरानी पुस्तकों में इसे निर्णायक मिज़ाज से जोड़ा गया है; दूसरों में ऐसे व्यक्ति से जो भावना और सोच को एक ही काम में साथ रखते हैं। ये व्याख्या परंपराएँ हैं, चरित्र के माप नहीं। कुछ भी कहने से पहले पाठक को हाथ का आकार, जीवन रेखा, पर्वत, उंगलियों की लंबाई और दूसरा हाथ भी देखना ही पड़ता है।"
+      },
+      {
+        "en": "Before treating the mark as a personality label, check three simple things. First, look in good light — a shadow can make two close lines look joined. Second, compare both hands; the mark may appear on only one. Third, notice whether the crease is deep and even or broken and patchy. Surface dryness, weight changes and manual work alter creases, so a single photograph taken on a bad day cannot settle anything.",
+        "hi": "इस चिह्न को स्वभाव का लेबल मानने से पहले तीन सरल बातें जाँचें। पहले अच्छे प्रकाश में देखें — छाया से पास की दो रेखाएँ जुड़ी दिख सकती हैं। दूसरे, दोनों हाथों की तुलना करें; चिह्न केवल एक हाथ में हो सकता है। तीसरे, ध्यान दें कि रेखा गहरी और समान है या टूटी-फूटी। सूखी त्वचा, वज़न में बदलाव और हाथ से करने वाला काम रेखाओं को बदल देते हैं, इसलिए किसी एक दिन की खराब फ़ोटो से कुछ तय नहीं होता।"
+      },
+      {
+        "en": "The healthiest way to use this sign is as a prompt for self-observation: do I tend to decide quickly, and do I bring feeling and logic into the same decision? Write the answer yourself instead of accepting a stranger's reading. Palmistry is a traditional interpretive practice, not a medical or psychological test, and no single line can predict health, success or relationships. If a reading worries you, treat the worry as a signal to talk to a qualified professional, not as a forecast.",
+        "hi": "इस चिह्न का सबसे स्वस्थ उपयोग आत्म-निरीक्षण का संकेत है: क्या मैं जल्दी फैसला लेता हूँ, और क्या एक ही फैसले में भावना और तर्क साथ लाता हूँ? किसी अजनबी की व्याख्या मानने के बजाय उत्तर खुद लिखें। हस्तरेखा एक पारंपरिक व्याख्या पद्धति है, चिकित्सकीय या मनोवैज्ञानिक परीक्षण नहीं, और कोई एक रेखा स्वास्थ्य, सफलता या रिश्तों की भविष्यवाणी नहीं कर सकती। कोई पाठ चिंता बढ़ा दे तो वह चिंता किसी योग्य पेशेवर से बात करने का संकेत है, कोई भविष्यवाणी नहीं।"
+      }
+    ]
+  },
+  "nakshatra-based-naming": {
+    "h": {
+      "en": "Nakshatra and the syllables of a name",
+      "hi": "नक्षत्र और नाम के अक्षर"
+    },
+    "p": [
+      {
+        "en": "In the Indian naming tradition, a child's birth nakshatra is often used to choose the opening syllable of the given name. There are 27 nakshatras, each with a set of syllables listed in classical almanacs. The idea is that the sound of the name echoes the lunar mansion the child was born under. Families may follow the birth nakshatra, the nakshatra of the naming ceremony, or the ruling planet of the sign; practices differ by region and community.",
+        "hi": "भारतीय नाम परंपरा में बच्चे के जन्म नक्षत्र का उपयोग अक्सर नाम के पहले अक्षर को चुनने के लिए होता है। 27 नक्षत्र हैं और पारंपरिक पंचांगों में हर नक्षत्र के कुछ अक्षर दिए गए हैं। विचार यह है कि नाम की ध्वनि बच्चे के जन्म के चाँद के घर की गूँज बनती है। परिवार जन्म नक्षत्र, नामकरण के दिन के नक्षत्र या राशि के स्वामी ग्रह का अनुसरण कर सकते हैं; प्रथा क्षेत्र और समुदाय के अनुसार बदलती है।"
+      },
+      {
+        "en": "A practical way to use the tradition is to treat it as a shortlist, not a rule that traps you. Write the syllables suggested for the nakshatra, then test names you genuinely like against them. Say each name aloud with the surname, check how it sounds in the language you speak at home, and notice whether teachers and relatives will be able to pronounce it. A name that everyone can say comfortably serves the child better than a technically perfect syllable that turns into a daily correction.",
+        "hi": "इस परंपरा का व्यावहारिक उपयोग उसे सूची बनाने का तरीका मानना है, ऐसा नियम नहीं जो आपको बाँध ले। नक्षत्र के सुझाए गए अक्षर लिखें, फिर उन नामों को उनसे मिलाएँ जो आपको वास्तव में पसंद हैं। हर नाम को उपनाम के साथ बोलकर देखें, घर की भाषा में उसकी आवाज़ जाँचें, और विचार करें कि शिक्षक और रिश्तेदार उसे बोल पाएँगे या नहीं। जिस नाम को हर कोई आसानी से बोल सके, वह बच्चे के लिए तकनीकी रूप से सही पर रोज़ाना सुधारे जाने वाले अक्षर से बेहतर है।"
+      },
+      {
+        "en": "Modern families also weigh registration rules, initials, online handles and whether a name has an awkward meaning in another language. None of these details cancel the traditional practice; they simply sit alongside it. If two systems give different syllable lists, ask which almanac or sampradaya the family follows instead of treating one online chart as universal. The tradition is diverse, and a calm conversation with elders usually resolves the difference faster than an argument.",
+        "hi": "आधुनिक परिवार पंजीकरण के नियम, अक्षर-संग्रह, ऑनलाइन पहचान और यह भी देखते हैं कि किसी दूसरी भाषा में नाम का अर्थ अजीब तो नहीं। ये बातें परंपरा को खारिज नहीं करतीं, बस उसके साथ बैठती हैं। अगर दो प्रणालियाँ अलग-अलग अक्षर सुझाएँ, तो किसी एक ऑनलाइन चार्ट को सार्वत्रिक मानने के बजाय पूछें कि परिवार किस पंचांग या संप्रदाय का पालन करता है। परंपरा विविध है और बुजुर्गों से शांत बातचीत अक्सर बहस से जल्दी मतभेद हल कर देती है।"
+      },
+      {
+        "en": "Most importantly, a name does not fix a destiny. Classical texts describe symbolism; they do not guarantee talent, wealth or a smooth life because of a particular syllable. Choose a name that carries meaning for your family, is easy to live with, and can be written in both scripts you use. If you want the nakshatra connection, keep it as a respectful link to heritage — a reason to learn, not a source of pressure on a newborn or on the parents.",
+        "hi": "सबसे ज़रूरी बात: नाम भाग्य तय नहीं करता। शास्त्रीय ग्रंथ प्रतीकात्मकता बताते हैं; किसी विशेष अक्षर के कारण प्रतिभा, धन या सब कुछ आसान होने की गारंटी नहीं देते। ऐसा नाम चुनें जिसका अर्थ आपके परिवार के लिए हो, जिसके साथ रहना आसान हो, और जो आपकी दोनों लिपियों में लिखा जा सके। अगर नक्षत्र से जुड़ाव चाहिए, तो उसे विरासत से सम्मानजनक जुड़ाव मानें — सीखने का कारण, नवजात या माता-पिता पर दबाव बनाने का साधन नहीं।"
+      }
+    ]
+  },
+  "numerology-palm-combo": {
+    "h": {
+      "en": "Two lenses, not one combined certificate",
+      "hi": "दो पैमाने, एक मिला-जुला प्रमाणपत्र नहीं"
+    },
+    "p": [
+      {
+        "en": "Numerology reduces a date of birth or a name to single digits and assigns meanings to those digits. Palmistry reads hand shape, lines and mounts. They come from different traditions and use different evidence, so combining them is a act of comparison, not multiplication. If both point toward the same theme, it is worth reflecting on that theme. If they disagree, the disagreement is more informative than forcing a single answer.",
+        "hi": "अंक ज्योतिष जन्म तिथि या नाम को एक अंक में घटाकर उस अंक से अर्थ निकालता है। हस्तरेखा हाथ की बनावट, रेखाओं और पर्वतों को पढ़ती है। दोनों अलग परंपराओं और अलग आधारों से आते हैं, इसलिए इन्हें जोड़ना तुलना का काम है, गुणा का नहीं। अगर दोनों एक ही विषय की ओर इशारा करें, तो उस विषय पर विचार करना लाभदायक है। अगर दोनों अलग कहें, तो एक जवाब को मजबूर करने से बेहतर है कि मतभेद को समझें।"
+      },
+      {
+        "en": "Indian gravbhaṅka or ayam numbers, Pythagorean life path and Chaldean name numbers are not interchangeable systems. Before comparing results, write down which method you used and what it actually measures. A life path number comes from the full date; a name number comes from letters; a palm reading comes from the hand. Confusing these inputs produces false confidence. Keeping them separate makes the exercise honest and much more useful as self-reflection.",
+        "hi": "भारतीय अंक ज्योतिष, पाइथागोरस जीवन-पथ और चाल्डियन नाम-अंक एक दूसरे के विकल्प नहीं हैं। तुलना करने से पहले लिखें कि आपने कौन सी पद्धति अपनाई और वह वास्तव में क्या मापती है। जीवन-पथ अंक पूरी तारीख से आता है, नाम-अंक अक्षरों से, और हस्तरेखा पढ़ाई हाथ से। इन आदानों को मिला देना झूठा आत्मविश्वास पैदा करता है। इन्हें अलग रखना इस अभ्यास को ईमानदार और आत्म-निरीक्षण के लिए कहीं उपयोगी बनाता है।"
+      },
+      {
+        "en": "A simple exercise: note your life path number, then write the three strongest lines you see on your dominant hand and one mount that stands out. Now ask a neutral question — which theme appears in both notes? If 'communication' appears in both, you might choose to keep a journal or practise speaking clearly. If 'money' appears in one and 'relationships' in the other, accept that the lenses differ instead of inventing a story that merges them.",
+        "hi": "एक सरल अभ्यास: अपना जीवन-पथ अंक लिखें, फिर अपने मुख्य हाथ की तीन सबसे स्पष्ट रेखाएँ और एक उभरा हुआ पर्वत लिखें। अब एक तटस्थ सवाल पूछें — कौन सा विषय दोनों नोट्स में दिखता है? अगर 'संचार' दोनों में आए, तो डायरी रखना या स्पष्ट बोलने का अभ्यास चुन सकते हैं। अगर एक में 'धन' और दूसरे में 'रिश्ते' आएँ, तो मिली-जुली कहानी गढ़ने के बजाय स्वीकार करें कि दोनों पैमाने अलग दिख रहे हैं।"
+      },
+      {
+        "en": "Neither system is a scientific test, and neither can promise a career, a marriage date or a bank balance. Their value lies in the questions they encourage: how I communicate, where I spend energy, what I keep repeating. Use them as prompts for a planner, not as a permission slip to avoid decisions. Keep the traditional framing visible, and let real evidence — your effort, your records and qualified advice — carry the final weight.",
+        "hi": "इनमें से कोई भी प्रणाली वैज्ञानिक परीक्षण नहीं है और न ही किसी नौकरी, विवाह की तारीख या बैलेंस का वादा कर सकती है। इनका मूल्य उन सवालों में है जो ये उठाती हैं: मैं कैसे बोलता हूँ, ऊर्जा कहाँ लगाता हूँ, क्या बार-बार दोहराता हूँ। इन्हें योजना बनाने के संकेत मानें, फैसलों से बचने की अनुमति नहीं। पारंपरिक ढाँचा स्पष्ट रखें और अंतिम भार वास्तविक सबूतों — आपका प्रयास, आपके रिकॉर्ड और योग्य सलाह — को दें।"
+      }
+    ]
+  },
+  "palm-reading-guide-beginners": {
+    "h": {
+      "en": "A ten-minute routine you can repeat",
+      "hi": "दस मिनट की दिनचर्या, जिसे दोहराया जा सकता है"
+    },
+    "p": [
+      {
+        "en": "Begin by washing your hands and sitting near a window. Dry hands and daylight show creases better than a phone flash. Hold the dominant hand relaxed, neither stretched nor clenched, and look at the whole shape before looking at any single line. Notice whether the palm is square, rectangular or long, and whether the fingers look short, proportionate or long relative to the palm. These broad categories are the frame that classical palmistry reads first.",
+        "hi": "शुरुआत हाथ धोकर खिड़की के पास बैठने से करें। सूखे हाथ और दिन की रोशनी रेखाओं को फ़ोन की फ़्लैश से बेहतर दिखाती है। मुख्य हाथ को ढीला रखें, न खींचें न मुट्ठी बनाएँ, और किसी एक रेखा को देखने से पहले पूरे हाथ के आकार को देखें। ध्यान दें कि हथेली चौकोर, आयताकार या लंबी है और उंगलियाँ हथेली के अनुपात में छोटी, संतुलित या लंबी लगती हैं। ये बड़े वर्ग ही हैं जिन्हें शास्त्रीय हस्तरेखा पहले पढ़ती है।"
+      },
+      {
+        "en": "Next, find the three major lines without naming a meaning yet. The heart line runs across the upper palm below the fingers. The head line starts near the thumb web and runs across the middle. The life line curves around the base of the thumb. Trace each with your eyes and note only what you see: deep, fine, long, short, straight, curved, clear or broken. Description comes before interpretation; skipping that step is how beginners turn every small mark into a dramatic story.",
+        "hi": "अगला चरण तीन मुख्य रेखाओं को बिना अर्थ निकाले पहचानना है। हृदय रेखा उंगलियों के नीचे ऊपरी हथेली में चलती है। मस्तिष्क रेखा अँगूठे के पास से शुरू होकर बीच में जाती है। जीवन रेखा अँगूठे के आधार के चारों ओर घुमती है। हर रेखा को आँखों से देखें और केवल वही लिखें जो दिखता है: गहरी, बारीक, लंबी, छोटी, सीधी, घुमावदार, स्पष्ट या टूटी। पहले वर्णन, फिर व्याख्या; यह कदम छोड़ देना ही शुरुआती लोगों को हर छोटे चिह्न की नाटकीय कहानी बना देता है।"
+      },
+      {
+        "en": "Then check the mounts — the soft raised areas at the base of each finger and around the thumb. Note which one looks fuller and which looks flat. Compare your two hands: classical readers treat one as the inherited map and the other as the hand shaped by experience. Write the comparison in a notebook with the date. A single reading tells you very little; four readings across a year tell you what actually changed.",
+        "hi": "फिर पर्वत देखें — हर उंगली के आधार और अँगूठे के आस-पास के उभरे हुए कोमल हिस्से। देखें कौन सा अधिक भरा और कौन सा चपटा है। दोनों हाथों की तुलना करें: पारंपरिक पाठक एक को जन्मजात नक्शा और दूसरे को अनुभव से बने हाथ मानते हैं। तारीख के साथ तुलना डायरी में लिखें। एक बार की पढ़ाई बहुत कम बताती है; साल भर में चार पढ़ाइयाँ बताती हैं कि वास्तव में क्या बदला।"
+      },
+      {
+        "en": "Keep the session to ten minutes and end with one question: which observation surprised me? That question turns a passive reading into learning. Avoid memorising long lists of rare symbols in the first month, and avoid readings that make you afraid of an ordinary day. Palmistry is a traditional interpretive practice, not a diagnostic tool, and no line can promise health, money or a relationship outcome. The useful result of this routine is attention, not certainty.",
+        "hi": "सत्र को दस मिनट तक सीमित रखें और अंत में एक सवाल पूछें: कौन सी बात ने मुझे आश्चर्यचकित किया? यह सवाल निष्क्रिय पढ़ाई को सीखने में बदल देता है। पहले महीने दुर्लभ चिह्नों की लंबी सूचियाँ याद न करें, और ऐसी व्याख्याओं से बचें जो सामान्य दिन से डर पैदा करें। हस्तरेखा एक पारंपरिक व्याख्या पद्धति है, निदान का साधन नहीं, और कोई रेखा स्वास्थ्य, पैसे या रिश्ते के परिणाम की गारंटी नहीं देती। इस दिनचर्या का उपयोगी परिणाम ध्यान है, निश्चितता नहीं।"
+      }
+    ]
+  },
+  "rahu-ketu-karmic-axis": {
+    "h": {
+      "en": "Two nodes, one line of inquiry",
+      "hi": "दो नोड, एक मिली जाँच"
+    },
+    "p": [
+      {
+        "en": "Rahu and Ketu are the north and south nodes of the Moon — the points where the lunar path crosses the ecliptic. They are not planets with their own surface or light. In Jyotish they are read as chhaya grahas, and they always sit opposite each other in a chart, about 180 degrees apart. That geometry is why readers treat them as one axis rather than two independent stories: whatever house holds Rahu, Ketu occupies the house directly across from it.",
+        "hi": "राहु और केतु चाँद के उत्तरी और दक्षिणी नोड हैं — वे बिंदु जहाँ चाँद का मार्ग क्रांतिवृत्त को काटता है। ये अपनी सतह या प्रकाश वाले ग्रह नहीं हैं। ज्योतिष में इन्हें छाया ग्रह कहकर पढ़ा जाता है और ये कुंडली में हमेशा एक दूसरे के सामने, लगभग 180 अंश पर होते हैं। इसी ज्यामिति के कारण पाठक इन्हें दो अलग कहानियों के बजाय एक अक्ष मानते हैं: जिस भाव में राहु है, केतु ठीक उसके सामने वाले भाव में बैठता है।"
+      },
+      {
+        "en": "Classical symbolism gives Rahu themes of craving, ambition, attraction and the unfamiliar; Ketu themes of detachment, instinct, renunciation and what is already mastered. Because the two are opposite, a simple reading asks two questions: where do I keep reaching for more, and where do I feel ready to let go? The axis is described as karmic because it points at a tension that repeats until it is understood — not because it predicts a fixed punishment or reward.",
+        "hi": "शास्त्रीय प्रतीकात्मकता राहु को आकांक्षा, महत्वाकांक्षा, आकर्षण और अजनबीपन से जोड़ती है; केतु को वैराग्य, अंतःप्रेरणा, त्याग और पहले से हासिल की हुई बातों से। दोनों आमने-सामने होने के कारण सरल पाठ दो सवाल पूछता है: मैं कहाँ बार-बार और पाने की कोशिश करता हूँ, और कहाँ छोड़ने के लिए तैयार महसूस करता हूँ? इस अक्ष को कार्मिक इसलिए कहते हैं क्योंकि यह एक ऐसे तनाव की ओर इशारा करता है जो समझे जाने तक दोहराता है — न कि इसलिए कि वह कोई तय सज़ा या इनाम बताता है।"
+      },
+      {
+        "en": "The houses matter more than the words. Rahu in a career house with Ketu in the home axis is read very differently from Rahu in a relationship house with Ketu in the house of solitude. The sign, the aspect of other planets and the dasha you are in also change the reading. A responsible astrologer will describe the combination in your own chart rather than telling everyone with the same node that the same event will happen to them.",
+        "hi": "शब्दों से ज़्यादा भाव मायने रखते हैं। करियर के भाव में राहु और घर की अक्ष पर केतु वाली कुंडली को बिल्कुल अलग पढ़ा जाता है, रिश्तों के भाव में राहु और एकांत के भाव में केतु वाली कुंडली से। राशि, दूसरे ग्रहों की दृष्टि और चल रही दशा भी पाठ बदल देती हैं। ज़िम्मेदार ज्योतिषी हर व्यक्ति की अपनी कुंडली में संयोजन बताएगा, सभी को एक ही नोड होने पर एक ही घटना की भविष्यवाणी नहीं करेगा।"
+      },
+      {
+        "en": "Practical work with this axis is quiet. Keep a short log of moments when the pull for 'more' became unreasonable, and moments when letting go felt calm. Notice whether the same theme appears in work, money and relationships. Simple habits — a regular routine, honest record-keeping, charity done without display, and time with people who do not sell certainty — are often suggested in tradition. They are described as supportive habits, not as a mechanism that forces a result.",
+        "hi": "इस अक्ष के साथ व्यावहारिक काम शांत है। एक छोटी डायरी रखें: कब 'और पाने' की खिंचाव असंतुलित लगी, और कब छोड़ना शांत महसूस हुआ। देखें कि वही विषय काम, पैसे और रिश्तों में दोहराता है या नहीं। सरल आदतें — नियमित दिनचर्या, ईमानदार हिसाब, बिना दिखावे दान, और ऐसे लोगों के साथ समय जो निश्चितता बेचते हों — परंपरा में अक्सर सुझाई जाती हैं। इन्हें सहायक आदतें बताया गया है, परिणाम लाने वाला यंत्र नहीं।"
+      }
+    ]
+  },
+  "saturn-return-2026": {
+    "h": {
+      "en": "Saturn return is a timing marker, not a verdict",
+      "hi": "शनि की वापसी समय का संकेत है, फैसला नहीं"
+    },
+    "p": [
+      {
+        "en": "Saturn takes about 29.5 years to circle the Sun, so it returns to the place it occupied at birth around ages 29 to 30, and again around 58 to 60. The second return is often called the Saturn return in popular writing, but both are discussed in classical timing. In 2026, people born in the mid-to-late 1990s are most likely to be approaching or passing a first return, depending on the exact date and sign. The exact window needs a chart; a year label alone is too broad.",
+        "hi": "शनि को सूर्य के चारों ओर लगभग 29.5 वर्ष लगते हैं, इसलिए वह जन्म की अपनी स्थिति पर लगभग 29 से 30 वर्ष की उम्र में लौटता है और फिर 58 से 60 वर्ष के आसपास। लोकप्रिय लेखन में दूसरी वापसी को अक्सर 'शनि रिटर्न' कह दिया जाता है, पर दोनों समय-चक्र शास्त्रीय चर्चा में आते हैं। 2026 में मधु और अंत के 1990 के दशक में पैदा हुए लोग अक्सर पहली वापसी के पास या उसमें से गुज़र रहे होते हैं — सटीक तारीख और राशि पर निर्भर करता है। सही समय कुंडली से देखना पड़ता है; साल का नाम अकेला बहुत बड़ा दायरा है।"
+      },
+      {
+        "en": "The themes traditionally attached to Saturn are responsibility, limits, structure, work and the consequences of habits. A return is therefore read as a review of those themes: Is the career built on something sustainable? Are relationships carrying an honest share of responsibility? Is the body being ignored? Classical texts do not say that the period brings a universal disaster; they treat it as a time when avoidance becomes harder and steady effort pays more clearly.",
+        "hi": "शनि से जुड़े पारंपरिक विषय हैं — ज़िम्मेदारी, सीमाएँ, ढाँचा, काम और आदतों के परिणाम। वापसी को इन्हीं विषयों की समीक्षा के रूप में पढ़ा जाता है: क्या करियर टिकाऊ आधार पर खड़ा है? क्या रिश्तों में ज़िम्मेदारी ईमानदारी से बँटी है? क्या शरीर को अनदेखा किया जा रहा है? शास्त्रीय ग्रंथ यह नहीं कहते कि यह दौर सबके लिए एक जैसी आपदा लाता है; इसे ऐसा समय मानते हैं जब बचाव कठिन हो जाता है और निरंतर मेहनत का फल स्पष्ट दिखता है।"
+      },
+      {
+        "en": "It is useful to separate Saturn return from Sade Sati. Sade Sati is counted from the Moon and lasts about seven and a half years; Saturn return is counted from the Sun's position at birth and marks a complete circuit. They can overlap, but they are different measurements. Confusing the two leads to double counting the same difficulty. Check which one your chart actually shows before attributing a difficult month to either.",
+        "hi": "शनि की वापसी को साढ़े साती से अलग समझना उपयोगी है। साढ़े साती चंद्रमा से गिनी जाती है और लगभग साढ़े सात वर्ष चलती है; शनि वापसी जन्म के समय सूर्य की स्थिति से गिनी जाती है और एक पूरा चक्कर दर्शाती है। दोनों एक साथ हो सकते हैं, पर माप अलग हैं। इन्हें मिला देने से एक ही मुश्किल को दो बार गिना जाता है। किसी कठिन महीने का कारण किसी एक को मानने से पहले देखें कि आपकी कुंडली में वास्तव में क्या दिख रहा है।"
+      },
+      {
+        "en": "A grounded way to work with the period is to make three lists: what you want to keep, what you want to end, and what you want to build slowly. Then choose one small action in each list that you can repeat every week. Sleep, exercise, a clear budget and honest conversation do more than dramatic rituals. This is a traditional timing concept, not a scientific finding, and it does not guarantee a job, a home or a relationship. Its value is the structure it encourages during a transition.",
+        "hi": "इस दौर के साथ ज़मीनी तरीका तीन सूचियाँ बनाना है: क्या रखना है, क्या खत्म करना है, और क्या धीरे-धीरे बनाना है। फिर हर सूची में एक छोटा कदम चुनें जिसे हर सप्ताह दोहराया जा सके। नींद, व्यायाम, स्पष्ट बजट और ईमानदार बातचीत नाटकीय अनुष्ठानों से ज़्यादा काम करती हैं। यह पारंपरिक समय-संकल्प है, वैज्ञानिक निष्कर्ष नहीं, और नौकरी, घर या रिश्ते की गारंटी नहीं देता। इसका मूल्य बदलाव के दौरान मिलने वाला ढाँचा है।"
+      }
+    ]
+  }
 }

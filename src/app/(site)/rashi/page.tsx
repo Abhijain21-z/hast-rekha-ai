@@ -10,7 +10,7 @@ import { Spinner } from "@/components/ui";
 export const metadata: Metadata = {
   title: "12 राशियाँ (Rashis) — स्वभाव, प्रेम, करियर | Hast Rekha AI",
   description:
-    "12 राशियों (rashis) का पूरा विश्लेषण — मेष से मीन तक स्वभाव, प्रेम, करियर, धन और स्वास्थ्य, साथ में राशि मिलान (compatibility) और दैनिक राशिफल — हिंदी और English में।",
+    "12 राशियों का विश्लेषण — मेष से मीन तक स्वभाव, प्रेम, करियर, धन और राशि मिलान, हिंदी और English में।",
   alternates: { canonical: "/rashi" },
   openGraph: {
     title: "12 राशियाँ (Rashis) — Hast Rekha AI",

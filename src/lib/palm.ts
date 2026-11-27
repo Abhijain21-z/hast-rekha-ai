@@ -163,6 +163,9 @@ export interface PalmInput {
   birthDate: string;
   birthTime: string;
   palmImage?: string | null;
+  /** Persisted hash of the palm image (readings.palm_seed). When present it
+   *  replaces hashing the image itself, so the payload can omit the image. */
+  palmSeed?: number | null;
   result: AstroResult;
   now?: Date;
 }
@@ -170,7 +173,12 @@ export interface PalmInput {
 export function buildPalmReport(input: PalmInput): PalmReport {
   const { fullName, birthDate, birthTime, result } = input;
   const now = input.now ?? new Date();
-  const palmSeed = input.palmImage ? hashString(input.palmImage.slice(0, 4000) + input.palmImage.length) : 0;
+  const palmSeed =
+    input.palmSeed !== undefined && input.palmSeed !== null
+      ? input.palmSeed
+      : input.palmImage
+        ? hashString(input.palmImage.slice(0, 4000) + input.palmImage.length)
+        : 0;
   const seed = hashString(`${fullName.trim().toLowerCase()}|${birthDate}|${birthTime}|${palmSeed}`);
   const rng = mulberry32(seed);
 

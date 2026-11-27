@@ -15,7 +15,12 @@ export interface ReadingDTO {
   longitude: number;
   tzOffset: number;
   result: AstroResult;
-  palmImage: string | null;
+  /** Palm image is never shipped in the payload (it burned 5 GB of DB egress).
+   *  The image is served from /api/readings/[id]/palm with immutable caching. */
+  hasPalm: boolean;
+  /** Hash of the palm image; drives the deterministic report exactly like the
+   *  image bytes used to. Null when the reading has no palm image. */
+  palmSeed: number | null;
   palmHand: string | null;
   gender: string | null;
   married: boolean | null;
@@ -31,8 +36,8 @@ export interface ReadingDTO {
   updatedAt: string;
 }
 
-/** Same as ReadingDTO but without the (potentially large) palm image — for lists. */
-export type ReadingSummaryDTO = Omit<ReadingDTO, "palmImage"> & { hasPalm: boolean };
+/** Same shape as ReadingDTO (the image itself is never included anymore). */
+export type ReadingSummaryDTO = ReadingDTO;
 
 export interface ProfileDTO {
   id: string;
@@ -49,21 +54,23 @@ export interface ProfileDTO {
   updatedAt: string;
 }
 
-export const toReadingDTO = (r: Reading): ReadingDTO => {
+/** A full reading row, or a reduced row that only carries a hasPalm flag. */
+type ReadingSource = Omit<Reading, "palmImage"> & { palmImage?: string | null; hasPalm?: boolean };
+
+export const toReadingDTO = (r: ReadingSource): ReadingDTO => {
   // Contact details are private server-side data; never ship them in a public
-  // reading payload.
-  const { whatsappPhone: _whatsappPhone, ...rest } = r;
+  // reading payload. The palm image is served separately from a cached route.
+  const { whatsappPhone: _whatsappPhone, palmImage, hasPalm, ...rest } = r;
   return {
     ...rest,
+    hasPalm: hasPalm ?? !!palmImage,
+    palmSeed: r.palmSeed ?? null,
     createdAt: r.createdAt.toISOString(),
     updatedAt: r.updatedAt.toISOString(),
   };
 };
 
-export const toReadingSummary = (r: Reading): ReadingSummaryDTO => {
-  const { palmImage, whatsappPhone: _whatsappPhone, ...rest } = r;
-  return { ...rest, hasPalm: !!palmImage, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString() };
-};
+export const toReadingSummary = (r: ReadingSource): ReadingSummaryDTO => toReadingDTO(r);
 
 export const toProfileDTO = (p: BirthProfile): ProfileDTO => ({
   ...p,

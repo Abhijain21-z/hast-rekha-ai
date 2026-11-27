@@ -15,14 +15,15 @@ import { ProReadMore, ProText } from "./ProTeaser";
 
 interface Props {
   report: PalmReport;
-  palmImage: string | null;
+  /** URL of the cached palm image route (never the base64 payload). */
+  palmSrc: string | null;
   palmHand: string | null;
   readingId: string;
   unlocked: boolean;
   onUnlocked: () => void;
 }
 
-export default function PalmAnalysis({ report, palmImage, palmHand, readingId, unlocked, onUnlocked }: Props) {
+export default function PalmAnalysis({ report, palmSrc, palmHand, readingId, unlocked, onUnlocked }: Props) {
   const { t, L, lang, cl } = useLang();
   const [active, setActive] = useState<string | null>(null);
   const strengths: Record<string, number> = {};
@@ -40,10 +41,10 @@ export default function PalmAnalysis({ report, palmImage, palmHand, readingId, u
       {/* image + map + shape */}
       <div className="print-palm-overview grid gap-6 lg:grid-cols-3">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          {palmImage ? (
+          {palmSrc ? (
             <div className="overflow-hidden rounded-3xl border border-gold-400/30 gold-glow">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={palmImage} alt="Palm" className="w-full object-cover" />
+              <img src={palmSrc} alt="Palm" className="w-full object-cover" />
               <div className="flex items-center justify-between bg-cosmic-900/80 px-4 py-2 text-xs text-slate-300">
                 <span className="inline-flex items-center gap-1.5"><Hand className="h-3.5 w-3.5 text-gold-300" /> {t.result.dominant}</span>
                 <span>{palmHand === "left" ? t.form.left : t.form.right}</span>

@@ -18,7 +18,7 @@ import { FOCUS_OPTIONS, isFocusKey } from "@/lib/focus";
 interface Props { loggedIn: boolean }
 
 export default function ReadingForm({ loggedIn }: Props) {
-  const { t, L } = useLang();
+  const { t, L, lang } = useLang();
   const router = useRouter();
   const params = useSearchParams();
 
@@ -36,7 +36,6 @@ export default function ReadingForm({ loggedIn }: Props) {
     const fromUrl = params.get("focus");
     return isFocusKey(fromUrl) ? fromUrl : "";
   });
-  const [consent, setConsent] = useState(false);
   const [placeQuery, setPlaceQuery] = useState(params.get("place") ?? "");
   const [city, setCity] = useState<City | null>(() => {
     const lat = params.get("lat"), lng = params.get("lng");
@@ -119,7 +118,6 @@ export default function ReadingForm({ loggedIn }: Props) {
     else if (!/^[6-9]\d{9}$/.test(waDigits)) errs.whatsappPhone = t.form.errWhatsapp;
     if (!gender) errs.gender = t.form.errGender;
     if (!married) errs.married = t.form.errMarried;
-    if (!consent) errs.consent = t.form.errConsent;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) errs.birthDate = t.form.errDate;
     let latN = Number(lat), lngN = Number(lng);
     let tzN = tz.trim() === "" ? 5.5 : Number(tz);
@@ -145,7 +143,6 @@ export default function ReadingForm({ loggedIn }: Props) {
       else if (errs.whatsappPhone) document.getElementById("wa-phone")?.focus();
       else if (errs.gender) document.getElementById("gender-male")?.focus();
       else if (errs.married) document.getElementById("married-yes")?.focus();
-      else if (errs.consent) document.getElementById("consent")?.focus();
       return;
     }
 
@@ -480,30 +477,22 @@ export default function ReadingForm({ loggedIn }: Props) {
           </div>
 
           <div className="glass rounded-3xl p-6">
-            <label htmlFor="consent" className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-300">
-              <input
-                id="consent"
-                type="checkbox"
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-                required
-                aria-required="true"
-                aria-invalid={!!errors.consent}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
-              />
-              <span>
-                {L({ en: "I accept the ", hi: "मैं " })}
-                <Link href="/privacy-policy" className="font-medium text-gold-300 underline underline-offset-2 hover:text-gold-200">
-                  privacy policy
-                </Link>
-                {L({ en: " and ", hi: " and " })}
-                <Link href="/terms" className="font-medium text-gold-300 underline underline-offset-2 hover:text-gold-200">
-                  terms and conditions
-                </Link>
-                {L({ en: "", hi: " accept करता हूँ" })}
-              </span>
-            </label>
-            <ErrorText>{errors.consent}</ErrorText>
+            <p className="text-[12.5px] leading-relaxed text-slate-400">
+              By continuing, you allow us to contact and assist in availing Payment services.{" "}
+              <Link href="/terms" className="font-medium text-gold-300 underline underline-offset-2 hover:text-gold-200">
+                T&amp;C
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy-policy" className="font-medium text-gold-300 underline underline-offset-2 hover:text-gold-200">
+                Privacy Policy
+              </Link>{" "}
+              apply.
+            </p>
+            {lang === "hi" && (
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+                आगे बढ़ने पर आप हमें संपर्क करने और Payment services प्राप्त करने में सहायता करने की अनुमति देते हैं। T&amp;C और Privacy Policy लागू होते हैं।
+              </p>
+            )}
 
             <Button type="submit" size="lg" loading={submitting} className={cn("mt-4 w-full")} icon={<Sparkles className="h-5 w-5" />}>
               {submitting ? t.form.calculating : t.form.submit}

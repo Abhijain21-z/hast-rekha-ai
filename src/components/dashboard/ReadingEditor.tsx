@@ -18,9 +18,12 @@ export default function ReadingEditor({ reading }: { reading: ReadingDTO }) {
   const [title, setTitle] = useState(reading.title);
   const [notes, setNotes] = useState(reading.notes ?? "");
   const [fav, setFav] = useState(reading.isFavorite);
-  const [palm, setPalm] = useState<string | null>(reading.palmImage);
+  const palmPreview = reading.hasPalm ? `/api/readings/${reading.id}/palm?v=${encodeURIComponent(reading.updatedAt)}` : null;
+  const [palm, setPalm] = useState<string | null>(palmPreview);
+  /** undefined = untouched; null = remove; data URL = new image. */
+  const [newPalm, setNewPalm] = useState<string | null | undefined>(undefined);
   const [hand, setHand] = useState<"left" | "right">(reading.palmHand === "left" ? "left" : "right");
-  const [open, setOpen] = useState(!reading.palmImage);
+  const [open, setOpen] = useState(!reading.hasPalm);
   const [saving, setSaving] = useState(false);
   const [savingPalm, setSavingPalm] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -58,7 +61,7 @@ export default function ReadingEditor({ reading }: { reading: ReadingDTO }) {
   async function savePalm() {
     setSavingPalm(true);
     try {
-      await patch({ palmImage: palm, palmHand: palm ? hand : null });
+      await patch(newPalm !== undefined ? { palmImage: newPalm, palmHand: newPalm ? hand : null } : { palmHand: palm ? hand : null });
       toast(t.dash.updated);
       router.refresh();
     } catch {
@@ -81,7 +84,7 @@ export default function ReadingEditor({ reading }: { reading: ReadingDTO }) {
     }
   }
 
-  const palmDirty = palm !== reading.palmImage || (palm && hand !== (reading.palmHand ?? "right"));
+  const palmDirty = newPalm !== undefined ? newPalm !== palmPreview : !!(palm && hand !== (reading.palmHand ?? "right"));
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
@@ -120,7 +123,7 @@ export default function ReadingEditor({ reading }: { reading: ReadingDTO }) {
                 </div>
                 <div>
                   <Label>{t.dash.palmSection}</Label>
-                  <PalmUpload value={palm} onChange={setPalm} hand={hand} onHandChange={setHand} compact />
+                  <PalmUpload value={palm} onChange={(v) => { setPalm(v); setNewPalm(v); }} hand={hand} onHandChange={setHand} compact />
                   {palmDirty && (
                     <Button onClick={savePalm} loading={savingPalm} className="mt-3" variant="outline" icon={<Hand className="h-4 w-4" />}>{savingPalm ? t.dash.saving : t.dash.save}</Button>
                   )}

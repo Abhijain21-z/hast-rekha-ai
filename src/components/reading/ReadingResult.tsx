@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Copy, Crown, Sparkles, Moon, Sun, Star, ArrowRight, Info, Check, History, BarChart3, TrendingUp, Orbit, ScrollText, Hand, ListChecks, CalendarDays, MessageCircle, Target } from "lucide-react";
+import { ChevronDown, Copy, Crown, Sparkles, Moon, Sun, Star, ArrowRight, Info, Check, CheckCircle2, History, BarChart3, TrendingUp, Orbit, ScrollText, Hand, ListChecks, CalendarDays, MessageCircle, Target } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Badge, Card, cn } from "@/components/ui";
 import { nakshatraAt, rashiAt, PANCHANG, tithiName } from "@/lib/content";
@@ -28,6 +28,12 @@ import { ProReadMore, ProText } from "./ProTeaser";
 import UpayBookPromo from "@/components/upay/UpayBookPromo";
 import { BOOK_PROMO, PDF_PRICE } from "@/lib/flags";
 import { copyToClipboard } from "@/lib/clipboard";
+import {
+  clearPendingUpi,
+  confirmUpiPayment,
+  readPendingUpi,
+  upiRemainingMs,
+} from "@/lib/upi-direct-client";
 import FreeReading from "./FreeReading";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
@@ -52,8 +58,8 @@ export default function ReadingResult({
   // a purple emoji tile with a black border, which looked wrong in the PDF.
   const glyphText = (s: string) => `${s.replace(/\uFE0F/g, "")}\uFE0E`;
   const report = useMemo(
-    () => buildPalmReport({ fullName: reading.fullName, birthDate: reading.birthDate, birthTime: reading.birthTime, palmImage: reading.palmImage, result: r }),
-    [reading.fullName, reading.birthDate, reading.birthTime, reading.palmImage, r],
+    () => buildPalmReport({ fullName: reading.fullName, birthDate: reading.birthDate, birthTime: reading.birthTime, palmSeed: reading.palmSeed, result: r }),
+    [reading.fullName, reading.birthDate, reading.birthTime, reading.palmSeed, r],
   );
   const [copied, setCopied] = useState(false);
   const [tech, setTech] = useState(false);
@@ -93,23 +99,50 @@ export default function ReadingResult({
     return () => window.clearTimeout(id);
   }, [pro, reading.id, reading.createdAt]);
 
-  // Cashfree sends the buyer back to /reading/<id>?paid=1&download=1. Start the
-  // PDF download as soon as the paid page renders, then drop the params so a
-  // refresh does not download it again.
+  // Cashfree sends the buyer back to /reading/<id>?paid=1&download=1. Show a
+  // success banner, start the PDF download as soon as the paid page renders,
+  // then drop the params so a refresh does not download it again.
+  const [pdfState, setPdfState] = useState<"idle" | "preparing" | "done">("idle");
+  const downloadPdf = useCallback(async () => {
+    setPdfState("preparing");
+    const ok = await downloadReport(reading.id);
+    setPdfState(ok ? "done" : "idle");
+    if (ok) window.setTimeout(() => setPdfState("idle"), 8000);
+  }, [reading.id]);
+
+  const [justPaid, setJustPaid] = useState(false);
   useEffect(() => {
     if (!reading.premium) return;
     const url = new URL(window.location.href);
-    if (url.searchParams.get("download") !== "1") return;
-    url.searchParams.delete("download");
+    const paidParam = url.searchParams.get("paid") === "1";
+    const downloadParam = url.searchParams.get("download") === "1";
+    if (!paidParam && !downloadParam) return;
+    if (paidParam) setJustPaid(true);
+    if (downloadParam) {
+      url.searchParams.delete("download");
+      url.searchParams.delete("paid");
+      window.history.replaceState({}, "", url.toString());
+      const timer = window.setTimeout(() => void downloadPdf(), 900);
+      return () => window.clearTimeout(timer);
+    }
     url.searchParams.delete("paid");
     window.history.replaceState({}, "", url.toString());
-    const timer = window.setTimeout(() => downloadReport(reading.id), 900);
-    return () => window.clearTimeout(timer);
-  }, [reading.premium, reading.id]);
+  }, [reading.premium, reading.id, downloadPdf]);
 
   // Every "choose Pro" button on the free page opens this paywall. It must never
   // set `pro` directly — only a server-verified payment may do that.
   const [paywallPlan, setPaywallPlan] = useState<ProPlan | null>(null);
+  // SAVE20 is handed over by the end-of-reading popup so "Apply Code" opens the
+  // paywall already priced at ₹80 (the server still re-validates the code).
+  const [paywallCoupon, setPaywallCoupon] = useState<string | null>(null);
+  const openPaywall = (plan: ProPlan = "pro", coupon?: string) => {
+    setPaywallCoupon(coupon ?? null);
+    setPaywallPlan(plan);
+  };
+  const closePaywall = () => {
+    setPaywallPlan(null);
+    setPaywallCoupon(null);
+  };
 
   // The browser's own Ctrl+P must not print an unpaid report either. The
   // beforeprint hook swaps the report for a paywall notice in the print output.
@@ -153,11 +186,51 @@ export default function ReadingResult({
   // Refresh the server props after an unlock, so an Ultra purchase reveals the
   // book card and the scroll asks stop for good. The paid PDF starts
   // downloading immediately — the server route re-checks `premium` first.
-  const unlockPro = () => {
+  const unlockPro = useCallback(() => {
     setUnlockedLocally(true);
     router.refresh();
-    downloadReport(reading.id);
-  };
+    void downloadPdf();
+  }, [downloadPdf, router]);
+
+  // A direct-UPI payment confirms on a timer in the paywall. If the reader
+  // reloads, closes the modal, or returns from the UPI app after that timer was
+  // lost, finish the same confirmation here. The server enforces the 10-second
+  // wait, so this can never unlock early.
+  useEffect(() => {
+    if (reading.premium) {
+      clearPendingUpi(undefined, reading.id);
+      return;
+    }
+    let cancelled = false;
+    let timer: number | undefined;
+    const check = async () => {
+      const pending = readPendingUpi(reading.id);
+      if (!pending || cancelled) return;
+      const wait = upiRemainingMs(pending);
+      if (wait > 0) {
+        timer = window.setTimeout(() => void check(), wait + 250);
+        return;
+      }
+      const res = await confirmUpiPayment(pending.paymentId);
+      if (cancelled) return;
+      if (res.ok && res.status === "PAID") {
+        clearPendingUpi(pending.paymentId);
+        unlockPro();
+      } else if (res.status === "PENDING" && res.retryAfterMs) {
+        timer = window.setTimeout(() => void check(), res.retryAfterMs + 300);
+      }
+    };
+    void check();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [reading.id, reading.premium, unlockPro]);
   const GENDER_LABEL: Record<string, string> = { male: t.form.male, female: t.form.female, trans: t.form.trans };
 
   async function copyLink() {
@@ -235,6 +308,37 @@ export default function ReadingResult({
         <p className="print-locked-url">www.hastrekhaai.online</p>
       </div>
       <div className={cn("report-shell mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8", !pro && "pb-32")}>
+      {/* Post-payment confirmation: the report below is already unlocked and the
+          Pro PDF download starts on its own. A manual button covers browsers
+          that block programmatic downloads. */}
+      {justPaid && pro && (
+        <div className="no-print mb-6 flex items-start gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-400/10 px-5 py-4 text-sm leading-relaxed text-emerald-50">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
+          <div>
+            <p className="font-semibold">
+              {L({ en: "Payment successful — Pro unlocked!", hi: "भुगतान सफल — Pro अनलॉक हो गया!" })}
+            </p>
+            <p className="mt-1 text-emerald-100/90">
+              {pdfState === "preparing"
+                ? L({ en: "Preparing your Pro PDF — it will download automatically in a few seconds.", hi: "आपकी Pro PDF तैयार हो रही है — कुछ सेकंड में ऑटोमैटिक डाउनलोड शुरू हो जाएगा।" })
+                : pdfState === "done"
+                  ? L({ en: "Pro PDF downloaded — enjoy your report.", hi: "Pro PDF डाउनलोड हो गई — अपनी रिपोर्ट का आनंद लें।" })
+                  : L({
+                      en: "Your complete Pro report is open below and the PDF download has started. If it did not start, tap the button.",
+                      hi: "आपकी पूरी Pro रिपोर्ट नीचे खुल गई है और PDF डाउनलोड शुरू हो गया है। अगर डाउनलोड शुरू न हुआ हो तो नीचे बटन दबाएँ।",
+                    })}
+            </p>
+            <button
+              type="button"
+              onClick={() => void downloadPdf()}
+              className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-emerald-400/15 px-4 py-2 text-xs font-semibold text-emerald-50 transition hover:bg-emerald-400/25"
+            >
+              <Check className="h-3.5 w-3.5" />
+              {L({ en: "Download Pro PDF", hi: "Pro PDF डाउनलोड करें" })}
+            </button>
+          </div>
+        </div>
+      )}
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="print-cover glass-strong relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="mandala-bg pointer-events-none absolute inset-0 opacity-60" />
@@ -317,7 +421,7 @@ export default function ReadingResult({
           nak={nak}
           lagna={lagna}
           focus={focus}
-          onUnlock={(plan = "pro") => setPaywallPlan(plan)}
+          onUnlock={(plan = "pro", coupon) => openPaywall(plan, coupon)}
         />
       ) : (
         <>
@@ -546,7 +650,7 @@ export default function ReadingResult({
       <PdfDividerButton readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} />
 
       {/* 5. Palm analysis */}
-      <div className="print-section-start mt-14"><PalmAnalysis report={report} palmImage={reading.palmImage} palmHand={reading.palmHand} readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} /></div>
+      <div className="print-section-start mt-14"><PalmAnalysis report={report} palmSrc={reading.hasPalm ? `/api/readings/${reading.id}/palm?v=${encodeURIComponent(reading.updatedAt)}` : null} palmHand={reading.palmHand} readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} /></div>
 
       <PdfDividerButton readingId={reading.id} unlocked={pro} onUnlocked={unlockPro} />
 
@@ -625,7 +729,7 @@ export default function ReadingResult({
             </div>
             <button
               type="button"
-              onClick={() => setPaywallPlan("pro")}
+              onClick={() => openPaywall("pro")}
               className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
             >
               <Crown className="h-4 w-4" />
@@ -638,13 +742,14 @@ export default function ReadingResult({
 
       {/* The single paywall opened by every "choose Pro" button on the free page. */}
       <ProPaywallModal
-        key={paywallPlan ?? "closed"}
+        key={`${paywallPlan ?? "closed"}:${paywallCoupon ?? ""}`}
         open={paywallPlan !== null}
-        onClose={() => setPaywallPlan(null)}
+        onClose={closePaywall}
         readingId={reading.id}
         defaultPlan={paywallPlan ?? "pro"}
+        couponCode={paywallCoupon ?? undefined}
         onUnlocked={() => {
-          setPaywallPlan(null);
+          closePaywall();
           unlockPro();
         }}
       />
