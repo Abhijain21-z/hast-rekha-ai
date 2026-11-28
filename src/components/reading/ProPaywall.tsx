@@ -447,7 +447,7 @@ export function ProPaywallModal({
         readingId,
         plan,
         startedAt: Date.now(),
-        confirmAfterMs: data.confirmAfterMs ?? 40_000,
+        confirmAfterMs: data.confirmAfterMs ?? 120_000,
       };
       savePendingUpi(pending);
       setPendingUpi(pending);
@@ -803,8 +803,8 @@ export function ProPaywallModal({
               {!alreadyPro && (
                 <p className="mb-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-2 text-center text-xs leading-relaxed text-emerald-100">
                   {L({
-                    en: "One tap opens your UPI app with the exact amount. This page unlocks the full Pro report automatically in about 40 seconds.",
-                    hi: "एक टैप में सही राशि के साथ आपका UPI ऐप खुलेगा। यह पेज लगभग 40 सेकंड में पूरी प्रो रिपोर्ट अपने आप अनलॉक कर देगा।",
+                    en: "One tap opens your UPI app with the exact amount. This page unlocks the full Pro report automatically in about 2 minutes.",
+                    hi: "एक टैप में सही राशि के साथ आपका UPI ऐप खुलेगा। यह पेज लगभग 2 मिनट में पूरी प्रो रिपोर्ट अपने आप अनलॉक कर देगा।",
                   })}
                 </p>
               )}

@@ -100,8 +100,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "How do I pay for the premium report?", hi: "प्रीमियम रिपोर्ट का भुगतान कैसे करें?" },
     a: {
-      en: "Open any report and tap the Pro button: your UPI app opens with the exact amount filled in (GPay, PhonePe, Paytm or BHIM), and the report unlocks on the same page within about 40 seconds. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership needs a payment gateway and will return when one is available.",
-      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि भरी हुई आपके UPI ऐप में खुल जाएगी (GPay, PhonePe, Paytm या BHIM), और रिपोर्ट उसी पेज पर लगभग 40 सेकंड में अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
+      en: "Open any report and tap the Pro button: your UPI app opens with the exact amount filled in (GPay, PhonePe, Paytm or BHIM), and the report unlocks on the same page within about 2 minutes. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership needs a payment gateway and will return when one is available.",
+      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि भरी हुई आपके UPI ऐप में खुल जाएगी (GPay, PhonePe, Paytm या BHIM), और रिपोर्ट उसी पेज पर लगभग 2 मिनट में अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
     },
   },
   {

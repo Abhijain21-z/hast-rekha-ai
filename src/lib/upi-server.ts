@@ -15,7 +15,7 @@ export const UPI_PAYEE_VPA = (process.env.UPI_PAYEE_VPA || "9522333669@JIO").tri
 export const UPI_PAYEE_NAME = (process.env.UPI_PAYEE_NAME || "Hast Rekha AI").trim();
 
 /**
- * The "payment assumed successful" delay. Forty seconds by default, matching
+ * The "payment assumed successful" delay. Two minutes by default, matching
  * the owner's instruction. `UPI_CONFIRM_DELAY_MS` can override it.
  */
 export const UPI_CONFIRM_AFTER_MS = Math.max(

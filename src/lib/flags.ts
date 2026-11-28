@@ -50,7 +50,7 @@ export const PRO_PAY_MODE: "coming-soon" | "upi" = "upi";
  * Direct UPI checkout — the current Pro payment path.
  *
  * One tap opens the payee's UPI app with the exact amount. The paywall then
- * waits ~40 seconds and unlocks the report, treating the hand-off as success
+ * waits ~2 minutes and unlocks the report, treating the hand-off as success
  * (the owner's instruction while no gateway is available). The payee VPA is
  * added by the server, so it is not rendered in the page.
  *

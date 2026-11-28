@@ -7,8 +7,8 @@
  * the caller already has.
  */
 
-/** How long the paywall waits after opening the UPI app before it unlocks. */
-export const UPI_CONFIRM_DELAY_MS = 40_000;
+/** How long the paywall waits after opening the UPI app before it unlocks (2 minutes). */
+export const UPI_CONFIRM_DELAY_MS = 120_000;
 
 /** Prefix that marks a payment row as a direct-UPI order (not a gateway order). */
 export const UPI_ORDER_PREFIX = "hr_upi_";

@@ -42,8 +42,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "क्या पेड रिपोर्ट अभी ख़रीदी जा सकती है?",
     },
     a: {
-      en: "Yes — the ₹101 Pro report can be bought right now with UPI. Open any report and tap the Pro button: your UPI app opens with the exact amount (GPay, PhonePe, Paytm or BHIM). Pro is ₹101 (with the complete Pro PDF and the Dhandayak book). The ₹201 47 Upay e-book bundle is paused until that e-book is ready, so it is not sold right now. The report unlocks on the same page within about 40 seconds. The ₹1,000 membership needs a payment gateway and will return when one is available.",
-      hi: "हाँ — ₹101 की प्रो रिपोर्ट अभी UPI से खरीदी जा सकती है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ आपका UPI ऐप खुलेगा (GPay, PhonePe, Paytm या BHIM)। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, इसलिए अभी नहीं बिकता। रिपोर्ट उसी पेज पर लगभग 40 सेकंड में अनलॉक हो जाती है। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
+      en: "Yes — the ₹101 Pro report can be bought right now with UPI. Open any report and tap the Pro button: your UPI app opens with the exact amount (GPay, PhonePe, Paytm or BHIM). Pro is ₹101 (with the complete Pro PDF and the Dhandayak book). The ₹201 47 Upay e-book bundle is paused until that e-book is ready, so it is not sold right now. The report unlocks on the same page within about 2 minutes. The ₹1,000 membership needs a payment gateway and will return when one is available.",
+      hi: "हाँ — ₹101 की प्रो रिपोर्ट अभी UPI से खरीदी जा सकती है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ आपका UPI ऐप खुलेगा (GPay, PhonePe, Paytm या BHIM)। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, इसलिए अभी नहीं बिकता। रिपोर्ट उसी पेज पर लगभग 2 मिनट में अनलॉक हो जाती है। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
     },
   },
   {
@@ -62,8 +62,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "भुगतान के बाद रिपोर्ट unlock कैसे होती है?",
     },
     a: {
-      en: "Tap the Pro button and your UPI app opens with the amount already filled. Complete the payment there; when you return to the report page, it unlocks automatically within about 40 seconds. No UTR, screenshot or separate app is needed. The report keeps its own private page, so you can reopen it later with the same link.",
-      hi: "प्रो बटन दबाएँ और राशि भरी हुई आपके UPI ऐप में खुल जाएगी। वहाँ भुगतान पूरा करें; रिपोर्ट पेज पर लौटने पर लगभग 40 सेकंड में रिपोर्ट अपने आप अनलॉक हो जाती है। UTR, स्क्रीनशॉट या अलग ऐप की ज़रूरत नहीं। रिपोर्ट का अपना निजी पेज रहता है, जिसे आप बाद में उसी लिंक से फिर खोल सकते हैं।",
+      en: "Tap the Pro button and your UPI app opens with the amount already filled. Complete the payment there; when you return to the report page, it unlocks automatically within about 2 minutes. No UTR, screenshot or separate app is needed. The report keeps its own private page, so you can reopen it later with the same link.",
+      hi: "प्रो बटन दबाएँ और राशि भरी हुई आपके UPI ऐप में खुल जाएगी। वहाँ भुगतान पूरा करें; रिपोर्ट पेज पर लौटने पर लगभग 2 मिनट में रिपोर्ट अपने आप अनलॉक हो जाती है। UTR, स्क्रीनशॉट या अलग ऐप की ज़रूरत नहीं। रिपोर्ट का अपना निजी पेज रहता है, जिसे आप बाद में उसी लिंक से फिर खोल सकते हैं।",
     },
   },
   {
