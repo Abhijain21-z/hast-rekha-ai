@@ -6,6 +6,9 @@ interface CheckResult {
   accepted: boolean;
   httpStatus: number;
   message: string;
+  locationHost?: string;
+  pageBytes?: number;
+  errorReason?: string;
 }
 
 interface ApiResult {
@@ -94,6 +97,8 @@ export default function PayuTestForm({ token }: { token: string }) {
           <p className="text-xs text-slate-500">
             key {result.keyLength} chars · salt {result.saltLength} chars · fingerprint{" "}
             {result.fingerprints?.key} / {result.fingerprints?.salt}
+            {result.live.locationHost ? ` · redirect ${result.live.locationHost}` : ""}
+            {typeof result.live.pageBytes === "number" ? ` · ${result.live.pageBytes} bytes` : ""}
           </p>
         </div>
       )}

@@ -15,6 +15,19 @@ interface CheckResult {
   accepted: boolean;
   httpStatus: number;
   message: string;
+  locationHost?: string;
+  pageBytes?: number;
+  errorReason?: string;
+}
+
+function pageText(html: string): string {
+  return html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b[0-9a-f]{96,128}\b/gi, "[hash]")
+    .trim();
 }
 
 /**
@@ -61,20 +74,70 @@ async function tryCheckout(key: string, salt: string, host: string): Promise<Che
   });
   const html = await res.text();
   const lower = html.toLowerCase();
+  const location = res.headers.get("location") ?? "";
+  let locationHost = "";
+  try {
+    locationHost = location ? new URL(location, host).host : "";
+  } catch {
+    locationHost = "";
+  }
 
-  if (/incorrectly calculated hash|invalid\s*hash|hash\s*mismatch/.test(lower)) {
-    return { accepted: false, httpStatus: res.status, message: "PayU: hash galat hai (key aur salt me mel nahi)." };
+  const text = pageText(html);
+  const errorReason =
+    text.match(/error reason\s*(.{0,120})/i)?.[1]?.replace(/\s+corrective action.*$/i, "").trim() ??
+    "";
+
+  const diagnostics = {
+    pageBytes: html.length,
+    locationHost: locationHost || undefined,
+    errorReason: errorReason || undefined,
+  };
+
+  if (/incorrectly calculated hash|invalid\s*hash|hash\s*mismatch/i.test(text)) {
+    return {
+      accepted: false,
+      httpStatus: res.status,
+      message: "PayU: hash galat hai (key aur salt me mel nahi).",
+      ...diagnostics,
+    };
   }
-  if (/incorrect key or salt|invalid\s*key/.test(lower)) {
-    return { accepted: false, httpStatus: res.status, message: "PayU: key ya salt galat hai." };
+  if (/incorrect key or salt|invalid\s*key|incorrect key/i.test(text)) {
+    return {
+      accepted: false,
+      httpStatus: res.status,
+      message: "PayU: key ya salt galat hai.",
+      ...diagnostics,
+    };
   }
-  if (/name=["']?card|netbanking|net banking|debit card|credit card|payu-?form/.test(lower)) {
-    return { accepted: true, httpStatus: res.status, message: "PayU ne key, salt aur hash accept kar liye." };
+  if (/name=["']?card|netbanking|net banking|debit card|credit card|payu-?form/i.test(html)) {
+    return {
+      accepted: true,
+      httpStatus: res.status,
+      message: "PayU ne key, salt aur hash accept kar liye (checkout page khul gaya).",
+      ...diagnostics,
+    };
+  }
+  // A redirect away from _payment means PayU accepted the request and moved the
+  // browser into the payment flow; an error stays on the same host as an HTML page.
+  if (
+    res.status >= 300 &&
+    res.status < 400 &&
+    locationHost &&
+    locationHost.endsWith("payu.in") &&
+    !/error|fail/i.test(location)
+  ) {
+    return {
+      accepted: true,
+      httpStatus: res.status,
+      message: `PayU ne accept kiya aur payment page par bheja (${locationHost}).`,
+      ...diagnostics,
+    };
   }
   return {
     accepted: false,
     httpStatus: res.status,
-    message: "PayU ka jawab samajh nahi aaya — dobara koshish karein.",
+    message: text.slice(0, 160) || "PayU ka jawab khaali aaya — dobara koshish karein.",
+    ...diagnostics,
   };
 }
 
