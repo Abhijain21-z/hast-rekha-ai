@@ -57,39 +57,55 @@ export async function GET(req: Request) {
     hash: payuVerifyHash(key, probeTxn, salt),
   });
 
-  try {
-    const res = await fetch(payuPostServiceUrl(), {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
-      cache: "no-store",
-    });
-    const text = await res.text();
-    let parsed: unknown = null;
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      parsed = null;
-    }
-    const msg = String(
-      (parsed as { msg?: unknown } | null)?.msg ?? text.slice(0, 200) ?? "",
-    ).trim();
-    const hashOk = !/invalid\s*hash/i.test(msg) && !/invalid\s*key/i.test(msg);
+  const hosts = [
+    { name: "live", url: payuPostServiceUrl() },
+    { name: "test", url: "https://test.payu.in/merchant/postservice.php?form=2" },
+  ] as const;
+  const probes: Record<string, { verdict: string; httpStatus: number | null; message: string }> = {};
 
-    return NextResponse.json({
-      ok: true,
-      credentials,
-      httpStatus: res.status,
-      verdict: hashOk ? "credentials-accepted" : "rejected",
-      payuMessage: msg,
-      raw: parsed ?? text.slice(0, 400),
-    });
-  } catch (error) {
-    return NextResponse.json({
-      ok: false,
-      credentials,
-      verdict: "network-error",
-      message: error instanceof Error ? error.message : String(error),
-    });
+  for (const host of hosts) {
+    try {
+      const res = await fetch(host.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+        cache: "no-store",
+      });
+      const text = await res.text();
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        parsed = null;
+      }
+      const msg = String(
+        (parsed as { msg?: unknown } | null)?.msg ?? text.slice(0, 200) ?? "",
+      ).trim();
+      const hashOk = !/invalid\s*hash/i.test(msg) && !/invalid\s*key/i.test(msg);
+      probes[host.name] = {
+        verdict: hashOk ? "credentials-accepted" : "rejected",
+        httpStatus: res.status,
+        message: msg,
+      };
+    } catch (error) {
+      probes[host.name] = {
+        verdict: "network-error",
+        httpStatus: null,
+        message: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
+
+  const primary = probes[mode] ?? probes.live;
+  const anyAccepted = Object.values(probes).some((p) => p.verdict === "credentials-accepted");
+
+  return NextResponse.json({
+    ok: true,
+    credentials,
+    httpStatus: primary?.httpStatus ?? null,
+    verdict: anyAccepted ? "credentials-accepted" : (primary?.verdict ?? "rejected"),
+    payuMessage: primary?.message ?? "",
+    raw: probes,
+    probes,
+  });
 }
