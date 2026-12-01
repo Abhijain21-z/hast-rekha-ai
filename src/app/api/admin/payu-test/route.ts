@@ -1,0 +1,135 @@
+import { createHash } from "node:crypto";
+import { NextResponse } from "next/server";
+import { payuCheckoutAction, payuRequestHash } from "@/lib/payu";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+/** Short, non-reversible fingerprint so a pasted value can be compared without printing it. */
+function fingerprint(value: string): string {
+  return value ? createHash("sha256").update(value, "utf8").digest("hex").slice(0, 12) : "";
+}
+
+interface CheckResult {
+  accepted: boolean;
+  httpStatus: number;
+  message: string;
+}
+
+/**
+ * Try one hosted-checkout POST for ₹1. PayU renders its checkout page when the
+ * key/salt/hash agree and an error page otherwise, so the response tells the
+ * owner whether the pair works — without charging anything.
+ */
+async function tryCheckout(key: string, salt: string, host: string): Promise<CheckResult> {
+  const txnid = `hrtest${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const amount = "1.00";
+  const productinfo = "credential check";
+  const firstname = "Check";
+  const email = "check@example.com";
+  const surl = "https://www.hastrekhaai.online/pricing";
+
+  const fields: Record<string, string> = {
+    key,
+    txnid,
+    amount,
+    productinfo,
+    firstname,
+    email,
+    phone: "9999999999",
+    surl,
+    furl: surl,
+    udf1: "",
+    udf2: "",
+    udf3: "",
+    udf4: "",
+    udf5: "",
+    api_version: "7",
+    hash: payuRequestHash(
+      { key, txnid, amount, productinfo, firstname, email },
+      salt,
+    ),
+  };
+
+  const res = await fetch(host, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(fields),
+    redirect: "manual",
+    cache: "no-store",
+  });
+  const html = await res.text();
+  const lower = html.toLowerCase();
+
+  if (/incorrectly calculated hash|invalid\s*hash|hash\s*mismatch/.test(lower)) {
+    return { accepted: false, httpStatus: res.status, message: "PayU: hash galat hai (key aur salt me mel nahi)." };
+  }
+  if (/incorrect key or salt|invalid\s*key/.test(lower)) {
+    return { accepted: false, httpStatus: res.status, message: "PayU: key ya salt galat hai." };
+  }
+  if (/name=["']?card|netbanking|net banking|debit card|credit card|payu-?form/.test(lower)) {
+    return { accepted: true, httpStatus: res.status, message: "PayU ne key, salt aur hash accept kar liye." };
+  }
+  return {
+    accepted: false,
+    httpStatus: res.status,
+    message: "PayU ka jawab samajh nahi aaya — dobara koshish karein.",
+  };
+}
+
+/**
+ * Owner-only PayU key/salt tester.
+ *
+ * The values are used for one request and never stored, logged or returned; the
+ * response only says whether PayU accepted the pair plus short fingerprints so
+ * the owner can tell whether the deployed env already holds the same values.
+ */
+export async function POST(req: Request) {
+  const expected = process.env.PAYU_TEST_TOKEN ?? "";
+  const token = req.headers.get("x-payu-test-token") ?? "";
+  if (!expected || token !== expected) {
+    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  }
+
+  const limit = rateLimit(`payu-test:${clientIp(req)}`, 20, 60_000);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Bahut zyada koshish — ek minute baad try karein." },
+      { status: 429 },
+    );
+  }
+
+  const body = (await req.json().catch(() => null)) as { key?: string; salt?: string } | null;
+  const key = (body?.key ?? "").trim();
+  const salt = (body?.salt ?? "").trim();
+
+  if (key.length < 4 || key.length > 40 || salt.length < 8 || salt.length > 80) {
+    return NextResponse.json(
+      { ok: false, error: "Key ya salt ka format theek nahi lag raha." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const live = await tryCheckout(key, salt, payuCheckoutAction());
+    const test = live.accepted
+      ? null
+      : await tryCheckout(key, salt, "https://test.payu.in/_payment");
+
+    return NextResponse.json({
+      ok: true,
+      accepted: live.accepted,
+      live,
+      test,
+      keyLength: key.length,
+      saltLength: salt.length,
+      fingerprints: { key: fingerprint(key), salt: fingerprint(salt) },
+    });
+  } catch (error) {
+    return NextResponse.json({
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+}
