@@ -1,4 +1,5 @@
 import blogsJson from "@/content/blogs.json";
+import blogsUs01 from "@/content/blogs-us-01.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -28,7 +29,16 @@ const EXTRA = extraJson as Record<string, { h: Bi; p: Bi[] }>;
  */
 const RETIRED_BLOG_SLUGS = new Set<string>(["diwali-pujan-vidhi"]);
 
-export const BLOGS: Blog[] = (blogsJson as Blog[])
+/**
+ * US-audience English series. Kept in its own file so the long-running Hindi
+ * archive stays untouched; the series is prepended so the newest batch leads
+ * the /blog listing.
+ */
+const US_SERIES: Blog[] = [
+  ...(blogsUs01 as Blog[]),
+];
+
+export const BLOGS: Blog[] = [...US_SERIES, ...(blogsJson as Blog[])]
   .filter((b) => !RETIRED_BLOG_SLUGS.has(b.slug))
   .map((b) => ({ ...b, extra: EXTRA[b.slug], mins: b.mins + 3 }));
 

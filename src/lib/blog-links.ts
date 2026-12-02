@@ -49,6 +49,12 @@ const PALM_GUIDES: Record<string, string[]> = {
   "machhli-nishan-hath-ki-rekha": ["money-line", "palm-signs", "hast-rekha-palmistry"],
   "naukri-kab-lagegi-hath-ki-rekha": ["career-line", "fate-line", "government-job-line"],
   "kamal-nishan-hath-ki-rekha": ["palm-signs", "hast-rekha-palmistry", "learn-palmistry"],
+  "palm-shapes-earth-air-fire-water": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
+  "sun-line-apollo-meaning": ["sun-line", "career-line", "hast-rekha-palmistry"],
+  "mystic-cross-palm-meaning": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
+  "girdle-of-venus-meaning": ["heart-line", "palm-signs", "hast-rekha-palmistry"],
+  "ring-of-solomon-meaning": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
+  "children-lines-palm-meaning": ["marriage-line", "learn-palmistry", "hast-rekha-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */

@@ -80,4 +80,10 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "naukri-kab-lagegi-hath-ki-rekha": { hero: "/images/blog/naukri-kab-lagegi-hath-ki-rekha.svg", inline: "/images/blog/naukri-kab-lagegi-hath-ki-rekha-inline.svg" },
   "shanivar-ke-upay": { hero: "/images/blog/shanivar-ke-upay.svg", inline: "/images/blog/shanivar-ke-upay-inline.svg" },
   "kamal-nishan-hath-ki-rekha": { hero: "/images/blog/kamal-nishan-hath-ki-rekha.svg", inline: "/images/blog/kamal-nishan-hath-ki-rekha-inline.svg" },
+  "palm-shapes-earth-air-fire-water": { hero: "/images/blog/palm-shapes-earth-air-fire-water.svg", inline: "/images/blog/palm-shapes-earth-air-fire-water-inline.svg" },
+  "sun-line-apollo-meaning": { hero: "/images/blog/sun-line-apollo-meaning.svg", inline: "/images/blog/sun-line-apollo-meaning-inline.svg" },
+  "mystic-cross-palm-meaning": { hero: "/images/blog/mystic-cross-palm-meaning.svg", inline: "/images/blog/mystic-cross-palm-meaning-inline.svg" },
+  "girdle-of-venus-meaning": { hero: "/images/blog/girdle-of-venus-meaning.svg", inline: "/images/blog/girdle-of-venus-meaning-inline.svg" },
+  "ring-of-solomon-meaning": { hero: "/images/blog/ring-of-solomon-meaning.svg", inline: "/images/blog/ring-of-solomon-meaning-inline.svg" },
+  "children-lines-palm-meaning": { hero: "/images/blog/children-lines-palm-meaning.svg", inline: "/images/blog/children-lines-palm-meaning-inline.svg" },
 };
