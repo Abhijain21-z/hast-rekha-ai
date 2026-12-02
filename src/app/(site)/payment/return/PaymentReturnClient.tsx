@@ -38,11 +38,13 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   const check = useCallback(async () => {
     if (!resolvedOrderId) return;
     try {
-      // PayU and Cashfree orders have different id prefixes; each provider has
-      // its own authoritative status endpoint.
-      const endpoint = resolvedOrderId.startsWith("hrp_")
-        ? `/api/payments/payu/status?order_id=${encodeURIComponent(resolvedOrderId)}`
-        : `/api/payments/cashfree/verify?order_id=${encodeURIComponent(resolvedOrderId)}`;
+      // PhonePe, PayU and Cashfree orders have different id prefixes; each
+      // provider has its own authoritative status endpoint.
+      const endpoint = resolvedOrderId.startsWith("hpp_")
+        ? `/api/payments/phonepe/status?order_id=${encodeURIComponent(resolvedOrderId)}`
+        : resolvedOrderId.startsWith("hrp_")
+          ? `/api/payments/payu/status?order_id=${encodeURIComponent(resolvedOrderId)}`
+          : `/api/payments/cashfree/verify?order_id=${encodeURIComponent(resolvedOrderId)}`;
       const res = await fetch(endpoint, { cache: "no-store" });
       const data = (await res.json().catch(() => ({}))) as VerifyResponse;
       setResult(data);
@@ -82,7 +84,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
     }, 900);
     return () => window.clearTimeout(timer);
   }, [paid, result?.readingId]);
-  const failed = result?.status === "MISMATCH" || result?.status === "EXPIRED" || result?.status === "TERMINATED" || result?.status === "failed";
+  const failed = result?.status === "MISMATCH" || result?.status === "EXPIRED" || result?.status === "TERMINATED" || result?.status === "failed" || result?.status === "FAILED";
   const isMembership = result?.plan === "membership";
 
   const successMessage = isMembership

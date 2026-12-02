@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CalendarDays, Check, Clock3, Crown, Bookmark, Loader2, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Label } from "@/components/ui";
-import { CASHFREE_ENABLED, CASHFREE_MODE, GATEWAY_ENABLED, MEMBERSHIP_PRICE, PAYU_ENABLED } from "@/lib/flags";
+import { CASHFREE_ENABLED, CASHFREE_MODE, GATEWAY_ENABLED, MEMBERSHIP_PRICE, PAYU_ENABLED, PHONEPE_ENABLED } from "@/lib/flags";
 import { MEMBERSHIP_PROFILE_LIMIT, MEMBERSHIP_REPORT_LIMIT } from "@/lib/plans";
 import { getCashfree } from "@/lib/cashfree-client";
 import { submitPayuCheckout } from "@/lib/payu-client";
@@ -107,6 +107,27 @@ export default function MembershipPage({
     setBusy(true);
     try {
       window.localStorage.setItem("hr-whatsapp", digits);
+
+      if (PHONEPE_ENABLED) {
+        const res = await fetch("/api/payments/phonepe/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan: "membership", phone: digits }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          redirectUrl?: string;
+          orderId?: string;
+          error?: string;
+        };
+        if (!res.ok || !data.redirectUrl || !data.orderId) {
+          setError(data.error || L({ en: "Could not start the payment. Please try again.", hi: "भुगतान शुरू नहीं हो सका। कृपया दोबारा कोशिश करें।" }));
+          return;
+        }
+        window.sessionStorage.setItem("hr_order_id", data.orderId);
+        window.sessionStorage.setItem("hr_order_plan", "membership");
+        window.location.assign(data.redirectUrl);
+        return; // The browser is heading to PhonePe; the return page verifies.
+      }
 
       if (PAYU_ENABLED) {
         const res = await fetch("/api/payments/payu/order", {

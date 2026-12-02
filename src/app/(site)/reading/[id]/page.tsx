@@ -10,6 +10,7 @@ import { ensureAdvanced } from "@/lib/astro/hydrate";
 import ReadingResult from "@/components/reading/ReadingResult";
 import { fulfillCashfreePayment } from "@/lib/payments";
 import { cashfreeConfigured, getCashfreeOrder } from "@/lib/cashfree";
+import { getPhonePeOrderStatus, isPhonePeOrder, toPaise } from "@/lib/phonepe";
 import { isDirectUpiOrder } from "@/lib/upi";
 import { UPI_CONFIRM_AFTER_MS } from "@/lib/upi-server";
 
@@ -108,6 +109,48 @@ export default async function PublicReadingPage({ params, searchParams }: { para
         }
       } else if (latestPayment) {
         await fulfillCashfreePayment(latestPayment.orderId).catch(() => {});
+      }
+
+      // PhonePe repair: a customer can close the browser after paying and never
+      // reach /payment/return. Re-check the newest PhonePe order for this
+      // reading so the paid report still opens (amount is verified in paise).
+      const [pendingPhonePe] = await db
+        .select()
+        .from(payments)
+        .where(
+          and(
+            eq(payments.readingId, id),
+            eq(payments.status, "created"),
+            sql`${payments.orderId} LIKE 'hpp_%'`,
+          ),
+        )
+        .orderBy(desc(payments.createdAt))
+        .limit(1);
+
+      if (pendingPhonePe && isPhonePeOrder(pendingPhonePe.orderId)) {
+        try {
+          const order = await getPhonePeOrderStatus(pendingPhonePe.orderId);
+          const expected = toPaise(Number(pendingPhonePe.amount));
+          if (
+            order?.state === "COMPLETED" &&
+            (order.amountPaise == null || Math.abs(order.amountPaise - expected) <= 1)
+          ) {
+            const completed = order.paymentDetails.find((detail) => detail.state === "COMPLETED");
+            await fulfillCashfreePayment(pendingPhonePe.orderId, {
+              cfPaymentId: completed?.transactionId ?? order.orderId,
+              method: completed?.paymentMode ?? null,
+              raw: {
+                provider: "phonepe",
+                state: order.state,
+                orderId: order.orderId,
+                paymentDetails: order.paymentDetails,
+                raw: order.raw,
+              },
+            });
+          }
+        } catch {
+          // Ignore verification errors; the page still renders (locked).
+        }
       }
     }
   } catch {

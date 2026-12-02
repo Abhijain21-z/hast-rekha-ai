@@ -12,6 +12,7 @@ import {
   CASHFREE_MODE,
   GATEWAY_ENABLED,
   PAYU_ENABLED,
+  PHONEPE_ENABLED,
   PDF_PRICE_ANCHOR,
   UPI_DIRECT_ENABLED,
   ULTRA_PRICE,
@@ -129,6 +130,13 @@ type PayuOrderResult = {
   ok: boolean;
   action?: string;
   fields?: Record<string, string>;
+  orderId?: string;
+  error?: string;
+};
+
+type PhonePeOrderResult = {
+  ok: boolean;
+  redirectUrl?: string;
   orderId?: string;
   error?: string;
 };
@@ -626,6 +634,55 @@ export function ProPaywallModal({
     }
   }
 
+  /**
+   * PhonePe hosted checkout. The server creates the order and returns PhonePe's
+   * short-lived redirect URL; the Client ID/Secret never reach the browser. The
+   * return page then re-checks the order server-side before unlocking.
+   */
+  async function payWithPhonePe() {
+    setErr("");
+    setHelpOpen(false);
+    setLastOrderId(null);
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      setErr(t.pro.cfPhoneErr);
+      return;
+    }
+    setCfBusy(true);
+    try {
+      const res = await fetch("/api/payments/phonepe/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          readingId,
+          plan,
+          phone: phoneDigits,
+          whatsappOptIn: waOptIn,
+          ...(couponInput ? { coupon: couponInput } : {}),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as PhonePeOrderResult;
+      if (!res.ok || !data.redirectUrl || !data.orderId) {
+        setErr(data.error || t.pro.cfError);
+        setHelpIssue("checkout_closed");
+        setHelpOpen(true);
+        return;
+      }
+      setLastOrderId(data.orderId);
+      if (typeof sessionStorage !== "undefined") {
+        sessionStorage.setItem("hr_order_id", data.orderId);
+        sessionStorage.setItem("hr_order_plan", plan);
+      }
+      window.location.assign(data.redirectUrl);
+    } catch {
+      setErr(t.pro.cfError);
+      setHelpIssue("checkout_closed");
+      setHelpOpen(true);
+    } finally {
+      setCfBusy(false);
+    }
+  }
+
   // Keep the auto-pay handle fresh without making it an effect dependency.
   useEffect(() => {
     payRef.current = payWithCashfree;
@@ -667,7 +724,7 @@ export function ProPaywallModal({
     return L(PLAN_INFO[key].sub);
   }
 
-  const gatewayName = PAYU_ENABLED ? "PayU" : "Cashfree";
+  const gatewayName = PHONEPE_ENABLED ? "PhonePe" : PAYU_ENABLED ? "PayU" : "Cashfree";
 
   return (
     <>
@@ -983,7 +1040,7 @@ export function ProPaywallModal({
                   </p>
                 )}
               </div>
-              <Button className="w-full" size="lg" loading={cfBusy} onClick={PAYU_ENABLED ? payWithPayu : payWithCashfree} icon={<ShieldCheck className="h-4 w-4" />}>
+              <Button className="w-full" size="lg" loading={cfBusy} onClick={PHONEPE_ENABLED ? payWithPhonePe : PAYU_ENABLED ? payWithPayu : payWithCashfree} icon={<ShieldCheck className="h-4 w-4" />}>
                 {cfBusy ? t.pro.cfStarting : tpl(t.pro.cfPay, { p: price })}
               </Button>
               <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">{t.pro.cfNote}</p>

@@ -77,8 +77,24 @@ export const CASHFREE_MODE: "production" | "sandbox" =
  */
 export const PAYU_ENABLED = !UPI_DIRECT_ENABLED && process.env.NEXT_PUBLIC_PAYU_ENABLED === "1";
 
+/**
+ * PhonePe Business Payment Gateway (PG V2) — hosted checkout with UPI, cards
+ * and net-banking. Turn it on with:
+ *   NEXT_PUBLIC_UPI_DIRECT_ENABLED=0
+ *   NEXT_PUBLIC_PHONEPE_ENABLED=1
+ *   PHONEPE_CLIENT_ID=...        (server-only)
+ *   PHONEPE_CLIENT_SECRET=...    (server-only)
+ *   PHONEPE_CLIENT_VERSION=...   (server-only)
+ *   PHONEPE_MODE=production      (or "sandbox" for UAT)
+ *
+ * The Client ID/Secret never reach the browser; only PhonePe's hosted
+ * redirectUrl does.
+ */
+export const PHONEPE_ENABLED =
+  !UPI_DIRECT_ENABLED && process.env.NEXT_PUBLIC_PHONEPE_ENABLED === "1";
+
 /** Any hosted gateway that can take UPI / card / net-banking payments. */
-export const GATEWAY_ENABLED = PAYU_ENABLED || CASHFREE_ENABLED;
+export const GATEWAY_ENABLED = PHONEPE_ENABLED || PAYU_ENABLED || CASHFREE_ENABLED;
 
 /**
  * The old manual UPI QR + UTR panel. It is off whenever direct UPI or a gateway
