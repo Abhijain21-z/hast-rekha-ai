@@ -7,7 +7,6 @@
  */
 import {
   BUNDLE_PRICE,
-  BOOK_PRICE,
   DIWALI_PRICE,
   MEMBERSHIP_PRICE,
   PDF_PRICE,
@@ -21,8 +20,8 @@ export {
   MEMBERSHIP_REPORT_LIMIT,
 } from "./flags";
 
-export type PaidPlan = "pro" | "diwali" | "bundle" | "ultra" | "membership" | "book";
-export type ReportPlan = Exclude<PaidPlan, "membership" | "book">;
+export type PaidPlan = "pro" | "diwali" | "bundle" | "ultra" | "membership";
+export type ReportPlan = Exclude<PaidPlan, "membership">;
 /** Report plans a new visitor can buy. `diwali` is legacy-only. */
 export type PurchasableReportPlan = Exclude<ReportPlan, "diwali">;
 
@@ -33,9 +32,6 @@ export const PLAN_PRICES: Record<PaidPlan, number> = {
   bundle: BUNDLE_PRICE,
   ultra: ULTRA_PRICE,
   membership: MEMBERSHIP_PRICE,
-  // Legacy standalone book plan. It can no longer be ordered; the price stays
-  // so old book payments still verify and deliver.
-  book: BOOK_PRICE,
 };
 
 export const REPORT_PLANS: readonly ReportPlan[] = ["pro", "bundle", "ultra"];

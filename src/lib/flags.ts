@@ -132,20 +132,6 @@ export const BUNDLE_ENABLED = false;
 export const MEMBERSHIP_PRICE = 1000;
 export const MEMBERSHIP_DAYS = 30;
 
-/**
- * Legacy standalone Dhandayak book price, in INR. The book is no longer sold
- * separately; the price stays only so old book orders still verify and deliver.
- */
-export const BOOK_PRICE = 21;
-
-/** Google Drive link for the Dhandayak Tantrik Prayog book PDF (opens in browser). */
-export const BOOK_DRIVE_URL =
-  "https://drive.google.com/file/d/1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt/view?usp=sharing";
-
-/** Direct Google Drive download URL for the book PDF. */
-export const BOOK_DOWNLOAD_URL =
-  "https://drive.google.com/uc?export=download&id=1f-my-moINIwEWjCszL8KdjNPdZ-S1pIt";
-
 /** Fair use: at most this many Pro reports in a rolling 30-day window. */
 export const MEMBERSHIP_REPORT_LIMIT = 30;
 /** Saved profiles: self + four consented family members. */

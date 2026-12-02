@@ -17,7 +17,6 @@ const PLAN_LABEL: Record<PaidPlan, string> = {
   bundle: "Pro report + Pro PDF + 47 Upay e-book (legacy bundle)",
   ultra: "Ultra Pro",
   membership: "30-day membership",
-  book: "Dhandayak book",
 };
 
 export interface PaymentHelpDetails {

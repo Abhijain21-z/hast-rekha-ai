@@ -26,10 +26,9 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
   bundle: "Hast Rekha AI Pro + 47 Upay",
   ultra: "Hast Rekha AI Ultra Pro",
   membership: "Hast Rekha AI 30-day membership",
-  book: "Hast Rekha AI legacy Dhandayak book plan (not sold)",
 };
 
-/** PayU requires a customer email; anonymous book buyers get the support inbox. */
+/** PayU requires a customer email; fall back to the support inbox. */
 const FALLBACK_EMAIL = "abhijain.technical@gmail.com";
 
 function cleanEmail(value: string | null | undefined): string {
@@ -45,8 +44,7 @@ function cleanEmail(value: string | null | undefined): string {
  * unhashed checksum stay on the server. Prices and coupons are re-resolved
  * here, so a tampered request cannot invent a discount.
  *
- * Report plans unlock one reading. Membership needs a signed-in account. The
- * standalone book plan is retired and can no longer be ordered.
+ * Report plans unlock one reading. Membership needs a signed-in account.
  */
 export async function POST(req: Request) {
   if (!payuConfigured()) {
@@ -84,15 +82,6 @@ export async function POST(req: Request) {
   }
   if (plan === "diwali") {
     return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
-  }
-
-  // The book is no longer sold separately. It ships free with the Pro report;
-  // old book orders still verify and deliver through their original link.
-  if (plan === "book") {
-    return NextResponse.json(
-      { error: "This book is not sold separately. It is included free with the Pro report." },
-      { status: 410 },
-    );
   }
 
   const isMembership = plan === "membership";

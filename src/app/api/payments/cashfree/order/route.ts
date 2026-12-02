@@ -20,7 +20,6 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
   bundle: "Hast Rekha AI — Pro report + Pro PDF + 47 Upay e-book",
   ultra: "Hast Rekha AI — Ultra Pro (report + book)",
   membership: "Hast Rekha AI — 30-day membership",
-  book: "Hast Rekha AI — legacy Dhandayak book plan (not sold)",
 };
 
 /**
@@ -29,8 +28,7 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
  * code is re-resolved here too, so a tampered request cannot invent a price.
  *
  * Report plans unlock one reading. The membership is a standalone 30-day pass:
- * it needs a signed-in account but no reading. The standalone book plan is
- * retired and can no longer be ordered.
+ * it needs a signed-in account but no reading.
  */
 export async function POST(req: Request) {
   // Direct UPI is the active checkout. Keep the Cashfree code for a later
@@ -85,15 +83,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
   }
 
-  // The book is no longer sold separately. It ships free with the Pro report;
-  // old book orders still verify and deliver through their original link.
-  if (plan === "book") {
-    return NextResponse.json(
-      { error: "This book is not sold separately. It is included free with the Pro report." },
-      { status: 410 },
-    );
-  }
-
   const isMembership = plan === "membership";
 
   // Cashfree requires the payer's phone on every order.
@@ -136,8 +125,7 @@ export async function POST(req: Request) {
   const returnUrl = `${isLocal ? siteUrl : requestOrigin}/payment/return`;
   const notifyUrl = `${isLocal ? siteUrl : requestOrigin}/api/webhooks/cashfree`;
 
-  // The book is standalone: no reading, no logged-in user needed. Use a stable
-  // customer id derived from the phone so Cashfree can reference the payer.
+  // Use the reading or account id as the stable customer reference.
   const user = await getCurrentUser().catch(() => null);
   const customerId = reading?.id ?? user!.id;
   const customerName = reading?.fullName ?? user!.name;
