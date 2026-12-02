@@ -11,7 +11,6 @@ import Features from "@/components/home/Features";
 import Pricing from "@/components/home/Pricing";
 import Reviews from "@/components/home/Reviews";
 import FAQ from "@/components/home/FAQ";
-import BookPromo from "@/components/reading/BookPromo";
 import FaqJsonLd from "@/components/home/FaqJsonLd";
 import About from "@/components/home/About";
 import RishisSection from "@/components/home/RishisSection";
@@ -129,7 +128,6 @@ export default function HomePage() {
         </section>
 
         <Pricing />
-        <BookPromo className="mx-auto mt-12 max-w-2xl" />
         <Reviews />
         <FAQ />
         <FaqJsonLd />

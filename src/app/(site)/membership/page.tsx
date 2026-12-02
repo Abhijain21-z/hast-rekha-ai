@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { getMembership } from "@/lib/membership";
 import MembershipPage from "@/components/membership/MembershipPage";
-import BookPromo from "@/components/reading/BookPromo";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +42,6 @@ export default async function MembershipRoute() {
             : null
         }
       />
-      <BookPromo className="mx-auto mt-10 max-w-md" />
     </>
   );
 }

@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Sparkles, LayoutDashboard, LogOut, Globe, ChevronDown, FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { LANGS } from "@/lib/lang-overrides";
-import { BOOK_PROMO } from "@/lib/flags";
 import { Avatar, cn } from "@/components/ui";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import CoinBalance from "@/components/layout/CoinBalance";
@@ -115,7 +114,6 @@ function KnowledgeMenu() {
     { href: "/graha", label: t.nav.graha },
     { href: "/ratna", label: t.nav.ratna },
     { href: "/rashifal", label: t.nav.rashifal },
-    ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
   ];
   const active = items.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
 
@@ -204,7 +202,6 @@ export default function Navbar({ user }: { user: NavUser }) {
     { href: "/graha", label: t.nav.graha },
     { href: "/ratna", label: t.nav.ratna },
     { href: "/rashifal", label: t.nav.rashifal },
-    ...(BOOK_PROMO ? [{ href: "/upay", label: t.nav.upay ?? "उपाय" }] : []),
     ...secondaryLinks,
   ];
 

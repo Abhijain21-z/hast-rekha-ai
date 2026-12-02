@@ -26,7 +26,7 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
   bundle: "Hast Rekha AI Pro + 47 Upay",
   ultra: "Hast Rekha AI Ultra Pro",
   membership: "Hast Rekha AI 30-day membership",
-  book: "Dhandayak Tantrik Prayog book",
+  book: "Hast Rekha AI legacy Dhandayak book plan (not sold)",
 };
 
 /** PayU requires a customer email; anonymous book buyers get the support inbox. */
@@ -46,7 +46,7 @@ function cleanEmail(value: string | null | undefined): string {
  * here, so a tampered request cannot invent a discount.
  *
  * Report plans unlock one reading. Membership needs a signed-in account. The
- * ₹21 book is standalone — no reading, no login, just a phone number.
+ * standalone book plan is retired and can no longer be ordered.
  */
 export async function POST(req: Request) {
   if (!payuConfigured()) {
@@ -86,7 +86,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
   }
 
-  const isBook = plan === "book";
+  // The book is no longer sold separately. It ships free with the Pro report;
+  // old book orders still verify and deliver through their original link.
+  if (plan === "book") {
+    return NextResponse.json(
+      { error: "This book is not sold separately. It is included free with the Pro report." },
+      { status: 410 },
+    );
+  }
+
   const isMembership = plan === "membership";
 
   if (!/^[6-9]\d{9}$/.test(phone)) {
@@ -98,7 +106,7 @@ export async function POST(req: Request) {
   }
 
   let reading: typeof readings.$inferSelect | null = null;
-  if (!isBook && !isMembership) {
+  if (!isMembership) {
     if (!readingId || !UUID_RE.test(readingId)) {
       return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
@@ -127,9 +135,7 @@ export async function POST(req: Request) {
   const callbackUrl = `${origin}/api/payu/cb`;
   const webhookUrl = `${origin}/api/webhooks/payu`;
 
-  const customerName = isBook
-    ? "Dhandayak Book Buyer"
-    : reading?.fullName ?? user?.name ?? "Customer";
+  const customerName = reading?.fullName ?? user?.name ?? "Customer";
 
   try {
     const fields = buildPayuForm({

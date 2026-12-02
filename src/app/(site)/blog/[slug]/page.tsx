@@ -11,7 +11,6 @@ import { BLOGS, blogImage, blogInlineImage, CAT_META, getBlog, relatedBlogs } fr
 import { blogDeepLinks } from "@/lib/blog-links";
 import { dictionaries, pick, type Lang } from "@/lib/i18n";
 import { clampText, seoTitle } from "@/lib/seo";
-import { BOOK_PROMO } from "@/lib/flags";
 
 /**
  * Unknown slugs are rejected in `generateMetadata` with `notFound()` before the
@@ -80,10 +79,10 @@ export default async function BlogPostPage({ params, searchParams }: { params: P
   const cl = lang === "hi" ? "hi" : "en";
   const related = relatedBlogs(blog);
   const deepLinks = blogDeepLinks(blog);
-  // Hide the affiliate book-promo section while it's disabled (AdSense review).
-  const sections = BOOK_PROMO
-    ? blog.sections
-    : blog.sections.filter((s) => !/धनदायक तांत्रिक|Dhandayak Tantrik/i.test(`${s.h?.hi ?? ""} ${s.h?.en ?? ""}`));
+  // Never render the retired Dhandayak book-promo section.
+  const sections = blog.sections.filter(
+    (s) => !/धनदायक तांत्रिक|Dhandayak Tantrik/i.test(`${s.h?.hi ?? ""} ${s.h?.en ?? ""}`),
+  );
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6">

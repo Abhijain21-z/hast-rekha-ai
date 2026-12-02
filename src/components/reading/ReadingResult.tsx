@@ -25,8 +25,7 @@ import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import { ProReadMore, ProText } from "./ProTeaser";
-import UpayBookPromo from "@/components/upay/UpayBookPromo";
-import { BOOK_PROMO, PDF_PRICE } from "@/lib/flags";
+import { PDF_PRICE } from "@/lib/flags";
 import { copyToClipboard } from "@/lib/clipboard";
 import {
   clearPendingUpi,
@@ -674,7 +673,6 @@ export default function ReadingResult({
             </div>
           )}
         </motion.div>
-        {BOOK_PROMO && <UpayBookPromo />}
       </section>
 
       {/* 7. Pro-only secret mantra + gupt prayog (hidden until unlocked) */}

@@ -95,7 +95,6 @@ const CAT_HUBS: Record<BlogCat, { href: string; label: Bi }[]> = {
   ],
   rashi: [
     { href: "/rashi", label: { en: "Explore the 12 Rashis", hi: "12 राशियाँ देखें" } },
-    { href: "/upay", label: { en: "Tantra Upay guide", hi: "तंत्र उपाय गाइड" } },
   ],
 };
 

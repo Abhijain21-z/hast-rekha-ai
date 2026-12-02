@@ -20,7 +20,7 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
   bundle: "Hast Rekha AI — Pro report + Pro PDF + 47 Upay e-book",
   ultra: "Hast Rekha AI — Ultra Pro (report + book)",
   membership: "Hast Rekha AI — 30-day membership",
-  book: "Hast Rekha AI — Dhandayak Tantrik Prayog Book (₹21)",
+  book: "Hast Rekha AI — legacy Dhandayak book plan (not sold)",
 };
 
 /**
@@ -29,8 +29,8 @@ const PLAN_NOTE: Record<PaidPlan, string> = {
  * code is re-resolved here too, so a tampered request cannot invent a price.
  *
  * Report plans unlock one reading. The membership is a standalone 30-day pass:
- * it needs a signed-in account but no reading. The book is a standalone ₹21
- * product: no reading, no login — just a phone number.
+ * it needs a signed-in account but no reading. The standalone book plan is
+ * retired and can no longer be ordered.
  */
 export async function POST(req: Request) {
   // Direct UPI is the active checkout. Keep the Cashfree code for a later
@@ -85,7 +85,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "This plan is no longer available" }, { status: 410 });
   }
 
-  const isBook = plan === "book";
+  // The book is no longer sold separately. It ships free with the Pro report;
+  // old book orders still verify and deliver through their original link.
+  if (plan === "book") {
+    return NextResponse.json(
+      { error: "This book is not sold separately. It is included free with the Pro report." },
+      { status: 410 },
+    );
+  }
+
   const isMembership = plan === "membership";
 
   // Cashfree requires the payer's phone on every order.
@@ -98,9 +106,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please sign in to buy membership" }, { status: 401 });
   }
 
-  // The book is a standalone product — no reading needed. Reports need one.
+  // Reports need a reading; membership does not.
   let reading: typeof readings.$inferSelect | null = null;
-  if (!isBook && !isMembership) {
+  if (!isMembership) {
     if (!readingId || !UUID_RE.test(readingId)) {
       return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
@@ -131,9 +139,9 @@ export async function POST(req: Request) {
   // The book is standalone: no reading, no logged-in user needed. Use a stable
   // customer id derived from the phone so Cashfree can reference the payer.
   const user = await getCurrentUser().catch(() => null);
-  const customerId = isBook ? `book_${phone}` : reading?.id ?? user!.id;
-  const customerName = isBook ? "Dhandayak Book Buyer" : reading?.fullName ?? user!.name;
-  const customerEmail = isBook ? null : user?.email ?? null;
+  const customerId = reading?.id ?? user!.id;
+  const customerName = reading?.fullName ?? user!.name;
+  const customerEmail = user?.email ?? null;
 
   try {
     const order = await createCashfreeOrder({

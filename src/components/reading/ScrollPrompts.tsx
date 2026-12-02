@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Check, Crown, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Modal } from "@/components/ui";
-import { BOOK_PROMO, BUNDLE_ENABLED, BUNDLE_PRICE } from "@/lib/flags";
 import { PREMIUM_PRICE } from "@/lib/premium";
-import { UPAY_BOOK_URL } from "@/components/upay/UpayBookPromo";
 import { ProPaywallModal, type ProPlan } from "./ProPaywall";
 
 /** Fill `{placeholders}` in a translated template. */
@@ -18,10 +16,7 @@ function tpl(text: string, vars: Record<string, string | number>) {
  * Scroll-triggered asks while the visitor reads the prediction:
  *
  * - after every 10th scroll — "download the complete PDF?" → ₹101 Pro paywall
- *   (stops as soon as the report is unlocked);
- * - once, after the 10th scroll — the Dhandayak book → SuperProfile buy link.
- *   This ask is gated by BOOK_PROMO (off during the AdSense review). While the
- *   ₹201 bundle is enabled it also offers that plan to unpaid visitors.
+ *   (stops as soon as the report is unlocked).
  *
  * One "scroll" = one continuous finger-swipe / mouse-wheel gesture. A burst of
  * scroll events counts once; bursts are separated by BURST_GAP_MS of silence.
@@ -29,7 +24,6 @@ function tpl(text: string, vars: Record<string, string | number>) {
  */
 const BURST_GAP_MS = 380;
 const PDF_EVERY = 10;
-const BOOK_AT = 10;
 /** Cap the complete-PDF popup to 3 gentle asks per visit. */
 const MAX_PDF_ASKS = 3;
 
@@ -41,26 +35,23 @@ function anyModalOpen() {
 export default function ScrollPrompts({
   readingId,
   unlocked,
-  ultra,
   onUnlocked,
 }: {
   readingId: string;
   unlocked: boolean;
-  ultra: boolean;
   onUnlocked: () => void;
 }) {
   const { t } = useLang();
   const [askPdf, setAskPdf] = useState(false);
-  const [askBook, setAskBook] = useState(false);
   const [payPlan, setPayPlan] = useState<ProPlan | null>(null);
 
   // Live reading state for the scroll listener, which is bound only once.
-  const latest = useRef({ unlocked, ultra });
+  const latest = useRef({ unlocked });
   useEffect(() => {
-    latest.current = { unlocked, ultra };
-  }, [unlocked, ultra]);
+    latest.current = { unlocked };
+  }, [unlocked]);
 
-  const asked = useRef({ book: false, pdf: 0 });
+  const asked = useRef({ pdf: 0 });
   const counter = useRef({ gestures: 0, inBurst: false, timer: 0 });
 
   useEffect(() => {
@@ -73,10 +64,7 @@ export default function ScrollPrompts({
         if (!anyModalOpen()) {
           c.gestures += 1;
           const n = c.gestures;
-          if (BOOK_PROMO && n >= BOOK_AT && !a.book && !latest.current.ultra) {
-            a.book = true;
-            setAskBook(true);
-          } else if (n % PDF_EVERY === 0 && !latest.current.unlocked && a.pdf < MAX_PDF_ASKS) {
+          if (n % PDF_EVERY === 0 && !latest.current.unlocked && a.pdf < MAX_PDF_ASKS) {
             a.pdf += 1;
             setAskPdf(true);
           }
@@ -125,47 +113,6 @@ export default function ScrollPrompts({
           </Button>
           <Button variant="ghost" className="w-full sm:flex-1" onClick={() => setAskPdf(false)}>
             {t.asks.pdfNo}
-          </Button>
-        </div>
-      </Modal>
-
-      {/* 10th scroll — the Dhandayak book, asked once per visit */}
-      <Modal open={askBook} onClose={() => setAskBook(false)} title={t.asks.bookTitle} wide>
-        <p className="text-sm leading-relaxed text-slate-300">{t.asks.bookSub}</p>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-          {[t.asks.bookB1, t.asks.bookB2, t.asks.bookB3, t.asks.bookB4, t.asks.bookB5, t.asks.bookB6].map((line) => (
-            <li key={line} className="flex items-start gap-2 text-sm leading-relaxed text-slate-100">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-center text-sm font-semibold text-gold-300">{t.asks.bookAll}</p>
-        <div className="mt-5 flex flex-col gap-2">
-          <a
-            href={UPAY_BOOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setAskBook(false)}
-            className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
-          >
-            <BookOpen className="h-4 w-4" /> {t.asks.bookYes}
-          </a>
-          {BUNDLE_ENABLED && !unlocked && (
-            <Button
-              variant="outline"
-              className="w-full"
-              icon={<Crown className="h-4 w-4" />}
-              onClick={() => {
-                setAskBook(false);
-                setPayPlan("bundle");
-              }}
-            >
-              {tpl(t.asks.bookBundle, { p: BUNDLE_PRICE })}
-            </Button>
-          )}
-          <Button variant="ghost" className="w-full" onClick={() => setAskBook(false)}>
-            {t.asks.bookNo}
           </Button>
         </div>
       </Modal>

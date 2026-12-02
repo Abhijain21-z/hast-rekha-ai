@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { BLOGS } from "@/lib/blogs";
 import { PALM_PAGES, PALM_UPDATED } from "@/content/palm";
 import { RASHIS } from "@/lib/content";
-import { BOOK_PROMO } from "@/lib/flags";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
@@ -16,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /login and /register are deliberately noindex, so they must not be in the
   // sitemap (Google reports indexable/noindex conflicts as crawl noise).
   const staticPages = [
-    "", "/rashifal", "/chat", "/rashi", "/graha", "/ratna", "/reading", "/pricing", "/sample-pro-pdf", "/blog", ...(BOOK_PROMO ? ["/upay"] : []), "/about", "/contact", "/privacy-policy", "/terms", "/refund-policy", "/disclaimer",
+    "", "/rashifal", "/chat", "/rashi", "/graha", "/ratna", "/reading", "/pricing", "/sample-pro-pdf", "/blog", "/about", "/contact", "/privacy-policy", "/terms", "/refund-policy", "/disclaimer",
   ].map((p) => ({
     url: `${BASE}${p}`,
     lastModified: p === "" || p === "/blog" || p === "/rashifal" ? now : HUB_PATHS.has(p) ? HUBS_UPDATED : STATIC_UPDATED,

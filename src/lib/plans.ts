@@ -33,7 +33,8 @@ export const PLAN_PRICES: Record<PaidPlan, number> = {
   bundle: BUNDLE_PRICE,
   ultra: ULTRA_PRICE,
   membership: MEMBERSHIP_PRICE,
-  // The Dhandayak Tantrik Prayog book — standalone ₹21 purchase.
+  // Legacy standalone book plan. It can no longer be ordered; the price stays
+  // so old book payments still verify and deliver.
   book: BOOK_PRICE,
 };
 
