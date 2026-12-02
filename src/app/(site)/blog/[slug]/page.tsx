@@ -14,20 +14,17 @@ import { clampText, seoTitle } from "@/lib/seo";
 import { BOOK_PROMO } from "@/lib/flags";
 
 /**
- * The post slugs are a fixed build-time list. `dynamicParams = false` fences the
- * route to exactly that list, so an unknown slug is answered by the router
- * before the (site)/loading.tsx Suspense boundary can stream a 200 shell — the
- * old soft 404 that Google logged as "Excluded by 'noindex'".
+ * Unknown slugs are rejected in `generateMetadata` with `notFound()` before the
+ * (site)/loading.tsx Suspense boundary can stream a 200 shell — the old soft 404
+ * that Google logged as "Excluded by 'noindex'". A local production build
+ * returns a real 404 for an unknown slug both with and without a query string.
  *
- * No `dynamic = "force-dynamic"` here: the page reads the language cookie, so
- * rendering is already per-request dynamic, and force-dynamic would bypass the
- * param fence above.
+ * The route stays dynamic because it reads the language query and cookie, so
+ * every request is rendered per request. No `dynamic = "force-dynamic"` needed.
  */
 export async function generateStaticParams() {
   return BLOGS.map((blog) => ({ slug: blog.slug }));
 }
-
-export const dynamicParams = false;
 
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { slug } = await params;
