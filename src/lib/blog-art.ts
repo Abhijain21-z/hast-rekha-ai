@@ -102,4 +102,10 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "birthstone-vs-vedic-gemstone": { hero: "/images/blog/birthstone-vs-vedic-gemstone.svg", inline: "/images/blog/birthstone-vs-vedic-gemstone-inline.svg" },
   "moonstone-meaning-guide": { hero: "/images/blog/moonstone-meaning-guide.svg", inline: "/images/blog/moonstone-meaning-guide-inline.svg" },
   "moon-phase-manifestation-guide": { hero: "/images/blog/moon-phase-manifestation-guide.svg", inline: "/images/blog/moon-phase-manifestation-guide-inline.svg" },
+  "how-to-read-your-own-palm": { hero: "/images/blog/how-to-read-your-own-palm.svg", inline: "/images/blog/how-to-read-your-own-palm-inline.svg" },
+  "left-hand-vs-right-hand-palmistry": { hero: "/images/blog/left-hand-vs-right-hand-palmistry.svg", inline: "/images/blog/left-hand-vs-right-hand-palmistry-inline.svg" },
+  "letter-m-on-palm-meaning": { hero: "/images/blog/letter-m-on-palm-meaning.svg", inline: "/images/blog/letter-m-on-palm-meaning-inline.svg" },
+  "marriage-line-palm-meaning": { hero: "/images/blog/marriage-line-palm-meaning.svg", inline: "/images/blog/marriage-line-palm-meaning-inline.svg" },
+  "heart-line-curved-vs-straight": { hero: "/images/blog/heart-line-curved-vs-straight.svg", inline: "/images/blog/heart-line-curved-vs-straight-inline.svg" },
+  "palm-reading-compatibility": { hero: "/images/blog/palm-reading-compatibility.svg", inline: "/images/blog/palm-reading-compatibility-inline.svg" },
 };

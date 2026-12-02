@@ -60,6 +60,12 @@ const PALM_GUIDES: Record<string, string[]> = {
   "island-marks-palm-meaning": ["life-line", "health-line", "hast-rekha-palmistry"],
   "palm-lines-change-over-time": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
   "itchy-palm-meaning": ["palm-signs", "money-line", "hast-rekha-palmistry"],
+  "how-to-read-your-own-palm": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
+  "left-hand-vs-right-hand-palmistry": ["which-hand-to-read", "learn-palmistry", "hast-rekha-palmistry"],
+  "letter-m-on-palm-meaning": ["palm-signs", "money-line", "hast-rekha-palmistry"],
+  "marriage-line-palm-meaning": ["marriage-line", "heart-line", "hast-rekha-palmistry"],
+  "heart-line-curved-vs-straight": ["heart-line", "marriage-line", "hast-rekha-palmistry"],
+  "palm-reading-compatibility": ["heart-line", "marriage-line", "learn-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */

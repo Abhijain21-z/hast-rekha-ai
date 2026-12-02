@@ -235,6 +235,113 @@ const MOTIFS = {
         `<path d="M${x},${y - r} A${r},${r} 0 0 1 ${x},${y + r} A${Math.abs(w) * r},${r} 0 0 ${w > 0 ? 1 : 0} ${x},${y - r} Z" fill="${SAND}" opacity="0.9"/>`;
     }).join("") +
     stroke("M-150,86 C-70,40 70,40 150,86", 3, GOLD, 0.4),
+
+  handmap: () =>
+    stroke("M-70,120 L-70,-30 C-70,-60 -46,-70 -34,-50 L-10,10 L-10,-96 C-10,-124 20,-124 20,-96 L20,4 L34,-58 C38,-86 66,-80 62,-52 L56,10 L74,-20 C84,-46 110,-34 100,-6 L80,86 C74,110 54,124 30,124 L-30,124 C-50,124 -64,124 -70,120 Z", 4, SAND, 0.85) +
+    stroke("M-58,62 C-18,44 22,44 58,60", 4, ROSE, 0.95) +
+    stroke("M-54,22 C-18,4 24,10 52,26", 4, BLUE, 0.9) +
+    stroke("M-46,-24 C-14,-42 16,-26 38,2", 4, GOLD) +
+    stroke("M-6,118 L0,-8", 3, GOLD, 0.65) +
+    dot(-10, 92, 5) + dot(-4, 54, 5) + dot(2, 14, 5) +
+    circle(0, 0, 150, GOLD, 1.5, 0.25),
+
+  twohands: () =>
+    `<rect x="-132" y="-64" width="86" height="150" rx="32" fill="none" stroke="${SAND}" stroke-width="4" opacity="0.95"/>` +
+    `<rect x="46" y="-64" width="86" height="150" rx="32" fill="none" stroke="${BLUE}" stroke-width="4" opacity="0.95"/>` +
+    stroke("M-118,-32 L-118,52 M-100,-40 L-100,58 M-82,-32 L-82,52", 2.5, GOLD, 0.6) +
+    stroke("M62,-32 L62,52 M80,-40 L80,58 M98,-32 L98,52", 2.5, GOLD, 0.6) +
+    stroke("M-46,10 C-24,-18 -8,26 0,4 C8,26 24,-18 46,10", 4, ROSE, 0.9) +
+    dot(0, 44, 6, ROSE) +
+    stroke("M-140,112 L140,112", 2, GOLD, 0.35),
+
+  letterm: () =>
+    stroke("M-118,96 L-82,-78 L-8,36 L66,-78 L102,96", 8, SAND) +
+    stroke("M-118,96 L102,96", 3, GOLD, 0.45) +
+    stroke("M-96,-12 L-18,100", 2, GOLD, 0.3) +
+    stroke("M78,-12 L0,100", 2, GOLD, 0.3) +
+    dot(-82, -78, 6) + dot(66, -78, 6) + dot(-8, 36, 7, ROSE) +
+    circle(0, 8, 150, GOLD, 1.5, 0.25),
+
+  marriageline: () =>
+    stroke("M-130,-64 L130,-64", 5, SAND, 0.9) +
+    stroke("M-96,-64 C-96,-24 -78,-4 -58,-4", 3, GOLD, 0.5) +
+    stroke("M-34,-46 C-8,-62 34,-58 62,-44", 4, ROSE, 0.9) +
+    stroke("M-40,-12 C-6,-30 38,-24 66,-6", 4, GOLD, 0.85) +
+    stroke("M-34,24 C-4,4 34,10 62,30", 4, BLUE, 0.8) +
+    circle(0, 74, 30, SAND, 4) + dot(0, 74, 5, GOLD) +
+    dot(-110, 30, 4) + dot(112, 48, 4),
+
+  heartline: () =>
+    stroke("M-130,-34 C-80,-84 -20,10 34,-36 S96,-64 130,-28", 6, ROSE, 0.95) +
+    stroke("M-130,42 L130,42", 6, SAND, 0.9) +
+    `<path d="M0,108 C-34,78 -54,58 -54,38 C-54,20 -34,14 -20,28 L0,48 L20,28 C34,14 54,20 54,38 C54,58 34,78 0,108 Z" fill="none" stroke="${GOLD}" stroke-width="3" opacity="0.75"/>` +
+    dot(-96, 82, 4) + dot(94, 76, 4) + dot(118, -82, 3),
+
+  money: () =>
+    stroke("M0,-116 L96,34 L-96,34 Z", 6, SAND) +
+    `<ellipse cx="0" cy="66" rx="52" ry="16" fill="none" stroke="${GOLD}" stroke-width="4"/>` +
+    `<ellipse cx="0" cy="86" rx="52" ry="16" fill="none" stroke="${GOLD}" stroke-width="4" opacity="0.8"/>` +
+    `<ellipse cx="0" cy="106" rx="52" ry="16" fill="none" stroke="${GOLD}" stroke-width="4" opacity="0.6"/>` +
+    dot(0, -34, 8, ROSE) +
+    stroke("M-118,-76 L-118,-30 M-140,-53 L-96,-53", 2, GOLD, 0.35),
+
+  fatepath: () =>
+    stroke("M0,124 L0,-40 C0,-70 16,-92 34,-112", 5, SAND, 0.95) +
+    stroke("M0,-10 L-52,-58", 3, GOLD, 0.6) +
+    stroke("M0,34 L54,6", 3, GOLD, 0.6) +
+    stroke("M0,76 L-46,52", 3, GOLD, 0.45) +
+    circle(34, -112, 16, GOLD, 3) + dot(34, -112, 5) +
+    stroke("M-130,124 L130,124", 4, GOLD, 0.35) +
+    dot(-108, -70, 4) + dot(110, -40, 4),
+
+  lifeline: () =>
+    stroke("M-44,-116 C-44,-52 -92,10 -92,62 C-92,106 -62,126 -28,126", 6, SAND) +
+    stroke("M-26,-112 C-26,-56 -62,6 -62,58 C-62,94 -40,112 -12,112", 3, GOLD, 0.5) +
+    stroke("M28,-92 C52,-58 62,-20 62,18", 4, ROSE, 0.85) +
+    stroke("M28,-92 L46,-118 M62,18 L84,34", 3, GOLD, 0.5) +
+    circle(24, 20, 40, BLUE, 2, 0.45) +
+    dot(0, 20, 6, GOLD),
+
+  headline: () =>
+    circle(0, -6, 118, GOLD, 2, 0.35) +
+    stroke("M-96,-46 C-40,-72 42,-66 96,-34", 5, SAND) +
+    stroke("M-60,-46 C-32,-18 6,24 34,62", 4, GOLD, 0.85) +
+    stroke("M-96,26 L96,26", 4, BLUE, 0.7) +
+    dot(-96, -46, 6) + dot(96, -34, 6) + dot(34, 62, 6, ROSE) +
+    stroke("M-130,96 C-80,76 80,76 130,96", 3, GOLD, 0.35),
+
+  scan: () =>
+    `<rect x="-92" y="-128" width="184" height="256" rx="24" fill="none" stroke="${SAND}" stroke-width="5"/>` +
+    stroke("M-58,-96 L-58,-112 L-42,-112", 4, GOLD, 0.9) +
+    stroke("M58,-96 L58,-112 L42,-112", 4, GOLD, 0.9) +
+    stroke("M-58,96 L-58,112 L-42,112", 4, GOLD, 0.9) +
+    stroke("M58,96 L58,112 L42,112", 4, GOLD, 0.9) +
+    stroke("M-62,14 L62,14", 3, BLUE, 0.9) +
+    stroke("M-44,58 L-44,6 C-44,-12 -28,-16 -22,-2 L-8,34 L-8,-28 C-8,-44 12,-44 12,-28 L12,30 L20,-6 C24,-22 40,-16 38,0 L32,44 C28,66 14,76 -2,76 L-24,76", 3, SAND, 0.85) +
+    dot(0, 14, 5, ROSE),
+
+  mounts: () =>
+    stroke("M-120,92 C-96,20 -58,-18 0,-18 C58,-18 96,20 120,92", 5, SAND, 0.9) +
+    [-84, -52, -18, 18, 52, 84].map((x, i) =>
+      circle(x, [24, -6, -24, -24, -6, 24][i], 16, i % 2 ? GOLD : BLUE, 3, 0.85),
+    ).join("") +
+    circle(0, 66, 18, ROSE, 3, 0.9) +
+    stroke("M-120,92 L120,92", 3, GOLD, 0.45) +
+    dot(0, 66, 5, ROSE),
+
+  twowheels: () =>
+    circle(-66, 0, 96, SAND, 4) +
+    Array.from({ length: 12 }, (_, i) => {
+      const a = (i * 30 - 90) * Math.PI / 180;
+      return stroke(`M-66,0 L${(-66 + Math.cos(a) * 96).toFixed(1)},${(Math.sin(a) * 96).toFixed(1)}`, 1.5, GOLD, 0.4);
+    }).join("") +
+    circle(-66, 0, 24, GOLD, 3) +
+    circle(76, 0, 96, BLUE, 4, 0.9) +
+    stroke("M76,-96 L172,0 L76,96 Z", 2, BLUE, 0.45) +
+    stroke("M76,-96 L76,96 M-20,0 L172,0", 2, BLUE, 0.45) +
+    circle(76, 0, 24, GOLD, 3) +
+    dot(0, 0, 5, ROSE) +
+    stroke("M-140,130 L140,130", 2, GOLD, 0.3),
 };
 
 const SLUG_MOTIF = {
@@ -260,6 +367,19 @@ const SLUG_MOTIF = {
   "birthstone-vs-vedic-gemstone": "gem",
   "moonstone-meaning-guide": "moonstone",
   "moon-phase-manifestation-guide": "phases",
+  "how-to-read-your-own-palm": "handmap",
+  "left-hand-vs-right-hand-palmistry": "twohands",
+  "letter-m-on-palm-meaning": "letterm",
+  "marriage-line-palm-meaning": "marriageline",
+  "heart-line-curved-vs-straight": "heartline",
+  "palm-reading-compatibility": "knots",
+  "money-line-palm-wealth-signs": "money",
+  "fate-line-palm-career": "fatepath",
+  "life-line-myths-debunked": "lifeline",
+  "head-line-palm-meaning": "headline",
+  "ai-palm-reading-online": "scan",
+  "seven-mounts-of-palm": "mounts",
+  "vedic-vs-western-palmistry": "twowheels",
 };
 
 const wrap = (w, h, body) =>
