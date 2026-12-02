@@ -155,6 +155,40 @@ export async function GET(req: Request) {
     });
   }
 
+  /** `?probe=cashfree` creates one ₹1 Cashfree order to prove the keys work. */
+  if (new URL(req.url).searchParams.get("probe") === "cashfree") {
+    const { cashfreeApiBase, cashfreeConfigured, createCashfreeOrder } = await import("@/lib/cashfree");
+    if (!cashfreeConfigured()) {
+      return NextResponse.json({ ok: false, verdict: "not-configured" });
+    }
+    try {
+      const stamp = Date.now().toString(36);
+      const order = await createCashfreeOrder({
+        orderId: `hrchk_${stamp}`,
+        amount: 1,
+        customerId: `chk_${stamp}`,
+        customerPhone: "9999999999",
+        returnUrl: "https://www.hastrekhaai.online/payment/return",
+        notifyUrl: "https://www.hastrekhaai.online/api/webhooks/cashfree",
+        note: "credential check",
+      });
+      return NextResponse.json({
+        ok: true,
+        verdict: "credentials-accepted",
+        host: cashfreeApiBase(),
+        orderStatus: order.order_status,
+        hasSession: Boolean(order.payment_session_id),
+      });
+    } catch (error) {
+      return NextResponse.json({
+        ok: true,
+        verdict: "rejected",
+        host: cashfreeApiBase(),
+        message: error instanceof Error ? error.message.slice(0, 300) : String(error).slice(0, 300),
+      });
+    }
+  }
+
   const hosts = [
     { name: "live", url: payuPostServiceUrl() },
     { name: "test", url: "https://test.payu.in/merchant/postservice.php?form=2" },
