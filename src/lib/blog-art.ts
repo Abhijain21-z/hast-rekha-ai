@@ -97,4 +97,9 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "what-is-vedic-astrology": { hero: "/images/blog/what-is-vedic-astrology.svg", inline: "/images/blog/what-is-vedic-astrology-inline.svg" },
   "planet-rulers-zodiac-signs": { hero: "/images/blog/planet-rulers-zodiac-signs.svg", inline: "/images/blog/planet-rulers-zodiac-signs-inline.svg" },
   "zodiac-compatibility-beyond-sun-signs": { hero: "/images/blog/zodiac-compatibility-beyond-sun-signs.svg", inline: "/images/blog/zodiac-compatibility-beyond-sun-signs-inline.svg" },
+  "vimshottari-dasha-guide": { hero: "/images/blog/vimshottari-dasha-guide.svg", inline: "/images/blog/vimshottari-dasha-guide-inline.svg" },
+  "crystals-for-beginners-guide": { hero: "/images/blog/crystals-for-beginners-guide.svg", inline: "/images/blog/crystals-for-beginners-guide-inline.svg" },
+  "birthstone-vs-vedic-gemstone": { hero: "/images/blog/birthstone-vs-vedic-gemstone.svg", inline: "/images/blog/birthstone-vs-vedic-gemstone-inline.svg" },
+  "moonstone-meaning-guide": { hero: "/images/blog/moonstone-meaning-guide.svg", inline: "/images/blog/moonstone-meaning-guide-inline.svg" },
+  "moon-phase-manifestation-guide": { hero: "/images/blog/moon-phase-manifestation-guide.svg", inline: "/images/blog/moon-phase-manifestation-guide-inline.svg" },
 };

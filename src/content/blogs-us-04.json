@@ -1,0 +1,792 @@
+[
+ {
+  "slug": "vimshottari-dasha-guide",
+  "cat": "graha",
+  "date": "2026-11-15",
+  "mins": 8,
+  "title": {
+   "en": "Vimshottari Dasha: A Beginner's Guide to the 120-Year Cycle",
+   "hi": "विंशोत्तरी दशा: 120 वर्ष के चक्र की शुरुआती गाइड"
+  },
+  "excerpt": {
+   "en": "Vimshottari dasha divides life into planetary periods. Learn how the cycle is calculated, what each mahadasha is traditionally read for, and why a period is a lens, not a schedule.",
+   "hi": "विंशोत्तरी दशा जीवन को ग्रहों के कालखंडों में बाँटती है। जानें चक्र कैसे निकलता है, हर महादशा परंपरा में किसके लिए पढ़ी जाती है, और यह कालखंड समय-सारणी नहीं, लेंस क्यों है।"
+  },
+  "tags": {
+   "en": [
+    "vimshottari dasha",
+    "mahadasha meaning",
+    "vedic astrology dasha",
+    "antardasha",
+    "planetary periods"
+   ],
+   "hi": [
+    "विंशोत्तरी दशा",
+    "महादशा अर्थ",
+    "वैदिक ज्योतिष दशा",
+    "अंतर्दशा",
+    "ग्रह कालखंड"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Vimshottari dasha is the timing system most Vedic astrologers use first. It takes the Moon's position at birth and maps a 120-year cycle of planetary periods, each with its own themes and sub-periods.",
+    "hi": "विंशोत्तरी दशा वह समय-व्यवस्था है जो ज़्यादातर वैदिक ज्योतिषी सबसे पहले उपयोग करते हैं। यह जन्म के समय चंद्रमा की स्थिति लेकर ग्रहों के कालखंडों का 120 वर्ष का चक्र बनाती है, हर एक के अपने विषय और उप-कालखंड होते हैं।"
+   },
+   {
+    "en": "This guide explains the calculation, the order of the nine periods, the difference between a mahadasha and an antardasha, and how to use the system without turning it into a fixed timetable of events.",
+    "hi": "यह गाइड गणना, नौ कालखंडों का क्रम, महादशा और अंतर्दशा का अंतर, और इस व्यवस्था को घटनाओं की तय समय-सारणी बनाए बिना उपयोग करने का तरीका बताती है।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "What Vimshottari Dasha Is",
+     "hi": "विंशोत्तरी दशा क्या है"
+    },
+    "p": [
+     {
+      "en": "The word vimshottari means one hundred and twenty. The system assigns a total of 120 years across nine planetary periods: Ketu, Venus, Sun, Moon, Mars, Rahu, Jupiter, Saturn and Mercury. Each period is called a mahadasha.",
+      "hi": "विंशोत्तरी शब्द का अर्थ एक सौ बीस है। यह व्यवस्था नौ ग्रहों के कालखंडों में कुल 120 वर्ष बाँटती है: केतु, शुक्र, सूर्य, चंद्रमा, मंगल, राहु, गुरु, शनि और बुध। हर कालखंड को महादशा कहा जाता है।"
+     },
+     {
+      "en": "The periods are not equal. Venus lasts 20 years, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 and Ketu 7. The sequence is fixed; only the starting point depends on the birth chart.",
+      "hi": "कालखंड बराबर नहीं हैं। शुक्र 20 वर्ष, सूर्य 6, चंद्रमा 10, मंगल 7, राहु 18, गुरु 16, शनि 19, बुध 17 और केतु 7। क्रम तय है; सिर्फ़ शुरुआती बिंदु जन्म कुंडली पर निर्भर है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How the Cycle Is Calculated",
+     "hi": "चक्र कैसे निकलता है"
+    },
+    "p": [
+     {
+      "en": "The calculation starts with the Moon's nakshatra at birth. Each nakshatra is ruled by one of the nine planets, and the portion of the nakshatra the Moon has already crossed decides how much of the first period remains.",
+      "hi": "गणना जन्म के समय चंद्रमा के नक्षत्र से शुरू होती है। हर नक्षत्र का स्वामी नौ ग्रहों में से एक है, और चंद्रमा ने नक्षत्र का जितना हिस्सा पार किया है वह तय करता है कि पहला कालखंड कितना बचा है।"
+     },
+     {
+      "en": "This is why an exact birth time matters. A moon that moves into the next nakshatra changes the starting period entirely. Two people born on the same day can begin life in different dashas.",
+      "hi": "इसीलिए सटीक जन्म समय मायने रखता है। अगले नक्षत्र में गया चंद्रमा शुरुआती कालखंड पूरी तरह बदल देता है। एक ही दिन जन्मे दो लोग अलग दशाओं में जीवन शुरू कर सकते हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "The Nine Periods and Their Themes",
+     "hi": "नौ कालखंड और उनके विषय"
+    },
+    "p": [
+     {
+      "en": "Ketu is traditionally read as detachment, research and endings. Venus as comfort, art, relationships and money. Sun as identity, authority and visibility. Moon as mind, home and care. Mars as effort, courage and conflict.",
+      "hi": "केतु को परंपरा में वैराग्य, शोध और अंत के रूप में पढ़ा जाता है। शुक्र को सुख, कला, रिश्ते और पैसा। सूर्य को पहचान, अधिकार और दृश्यता। चंद्रमा को मन, घर और देखभाल। मंगल को श्रम, साहस और टकराव।"
+     },
+     {
+      "en": "Rahu is linked with ambition, foreign matters and disruption. Jupiter with growth, learning and guidance. Saturn with discipline, responsibility and delay. Mercury with communication, trade and study. These are lenses for reflection, not predictions.",
+      "hi": "राहु महत्वाकांक्षा, विदेश और उलटफेर से जुड़ता है। गुरु विकास, सीख और मार्गदर्शन से। शनि अनुशासन, ज़िम्मेदारी और देरी से। बुध संचार, व्यापार और अध्ययन से। ये चिंतन के लेंस हैं, भविष्यवाणी नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Mahadasha and Antardasha",
+     "hi": "महादशा और अंतर्दशा"
+    },
+    "p": [
+     {
+      "en": "Inside every mahadasha run smaller periods called antardashas, also known as bhuktis. A 20-year Venus period contains sub-periods of all nine planets in the same order, starting with the lord of the mahadasha itself.",
+      "hi": "हर महादशा के भीतर छोटे कालखंड चलते हैं जिन्हें अंतर्दशा या भुक्ति कहते हैं। 20 वर्ष की शुक्र महादशा में सभी नौ ग्रहों की उप-दशाएँ उसी क्रम में आती हैं, शुरुआत महादशा के स्वामी से होती है।"
+     },
+     {
+      "en": "This is why a Saturn mahadasha can still contain a light, social Venus antardasha. Readers combine the two layers: the major theme and the smaller flavour. Without both, a reading becomes too blunt to be useful.",
+      "hi": "इसीलिए शनि महादशा में भी हल्की, सामाजिक शुक्र अंतर्दशा आ सकती है। पाठक दोनों परतें जोड़ते हैं: बड़ा विषय और छोटा स्वाद। दोनों के बिना पढ़ाई इतनी कुंद हो जाती है कि उपयोगी नहीं रहती।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How Readers Use a Dasha",
+     "hi": "पाठक दशा का उपयोग कैसे करते हैं"
+    },
+    "p": [
+     {
+      "en": "A careful reader looks at where the dasha lord sits in the chart, which houses it rules, and how it is aspected. The period is then described as a theme, not an event: Saturn may bring paperwork and patience, not a specific loss.",
+      "hi": "सावधान पाठक देखता है कि दशा स्वामी कुंडली में कहाँ है, किन भावों का स्वामी है, और उस पर दृष्टि कैसी है। फिर कालखंड को विषय की तरह बताता है, घटना की तरह नहीं: शनि कागज़ी काम और धैर्य ला सकता है, कोई तय नुकसान नहीं।"
+     },
+     {
+      "en": "The most honest use is retrospective. Look at the last period and ask what actually happened. If the description does not match, the method is not measuring your life — you are. That check keeps the system in perspective.",
+      "hi": "सबसे ईमानदार उपयोग पीछे देखने का है। पिछले कालखंड को देखें और पूछें कि असल में क्या हुआ। अगर वर्णन मेल न खाए, तो तरीका आपका जीवन नहीं नाप रहा — आप नाप रहे हैं। यह जाँच व्यवस्था को परिप्रेक्ष्य में रखती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What a Dasha Cannot Tell You",
+     "hi": "दशा क्या नहीं बता सकती"
+    },
+    "p": [
+     {
+      "en": "A dasha cannot diagnose illness, guarantee a marriage, predict an exam result, name a job or fix a date for an event. It cannot tell you when someone will die, and it should never be used to frighten you into buying a remedy.",
+      "hi": "दशा बीमारी निदान नहीं कर सकती, विवाह की गारंटी नहीं दे सकती, परीक्षा परिणाम नहीं बता सकती, नौकरी का नाम नहीं बता सकती या घटना की तारीख तय नहीं कर सकती। यह नहीं बता सकती कि किसी की मृत्यु कब होगी, और इसे कभी उपाय खरीदने के लिए डराने में उपयोग नहीं करना चाहिए।"
+     },
+     {
+      "en": "If a reading leaves you afraid, the reading has failed. A useful period description should make you think about priorities, not panic about the future.",
+      "hi": "अगर कोई पढ़ाई डर छोड़ जाए, तो पढ़ाई असफल है। उपयोगी कालखंड वर्णन प्राथमिकताओं पर सोचने पर मजबूर करे, भविष्य पर घबराहट नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "No controlled study shows that planetary periods predict life events. The dasha system is internally consistent and culturally important, but it is a symbolic calendar, not an empirical one. Its value depends on what you use it for.",
+      "hi": "कोई नियंत्रित अध्ययन यह नहीं दिखाता कि ग्रहों के कालखंड जीवन की घटनाएँ बताते हैं। दशा व्यवस्था आंतरिक रूप से सुसंगत और सांस्कृतिक रूप से महत्वपूर्ण है, पर प्रतीकात्मक कैलेंडर है, अनुभवजन्य नहीं। इसका मूल्य इस पर निर्भर है कि आप इसे किस लिए उपयोग करते हैं।"
+     },
+     {
+      "en": "Use a dasha to reflect on seasons of effort and rest. Keep the calendar, the budget and the doctor's appointment in the real world, where they belong.",
+      "hi": "दशा का उपयोग श्रम और विश्राम के मौसमों पर चिंतन के लिए करें। कैलेंडर, बजट और डॉक्टर की अपॉइंटमेंट असली दुनिया में रखें, जहाँ उनकी जगह है।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "A dasha is a lens on a phase, not a schedule of events. Read the chart, name the uncertainty, and never let a period predict more than it can.",
+   "hi": "दशा किसी चरण पर लेंस है, घटनाओं की समय-सारणी नहीं। कुंडली पढ़ें, अनिश्चितता बताएँ, और कालखंड को उसकी क्षमता से अधिक भविष्यवाणी करने न दें।"
+  }
+ },
+ {
+  "slug": "crystals-for-beginners-guide",
+  "cat": "ratna",
+  "date": "2026-11-14",
+  "mins": 7,
+  "title": {
+   "en": "Crystals for Beginners: How to Choose, Clean and Use Them",
+   "hi": "शुरुआती के लिए क्रिस्टल: कैसे चुनें, साफ़ करें और उपयोग करें"
+  },
+  "excerpt": {
+   "en": "A calm, affordable start to crystals: five common stones, what each is traditionally used for, how to clean them safely, and what they cannot do.",
+   "hi": "क्रिस्टल की शांत और किफ़ायती शुरुआत: पाँच आम पत्थर, परंपरा में हर एक का उपयोग, सुरक्षित सफ़ाई, और वे क्या नहीं कर सकते।"
+  },
+  "tags": {
+   "en": [
+    "crystals for beginners",
+    "crystal healing",
+    "clear quartz",
+    "amethyst",
+    "crystal care"
+   ],
+   "hi": [
+    "क्रिस्टल शुरुआती",
+    "क्रिस्टल",
+    "क्वार्ट्ज़",
+    "एमेथिस्ट",
+    "क्रिस्टल देखभाल"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Crystal shops are overwhelming: shelves of polished stones, claims about energy, and prices that range from a few dollars to a month's rent. A beginner needs less, not more.",
+    "hi": "क्रिस्टल की दुकानें उलझा देने वाली हैं: चमकते पत्थरों की अलमारियाँ, ऊर्जा के दावे, और कुछ डॉलर से महीने के किराए तक के दाम। शुरुआती को कम चाहिए, ज़्यादा नहीं।"
+   },
+   {
+    "en": "This guide covers five common stones, the traditional meanings attached to them, safe cleaning, and the practical rule that matters most: a crystal is a beautiful object, not a medical device.",
+    "hi": "यह गाइड पाँच आम पत्थर, उनसे जुड़े पारंपरिक अर्थ, सुरक्षित सफ़ाई, और सबसे ज़रूरी व्यावहारिक नियम बताती है: क्रिस्टल सुंदर वस्तु है, चिकित्सकीय उपकरण नहीं।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "Start With Three Stones",
+     "hi": "तीन पत्थरों से शुरुआत करें"
+    },
+    "p": [
+     {
+      "en": "You do not need a collection. Clear quartz, amethyst and rose quartz cover most beginner interests and are widely available at low prices. Add one dark stone such as black tourmaline if you want a grounding piece.",
+      "hi": "संग्रह की ज़रूरत नहीं। स्फटिक, एमेथिस्ट और गुलाबी क्वार्ट्ज शुरुआती रुचियों का ज़्यादातर हिस्सा ढक लेते हैं और कम दाम पर आसानी से मिलते हैं। स्थिरता का टुकड़ा चाहिए तो ब्लैक टूरमलिन जैसा एक गहरा पत्थर जोड़ें।"
+     },
+     {
+      "en": "Buy small. A tumbled stone the size of a coin is enough to carry, hold during meditation or place on a desk. Large display pieces cost more and do nothing extra for a beginner.",
+      "hi": "छोटा खरीदें। सिक्के जितना घिसा पत्थर जेब में रखने, ध्यान में पकड़ने या मेज़ पर रखने के लिए काफ़ी है। बड़े प्रदर्शन के टुकड़े महँगे होते हैं और शुरुआती के लिए अतिरिक्त कुछ नहीं करते।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Each Stone Is Traditionally Used For",
+     "hi": "हर पत्थर परंपरा में किसके लिए"
+    },
+    "p": [
+     {
+      "en": "Clear quartz is the general-purpose stone in modern crystal lore, associated with clarity and focus. Amethyst is linked with calm and sleep. Rose quartz is linked with affection and self-care. Citrine is linked with confidence and money. Black tourmaline is linked with protection and boundaries.",
+      "hi": "आधुनिक क्रिस्टल परंपरा में स्फटिक सामान्य उपयोग का पत्थर है, स्पष्टता और ध्यान से जुड़ा। एमेथिस्ट शांति और नींद से। गुलाबी क्वार्ट्ज स्नेह और आत्म-देखभाल से। सिट्रीन आत्मविश्वास और पैसे से। ब्लैक टूरमलिन सुरक्षा और सीमाओं से।"
+     },
+     {
+      "en": "These meanings come from modern popular practice, not ancient texts with one agreed source. Different books assign different stones to the same purpose. Treat the list as a vocabulary, not a prescription.",
+      "hi": "ये अर्थ आधुनिक लोकप्रिय अभ्यास से आते हैं, किसी एक सहमत स्रोत वाले प्राचीन ग्रंथ से नहीं। अलग किताबें एक ही उद्देश्य के लिए अलग पत्थर बताती हैं। सूची को शब्दावली मानें, नुस्खा नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Cleansing Without Damaging the Stone",
+     "hi": "पत्थर को बिना नुकसान साफ़ करना"
+    },
+    "p": [
+     {
+      "en": "The safest cleaning method is plain water and a soft cloth. Avoid harsh chemicals, ultrasonic cleaners and long soaks. Some stones, including selenite, malachite and opal, are soft or porous and can be damaged by water.",
+      "hi": "सबसे सुरक्षित तरीका सादा पानी और मुलायम कपड़ा है। तेज़ रसायन, अल्ट्रासोनिक क्लीनर और लंबी भिगोई से बचें। सेलेनाइट, मैलाकाइट और ओपल जैसे कुछ पत्थर मुलायम या छिद्रपूर्ण होते हैं और पानी से खराब हो सकते हैं।"
+     },
+     {
+      "en": "Moonlight, salt and smoke are popular cleansing rituals, but they are symbolic. They will not sterilise a stone, and salt can scratch polished surfaces. If a stone is dirty, soapy water and a soft brush do the real work.",
+      "hi": "चाँदनी, नमक और धुआँ लोकप्रिय शुद्धिकरण अनुष्ठान हैं, पर प्रतीकात्मक हैं। वे पत्थर को कीटाणुरहित नहीं करेंगे, और नमक चमकीली सतह को खरोंच सकता है। पत्थर गंदा हो तो साबुन के पानी और मुलायम ब्रश का असली काम करें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Wearing and Carrying",
+     "hi": "पहनना और साथ रखना"
+    },
+    "p": [
+     {
+      "en": "A small tumbled stone in a pocket or a simple pendant is enough. Avoid tight wire wraps that trap moisture, and take rings off before washing hands or lifting weights. Check the setting regularly so a stone does not fall out unnoticed.",
+      "hi": "जेब में छोटा घिसा पत्थर या सादा लॉकेट काफ़ी है। ऐसी तंग तार से बचें जो नमी रोके, और हाथ धोने या वज़न उठाने से पहले अँगूठी उतारें। सेटिंग बार-बार देखें ताकि पत्थर बिना पता चले गिर न जाए।"
+     },
+     {
+      "en": "Children and pets should not handle small polished stones unsupervised. Some stones contain heavy metals or fibres that are harmful if swallowed or inhaled. Keep them out of reach.",
+      "hi": "बच्चे और पालतू जानवर छोटे चमकीले पत्थर बिना निगरानी के न छुएँ। कुछ पत्थरों में भारी धातु या रेशे होते हैं जो निगलने या साँस में जाने पर नुकसानदेह हैं। उन्हें पहुँच से दूर रखें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Buying Without Getting Fleeced",
+     "hi": "ठगे बिना खरीदना"
+    },
+    "p": [
+     {
+      "en": "Prices vary wildly for the same stone. Compare three shops, ask whether the stone is natural or dyed, and be sceptical of certificates that cost more than the stone. Rare-sounding names are often marketing.",
+      "hi": "एक ही पत्थर के दाम बहुत अलग होते हैं। तीन दुकानों की तुलना करें, पूछें कि पत्थर असली है या रंगा हुआ, और ऐसे प्रमाणपत्रों पर शक करें जिनकी कीमत पत्थर से अधिक हो। दुर्लभ लगने वाले नाम अक्सर विपणन हैं।"
+     },
+     {
+      "en": "No stone needs to be expensive to be enjoyed. If a seller says a cheap stone will cause harm or that only a costly one can protect you, that is a sales tactic, not tradition.",
+      "hi": "आनंद के लिए किसी पत्थर का महँगा होना ज़रूरी नहीं। अगर विक्रेता कहे कि सस्ता पत्थर नुकसान करेगा या सिर्फ़ महँगा ही बचा सकता है, तो वह बिक्री की चाल है, परंपरा नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Crystals Cannot Do",
+     "hi": "क्रिस्टल क्या नहीं कर सकते"
+    },
+    "p": [
+     {
+      "en": "Crystals cannot treat illness, replace medication, cleanse water safely or protect you from accidents. They cannot fix a relationship or guarantee money. Anyone who claims otherwise is making a medical or financial promise the stone cannot keep.",
+      "hi": "क्रिस्टल बीमारी का इलाज नहीं कर सकते, दवा की जगह नहीं ले सकते, पानी सुरक्षित नहीं कर सकते या दुर्घटना से नहीं बचा सकते। वे रिश्ता नहीं सुधार सकते या पैसे की गारंटी नहीं दे सकते। जो इसके उलट दावा करे, वह चिकित्सकीय या वित्तीय वादा कर रहा है जो पत्थर नहीं निभा सकता।"
+     },
+     {
+      "en": "What a crystal can do is give you a physical cue for a habit: hold it before a breathing exercise, keep it on the desk as a reminder to pause. The stone is not doing the work; the routine is.",
+      "hi": "क्रिस्टल जो कर सकता है वह आदत के लिए शारीरिक संकेत देना है: साँस के अभ्यास से पहले उसे पकड़ें, मेज़ पर रखें ताकि रुकने की याद आए। काम पत्थर नहीं कर रहा; दिनचर्या कर रही है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "There is no evidence that crystals emit healing energy or influence health. The placebo effect is real, and a comforting object can support relaxation, but that is psychology, not mineralogy.",
+      "hi": "इस बात का सबूत नहीं है कि क्रिस्टल उपचार ऊर्जा छोड़ते हैं या स्वास्थ्य को प्रभावित करते हैं। प्लेसीबो प्रभाव असली है, और सुकून देने वाली वस्तु आराम में मदद कर सकती है, पर वह मनोविज्ञान है, खनिज विज्ञान नहीं।"
+     },
+     {
+      "en": "Enjoy crystals as jewellery, decoration or a ritual object. Keep health decisions with doctors and money decisions with arithmetic.",
+      "hi": "क्रिस्टल को गहने, सजावट या अनुष्ठान की वस्तु की तरह पसंद करें। स्वास्थ्य के फैसले डॉक्टरों के पास और पैसे के फैसले गणित के पास रखें।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Buy small, clean gently, and treat the stone as a reminder — not a remedy. If a seller uses fear, walk away.",
+   "hi": "छोटा खरीदें, हल्के से साफ़ करें, और पत्थर को याद दिलाने वाली वस्तु मानें — इलाज नहीं। विक्रेता डर दिखाए तो दूर हटें।"
+  }
+ },
+ {
+  "slug": "birthstone-vs-vedic-gemstone",
+  "cat": "ratna",
+  "date": "2026-11-13",
+  "mins": 8,
+  "title": {
+   "en": "Birthstone vs Vedic Gemstone: Why They Give You Different Stones",
+   "hi": "जन्म रत्न और वैदिक रत्न: दोनों अलग पत्थर क्यों बताते हैं"
+  },
+  "excerpt": {
+   "en": "Your birth month gives one stone; your Vedic chart may give another. Learn how both systems work, where they disagree, and how to choose without overspending.",
+   "hi": "जन्म महीना एक पत्थर देता है; वैदिक कुंडली दूसरा। जानें दोनों व्यवस्थाएँ कैसे काम करती हैं, कहाँ असहमत हैं, और बिना ज़्यादा खर्च कैसे चुनें।"
+  },
+  "tags": {
+   "en": [
+    "birthstone vs gemstone",
+    "vedic gemstone",
+    "birthstone chart",
+    "ratna",
+    "gemstone astrology"
+   ],
+   "hi": [
+    "जन्म रत्न और रत्न",
+    "वैदिक रत्न",
+    "जन्म रत्न सूची",
+    "रत्न",
+    "रत्न ज्योतिष"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Two people ask for a gemstone recommendation and get different answers. One is using the Western birthstone list, which assigns a stone to each month. The other is using the Vedic ratna system, which assigns stones to planets and reads them from the birth chart.",
+    "hi": "दो लोग रत्न की सलाह माँगते हैं और अलग जवाब पाते हैं। एक पश्चिमी जन्म रत्न सूची उपयोग कर रहा है, जो हर महीने को पत्थर देती है। दूसरा वैदिक रत्न व्यवस्था उपयोग कर रहा है, जो पत्थरों को ग्रहों से जोड़कर कुंडली से पढ़ती है।"
+   },
+   {
+    "en": "This guide explains both systems, why they disagree, how Vedic readers choose a stone, and the practical questions to ask before spending money on a gem.",
+    "hi": "यह गाइड दोनों व्यवस्थाएँ, उनका मतभेद, वैदिक पाठक पत्थर कैसे चुनते हैं, और रत्न पर पैसा खर्च करने से पहले पूछे जाने वाले व्यावहारिक सवाल बताती है।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "Two Different Starting Points",
+     "hi": "दो अलग शुरुआती बिंदु"
+    },
+    "p": [
+     {
+      "en": "The Western birthstone tradition is tied to the calendar month. January is garnet, February amethyst, March aquamarine, April diamond, May emerald, June pearl, July ruby, August peridot, September sapphire, October opal, November topaz and December turquoise.",
+      "hi": "पश्चिमी जन्म रत्न परंपरा कैलेंडर महीने से जुड़ी है। जनवरी गार्नेट, फरवरी एमेथिस्ट, मार्च एक्वामरीन, अप्रैल हीरा, मई पन्ना, जून मोती, जुलाई माणिक, अगस्त पेरिडॉट, सितंबर नीलम, अक्टूबर ओपल, नवंबर टोपाज़ और दिसंबर फ़िरोज़ा।"
+     },
+     {
+      "en": "The Vedic ratna system is tied to the nine grahas. Ruby for the Sun, pearl for the Moon, red coral for Mars, emerald for Mercury, yellow sapphire for Jupiter, diamond for Venus, blue sapphire for Saturn, hessonite for Rahu and cat's eye for Ketu.",
+      "hi": "वैदिक रत्न व्यवस्था नौ ग्रहों से जुड़ी है। सूर्य के लिए माणिक, चंद्रमा के लिए मोती, मंगल के लिए मूँगा, बुध के लिए पन्ना, गुरु के लिए पुखराज, शुक्र के लिए हीरा, शनि के लिए नीलम, राहु के लिए गोमेद और केतु के लिए लहसुनिया।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Why the Recommendations Differ",
+     "hi": "सलाह अलग क्यों होती है"
+    },
+    "p": [
+     {
+      "en": "The two systems answer different questions. A birthstone marks the month you were born; it is a cultural keepsake. A Vedic ratna is chosen to strengthen a planet that the chart says needs support, so it depends on the Moon sign, the ascendant and the planet's condition.",
+      "hi": "दोनों व्यवस्थाएँ अलग सवालों के जवाब देती हैं। जन्म रत्न उस महीने का चिह्न है जिसमें आप पैदा हुए; यह सांस्कृतिक स्मृति है। वैदिक रत्न उस ग्रह को मज़बूत करने के लिए चुना जाता है जिसे कुंडली में सहारा चाहिए, इसलिए यह चंद्र राशि, लग्न और ग्रह की स्थिति पर निर्भर है।"
+     },
+     {
+      "en": "This is why a November-born person may be told topaz by one list and blue sapphire by another. Neither is lying; they are measuring different things. The confusion starts when a shop presents one system as if it were the other.",
+      "hi": "इसीलिए नवंबर में जन्मे व्यक्ति को एक सूची टोपाज़ बताती है और दूसरी नीलम। कोई झूठ नहीं बोल रहा; दोनों अलग चीज़ें नाप रहे हैं। उलझन तब शुरू होती है जब दुकान एक व्यवस्था को दूसरी की तरह पेश करती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How a Vedic Reader Chooses a Stone",
+     "hi": "वैदिक पाठक पत्थर कैसे चुनता है"
+    },
+    "p": [
+     {
+      "en": "The reader looks at the ascendant, the Moon sign, the current dasha and the strength of the relevant planet. A gemstone is traditionally recommended for a planet that is beneficial but weak, not for one that is already strong or causing difficulty.",
+      "hi": "पाठक लग्न, चंद्र राशि, वर्तमान दशा और संबंधित ग्रह की शक्ति देखता है। रत्न परंपरा में ऐसे ग्रह के लिए बताया जाता है जो लाभकारी पर कमज़ोर है, उसके लिए नहीं जो पहले से मज़बूत है या कठिनाई दे रहा है।"
+     },
+     {
+      "en": "A responsible reader will also say when no stone is needed. Not every chart requires a gem, and a costly stone is never a substitute for effort, medical care or financial planning.",
+      "hi": "ज़िम्मेदार पाठक यह भी बताएगा कि कब किसी पत्थर की ज़रूरत नहीं। हर कुंडली को रत्न नहीं चाहिए, और महँगा पत्थर कभी मेहनत, इलाज या वित्तीय योजना का विकल्प नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Cost, Quality and Honesty",
+     "hi": "कीमत, गुणवत्ता और ईमानदारी"
+    },
+    "p": [
+     {
+      "en": "Gem prices depend on size, clarity, colour and treatment, not on spiritual power. A small, clean stone is usually a better buy than a large, flawed one. Ask whether the stone is natural, heated, dyed or lab-grown, and get that in writing.",
+      "hi": "रत्न के दाम आकार, स्पष्टता, रंग और उपचार पर निर्भर हैं, आध्यात्मिक शक्ति पर नहीं। छोटा, साफ़ पत्थर आमतौर पर बड़े, दोषपूर्ण से बेहतर खरीद है। पूछें कि पत्थर असली, गर्म किया हुआ, रंगा हुआ या प्रयोगशाला में बना है, और यह लिखित में लें।"
+     },
+     {
+      "en": "Be cautious when a seller says a stone must be worn immediately or something bad will happen. Fear is a sales technique. A genuine recommendation can wait a week while you compare prices.",
+      "hi": "सावधान रहें जब विक्रेता कहे कि पत्थर तुरंत पहनना ज़रूरी है वरना कुछ बुरा होगा। डर बिक्री की तकनीक है। सच्ची सलाह एक हफ़्ता रुक सकती है जब तक आप दाम तुलना करें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Which One Should You Use?",
+     "hi": "कौन-सा उपयोग करें"
+    },
+    "p": [
+     {
+      "en": "If you want a birthday keepsake, use the birthstone list. If you are following a Vedic practice, use the ratna system with a chart and a consistent method. Do not mix the two and expect one answer.",
+      "hi": "अगर जन्मदिन की स्मृति चाहिए, तो जन्म रत्न सूची उपयोग करें। अगर वैदिक अभ्यास कर रहे हैं, तो कुंडली और एक ही तरीके से रत्न व्यवस्था उपयोग करें। दोनों न मिलाएँ और एक जवाब की उम्मीद न करें।"
+     },
+     {
+      "en": "For most people, the honest answer is that no gemstone is necessary. A stone can be beautiful and meaningful without being required for a good life.",
+      "hi": "ज़्यादातर लोगों के लिए ईमानदार जवाब यह है कि कोई रत्न ज़रूरी नहीं। पत्थर सुंदर और अर्थपूर्ण हो सकता है, अच्छे जीवन के लिए अनिवार्य नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Wearing Rules and Care",
+     "hi": "पहनने के नियम और देखभाल"
+    },
+    "p": [
+     {
+      "en": "Traditional rules vary by stone and region: some are worn in silver or gold, on a specific finger, on a specific day. These rules are cultural, not medical. What matters practically is a comfortable setting and a stone that will not scratch easily.",
+      "hi": "पारंपरिक नियम पत्थर और क्षेत्र के साथ बदलते हैं: कुछ चाँदी या सोने में, किसी खास उँगली में, किसी खास दिन पहने जाते हैं। ये नियम सांस्कृतिक हैं, चिकित्सकीय नहीं। व्यावहारिक रूप से आरामदायक सेटिंग और ऐसा पत्थर मायने रखता है जो आसानी से खरोंच न लगे।"
+     },
+     {
+      "en": "Soft stones such as opal, pearl and moonstone need extra care. Remove rings before cleaning, exercise or swimming. Store pieces separately so they do not rub against harder stones.",
+      "hi": "ओपल, मोती और मूनस्टोन जैसे मुलायम पत्थरों को अतिरिक्त देखभाल चाहिए। सफ़ाई, व्यायाम या तैरने से पहले अँगूठी उतारें। टुकड़ों को अलग रखें ताकि वे कठोर पत्थरों से रगड़ न खाएँ।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "No study shows that gemstones affect health, wealth or relationships. The value of a gemstone is aesthetic, cultural and emotional. That is a real value, but it is not a medical or financial one.",
+      "hi": "कोई अध्ययन यह नहीं दिखाता कि रत्न स्वास्थ्य, धन या रिश्तों को प्रभावित करते हैं। रत्न का मूल्य सौंदर्य, संस्कृति और भावना में है। यह असली मूल्य है, पर चिकित्सकीय या वित्तीय नहीं।"
+     },
+     {
+      "en": "Buy a stone you can afford and enjoy. Keep the receipt, keep the certificate, and keep your expectations honest.",
+      "hi": "ऐसा पत्थर खरीदें जो आप खर्च कर सकें और पसंद करें। रसीद रखें, प्रमाणपत्र रखें, और अपनी उम्मीदें ईमानदार रखें।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Birthstones follow the calendar; Vedic ratnas follow the chart. Pick one system, ask for the reasoning, and never let fear set the price.",
+   "hi": "जन्म रत्न कैलेंडर से चलते हैं; वैदिक रत्न कुंडली से। एक व्यवस्था चुनें, तर्क पूछें, और डर को कीमत तय न करने दें।"
+  }
+ },
+ {
+  "slug": "moonstone-meaning-guide",
+  "cat": "ratna",
+  "date": "2026-11-12",
+  "mins": 7,
+  "title": {
+   "en": "Moonstone Meaning: The Quiet Stone of the Moon",
+   "hi": "मूनस्टोन का अर्थ: चंद्रमा का शांत पत्थर"
+  },
+  "excerpt": {
+   "en": "Moonstone is linked with calm, intuition and new beginnings. Learn its Vedic associations, how to wear and care for it, and what it cannot do.",
+   "hi": "मूनस्टोन शांति, अंतर्ज्ञान और नई शुरुआत से जुड़ा है। जानें इसके वैदिक संबंध, कैसे पहनें और सँभालें, और यह क्या नहीं कर सकता।"
+  },
+  "tags": {
+   "en": [
+    "moonstone meaning",
+    "moonstone benefits",
+    "chandra ratna",
+    "moonstone wearing",
+    "gemstone care"
+   ],
+   "hi": [
+    "मूनस्टोन अर्थ",
+    "मूनस्टोन लाभ",
+    "चंद्र रत्न",
+    "मूनस्टोन पहनना",
+    "रत्न देखभाल"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Moonstone is easy to recognise: a milky, semi-transparent stone with a soft blue or white sheen that seems to move when you tilt it. That optical effect is called adularescence, and it is the reason the stone has been linked with moonlight for centuries.",
+    "hi": "मूनस्टोन पहचानना आसान है: दूधिया, अर्धपारदर्शी पत्थर जिसमें हल्की नीली या सफ़ेद चमक झुकाने पर हिलती लगती है। इस दृश्य प्रभाव को एडुलरेसेंस कहते हैं, और इसी कारण पत्थर सदियों से चाँदनी से जोड़ा जाता रहा है।"
+   },
+   {
+    "en": "This guide covers the traditional meanings, the Vedic connection with the Moon, practical wearing and care, and the limits of what any gemstone can do.",
+    "hi": "यह गाइड पारंपरिक अर्थ, चंद्रमा से वैदिक संबंध, पहनने और देखभाल का व्यवहार, और किसी भी रत्न की सीमाएँ बताती है।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "What Moonstone Is",
+     "hi": "मूनस्टोन क्या है"
+    },
+    "p": [
+     {
+      "en": "Moonstone is a variety of feldspar, usually orthoclase mixed with albite. It is softer than quartz, around 6 to 6.5 on the Mohs scale, which means it scratches more easily than a diamond or sapphire.",
+      "hi": "मूनस्टोन फेल्डस्पार की किस्म है, आमतौर पर ऑर्थोक्लेज़ और एल्बाइट का मिश्रण। यह क्वार्ट्ज़ से मुलायम है, मोह्स पैमाने पर लगभग 6 से 6.5, यानी हीरे या नीलम से आसानी से खरोंच लगती है।"
+     },
+     {
+      "en": "The best stones are semi-transparent with a clear blue sheen. Milky white stones are common and affordable. Rainbow moonstone is a different feldspar, labradorite, sold under a similar name.",
+      "hi": "सबसे अच्छे पत्थर अर्धपारदर्शी और साफ़ नीली चमक वाले होते हैं। दूधिया सफ़ेद पत्थर आम और किफ़ायती हैं। रेनबो मूनस्टोन दरअसल दूसरा फेल्डस्पार, लैब्राडोराइट है, जो मिलते-जुलते नाम से बिकता है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Moonstone in Vedic Tradition",
+     "hi": "वैदिक परंपरा में मूनस्टोन"
+    },
+    "p": [
+     {
+      "en": "In the Vedic ratna system, the primary stone for the Moon is pearl, not moonstone. Moonstone is a popular modern substitute because of its name and appearance, but classical texts do not place it among the nine main gems.",
+      "hi": "वैदिक रत्न व्यवस्था में चंद्रमा का मुख्य रत्न मोती है, मूनस्टोन नहीं। मूनस्टोन नाम और दिखावट के कारण लोकप्रिय आधुनिक विकल्प है, पर शास्त्रीय ग्रंथ इसे नौ मुख्य रत्नों में नहीं रखते।"
+     },
+     {
+      "en": "That does not make it meaningless. Many readers treat moonstone as a gentle Moon-associated stone for calm and intuition, especially for people who find pearl expensive or prefer a cooler colour.",
+      "hi": "इससे यह अर्थहीन नहीं होता। कई पाठक मूनस्टोन को शांति और अंतर्ज्ञान के लिए चंद्रमा से जुड़ा सौम्य पत्थर मानते हैं, खासकर उनके लिए जिन्हें मोती महँगा लगता है या ठंडा रंग पसंद है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Traditional Associations",
+     "hi": "पारंपरिक संबंध"
+    },
+    "p": [
+     {
+      "en": "Moonstone is linked with emotional calm, intuition, dreams and new beginnings. In some traditions it is a stone for travellers and for couples starting a life together. In others it is associated with the tides of mood and rest.",
+      "hi": "मूनस्टोन भावनात्मक शांति, अंतर्ज्ञान, सपनों और नई शुरुआत से जुड़ा है। कुछ परंपराओं में यह यात्रियों और नया जीवन शुरू करने वाले जोड़ों का पत्थर है। कुछ में यह मनोदशा और विश्राम के ज्वार से जुड़ता है।"
+     },
+     {
+      "en": "These are poetic associations, not properties of the mineral. The stone does not contain moonlight, and it does not regulate emotions. It is a beautiful object with a long cultural story.",
+      "hi": "ये काव्यात्मक संबंध हैं, खनिज के गुण नहीं। पत्थर में चाँदनी नहीं है, और वह भावनाएँ नियंत्रित नहीं करता। यह लंबी सांस्कृतिक कहानी वाली सुंदर वस्तु है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Wearing Moonstone",
+     "hi": "मूनस्टोन पहनना"
+    },
+    "p": [
+     {
+      "en": "Traditional Vedic practice often wears Moon-related stones in silver, on the little finger or ring finger, on a Monday. These are conventions, not requirements. A pendant or a simple ring in a metal you are not allergic to is fine.",
+      "hi": "पारंपरिक वैदिक अभ्यास में चंद्रमा से जुड़े पत्थर चाँदी में, कनिष्ठा या अनामिका में, सोमवार को पहने जाते हैं। ये परंपराएँ हैं, अनिवार्यता नहीं। ऐसा लॉकेट या सादी अँगूठी ठीक है जिसकी धातु से एलर्जी न हो।"
+     },
+     {
+      "en": "Check the setting before buying. Moonstone is soft, and a thin prong can let it slip. Bezel settings, which wrap the edge, protect the stone better than claw settings.",
+      "hi": "खरीदने से पहले सेटिंग देखें। मूनस्टोन मुलायम है, और पतली कील उसे फिसला सकती है। किनारे को लपेटने वाली बेज़ल सेटिंग पंजों वाली सेटिंग से पत्थर को बेहतर बचाती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Care and Cleaning",
+     "hi": "देखभाल और सफ़ाई"
+    },
+    "p": [
+     {
+      "en": "Clean moonstone with lukewarm water, mild soap and a soft cloth. Do not soak it for long, and avoid steam cleaners, ultrasonic cleaners and harsh chemicals. Dry it fully before storing.",
+      "hi": "मूनस्टोन को गुनगुने पानी, हल्के साबुन और मुलायम कपड़े से साफ़ करें। लंबे समय तक न भिगोएँ, और भाप क्लीनर, अल्ट्रासोनिक क्लीनर तथा तेज़ रसायन से बचें। रखने से पहले पूरी तरह सुखाएँ।"
+     },
+     {
+      "en": "Store it in its own pouch. A moonstone rubbing against a diamond or sapphire in a jewellery box will collect scratches. Remove it before swimming, gardening or gym work.",
+      "hi": "इसे अपनी अलग थैली में रखें। गहनों के डिब्बे में हीरे या नीलम से रगड़ खाते मूनस्टोन पर खरोंच आएगी। तैरने, बागवानी या जिम से पहले उतारें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Moonstone Cannot Do",
+     "hi": "मूनस्टोन क्या नहीं कर सकता"
+    },
+    "p": [
+     {
+      "en": "It cannot cure insomnia, balance hormones, improve fertility, protect a pregnancy or fix a relationship. Claims like these appear often in crystal marketing, and they can delay real care.",
+      "hi": "यह अनिद्रा नहीं ठीक कर सकता, हार्मोन संतुलित नहीं कर सकता, प्रजनन क्षमता नहीं बढ़ा सकता, गर्भ की रक्षा नहीं कर सकता या रिश्ता नहीं सुधार सकता। ऐसे दावे क्रिस्टल विपणन में अक्सर आते हैं, और असली देखभाल टाल सकते हैं।"
+     },
+     {
+      "en": "If you are sleeping badly, in pain or worried about your health, see a doctor. A stone is not a diagnosis and not a treatment.",
+      "hi": "अगर नींद खराब है, दर्द है या स्वास्थ्य की चिंता है, तो डॉक्टर के पास जाएँ। पत्थर निदान नहीं और इलाज नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "There is no evidence that moonstone affects emotions, sleep or health. Its beauty is real, and its cultural history is real. Those are good reasons to enjoy it.",
+      "hi": "इस बात का सबूत नहीं है कि मूनस्टोन भावनाओं, नींद या स्वास्थ्य को प्रभावित करता है। इसकी सुंदरता असली है, और सांस्कृतिक इतिहास भी। ये इसका आनंद लेने के अच्छे कारण हैं।"
+     },
+     {
+      "en": "Wear it because you like it. That is a complete reason.",
+      "hi": "इसे इसलिए पहनें क्योंकि आपको पसंद है। यह पूरा कारण है।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Moonstone is a soft, beautiful stone with a lunar story. Enjoy the story, protect the stone, and keep health claims out of it.",
+   "hi": "मूनस्टोन मुलायम, सुंदर पत्थर है जिसकी चंद्र कहानी है। कहानी का आनंद लें, पत्थर बचाएँ, और स्वास्थ्य के दावे इसमें न जोड़ें।"
+  }
+ },
+ {
+  "slug": "moon-phase-manifestation-guide",
+  "cat": "upay",
+  "date": "2026-11-11",
+  "mins": 6,
+  "title": {
+   "en": "Moon Phases and Manifestation: A Practical, No-Hype Guide",
+   "hi": "चंद्र कलाएँ और मैनिफेस्टेशन: व्यावहारिक, बिना शोर की गाइड"
+  },
+  "excerpt": {
+   "en": "New moon intentions, full moon release, waning rest: a simple monthly practice built on journaling and habit — without promises the Moon cannot keep.",
+   "hi": "अमावस्या का संकल्प, पूर्णिमा का विसर्जन, कृष्ण पक्ष का विश्राम: जर्नलिंग और आदत पर बना आसान मासिक अभ्यास — उन वादों के बिना जो चंद्रमा नहीं निभा सकता।"
+  },
+  "tags": {
+   "en": [
+    "moon phase manifestation",
+    "new moon ritual",
+    "full moon release",
+    "moon journaling",
+    "lunar cycle"
+   ],
+   "hi": [
+    "चंद्र कला मैनिफेस्टेशन",
+    "अमावस्या संकल्प",
+    "पूर्णिमा विसर्जन",
+    "चंद्र जर्नल",
+    "चंद्र चक्र"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Moon-phase manifestation is everywhere online: set intentions on the new moon, release what no longer serves you on the full moon, rest during the waning phase. The structure is appealing because it turns a vague wish into a monthly routine.",
+    "hi": "चंद्र कला मैनिफेस्टेशन ऑनलाइन हर जगह है: अमावस्या पर संकल्प, पूर्णिमा पर जो काम न आए उसे छोड़ना, कृष्ण पक्ष में विश्राम। ढाँचा आकर्षक है क्योंकि वह धुँधली इच्छा को मासिक दिनचर्या में बदल देता है।"
+   },
+   {
+    "en": "This guide keeps the useful part — reflection, planning and rest — and drops the promises. No phase of the Moon can guarantee money, love or success, but a monthly review can genuinely help you move.",
+    "hi": "यह गाइड उपयोगी हिस्सा रखती है — चिंतन, योजना और विश्राम — और वादे छोड़ देती है। चंद्रमा की कोई कला पैसे, प्यार या सफलता की गारंटी नहीं दे सकती, पर मासिक समीक्षा सचमुच आगे बढ़ने में मदद कर सकती है।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "Why the Moon Became a Planner",
+     "hi": "चंद्रमा योजनाकार क्यों बना"
+    },
+    "p": [
+     {
+      "en": "The lunar cycle is about 29.5 days, close to a calendar month. That makes it a natural rhythm for planning: one cycle to start something, one to review it. Many cultures used the Moon this way long before wall calendars.",
+      "hi": "चंद्र चक्र लगभग 29.5 दिन का है, कैलेंडर महीने के करीब। इसलिए यह योजना के लिए स्वाभाविक लय है: एक चक्र कुछ शुरू करने के लिए, एक उसकी समीक्षा के लिए। कई संस्कृतियों ने दीवार कैलेंडर से बहुत पहले चंद्रमा का ऐसे उपयोग किया।"
+     },
+     {
+      "en": "Modern manifestation language added the idea that the Moon delivers results. That part is new, and it is the part with no evidence. Keep the rhythm; question the guarantee.",
+      "hi": "आधुनिक मैनिफेस्टेशन भाषा ने यह विचार जोड़ा कि चंद्रमा नतीजे देता है। वह हिस्सा नया है, और उसी का कोई सबूत नहीं। लय रखें; गारंटी पर सवाल करें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "The Four Phases and Their Moods",
+     "hi": "चार कलाएँ और उनके भाव"
+    },
+    "p": [
+     {
+      "en": "The new moon is traditionally for beginnings: a clean page, one or two intentions, a small first step. The waxing phase is for building: repeat the action, track progress, ask for help. The full moon is for seeing clearly: review, celebrate, release what is not working.",
+      "hi": "अमावस्या परंपरा में शुरुआत के लिए है: साफ़ पन्ना, एक-दो संकल्प, छोटा पहला कदम। शुक्ल पक्ष निर्माण के लिए: काम दोहराएँ, प्रगति देखें, मदद माँगें। पूर्णिमा साफ़ देखने के लिए: समीक्षा, जश्न, जो काम न कर रहा हो उसे छोड़ना।"
+     },
+     {
+      "en": "The waning phase is for rest and repair: sleep, close loose ends, prepare for the next cycle. This is the most useful phase and the most ignored, because it does not promise a breakthrough.",
+      "hi": "कृष्ण पक्ष विश्राम और मरम्मत के लिए है: नींद, अधूरे काम पूरे करना, अगले चक्र की तैयारी। यह सबसे उपयोगी और सबसे अनदेखी की जाने वाली कला है, क्योंकि यह बड़ी सफलता का वादा नहीं करती।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "A Simple Monthly Practice",
+     "hi": "आसान मासिक अभ्यास"
+    },
+    "p": [
+     {
+      "en": "On the new moon, write one sentence about what you want to move forward and one small action you can take within 48 hours. Keep it specific: not 'more money' but 'send three invoices'. Specific actions are measurable; wishes are not.",
+      "hi": "अमावस्या पर एक वाक्य लिखें कि क्या आगे बढ़ाना है और एक छोटा काम जो 48 घंटे में कर सकें। स्पष्ट रखें: 'ज़्यादा पैसा' नहीं, 'तीन बिल भेजें'। स्पष्ट काम नापे जा सकते हैं; इच्छाएँ नहीं।"
+     },
+     {
+      "en": "At the full moon, write three lines: what worked, what did not, what you will drop. Then actually drop one thing — a subscription, a meeting, a habit. The ritual is only as good as the action attached to it.",
+      "hi": "पूर्णिमा पर तीन पंक्तियाँ लिखें: क्या चला, क्या नहीं चला, क्या छोड़ेंगे। फिर सचमुच एक चीज़ छोड़ें — सदस्यता, बैठक, आदत। अनुष्ठान उतना ही अच्छा है जितना उससे जुड़ा काम।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Journal Prompts That Actually Help",
+     "hi": "जर्नल सवाल जो सचमुच मदद करते हैं"
+    },
+    "p": [
+     {
+      "en": "Try these instead of affirmations: What did I avoid this month, and why? Who helped me, and did I thank them? What would I do differently with the same resources? What can I stop doing without losing anything important?",
+      "hi": "पुष्टि-वाक्यों की जगह ये आज़माएँ: इस महीने मैंने किस चीज़ से बचा, और क्यों? किसने मदद की, और क्या मैंने धन्यवाद कहा? उन्हीं संसाधनों से मैं क्या अलग करता? क्या बंद कर सकता हूँ बिना कुछ ज़रूरी खोए?"
+     },
+     {
+      "en": "These questions produce information. Affirmations produce a mood. Both can coexist, but information is what changes a plan.",
+      "hi": "ये सवाल जानकारी देते हैं। पुष्टि-वाक्य मनोदशा देते हैं। दोनों साथ रह सकते हैं, पर योजना जानकारी से बदलती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Manifestation Cannot Do",
+     "hi": "मैनिफेस्टेशन क्या नहीं कर सकता"
+    },
+    "p": [
+     {
+      "en": "It cannot make someone love you, cure an illness, erase debt or guarantee a job. It cannot replace a doctor, a lawyer or a financial plan. The idea that thoughts alone shape reality ignores money, health, luck and other people's choices.",
+      "hi": "यह किसी को आपसे प्यार करने पर मजबूर नहीं कर सकता, बीमारी नहीं ठीक कर सकता, कर्ज़ नहीं मिटा सकता या नौकरी की गारंटी नहीं दे सकता। यह डॉक्टर, वकील या वित्तीय योजना की जगह नहीं ले सकता। सिर्फ़ विचार से वास्तविकता बनने का विचार पैसे, स्वास्थ्य, भाग्य और दूसरों के चुनावों को नज़रअंदाज़ करता है।"
+     },
+     {
+      "en": "There is also a gentler problem: if results do not come, manifestation culture often blames the person for not believing enough. That is not accountability; it is guilt with a spiritual label.",
+      "hi": "एक कोमल समस्या भी है: नतीजे न आएँ तो मैनिफेस्टेशन संस्कृति अक्सर व्यक्ति को कम विश्वास करने का दोष देती है। यह जवाबदेही नहीं; आध्यात्मिक लेबल वाला अपराधबोध है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Sleep, Light and Real Rhythms",
+     "hi": "नींद, रोशनी और असली लय"
+    },
+    "p": [
+     {
+      "en": "The Moon does affect tides, and some marine animals time reproduction by lunar cycles. Human sleep can shift slightly with light exposure, but the effect is small and easily outweighed by screens, caffeine and stress.",
+      "hi": "चंद्रमा ज्वार को प्रभावित करता है, और कुछ समुद्री जीव चंद्र चक्र से प्रजनन का समय तय करते हैं। मनुष्य की नींद रोशनी के संपर्क से थोड़ी बदल सकती है, पर प्रभाव छोटा है और स्क्रीन, कैफ़ीन तथा तनाव से आसानी से दब जाता है।"
+     },
+     {
+      "en": "If you want better sleep, the reliable tools are a consistent bedtime, less light at night and less caffeine after noon. A full moon ritual can be pleasant, but it is not a sleep treatment.",
+      "hi": "बेहतर नींद चाहिए तो भरोसेमंद औज़ार हैं एक जैसा सोने का समय, रात में कम रोशनी और दोपहर के बाद कम कैफ़ीन। पूर्णिमा का अनुष्ठान सुखद हो सकता है, पर नींद का इलाज नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "No study shows that moon-phase rituals produce money, love or success. The benefits people report usually come from planning, reflection, routine and social connection — all real, all independent of the Moon.",
+      "hi": "कोई अध्ययन यह नहीं दिखाता कि चंद्र कला के अनुष्ठान पैसा, प्यार या सफलता देते हैं। लोग जो लाभ बताते हैं वे आमतौर पर योजना, चिंतन, दिनचर्या और सामाजिक जुड़ाव से आते हैं — सब असली, सब चंद्रमा से अलग।"
+     },
+     {
+      "en": "Keep the monthly pause if it helps you think. Just give the credit to your own planning, where it belongs.",
+      "hi": "अगर मासिक ठहराव सोचने में मदद करे तो रखें। श्रेय अपनी योजना को दें, जहाँ उसकी जगह है।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Use the lunar cycle as a monthly planning rhythm, not a magic switch. Write the action, do the action, and let the Moon be scenery.",
+   "hi": "चंद्र चक्र को मासिक योजना की लय बनाएँ, जादुई बटन नहीं। काम लिखें, काम करें, और चंद्रमा को दृश्य रहने दें।"
+  }
+ }
+]
