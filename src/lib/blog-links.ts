@@ -55,6 +55,11 @@ const PALM_GUIDES: Record<string, string[]> = {
   "girdle-of-venus-meaning": ["heart-line", "palm-signs", "hast-rekha-palmistry"],
   "ring-of-solomon-meaning": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
   "children-lines-palm-meaning": ["marriage-line", "learn-palmistry", "hast-rekha-palmistry"],
+  "travel-lines-palm-meaning": ["fate-line", "hast-rekha-palmistry", "learn-palmistry"],
+  "triangle-marks-palm-meaning": ["palm-signs", "money-line", "hast-rekha-palmistry"],
+  "island-marks-palm-meaning": ["life-line", "health-line", "hast-rekha-palmistry"],
+  "palm-lines-change-over-time": ["learn-palmistry", "hast-rekha-palmistry", "which-hand-to-read"],
+  "itchy-palm-meaning": ["palm-signs", "money-line", "hast-rekha-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */

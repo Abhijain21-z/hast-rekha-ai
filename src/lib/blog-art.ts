@@ -86,4 +86,10 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "girdle-of-venus-meaning": { hero: "/images/blog/girdle-of-venus-meaning.svg", inline: "/images/blog/girdle-of-venus-meaning-inline.svg" },
   "ring-of-solomon-meaning": { hero: "/images/blog/ring-of-solomon-meaning.svg", inline: "/images/blog/ring-of-solomon-meaning-inline.svg" },
   "children-lines-palm-meaning": { hero: "/images/blog/children-lines-palm-meaning.svg", inline: "/images/blog/children-lines-palm-meaning-inline.svg" },
+  "travel-lines-palm-meaning": { hero: "/images/blog/travel-lines-palm-meaning.svg", inline: "/images/blog/travel-lines-palm-meaning-inline.svg" },
+  "triangle-marks-palm-meaning": { hero: "/images/blog/triangle-marks-palm-meaning.svg", inline: "/images/blog/triangle-marks-palm-meaning-inline.svg" },
+  "island-marks-palm-meaning": { hero: "/images/blog/island-marks-palm-meaning.svg", inline: "/images/blog/island-marks-palm-meaning-inline.svg" },
+  "palm-lines-change-over-time": { hero: "/images/blog/palm-lines-change-over-time.svg", inline: "/images/blog/palm-lines-change-over-time-inline.svg" },
+  "itchy-palm-meaning": { hero: "/images/blog/itchy-palm-meaning.svg", inline: "/images/blog/itchy-palm-meaning-inline.svg" },
+  "rising-sign-vs-sun-sign": { hero: "/images/blog/rising-sign-vs-sun-sign.svg", inline: "/images/blog/rising-sign-vs-sun-sign-inline.svg" },
 };

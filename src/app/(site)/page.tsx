@@ -86,12 +86,12 @@ export default function HomePage() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
+                "travel-lines-palm-meaning",
+                "palm-lines-change-over-time",
+                "rising-sign-vs-sun-sign",
                 "palm-shapes-earth-air-fire-water",
                 "sun-line-apollo-meaning",
                 "children-lines-palm-meaning",
-                "machhli-nishan-hath-ki-rekha",
-                "naukri-kab-lagegi-hath-ki-rekha",
-                "kamal-nishan-hath-ki-rekha",
               ].map((slug) => {
                 const b = BLOGS.find((x) => x.slug === slug);
                 if (!b) return null;
