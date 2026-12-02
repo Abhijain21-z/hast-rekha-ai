@@ -4,6 +4,7 @@ import blogsUs02 from "@/content/blogs-us-02.json";
 import blogsUs03 from "@/content/blogs-us-03.json";
 import blogsUs04 from "@/content/blogs-us-04.json";
 import blogsUs05 from "@/content/blogs-us-05.json";
+import blogsUs06 from "@/content/blogs-us-06.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -44,6 +45,7 @@ const US_SERIES: Blog[] = [
   ...(blogsUs03 as Blog[]),
   ...(blogsUs04 as Blog[]),
   ...(blogsUs05 as Blog[]),
+  ...(blogsUs06 as Blog[]),
 ];
 
 export const BLOGS: Blog[] = [...US_SERIES, ...(blogsJson as Blog[])]

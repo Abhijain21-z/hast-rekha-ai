@@ -86,12 +86,12 @@ export default function HomePage() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                "how-to-read-your-own-palm",
-                "marriage-line-palm-meaning",
-                "heart-line-curved-vs-straight",
-                "letter-m-on-palm-meaning",
-                "left-hand-vs-right-hand-palmistry",
-                "palm-reading-compatibility",
+                "money-line-palm-wealth-signs",
+                "fate-line-palm-career",
+                "life-line-myths-debunked",
+                "head-line-palm-meaning",
+                "seven-mounts-of-palm",
+                "vedic-vs-western-palmistry",
               ].map((slug) => {
                 const b = BLOGS.find((x) => x.slug === slug);
                 if (!b) return null;

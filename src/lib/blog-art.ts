@@ -108,4 +108,11 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "marriage-line-palm-meaning": { hero: "/images/blog/marriage-line-palm-meaning.svg", inline: "/images/blog/marriage-line-palm-meaning-inline.svg" },
   "heart-line-curved-vs-straight": { hero: "/images/blog/heart-line-curved-vs-straight.svg", inline: "/images/blog/heart-line-curved-vs-straight-inline.svg" },
   "palm-reading-compatibility": { hero: "/images/blog/palm-reading-compatibility.svg", inline: "/images/blog/palm-reading-compatibility-inline.svg" },
+  "money-line-palm-wealth-signs": { hero: "/images/blog/money-line-palm-wealth-signs.svg", inline: "/images/blog/money-line-palm-wealth-signs-inline.svg" },
+  "fate-line-palm-career": { hero: "/images/blog/fate-line-palm-career.svg", inline: "/images/blog/fate-line-palm-career-inline.svg" },
+  "life-line-myths-debunked": { hero: "/images/blog/life-line-myths-debunked.svg", inline: "/images/blog/life-line-myths-debunked-inline.svg" },
+  "head-line-palm-meaning": { hero: "/images/blog/head-line-palm-meaning.svg", inline: "/images/blog/head-line-palm-meaning-inline.svg" },
+  "ai-palm-reading-online": { hero: "/images/blog/ai-palm-reading-online.svg", inline: "/images/blog/ai-palm-reading-online-inline.svg" },
+  "seven-mounts-of-palm": { hero: "/images/blog/seven-mounts-of-palm.svg", inline: "/images/blog/seven-mounts-of-palm-inline.svg" },
+  "vedic-vs-western-palmistry": { hero: "/images/blog/vedic-vs-western-palmistry.svg", inline: "/images/blog/vedic-vs-western-palmistry-inline.svg" },
 };

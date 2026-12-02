@@ -66,6 +66,13 @@ const PALM_GUIDES: Record<string, string[]> = {
   "marriage-line-palm-meaning": ["marriage-line", "heart-line", "hast-rekha-palmistry"],
   "heart-line-curved-vs-straight": ["heart-line", "marriage-line", "hast-rekha-palmistry"],
   "palm-reading-compatibility": ["heart-line", "marriage-line", "learn-palmistry"],
+  "money-line-palm-wealth-signs": ["money-line", "fate-line", "hast-rekha-palmistry"],
+  "fate-line-palm-career": ["career-line", "fate-line", "hast-rekha-palmistry"],
+  "life-line-myths-debunked": ["life-line", "health-line", "hast-rekha-palmistry"],
+  "head-line-palm-meaning": ["learn-palmistry", "career-line", "hast-rekha-palmistry"],
+  "ai-palm-reading-online": ["hast-rekha-palmistry", "best-palmistry-india", "palmistry-vs-astrology"],
+  "seven-mounts-of-palm": ["hast-rekha-palmistry", "palm-signs", "learn-palmistry"],
+  "vedic-vs-western-palmistry": ["palmistry-vs-astrology", "hast-rekha-palmistry", "learn-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */
