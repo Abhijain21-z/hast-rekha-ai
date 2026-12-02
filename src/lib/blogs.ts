@@ -1,6 +1,7 @@
 import blogsJson from "@/content/blogs.json";
 import blogsUs01 from "@/content/blogs-us-01.json";
 import blogsUs02 from "@/content/blogs-us-02.json";
+import blogsUs03 from "@/content/blogs-us-03.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -38,6 +39,7 @@ const RETIRED_BLOG_SLUGS = new Set<string>(["diwali-pujan-vidhi"]);
 const US_SERIES: Blog[] = [
   ...(blogsUs01 as Blog[]),
   ...(blogsUs02 as Blog[]),
+  ...(blogsUs03 as Blog[]),
 ];
 
 export const BLOGS: Blog[] = [...US_SERIES, ...(blogsJson as Blog[])]

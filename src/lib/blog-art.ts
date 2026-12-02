@@ -92,4 +92,9 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "palm-lines-change-over-time": { hero: "/images/blog/palm-lines-change-over-time.svg", inline: "/images/blog/palm-lines-change-over-time-inline.svg" },
   "itchy-palm-meaning": { hero: "/images/blog/itchy-palm-meaning.svg", inline: "/images/blog/itchy-palm-meaning-inline.svg" },
   "rising-sign-vs-sun-sign": { hero: "/images/blog/rising-sign-vs-sun-sign.svg", inline: "/images/blog/rising-sign-vs-sun-sign-inline.svg" },
+  "moon-sign-meaning-vedic": { hero: "/images/blog/moon-sign-meaning-vedic.svg", inline: "/images/blog/moon-sign-meaning-vedic-inline.svg" },
+  "vedic-vs-western-astrology": { hero: "/images/blog/vedic-vs-western-astrology.svg", inline: "/images/blog/vedic-vs-western-astrology-inline.svg" },
+  "what-is-vedic-astrology": { hero: "/images/blog/what-is-vedic-astrology.svg", inline: "/images/blog/what-is-vedic-astrology-inline.svg" },
+  "planet-rulers-zodiac-signs": { hero: "/images/blog/planet-rulers-zodiac-signs.svg", inline: "/images/blog/planet-rulers-zodiac-signs-inline.svg" },
+  "zodiac-compatibility-beyond-sun-signs": { hero: "/images/blog/zodiac-compatibility-beyond-sun-signs.svg", inline: "/images/blog/zodiac-compatibility-beyond-sun-signs-inline.svg" },
 };

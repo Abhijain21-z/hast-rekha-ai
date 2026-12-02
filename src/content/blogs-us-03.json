@@ -1,0 +1,760 @@
+[
+ {
+  "slug": "moon-sign-meaning-vedic",
+  "cat": "graha",
+  "date": "2026-11-20",
+  "mins": 8,
+  "title": {
+   "en": "Moon Sign in Vedic Astrology: Your Emotional Blueprint",
+   "hi": "वैदिक ज्योतिष में चंद्र राशि: आपका भावनात्मक नक्शा"
+  },
+  "excerpt": {
+   "en": "Your moon sign is the Vedic rashi most people actually mean by 'my sign'. Learn what it describes, how to find it, and why it can differ from your sun sign.",
+   "hi": "वैदिक ज्योतिष में 'मेरी राशि' से अक्सर चंद्र राशि ही मतलब होती है। जानें यह क्या बताती है, इसे कैसे निकालें, और यह सूर्य राशि से अलग क्यों हो सकती है।"
+  },
+  "tags": {
+   "en": [
+    "moon sign",
+    "chandra rashi",
+    "vedic astrology moon",
+    "emotional astrology",
+    "birth chart"
+   ],
+   "hi": [
+    "चंद्र राशि",
+    "चंद्र राशि वैदिक",
+    "भावनात्मक ज्योतिष",
+    "जन्म कुंडली",
+    "राशि"
+   ]
+  },
+  "intro": [
+   {
+    "en": "In Western pop astrology, 'my sign' means the sun sign. In Vedic astrology, the moon sign is often the first thing a reader asks for. That is because the Moon is treated as the mind: the part of you that feels, reacts, seeks comfort and processes the day.",
+    "hi": "पश्चिमी पॉप ज्योतिष में 'मेरी राशि' का मतलब सूर्य राशि होता है। वैदिक ज्योतिष में पाठक अक्सर सबसे पहले चंद्र राशि पूछता है। कारण यह है कि चंद्रमा को मन माना जाता है: वह हिस्सा जो महसूस करता है, प्रतिक्रिया देता है, सुकून ढूँढता है और दिन को संसाधित करता है।"
+   },
+   {
+    "en": "This guide explains what the moon sign describes, how it is calculated, how it differs from the sun and rising signs, and what it cannot tell you. The aim is a clear, calm introduction — not a list of fixed personality labels.",
+    "hi": "यह गाइड बताती है कि चंद्र राशि क्या बताती है, उसे कैसे निकाला जाता है, वह सूर्य और लग्न राशि से कैसे अलग है, और वह क्या नहीं बता सकती। लक्ष्य साफ़ और शांत परिचय है — तय व्यक्तित्व लेबल की सूची नहीं।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "What the Moon Sign Describes",
+     "hi": "चंद्र राशि क्या बताती है"
+    },
+    "p": [
+     {
+      "en": "The moon sign, or Chandra Rashi, describes emotional temperament: what makes you feel safe, how you recharge, how you react when stressed, and what kind of care feels natural to you. It is the inner weather, not the public face.",
+      "hi": "चंद्र राशि भावनात्मक स्वभाव बताती है: किससे सुरक्षित महसूस होता है, आप कैसे रिचार्ज होते हैं, तनाव में कैसे प्रतिक्रिया देते हैं, और कैसी देखभाल स्वाभाविक लगती है। यह भीतरी मौसम है, सार्वजनिक चेहरा नहीं।"
+     },
+     {
+      "en": "Two people with the same sun sign can have very different moon signs, which is why one horoscope description rarely fits both. The moon changes sign roughly every two and a half days, so birth date alone is not enough for an exact answer.",
+      "hi": "एक ही सूर्य राशि वाले दो लोगों की चंद्र राशि बहुत अलग हो सकती है, इसीलिए एक राशिफल दोनों पर शायद ही लागू हो। चंद्रमा लगभग ढाई दिन में राशि बदलता है, इसलिए सिर्फ़ जन्म तारीख सटीक जवाब के लिए पर्याप्त नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How to Find Your Moon Sign",
+     "hi": "अपनी चंद्र राशि कैसे निकालें"
+    },
+    "p": [
+     {
+      "en": "You need the date, time and place of birth. A Vedic chart calculator converts the birth moment into planetary positions using the sidereal zodiac and the Lahiri ayanamsa. The Moon's position at that moment gives the Chandra Rashi and the Nakshatra.",
+      "hi": "जन्म की तारीख, समय और जगह चाहिए। वैदिक कुंडली कैलकुलेटर जन्म के क्षण को निरयन राशिचक्र और लाहिरी अयनांश से ग्रह स्थितियों में बदलता है। उस समय चंद्रमा की स्थिति चंद्र राशि और नक्षत्र देती है।"
+     },
+     {
+      "en": "If the time is uncertain by a few hours, the moon sign can still be correct, but the nakshatra and ascendant may shift. Write down the source of the time — hospital record, birth certificate, family memory — so you know how much confidence to place in the result.",
+      "hi": "अगर समय कुछ घंटे अनिश्चित है, तो चंद्र राशि सही रह सकती है, पर नक्षत्र और लग्न बदल सकते हैं। समय का स्रोत लिखें — अस्पताल रिकॉर्ड, जन्म प्रमाणपत्र, परिवार की याद — ताकि पता रहे कि नतीजे पर कितना भरोसा करना है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Moon Sign vs Sun Sign vs Rising Sign",
+     "hi": "चंद्र, सूर्य और लग्न राशि में अंतर"
+    },
+    "p": [
+     {
+      "en": "The sun sign is the core drive and identity. The moon sign is the emotional body. The rising sign is the social interface and first impression. A simple way to remember it: sun = what I am building, moon = what I need, rising = how I arrive.",
+      "hi": "सूर्य राशि मूल प्रेरणा और पहचान है। चंद्र राशि भावनात्मक शरीर है। लग्न राशि सामाजिक सतह और पहली छाप है। याद रखने का आसान तरीका: सूर्य = मैं क्या बना रहा हूँ, चंद्र = मुझे क्या चाहिए, लग्न = मैं कैसे पहुँचता हूँ।"
+     },
+     {
+      "en": "When a horoscope feels wrong, check which layer it is describing. A sun-sign reading about career may miss your moon-sign need for security, and a moon-sign reading about emotions may miss your rising-sign style of handling conflict.",
+      "hi": "जब राशिफल गलत लगे, तो देखें कि वह कौन-सी परत बता रहा है। करियर पर सूर्य राशि की पढ़ाई आपकी चंद्र राशि की सुरक्षा की ज़रूरत छोड़ सकती है, और भावनाओं पर चंद्र राशि की पढ़ाई टकराव संभालने की लग्न शैली छोड़ सकती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "The Moon in the Twelve Rashis",
+     "hi": "बारह राशियों में चंद्रमा"
+    },
+    "p": [
+     {
+      "en": "Traditional descriptions are short and symbolic. Moon in Aries is read as quick, direct and restless; in Taurus as steady, sensual and comfort-loving; in Gemini as curious and talkative; in Cancer as protective and deeply feeling; in Leo as warm and proud; in Virgo as careful and service-minded.",
+      "hi": "पारंपरिक वर्णन छोटे और प्रतीकात्मक हैं। मेष में चंद्रमा को तेज़, सीधा और बेचैन माना जाता है; वृषभ में स्थिर, इंद्रिय-प्रिय और सुकून-प्रिय; मिथुन में जिज्ञासु और बातूनी; कर्क में रक्षात्मक और गहरा महसूस करने वाला; सिंह में गर्मजोश और गर्वीला; कन्या में सावधान और सेवा-भाव वाला।"
+     },
+     {
+      "en": "Moon in Libra seeks balance and company; in Scorpio feels intensely and values privacy; in Sagittarius needs meaning and movement; in Capricorn is reserved and responsibility-focused; in Aquarius is detached and idea-led; in Pisces is imaginative and porous to atmosphere. These are starting points, not full portraits.",
+      "hi": "तुला में चंद्रमा संतुलन और साथ चाहता है; वृश्चिक में तीव्र महसूस करता है और निजता को महत्व देता है; धनु में अर्थ और गति चाहिए; मकर में संयमित और ज़िम्मेदारी-केंद्रित; कुंभ में अलग और विचार-प्रधान; मीन में कल्पनाशील और माहौल से प्रभावित। ये शुरुआती बिंदु हैं, पूरे चित्र नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Moon Sign and Relationships",
+     "hi": "चंद्र राशि और रिश्ते"
+    },
+    "p": [
+     {
+      "en": "In relationship readings, the moon sign is used to understand emotional needs: how much reassurance a person wants, how they handle distance, and what makes them feel at home. Two people can love each other and still have very different moon needs.",
+      "hi": "रिश्तों की पढ़ाई में चंद्र राशि भावनात्मक ज़रूरतें समझने के लिए उपयोग होती है: किसे कितना आश्वासन चाहिए, दूरी कैसे संभालते हैं, और किससे घर जैसा लगता है। दो लोग एक-दूसरे से प्यार कर सकते हैं और फिर भी उनकी चंद्र ज़रूरतें बहुत अलग हो सकती हैं।"
+     },
+     {
+      "en": "The useful conversation is not 'your moon sign is wrong for mine'. It is 'when you go quiet, do you need space or company?' Astrology can open that conversation, but the answer has to come from the person.",
+      "hi": "उपयोगी बातचीत 'तुम्हारी चंद्र राशि मेरे लिए गलत है' नहीं है। यह है 'जब तुम चुप हो जाते हो, तो जगह चाहिए या साथ?' ज्योतिष बातचीत खोल सकता है, पर जवाब व्यक्ति से ही आना चाहिए।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What the Moon Sign Cannot Decide",
+     "hi": "चंद्र राशि क्या तय नहीं कर सकती"
+    },
+    "p": [
+     {
+      "en": "It cannot decide your career, income, health or marriage. It cannot tell you whether a relationship will last, and it cannot explain every mood. Emotional life is shaped by sleep, stress, upbringing, trauma, health and circumstance far more than by a lunar position.",
+      "hi": "यह आपका करियर, आय, स्वास्थ्य या विवाह तय नहीं कर सकती। यह नहीं बता सकती कि रिश्ता टिकेगा या नहीं, और हर मूड की व्याख्या नहीं कर सकती। भावनात्मक जीवन नींद, तनाव, पालन-पोषण, आघात, स्वास्थ्य और परिस्थिति से कहीं अधिक बनता है, चंद्रमा की स्थिति से नहीं।"
+     },
+     {
+      "en": "If you are struggling emotionally, a chart is not a substitute for a therapist, a doctor or a trusted friend. Astrology can be a reflective language; care is something else.",
+      "hi": "अगर भावनात्मक रूप से संघर्ष हो रहा है, तो कुंडली थेरेपिस्ट, डॉक्टर या भरोसेमंद मित्र की जगह नहीं ले सकती। ज्योतिष चिंतन की भाषा हो सकता है; देखभाल कुछ और है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "No controlled study shows that the Moon's zodiac position at birth predicts emotional traits or relationship outcomes. The Moon does affect tides and some biological rhythms, but not personality in the way astrology describes.",
+      "hi": "कोई नियंत्रित अध्ययन यह नहीं दिखाता कि जन्म के समय चंद्रमा की राशि भावनात्मक गुण या रिश्तों के नतीजे बताती है। चंद्रमा ज्वार और कुछ जैविक लय को प्रभावित करता है, पर व्यक्तित्व को उस तरह नहीं जैसा ज्योतिष बताता है।"
+     },
+     {
+      "en": "Use the moon sign as a vocabulary for needs and comfort. Then test it against your real life, and keep what helps you communicate better.",
+      "hi": "चंद्र राशि को ज़रूरतों और सुकून की शब्दावली की तरह उपयोग करें। फिर उसे अपने असली जीवन से जाँचें, और जो बातचीत बेहतर करे उसे रखें।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Your moon sign describes emotional needs, not destiny. Use it to ask better questions about comfort and care — and keep the answers grounded in real conversation.",
+   "hi": "चंद्र राशि भावनात्मक ज़रूरतें बताती है, भाग्य नहीं। इससे सुकून और देखभाल पर बेहतर सवाल पूछें — और जवाब असली बातचीत में ढूँढें।"
+  }
+ },
+ {
+  "slug": "vedic-vs-western-astrology",
+  "cat": "graha",
+  "date": "2026-11-19",
+  "mins": 8,
+  "title": {
+   "en": "Vedic vs Western Astrology: What's Actually Different",
+   "hi": "वैदिक और पश्चिमी ज्योतिष: असल में क्या अलग है"
+  },
+  "excerpt": {
+   "en": "Same sky, different starting point. Vedic and Western astrology use different zodiacs, house systems and timing methods. Here is a clear comparison without the hype.",
+   "hi": "आकाश एक, शुरुआती बिंदु अलग। वैदिक और पश्चिमी ज्योतिष अलग राशिचक्र, भाव प्रणाली और समय-विधियाँ उपयोग करते हैं। साफ़ तुलना, बिना शोर के।"
+  },
+  "tags": {
+   "en": [
+    "vedic vs western astrology",
+    "sidereal zodiac",
+    "tropical zodiac",
+    "jyotish",
+    "astrology systems"
+   ],
+   "hi": [
+    "वैदिक पश्चिमी ज्योतिष",
+    "निरयन राशिचक्र",
+    "सायन राशिचक्र",
+    "ज्योतिष",
+    "ज्योतिष प्रणाली"
+   ]
+  },
+  "intro": [
+   {
+    "en": "A common confusion: you are a Leo in one astrology app and a Cancer in another. Nothing is broken. The two apps are probably using different zodiacs. Vedic astrology uses the sidereal zodiac; most Western astrology uses the tropical zodiac.",
+    "hi": "एक आम उलझन: किसी ज्योतिष ऐप में आप सिंह हैं और किसी में कर्क। कुछ टूटा नहीं है। दोनों ऐप शायद अलग राशिचक्र उपयोग कर रहे हैं। वैदिक ज्योतिष निरयन राशिचक्र उपयोग करता है; ज़्यादातर पश्चिमी ज्योतिष सायन राशिचक्र।"
+   },
+   {
+    "en": "This guide compares the two systems fairly: what each measures, why the signs shift, how houses and timing differ, and which one you should use. The short answer is that consistency matters more than superiority.",
+    "hi": "यह गाइड दोनों व्यवस्थाओं की निष्पक्ष तुलना करती है: हर एक क्या नापती है, राशियाँ क्यों खिसकती हैं, भाव और समय कैसे अलग हैं, और आपको कौन-सी उपयोग करनी चाहिए। छोटा जवाब: श्रेष्ठता से ज़्यादा निरंतरता मायने रखती है।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "Two Zodiacs, One Sky",
+     "hi": "दो राशिचक्र, एक आकाश"
+    },
+    "p": [
+     {
+      "en": "The tropical zodiac starts at the spring equinox and divides the year into twelve equal signs. It is tied to seasons, not to the actual stars behind the Sun. The sidereal zodiac starts from fixed stars and tracks where the planets actually appear against them.",
+      "hi": "सायन राशिचक्र वसंत विषुव से शुरू होकर साल को बारह बराबर राशियों में बाँटता है। यह ऋतुओं से जुड़ा है, उन असली तारों से नहीं जो सूर्य के पीछे दिखते हैं। निरयन राशिचक्र स्थिर तारों से शुरू होता है और देखता है कि ग्रह उनके सामने असल में कहाँ दिखते हैं।"
+     },
+     {
+      "en": "Because Earth's axis wobbles slowly, the two starting points have drifted apart by about 24 degrees. That is roughly one sign. So a planet at 5 degrees Leo in the tropical chart may sit at 11 degrees Cancer in the sidereal chart.",
+      "hi": "पृथ्वी की धुरी धीरे-धीरे हिलती है, इसलिए दोनों शुरुआती बिंदु लगभग 24 अंश दूर खिसक चुके हैं। यह लगभग एक राशि है। इसलिए सायन कुंडली में सिंह के 5 अंश पर बैठा ग्रह निरयन कुंडली में कर्क के 11 अंश पर हो सकता है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "The Ayanamsa Explained Simply",
+     "hi": "अयनांश आसान भाषा में"
+    },
+    "p": [
+     {
+      "en": "The gap between the two zodiacs is called the ayanamsa. Vedic astrologers most often use the Lahiri ayanamsa, which is currently around 24 degrees. Different ayanamsa choices can move a planet by a fraction of a degree, which matters mainly near sign boundaries.",
+      "hi": "दोनों राशिचक्रों के बीच के अंतर को अयनांश कहते हैं। वैदिक ज्योतिषी अक्सर लाहिरी अयनांश उपयोग करते हैं, जो अभी लगभग 24 अंश है। अलग अयनांश चुनने से ग्रह कुछ अंश का हिस्सा खिसक सकता है, जो मुख्य रूप से राशि की सीमा के पास मायने रखता है।"
+     },
+     {
+      "en": "This is why two Vedic calculators can occasionally disagree by a day or a degree. It is not a conspiracy; it is a choice of reference frame. Ask which ayanamsa a calculator uses before comparing results.",
+      "hi": "इसीलिए दो वैदिक कैलकुलेटर कभी-कभी एक दिन या एक अंश से अलग हो सकते हैं। यह साज़िश नहीं, संदर्भ का चुनाव है। नतीजे तुलना करने से पहले पूछें कि कैलकुलेटर कौन-सा अयनांश उपयोग करता है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Houses and Chart Structure",
+     "hi": "भाव और कुंडली की बनावट"
+    },
+    "p": [
+     {
+      "en": "Western charts commonly use Placidus or Koch houses, which divide the sky by time and can produce unequal houses. Vedic charts usually use whole-sign houses: the rising sign is the first house, and each following sign is the next house.",
+      "hi": "पश्चिमी कुंडलियाँ अक्सर प्लासिडस या कोच भाव उपयोग करती हैं, जो आकाश को समय से बाँटते हैं और असमान भाव बना सकते हैं। वैदिक कुंडलियाँ आमतौर पर पूर्ण-राशि भाव उपयोग करती हैं: लग्न पहला भाव, और हर अगली राशि अगला भाव।"
+     },
+     {
+      "en": "This changes which house a planet is said to occupy. A planet near the end of a sign may fall in the next house in one system and stay in the same sign-house in the other. Neither is a mistake; they are different conventions.",
+      "hi": "इससे बदल जाता है कि ग्रह किस भाव में माना जाएगा। राशि के अंत के पास का ग्रह एक व्यवस्था में अगले भाव में जा सकता है और दूसरी में उसी राशि-भाव में रह सकता है। कोई गलती नहीं; दोनों अलग परंपराएँ हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Timing: Dashas vs Transits",
+     "hi": "समय: दशा बनाम गोचर"
+    },
+    "p": [
+     {
+      "en": "Vedic astrology has a distinctive timing system called Vimshottari Dasha, which divides life into planetary periods and sub-periods. Western astrology leans more on transits, progressions and returns. Both are attempts to describe change over time.",
+      "hi": "वैदिक ज्योतिष में विंशोत्तरी दशा नाम की खास समय-व्यवस्था है, जो जीवन को ग्रहों के बड़े और छोटे कालखंडों में बाँटती है। पश्चिमी ज्योतिष गोचर, प्रोग्रेशन और रिटर्न पर अधिक झुकता है। दोनों समय के साथ बदलाव बताने की कोशिशें हैं।"
+     },
+     {
+      "en": "A Vedic reader may say 'you are in a Saturn period'; a Western reader may say 'Saturn is transiting your tenth house'. The words sound similar but the methods are different. Mixing them without care produces confusing readings.",
+      "hi": "वैदिक पाठक कह सकता है 'आप शनि की दशा में हैं'; पश्चिमी पाठक कह सकता है 'शनि आपके दशम भाव से गुज़र रहा है'। शब्द मिलते-जुलते हैं पर तरीके अलग। बिना सावधानी मिलाने पर उलझन भरी पढ़ाई बनती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Which System Should You Use?",
+     "hi": "कौन-सी व्यवस्था उपयोग करें"
+    },
+    "p": [
+     {
+      "en": "Use the system you understand and can verify. If your family tradition is Vedic, stay with a Vedic calculator and a consistent ayanamsa. If you learned Western astrology, stay tropical. Switching systems mid-question is the fastest way to get contradictory answers.",
+      "hi": "वह व्यवस्था उपयोग करें जिसे आप समझते और जाँच सकते हैं। अगर पारिवारिक परंपरा वैदिक है, तो वैदिक कैलकुलेटर और एक ही अयनांश पर टिकें। अगर पश्चिमी ज्योतिष सीखा है, तो सायन पर रहें। सवाल के बीच में व्यवस्था बदलना सबसे तेज़ तरीका है उलटे जवाब पाने का।"
+     },
+     {
+      "en": "For a beginner, the practical rule is simple: pick one chart, write down the settings, and compare interpretations against your own life. A system you can test is more useful than a system you merely admire.",
+      "hi": "शुरुआती के लिए व्यावहारिक नियम आसान है: एक कुंडली चुनें, सेटिंग्स लिखें, और व्याख्याओं को अपने जीवन से तुलना करें। जिस व्यवस्था को जाँच सकें वह उससे अधिक उपयोगी है जिसे सिर्फ़ सराहते हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Neither System Can Do",
+     "hi": "दोनों में से कोई क्या नहीं कर सकती"
+    },
+    "p": [
+     {
+      "en": "Neither system has been shown to predict life events under controlled conditions. Both are symbolic languages that some people find meaningful for reflection. Neither should replace medical, financial or legal advice.",
+      "hi": "नियंत्रित परिस्थितियों में किसी भी व्यवस्था ने जीवन की घटनाएँ बता देना साबित नहीं किया है। दोनों प्रतीक भाषाएँ हैं जिन्हें कुछ लोग चिंतन के लिए अर्थपूर्ण मानते हैं। कोई भी चिकित्सकीय, वित्तीय या कानूनी सलाह की जगह नहीं ले सकती।"
+     },
+     {
+      "en": "The healthiest comparison is not 'which is true' but 'which helps me ask better questions without giving away my judgement'. That question keeps the tradition in its proper place.",
+      "hi": "सबसे स्वस्थ तुलना 'कौन-सी सच है' नहीं, बल्कि 'कौन-सी मुझे बेहतर सवाल पूछने में मदद करती है बिना मेरा निर्णय छीने' है। यह सवाल परंपरा को उसकी सही जगह रखता है।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Vedic and Western astrology measure from different starting points. Pick one system, note its settings, and never compare a sidereal sign with a tropical sign as if they were the same thing.",
+   "hi": "वैदिक और पश्चिमी ज्योतिष अलग शुरुआती बिंदुओं से नापते हैं। एक व्यवस्था चुनें, उसकी सेटिंग्स लिखें, और निरयन राशि की सायन राशि से ऐसे तुलना न करें जैसे दोनों एक हों।"
+  }
+ },
+ {
+  "slug": "what-is-vedic-astrology",
+  "cat": "graha",
+  "date": "2026-11-18",
+  "mins": 9,
+  "title": {
+   "en": "What Is Vedic Astrology? A Plain-English Beginner's Guide",
+   "hi": "वैदिक ज्योतिष क्या है? आसान भाषा में शुरुआती गाइड"
+  },
+  "excerpt": {
+   "en": "Jyotish explained without jargon: the nine grahas, twelve rashis, houses, nakshatras and dashas — and what a Vedic chart can and cannot tell you.",
+   "hi": "ज्योतिष बिना कठिन शब्दों में: नौ ग्रह, बारह राशियाँ, भाव, नक्षत्र और दशाएँ — और वैदिक कुंडली क्या बता सकती है और क्या नहीं।"
+  },
+  "tags": {
+   "en": [
+    "what is vedic astrology",
+    "jyotish meaning",
+    "vedic birth chart",
+    "nakshatra",
+    "hindu astrology"
+   ],
+   "hi": [
+    "वैदिक ज्योतिष",
+    "ज्योतिष अर्थ",
+    "वैदिक कुंडली",
+    "नक्षत्र",
+    "हिंदू ज्योतिष"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Vedic astrology, called Jyotish in Sanskrit, is an Indian system of reading the sky. The word roughly means 'light' or 'the science of light'. It uses the actual positions of the planets against the fixed stars, along with a set of interpretive tools developed over centuries.",
+    "hi": "वैदिक ज्योतिष, संस्कृत में ज्योतिष, आकाश पढ़ने की भारतीय व्यवस्था है। शब्द का अर्थ लगभग 'प्रकाश' या 'प्रकाश का विज्ञान' है। यह स्थिर तारों के सामने ग्रहों की असली स्थिति का उपयोग करता है, साथ में सदियों में बने अर्थ-निकालने के औज़ार।"
+   },
+   {
+    "en": "This guide is for someone who has seen the words 'lagna', 'rashi', 'nakshatra' and 'dasha' and wants a clear explanation. It covers the main building blocks, how a reading is assembled, and the limits every honest reader should state.",
+    "hi": "यह गाइड उनके लिए है जिन्होंने 'लग्न', 'राशि', 'नक्षत्र' और 'दशा' शब्द देखे हैं और साफ़ समझ चाहते हैं। इसमें मुख्य हिस्से, पढ़ाई कैसे बनती है, और वे सीमाएँ हैं जो हर ईमानदार पाठक को बतानी चाहिए।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "The Nine Grahas",
+     "hi": "नौ ग्रह"
+    },
+    "p": [
+     {
+      "en": "Jyotish uses nine grahas: the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu. Rahu and Ketu are not physical planets; they are the two points where the Moon's path crosses the Sun's path, called the lunar nodes.",
+      "hi": "ज्योतिष नौ ग्रह उपयोग करता है: सूर्य, चंद्रमा, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु। राहु और केतु भौतिक ग्रह नहीं; वे दो बिंदु हैं जहाँ चंद्रमा का मार्ग सूर्य के मार्ग को काटता है, जिन्हें चंद्र नोड कहते हैं।"
+     },
+     {
+      "en": "Each graha is associated with a set of themes: the Sun with identity and authority, the Moon with mind and comfort, Mars with energy and conflict, Mercury with communication, Jupiter with growth and wisdom, Venus with love and beauty, Saturn with discipline and delay.",
+      "hi": "हर ग्रह कुछ विषयों से जुड़ा है: सूर्य पहचान और अधिकार से, चंद्रमा मन और सुकून से, मंगल ऊर्जा और टकराव से, बुध संचार से, गुरु विकास और बुद्धि से, शुक्र प्रेम और सुंदरता से, शनि अनुशासन और देरी से।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Rashis, Bhavas and the Lagna",
+     "hi": "राशियाँ, भाव और लग्न"
+    },
+    "p": [
+     {
+      "en": "The zodiac is divided into twelve rashis, each about 30 degrees wide. The rising sign at the moment of birth becomes the lagna, the first house. The remaining signs follow in order and become the twelve bhavas, or houses of life.",
+      "hi": "राशिचक्र बारह राशियों में बँटा है, हर एक लगभग 30 अंश चौड़ी। जन्म के समय उठती राशि लग्न बनती है, पहला भाव। बाकी राशियाँ क्रम में आकर बारह भाव बनाती हैं।"
+     },
+     {
+      "en": "Houses describe life areas: body and self, money, communication, home, creativity, health, partnership, shared resources, higher learning, career, gains and release. A planet's house placement is read together with its sign and the houses it rules.",
+      "hi": "भाव जीवन के क्षेत्र बताते हैं: शरीर और स्वयं, धन, संचार, घर, रचनात्मकता, स्वास्थ्य, साझेदारी, साझा संसाधन, उच्च शिक्षा, करियर, लाभ और मुक्ति। ग्रह का भाव उसकी राशि और उसके स्वामित्व वाले भावों के साथ पढ़ा जाता है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Nakshatras: The 27 Lunar Mansions",
+     "hi": "नक्षत्र: 27 चंद्र स्थान"
+    },
+    "p": [
+     {
+      "en": "The zodiac is also divided into 27 nakshatras of about 13 degrees each. They add a finer layer of meaning and are used for naming, compatibility and dasha calculations. Each nakshatra has a ruling planet and a set of symbolic qualities.",
+      "hi": "राशिचक्र 27 नक्षत्रों में भी बँटा है, हर एक लगभग 13 अंश। ये अर्थ की महीन परत जोड़ते हैं और नामकरण, अनुकूलता तथा दशा गणना में उपयोग होते हैं। हर नक्षत्र का स्वामी ग्रह और प्रतीकात्मक गुण होते हैं।"
+     },
+     {
+      "en": "The nakshatra is often more specific than the rashi. Two people can share a moon sign but sit in different nakshatras, which is one reason their emotional descriptions differ.",
+      "hi": "नक्षत्र अक्सर राशि से अधिक विशिष्ट होता है। दो लोगों की चंद्र राशि एक हो सकती है पर नक्षत्र अलग, और यही एक कारण है कि उनके भावनात्मक वर्णन अलग होते हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Dashas: The Timing Layer",
+     "hi": "दशाएँ: समय की परत"
+    },
+    "p": [
+     {
+      "en": "Vimshottari Dasha is a 120-year cycle of planetary periods. The starting period is calculated from the Moon's nakshatra at birth. Each major period has sub-periods, and readers use them to describe phases of life.",
+      "hi": "विंशोत्तरी दशा ग्रहों के कालखंडों का 120 वर्ष का चक्र है। शुरुआती कालखंड जन्म के समय चंद्रमा के नक्षत्र से निकाला जाता है। हर बड़े कालखंड के उप-कालखंड होते हैं, और पाठक इनसे जीवन के चरण बताते हैं।"
+     },
+     {
+      "en": "A dasha is not a schedule of events. It is a lens: a Saturn period may be read as a time for structure, patience and responsibility, not as a guarantee of hardship. The same period can look very different in two lives.",
+      "hi": "दशा घटनाओं की समय-सारणी नहीं। यह एक लेंस है: शनि की दशा को ढाँचे, धैर्य और ज़िम्मेदारी का समय माना जा सकता है, कठिनाई की गारंटी नहीं। एक ही दशा दो जीवन में बहुत अलग दिख सकती है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How a Reading Is Assembled",
+     "hi": "पढ़ाई कैसे बनती है"
+    },
+    "p": [
+     {
+      "en": "A reader starts with the lagna, then looks at the Moon and Sun, the placement of each planet, the houses they rule, and the aspects between them. Then come the nakshatras, dashas and divisional charts. A responsible reading names the method and the uncertainty.",
+      "hi": "पाठक लग्न से शुरू करता है, फिर चंद्रमा और सूर्य, हर ग्रह की स्थिति, उसके स्वामित्व वाले भाव और उनके बीच दृष्टि देखता है। फिर नक्षत्र, दशाएँ और विभाजन कुंडलियाँ आती हैं। ज़िम्मेदार पढ़ाई तरीका और अनिश्चितता दोनों बताती है।"
+     },
+     {
+      "en": "A reading that jumps straight to a prediction without showing the chart is not a reading. It is a performance. Ask to see the chart and the reasoning.",
+      "hi": "जो पढ़ाई कुंडली दिखाए बिना सीधे भविष्यवाणी पर कूदे, वह पढ़ाई नहीं, प्रदर्शन है। कुंडली और तर्क देखने के लिए कहें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Common Myths About Vedic Astrology",
+     "hi": "वैदिक ज्योतिष के आम मिथक"
+    },
+    "p": [
+     {
+      "en": "Myth one: it is a religion. Jyotish developed inside a religious culture, but a chart is a calculation, not a ritual. Myth two: it can predict everything. It cannot. Myth three: a bad chart means a bad life. No chart has been shown to determine outcomes.",
+      "hi": "मिथक एक: यह धर्म है। ज्योतिष धार्मिक संस्कृति में विकसित हुआ, पर कुंडली गणना है, अनुष्ठान नहीं। मिथक दो: यह सब कुछ बता सकता है। नहीं बता सकता। मिथक तीन: बुरी कुंडली का अर्थ बुरा जीवन है। किसी कुंडली ने नतीजे तय करना साबित नहीं किया।"
+     },
+     {
+      "en": "Myth four: remedies are compulsory. Traditional remedies exist, but no remedy has been shown to change a predicted event. If a remedy is expensive or fear-based, walk away.",
+      "hi": "मिथक चार: उपाय ज़रूरी हैं। पारंपरिक उपाय मौजूद हैं, पर किसी उपाय ने बताई गई घटना बदलना साबित नहीं किया। अगर उपाय महँगा या डर पर आधारित हो, तो दूर हटें।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Vedic Astrology Cannot Do",
+     "hi": "वैदिक ज्योतिष क्या नहीं कर सकता"
+    },
+    "p": [
+     {
+      "en": "It cannot diagnose illness, choose a medical treatment, guarantee a marriage, predict an exam result or tell you when someone will die. It cannot replace a financial adviser, a lawyer or a doctor. Anyone who claims otherwise is selling certainty that does not exist.",
+      "hi": "यह बीमारी निदान नहीं कर सकता, इलाज नहीं चुन सकता, विवाह की गारंटी नहीं दे सकता, परीक्षा परिणाम नहीं बता सकता या किसी की मृत्यु का समय नहीं बता सकता। यह वित्तीय सलाहकार, वकील या डॉक्टर की जगह नहीं ले सकता। जो इसके उलट दावा करे, वह ऐसी निश्चितता बेच रहा है जो नहीं है।"
+     },
+     {
+      "en": "What it can do is offer a symbolic map of temperament and timing. Used lightly, that map can prompt reflection. Used as a verdict, it becomes a cage.",
+      "hi": "यह जो कर सकता है वह स्वभाव और समय का प्रतीकात्मक नक्शा है। हल्के से उपयोग करें तो वह चिंतन का संकेत बनता है। फैसले की तरह उपयोग करें तो पिंजरा बन जाता है।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Vedic astrology is a symbolic system, not a science of outcomes. Learn the building blocks, ask for the chart, and keep medical, legal and money decisions with qualified people.",
+   "hi": "वैदिक ज्योतिष प्रतीकों की व्यवस्था है, नतीजों का विज्ञान नहीं। इसके हिस्से सीखें, कुंडली दिखाने को कहें, और चिकित्सा, कानून व पैसे के फैसले योग्य लोगों के साथ रखें।"
+  }
+ },
+ {
+  "slug": "planet-rulers-zodiac-signs",
+  "cat": "graha",
+  "date": "2026-11-17",
+  "mins": 7,
+  "title": {
+   "en": "Which Planet Rules Your Zodiac Sign? A Simple Guide",
+   "hi": "आपकी राशि का स्वामी ग्रह कौन है? आसान गाइड"
+  },
+  "excerpt": {
+   "en": "Every zodiac sign has a ruling planet. Learn the traditional rulers, the modern additions, and how the ruler changes the way a sign expresses itself.",
+   "hi": "हर राशि का एक स्वामी ग्रह है। जानें पारंपरिक स्वामी, आधुनिक जोड़, और स्वामी ग्रह राशि की अभिव्यक्ति कैसे बदलता है।"
+  },
+  "tags": {
+   "en": [
+    "zodiac ruling planet",
+    "planet rulers",
+    "sign ruler astrology",
+    "vedic planets",
+    "zodiac signs"
+   ],
+   "hi": [
+    "राशि स्वामी ग्रह",
+    "ग्रह स्वामित्व",
+    "राशि का ग्रह",
+    "वैदिक ग्रह",
+    "राशियाँ"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Every zodiac sign has a ruling planet, and that planet is one of the fastest ways to understand why two signs with similar descriptions behave so differently. Aries and Scorpio are both associated with intensity, but their rulers — Mars and Mars/Pluto — express it in different ways.",
+    "hi": "हर राशि का एक स्वामी ग्रह है, और यही सबसे तेज़ तरीका है यह समझने का कि एक जैसे वर्णन वाली दो राशियाँ इतनी अलग क्यों व्यवहार करती हैं। मेष और वृश्चिक दोनों तीव्रता से जुड़े हैं, पर उनके स्वामी — मंगल और मंगल/प्लूटो — उसे अलग तरह से व्यक्त करते हैं।"
+   },
+   {
+    "en": "This guide lists the traditional rulers used in Vedic astrology, notes the modern Western additions, and explains how to use rulership without turning it into a fixed personality test.",
+    "hi": "यह गाइड वैदिक ज्योतिष के पारंपरिक स्वामी बताती है, पश्चिमी आधुनिक जोड़ों को नोट करती है, और समझाती है कि स्वामित्व को तय व्यक्तित्व परीक्षण बनाए बिना कैसे उपयोग करें।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "What Rulership Means",
+     "hi": "स्वामित्व का अर्थ"
+    },
+    "p": [
+     {
+      "en": "In astrology, a planet 'rules' the sign it is strongest in, similar to a owner or a patron. The ruler describes the sign's motivation and style: what it wants, how it acts, and what it needs to feel secure.",
+      "hi": "ज्योतिष में ग्रह उस राशि का 'स्वामी' होता है जहाँ वह सबसे मज़बूत हो, जैसे मालिक या संरक्षक। स्वामी राशि की प्रेरणा और शैली बताता है: उसे क्या चाहिए, वह कैसे काम करती है, और सुरक्षित महसूस करने के लिए क्या ज़रूरी है।"
+     },
+     {
+      "en": "If you know a person's sun sign but not their chart, the ruler gives you a second layer. It explains why a Leo with a strong Moon behaves differently from a Leo with a strong Saturn, even though both share the same sun sign.",
+      "hi": "अगर किसी की सूर्य राशि पता है पर कुंडली नहीं, तो स्वामी दूसरी परत देता है। यह बताता है कि मज़बूत चंद्रमा वाला सिंह, मज़बूत शनि वाले सिंह से अलग क्यों व्यवहार करता है, जबकि सूर्य राशि एक ही है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "The Traditional Rulers",
+     "hi": "पारंपरिक स्वामी"
+    },
+    "p": [
+     {
+      "en": "Aries is ruled by Mars; Taurus by Venus; Gemini by Mercury; Cancer by the Moon; Leo by the Sun; Virgo by Mercury; Libra by Venus; Scorpio by Mars; Sagittarius by Jupiter; Capricorn by Saturn; Aquarius by Saturn; Pisces by Jupiter.",
+      "hi": "मेष का स्वामी मंगल; वृषभ का शुक्र; मिथुन का बुध; कर्क का चंद्रमा; सिंह का सूर्य; कन्या का बुध; तुला का शुक्र; वृश्चिक का मंगल; धनु का गुरु; मकर का शनि; कुंभ का शनि; मीन का गुरु।"
+     },
+     {
+      "en": "Notice that Mercury rules two signs, Gemini and Virgo, and so do Venus, Mars, Jupiter and Saturn. The Sun and Moon rule one sign each. This symmetry is part of the classical design.",
+      "hi": "ध्यान दें कि बुध दो राशियों — मिथुन और कन्या — का स्वामी है, और वही शुक्र, मंगल, गुरु तथा शनि के लिए भी सच है। सूर्य और चंद्रमा एक-एक राशि के स्वामी हैं। यह संतुलन शास्त्रीय रचना का हिस्सा है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Modern Rulers and the Outer Planets",
+     "hi": "आधुनिक स्वामी और बाहरी ग्रह"
+    },
+    "p": [
+     {
+      "en": "Western astrology later assigned Uranus to Aquarius, Neptune to Pisces and Pluto to Scorpio. Vedic astrology generally keeps the traditional rulers and treats the outer planets as secondary. Some modern Vedic readers use both.",
+      "hi": "पश्चिमी ज्योतिष ने बाद में कुंभ को यूरेनस, मीन को नेपच्यून और वृश्चिक को प्लूटो दिया। वैदिक ज्योतिष आमतौर पर पारंपरिक स्वामी रखता है और बाहरी ग्रहों को गौण मानता है। कुछ आधुनिक वैदिक पाठक दोनों उपयोग करते हैं।"
+     },
+     {
+      "en": "This is why an Aquarius description can sound like Saturn (structure, responsibility) in one book and Uranus (rebellion, innovation) in another. Both are describing the same sign from different traditions.",
+      "hi": "इसीलिए कुंभ का वर्णन किसी किताब में शनि (ढाँचा, ज़िम्मेदारी) जैसा और किसी में यूरेनस (विद्रोह, नवाचार) जैसा लगता है। दोनों एक ही राशि को अलग परंपराओं से बता रहे हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "How to Use the Ruler",
+     "hi": "स्वामी का उपयोग कैसे करें"
+    },
+    "p": [
+     {
+      "en": "Start with the sun sign, then ask where its ruler sits in the chart. A Leo with the Sun in the tenth house is read as someone who wants to be known for their work. A Leo with the Sun in the fourth house may express the same warmth mainly at home.",
+      "hi": "सूर्य राशि से शुरू करें, फिर पूछें कि उसका स्वामी कुंडली में कहाँ है। दशम भाव में सूर्य वाला सिंह उस व्यक्ति को बताता है जो अपने काम के लिए जाना जाना चाहता है। चतुर्थ भाव में सूर्य वाला सिंह वही गर्मजोशी मुख्य रूप से घर में दिखा सकता है।"
+     },
+     {
+      "en": "If you do not have a full chart, keep it simple: read the ruler's basic theme and compare it with the sign's theme. Mars adds drive; Venus adds charm; Mercury adds talk; Saturn adds caution; Jupiter adds optimism.",
+      "hi": "अगर पूरी कुंडली नहीं है, तो सरल रखें: स्वामी का मूल विषय पढ़ें और राशि के विषय से तुलना करें। मंगल गति जोड़ता है; शुक्र आकर्षण; बुध बातचीत; शनि सावधानी; गुरु आशावाद।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Rulership Does Not Mean",
+     "hi": "स्वामित्व का अर्थ क्या नहीं"
+    },
+    "p": [
+     {
+      "en": "It does not mean the planet controls you or that you share its mythology. It is a symbolic association, not a force. A Mars-ruled person is not destined to be a soldier, and a Venus-ruled person is not guaranteed a life of art and romance.",
+      "hi": "इसका अर्थ यह नहीं कि ग्रह आपको नियंत्रित करता है या आप उसकी पौराणिकता साझा करते हैं। यह प्रतीकात्मक संबंध है, शक्ति नहीं। मंगल-स्वामी व्यक्ति सैनिक होने के लिए बना नहीं, और शुक्र-स्वामी व्यक्ति के लिए कला और रोमांस का जीवन गारंटी नहीं।"
+     },
+     {
+      "en": "Rulership is most useful as a comparison tool. It helps you notice why two people with the same sign can want different things, and why a single description rarely covers a whole person.",
+      "hi": "स्वामित्व तुलना के औज़ार के रूप में सबसे उपयोगी है। यह देखने में मदद करता है कि एक ही राशि वाले दो लोग अलग चीज़ें क्यों चाहते हैं, और एक वर्णन पूरे व्यक्ति को क्यों नहीं ढकता।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "There is no evidence that planetary rulership predicts personality. The system is internally consistent and culturally important, but it is not empirical. That does not stop it from being a useful language for reflection.",
+      "hi": "इस बात का सबूत नहीं है कि ग्रह स्वामित्व व्यक्तित्व बताता है। व्यवस्था आंतरिक रूप से सुसंगत और सांस्कृतिक रूप से महत्वपूर्ण है, पर अनुभवजन्य नहीं। इससे यह चिंतन की उपयोगी भाषा बनना नहीं रुकता।"
+     },
+     {
+      "en": "Use the ruler as a prompt: what motivates this sign, and where does that motivation show up in my life? The answer is yours, not the planet's.",
+      "hi": "स्वामी को संकेत की तरह उपयोग करें: इस राशि की प्रेरणा क्या है, और वह मेरे जीवन में कहाँ दिखती है? जवाब आपका है, ग्रह का नहीं।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "The ruling planet adds nuance to a sign, not a verdict. Learn the traditional ruler first, then treat modern rulers as an extra lens.",
+   "hi": "स्वामी ग्रह राशि में बारीकी जोड़ता है, फैसला नहीं। पहले पारंपरिक स्वामी सीखें, फिर आधुनिक स्वामी को अतिरिक्त लेंस मानें।"
+  }
+ },
+ {
+  "slug": "zodiac-compatibility-beyond-sun-signs",
+  "cat": "rashi",
+  "date": "2026-11-16",
+  "mins": 8,
+  "title": {
+   "en": "Zodiac Compatibility: What Actually Matters Beyond Sun Signs",
+   "hi": "राशि अनुकूलता: सूर्य राशि से आगे असल में क्या मायने रखता है"
+  },
+  "excerpt": {
+   "en": "Sun-sign compatibility is a start, not a verdict. Learn how elements, moons, rising signs and communication styles shape a relationship — and what no chart can decide.",
+   "hi": "सूर्य राशि की अनुकूलता शुरुआत है, फैसला नहीं। जानें तत्व, चंद्र राशि, लग्न और संवाद शैली रिश्ते को कैसे बनाते हैं — और कौन-सी बात कोई कुंडली तय नहीं कर सकती।"
+  },
+  "tags": {
+   "en": [
+    "zodiac compatibility",
+    "sun sign compatibility",
+    "relationship astrology",
+    "moon sign compatibility",
+    "rashi matching"
+   ],
+   "hi": [
+    "राशि अनुकूलता",
+    "सूर्य राशि मिलान",
+    "रिश्ते ज्योतिष",
+    "चंद्र राशि मिलान",
+    "राशि मिलान"
+   ]
+  },
+  "intro": [
+   {
+    "en": "Zodiac compatibility is one of the most searched astrology topics, and one of the most oversimplified. A list that says 'Aries and Libra are opposites, so it will not work' ignores everything that makes a real relationship: communication, values, timing and effort.",
+    "hi": "राशि अनुकूलता ज्योतिष के सबसे अधिक खोजे जाने वाले विषयों में है, और सबसे अधिक सरल बनाए जाने वाले विषयों में भी। 'मेष और तुला विपरीत हैं, इसलिए नहीं चलेगा' कहने वाली सूची उन सब चीज़ों को छोड़ देती है जो असली रिश्ता बनाती हैं: संवाद, मूल्य, समय और प्रयास।"
+   },
+   {
+    "en": "This guide explains the traditional element matches, why the moon sign often matters more than the sun sign, how Vedic and Western compatibility methods differ, and the practical questions that predict a relationship better than any chart.",
+    "hi": "यह गाइड पारंपरिक तत्व-मिलान, चंद्र राशि सूर्य राशि से अधिक क्यों मायने रखती है, वैदिक और पश्चिमी अनुकूलता विधियाँ कैसे अलग हैं, और वे व्यावहारिक सवाल बताती है जो किसी कुंडली से बेहतर रिश्ता बताते हैं।"
+   }
+  ],
+  "sections": [
+   {
+    "h": {
+     "en": "Start With the Elements",
+     "hi": "तत्वों से शुरुआत करें"
+    },
+    "p": [
+     {
+      "en": "The twelve signs fall into four elements: fire (Aries, Leo, Sagittarius), earth (Taurus, Virgo, Capricorn), air (Gemini, Libra, Aquarius) and water (Cancer, Scorpio, Pisces). Signs of the same element usually share a basic rhythm and tend to understand each other quickly.",
+      "hi": "बारह राशियाँ चार तत्वों में बँटी हैं: अग्नि (मेष, सिंह, धनु), पृथ्वी (वृषभ, कन्या, मकर), वायु (मिथुन, तुला, कुंभ) और जल (कर्क, वृश्चिक, मीन)। एक ही तत्व की राशियाँ अक्सर मूल लय साझा करती हैं और जल्दी एक-दूसरे को समझती हैं।"
+     },
+     {
+      "en": "Fire and air tend to energise each other; earth and water tend to support each other. Fire and water can create steam — attraction plus friction. Earth and air can feel like two different languages. None of these pairs is doomed; each has a different work to do.",
+      "hi": "अग्नि और वायु एक-दूसरे को ऊर्जा देते हैं; पृथ्वी और जल एक-दूसरे को सहारा। अग्नि और जल भाप बना सकते हैं — आकर्षण के साथ टकराव। पृथ्वी और वायु दो अलग भाषाओं जैसे लग सकते हैं। इनमें से कोई जोड़ी बर्बाद नहीं; हर एक को अलग काम करना होता है।"
+     }
+    ]
+   },
+   {
+    "h": {
+      "en": "The Moon Sign Often Matters More",
+     "hi": "चंद्र राशि अक्सर अधिक मायने रखती है"
+    },
+    "p": [
+     {
+      "en": "Sun signs describe identity and ego. Moon signs describe emotional needs and comfort. In daily life, most relationship friction is about emotional needs: how much space, how much reassurance, how conflict is repaired.",
+      "hi": "सूर्य राशि पहचान और अहं बताती है। चंद्र राशि भावनात्मक ज़रूरतें और सुकून बताती है। रोज़ के जीवन में ज़्यादातर रिश्तों की टकराहट भावनात्मक ज़रूरतों पर होती है: कितनी जगह, कितना आश्वासन, टकराव कैसे सुधरे।"
+     },
+     {
+      "en": "A fire sun with a water moon may look bold outside and feel sensitive inside. A partner who only reads the sun sign will keep missing the moon. This is why two charts are more useful than two horoscope columns.",
+      "hi": "अग्नि सूर्य और जल चंद्र वाला व्यक्ति बाहर से साहसी और अंदर से संवेदनशील हो सकता है। जो साथी सिर्फ़ सूर्य राशि पढ़ेगा, वह चंद्र राशि को बार-बार चूकेगा। इसीलिए दो कुंडलियाँ दो राशिफल कॉलम से अधिक उपयोगी हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Rising Signs and First Impressions",
+     "hi": "लग्न राशि और पहली छाप"
+    },
+    "p": [
+     {
+      "en": "The rising sign shapes how a person shows up: their social style, pace and first impression. Two people can have compatible sun signs but clashing rising signs, which may make the first few months feel awkward even when the underlying values match.",
+      "hi": "लग्न राशि तय करती है कि व्यक्ति कैसे सामने आता है: सामाजिक शैली, गति और पहली छाप। दो लोगों की सूर्य राशि मिलती हो पर लग्न टकराते हों, तो शुरुआती महीने अटपटे लग सकते हैं, भले मूल मूल्य मिलते हों।"
+     },
+     {
+      "en": "This is a useful reminder that early awkwardness is not proof of incompatibility. Sometimes it is just two different front doors opening at different speeds.",
+      "hi": "यह उपयोगी याददाश्त है कि शुरुआती अटपटापन असंगति का सबूत नहीं। कभी-कभी वह सिर्फ़ दो अलग दरवाज़ों के अलग गति से खुलने की बात है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Vedic and Western Compatibility Methods",
+     "hi": "वैदिक और पश्चिमी अनुकूलता विधियाँ"
+    },
+    "p": [
+     {
+      "en": "Vedic matching often uses Guna Milan, which scores eight factors including emotional temperament, health, family compatibility and nakshatra harmony. Western synastry compares two charts planet by planet, looking at conjunctions, trines and squares.",
+      "hi": "वैदिक मिलान अक्सर गुण मिलान उपयोग करता है, जो आठ कारकों को अंक देता है — भावनात्मक स्वभाव, स्वास्थ्य, पारिवारिक अनुकूलता और नक्षत्र सामंजस्य सहित। पश्चिमी सिनैस्ट्री दो कुंडलियों की ग्रह-दर-ग्रह तुलना करती है, युति, त्रिकोण और वर्ग देखती है।"
+     },
+     {
+      "en": "The methods answer different questions. Guna Milan asks whether two family systems and temperaments are traditionally suited. Synastry asks how two charts interact. Neither measures whether two people are kind to each other.",
+      "hi": "दोनों विधियाँ अलग सवालों के जवाब देती हैं। गुण मिलान पूछता है कि दो पारिवारिक व्यवस्थाएँ और स्वभाव परंपरा में मेल खाते हैं या नहीं। सिनैस्ट्री पूछती है कि दो कुंडलियाँ कैसे मिलती हैं। कोई भी यह नहीं नापती कि दो लोग एक-दूसरे के साथ दयालु हैं या नहीं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Actually Predicts a Relationship",
+     "hi": "रिश्ता असल में क्या बताता है"
+    },
+    "p": [
+     {
+      "en": "Research on relationships consistently points to communication, shared values, conflict repair, trust and mutual respect. Can you disagree without contempt? Do you both want the same kind of life? Do you repair after a fight? These questions matter more than any sign combination.",
+      "hi": "रिश्तों पर शोध लगातार संवाद, साझा मूल्य, टकराव सुधार, भरोसा और आपसी सम्मान की ओर इशारा करता है। क्या आप नफरत के बिना असहमत हो सकते हैं? क्या दोनों एक जैसा जीवन चाहते हैं? झगड़े के बाद सुधारते हैं? ये सवाल किसी राशि संयोजन से अधिक मायने रखते हैं।"
+     },
+     {
+      "en": "A compatibility reading can be a fun conversation starter, but it should never be the reason someone stays in a harmful relationship or leaves a good one. Real behaviour is the evidence.",
+      "hi": "अनुकूलता की पढ़ाई मज़ेदार बातचीत की शुरुआत हो सकती है, पर किसी को नुकसानदेह रिश्ते में रहने या अच्छा रिश्ता छोड़ने का कारण कभी नहीं बननी चाहिए। असली व्यवहार ही सबूत है।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "Red Flags No Chart Can Excuse",
+     "hi": "जिन चेतावनियों को कोई कुंडली सही नहीं ठहरा सकती"
+    },
+    "p": [
+     {
+      "en": "Control, jealousy, threats, physical violence, financial abuse and isolation are not 'passion' or 'karmic lessons'. No astrological combination justifies them. If you are unsafe, seek help from local services and people you trust.",
+      "hi": "नियंत्रण, जलन, धमकी, शारीरिक हिंसा, आर्थिक दुरुपयोग और अलगाव 'जुनून' या 'कर्म का पाठ' नहीं हैं। कोई ज्योतिष संयोजन इन्हें सही नहीं ठहराता। अगर आप असुरक्षित हैं, तो स्थानीय सेवाओं और भरोसेमंद लोगों से मदद लें।"
+     },
+     {
+      "en": "A chart can describe patterns, but it cannot give consent, accountability or safety. Those come from people.",
+      "hi": "कुंडली पैटर्न बता सकती है, पर सहमति, जवाबदेही या सुरक्षा नहीं दे सकती। वे लोगों से आते हैं।"
+     }
+    ]
+   },
+   {
+    "h": {
+     "en": "What Science Says",
+     "hi": "विज्ञान क्या कहता है"
+    },
+    "p": [
+     {
+      "en": "Studies have not found that zodiac compatibility predicts relationship success. What predicts it is how couples communicate, manage conflict and support each other. Astrology can be a cultural language, but it is not evidence about a partner.",
+      "hi": "अध्ययनों में यह नहीं मिला कि राशि अनुकूलता रिश्ते की सफलता बताती है। जो बताता है वह है जोड़ों का संवाद, टकराव प्रबंधन और एक-दूसरे का सहारा। ज्योतिष सांस्कृतिक भाषा हो सकता है, पर साथी के बारे में सबूत नहीं।"
+     },
+     {
+      "en": "Use compatibility as a prompt for conversation, not as a permission slip. Ask your partner the questions the chart claims to answer.",
+      "hi": "अनुकूलता को बातचीत का संकेत बनाएँ, अनुमति पत्र नहीं। जो सवाल कुंडली जवाब देने का दावा करती है, वे साथी से पूछें।"
+     }
+    ]
+   }
+  ],
+  "tip": {
+   "en": "Zodiac compatibility is a conversation starter, not a verdict. Check the moon sign, then check the real relationship: safety, respect, repair and shared plans.",
+   "hi": "राशि अनुकूलता बातचीत की शुरुआत है, फैसला नहीं। चंद्र राशि देखें, फिर असली रिश्ता देखें: सुरक्षा, सम्मान, सुधार और साझा योजनाएँ।"
+  }
+ }
+]

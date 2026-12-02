@@ -86,12 +86,12 @@ export default function HomePage() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
+                "moon-sign-meaning-vedic",
+                "what-is-vedic-astrology",
+                "zodiac-compatibility-beyond-sun-signs",
                 "travel-lines-palm-meaning",
-                "palm-lines-change-over-time",
                 "rising-sign-vs-sun-sign",
                 "palm-shapes-earth-air-fire-water",
-                "sun-line-apollo-meaning",
-                "children-lines-palm-meaning",
               ].map((slug) => {
                 const b = BLOGS.find((x) => x.slug === slug);
                 if (!b) return null;
