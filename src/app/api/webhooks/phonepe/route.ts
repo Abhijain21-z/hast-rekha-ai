@@ -39,7 +39,10 @@ export async function POST(req: Request) {
     rawBody,
     authorization: req.headers.get("authorization"),
     checksumKeyId: req.headers.get("x-phonepe-checksum-key-id"),
-    checksumSignature: req.headers.get("phonepe-checksum-signature"),
+    // PhonePe documents the `x-` prefix; older deployments omitted it.
+    checksumSignature:
+      req.headers.get("x-phonepe-checksum-signature") ??
+      req.headers.get("phonepe-checksum-signature"),
     username: process.env.PHONEPE_WEBHOOK_USERNAME,
     password: process.env.PHONEPE_WEBHOOK_PASSWORD,
     hmacSecret: process.env.PHONEPE_WEBHOOK_SECRET,
