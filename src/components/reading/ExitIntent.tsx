@@ -20,14 +20,15 @@ const RATING_LABEL: Record<number, { en: string; hi: string }> = {
  *
  * A free reader who presses the browser Back button after reading the preview
  * gets one last chance to convert:
- *   1. "Yes, show me Pro"  -> opens the existing paywall.
- *   2. "Share my review"   -> 1-5 stars + free text, saved to /admin/feedback.
+ *   1. "Yes, I want it — ₹101" -> opens the paywall; a saved phone starts the
+ *      PhonePe checkout immediately.
+ *   2. "Give feedback"         -> star rating + free text, saved to
+ *      /admin/feedback via /api/exit-feedback.
  *
- * The back press is caught with the classic history-guard trick: one extra
- * history entry is pushed once the reader is engaged (8s or 400px of scroll),
- * so the first Back press pops that entry instead of leaving the site. The
- * previous entry is the same reading URL, so the page itself does not change.
- * After the popup is dismissed, the next Back press leaves normally.
+ * There is deliberately no "No, not right now" button in the ask step. The
+ * back press is caught with the classic history-guard trick: one extra history
+ * entry is pushed once the reader is engaged (8s or 400px of scroll), so the
+ * first Back press pops that entry instead of leaving the site.
  */
 export default function ExitIntentModal({
   readingId,
@@ -126,8 +127,8 @@ export default function ExitIntentModal({
     } catch {
       setError(
         L({
-          en: "Your review could not be saved. Please check your connection and try again.",
-          hi: "आपकी राय सेव नहीं हो पाई। इंटरनेट जाँचकर दोबारा कोशिश करें।",
+          en: "Your feedback could not be saved. Please check your connection and try again.",
+          hi: "आपका फीडबैक सेव नहीं हो पाया। इंटरनेट जाँचकर दोबारा कोशिश करें।",
         }),
       );
     } finally {
@@ -145,10 +146,10 @@ export default function ExitIntentModal({
       wide
       title={
         step === "review"
-          ? L({ en: "Your review", hi: "आपकी राय" })
+          ? L({ en: "Your feedback", hi: "आपका फीडबैक" })
           : step === "thanks"
             ? L({ en: "Thank you", hi: "धन्यवाद" })
-            : L({ en: "Wait — one question", hi: "रुकिए — एक सवाल" })
+            : L({ en: "One last question", hi: "एक आखिरी सवाल" })
       }
     >
       {step === "ask" && (
@@ -159,20 +160,20 @@ export default function ExitIntentModal({
           <div>
             <p className="font-display text-xl leading-snug text-white sm:text-2xl">
               {L({
-                en: "Why don't you want to see the Pro report?",
-                hi: "आप Pro रिपोर्ट क्यों नहीं देखना चाहते?",
+                en: "Why don't you want the PRO kundli for just ₹101?",
+                hi: "आप मात्र ₹101 में PRO कुंडली क्यों नहीं लेना चाहते?",
               })}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {L({
-                en: "Your free report ends here. Tell us what is stopping you — or unlock the complete report in one tap.",
-                hi: "आपकी free रिपोर्ट यहीं रुकी है। बताइए क्या कमी लग रही है — या एक टैप में पूरी रिपोर्ट खोलिए।",
+                en: "Your complete report — every life area, mantras, upay and the next 3-year roadmap — is only one tap away.",
+                hi: "आपकी पूरी रिपोर्ट — हर जीवन-क्षेत्र, मंत्र, उपाय और अगले 3 साल का roadmap — सिर्फ एक टैप दूर है।",
               })}
             </p>
           </div>
           <div className="grid gap-3">
             <Button size="lg" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
-              {L({ en: "Yes, I want to see it", hi: "हाँ, मैं देखना चाहता/चाहती हूँ" })}
+              {L({ en: "Yes, I want it — ₹101", hi: "हाँ, लेना चाहते हैं — ₹101" })}
             </Button>
             <button
               type="button"
@@ -183,16 +184,9 @@ export default function ExitIntentModal({
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/[0.06] px-5 py-3 text-sm font-medium text-gold-100 transition hover:border-gold-400/70 hover:bg-gold-400/10"
             >
               <MessageSquareHeart className="h-4 w-4" />
-              {L({ en: "I want to share my feedback / review", hi: "मैं अपनी राय / रिव्यू देना चाहता/चाहती हूँ" })}
+              {L({ en: "I want to give feedback", hi: "मैं फीडबैक देना चाहता/चाहती हूँ" })}
             </button>
           </div>
-          <button
-            type="button"
-            onClick={close}
-            className="text-xs text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline"
-          >
-            {L({ en: "No, not right now", hi: "नहीं, अभी नहीं" })}
-          </button>
         </div>
       )}
 
@@ -200,40 +194,45 @@ export default function ExitIntentModal({
         <div className="space-y-5">
           <div className="text-center">
             <p className="font-display text-xl leading-snug text-white">
-              {L({ en: "How did the free report feel?", hi: "Free रिपोर्ट कैसी लगी?" })}
+              {L({ en: "Why don't you want the PRO PLAN?", hi: "आप PRO PLAN क्यों नहीं लेना चाहते?" })}
             </p>
             <p className="mt-1 text-sm text-slate-400">
               {L({
-                en: "Your honest rating helps other readers decide.",
-                hi: "आपकी सच्ची रेटिंग दूसरे पाठकों की मदद करती है।",
+                en: "Your honest reason helps us improve the report.",
+                hi: "आपकी सच्ची वजह हमें रिपोर्ट और बेहतर बनाने में मदद करेगी।",
               })}
             </p>
           </div>
 
-          <div className="flex justify-center gap-1.5 sm:gap-2">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => setRating(n)}
-                onMouseEnter={() => setHover(n)}
-                onMouseLeave={() => setHover(0)}
-                aria-label={`${n} star`}
-                aria-pressed={rating === n}
-                className="rounded-full p-1 transition hover:scale-110"
-              >
-                <Star
-                  className={cn(
-                    "h-9 w-9 transition-colors sm:h-10 sm:w-10",
-                    activeRating >= n ? "fill-gold-400 text-gold-400" : "text-slate-600",
-                  )}
-                />
-              </button>
-            ))}
+          <div>
+            <p className="mb-2 text-center text-xs font-medium text-slate-400">
+              {L({ en: "How did the free report feel?", hi: "Free रिपोर्ट कैसी लगी?" })}
+            </p>
+            <div className="flex justify-center gap-1.5 sm:gap-2">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setRating(n)}
+                  onMouseEnter={() => setHover(n)}
+                  onMouseLeave={() => setHover(0)}
+                  aria-label={`${n} star`}
+                  aria-pressed={rating === n}
+                  className="rounded-full p-1 transition hover:scale-110"
+                >
+                  <Star
+                    className={cn(
+                      "h-9 w-9 transition-colors sm:h-10 sm:w-10",
+                      activeRating >= n ? "fill-gold-400 text-gold-400" : "text-slate-600",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <p className={cn("mt-1 min-h-5 text-center text-sm font-medium", activeRating ? "text-gold-200" : "text-slate-500")}>
+              {ratingLabel ? L(ratingLabel) : L({ en: "Tap a star", hi: "स्टार चुनें" })}
+            </p>
           </div>
-          <p className={cn("min-h-5 text-center text-sm font-medium", activeRating ? "text-gold-200" : "text-slate-500")}>
-            {ratingLabel ? L(ratingLabel) : L({ en: "Tap a star", hi: "स्टार चुनें" })}
-          </p>
 
           <Textarea
             value={text}
@@ -241,8 +240,8 @@ export default function ExitIntentModal({
             rows={4}
             maxLength={1200}
             placeholder={L({
-              en: `What did you like or dislike, ${fullName.split(" ")[0]}? (optional)`,
-              hi: `${fullName.split(" ")[0]}, आपको क्या अच्छा या कम लगा? (वैकल्पिक)`,
+              en: `What is stopping you, ${fullName.split(" ")[0]}? (optional)`,
+              hi: `${fullName.split(" ")[0]}, आपको क्या रोक रहा है? (वैकल्पिक)`,
             })}
           />
 
@@ -255,9 +254,9 @@ export default function ExitIntentModal({
             disabled={busy || (!rating && !text.trim())}
             icon={busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
           >
-            {L({ en: "Send my review", hi: "मेरी राय भेजें" })}
+            {L({ en: "Send my feedback", hi: "मेरा फीडबैक भेजें" })}
           </Button>
-          <div className="flex items-center justify-between gap-3 text-xs">
+          <div className="text-center text-xs">
             <button
               type="button"
               onClick={() => {
@@ -268,13 +267,6 @@ export default function ExitIntentModal({
             >
               {L({ en: "Back", hi: "वापस" })}
             </button>
-            <button
-              type="button"
-              onClick={close}
-              className="text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline"
-            >
-              {L({ en: "Close", hi: "बंद करें" })}
-            </button>
           </div>
         </div>
       )}
@@ -284,25 +276,18 @@ export default function ExitIntentModal({
           <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-300" />
           <div>
             <p className="font-display text-xl leading-snug text-white">
-              {L({ en: "Thank you! Your review is saved.", hi: "धन्यवाद! आपकी राय सुरक्षित हो गई।" })}
+              {L({ en: "Thank you! Your feedback is saved.", hi: "धन्यवाद! आपका फीडबैक सुरक्षित हो गया।" })}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {L({
-                en: "We read every review personally — it helps us improve the report.",
-                hi: "हम हर राय खुद पढ़ते हैं — इससे हम रिपोर्ट और बेहतर बनाते हैं।",
+                en: "We read every response personally — it helps us improve the report.",
+                hi: "हम हर फीडबैक खुद पढ़ते हैं — इससे हम रिपोर्ट और बेहतर बनाते हैं।",
               })}
             </p>
           </div>
           <Button size="lg" className="w-full" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
-            {L({ en: "Now show me the Pro report", hi: "अब Pro रिपोर्ट दिखाइए" })}
+            {L({ en: "Now show me the Pro report — ₹101", hi: "अब PRO रिपोर्ट दिखाइए — ₹101" })}
           </Button>
-          <button
-            type="button"
-            onClick={close}
-            className="text-xs text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline"
-          >
-            {L({ en: "Close", hi: "बंद करें" })}
-          </button>
         </div>
       )}
     </Modal>

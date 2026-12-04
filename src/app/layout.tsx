@@ -8,7 +8,6 @@ import { ToastProvider } from "@/components/providers/ToastProvider";
 import StarField from "@/components/layout/StarField";
 import AmbientMusic from "@/components/layout/AmbientMusic";
 import FloatingHand from "@/components/layout/FloatingHand";
-import AdsNotice from "@/components/layout/AdsNotice";
 import { LANGS } from "@/lib/lang-overrides";
 import { SITE_URL } from "@/lib/site";
 import { CASHFREE_ENABLED } from "@/lib/flags";
@@ -140,7 +139,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <StarField />
             <FloatingHand />
             <div className="relative z-10">{children}</div>
-            <AdsNotice />
             <AmbientMusic />
             <Analytics />
           </ToastProvider>

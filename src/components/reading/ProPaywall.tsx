@@ -683,23 +683,23 @@ export function ProPaywallModal({
     }
   }
 
-  // Keep the auto-pay handle fresh without making it an effect dependency.
+  // Keep the auto-pay handle pointed at whichever gateway is live.
   useEffect(() => {
-    payRef.current = payWithCashfree;
+    payRef.current = PHONEPE_ENABLED ? payWithPhonePe : PAYU_ENABLED ? payWithPayu : payWithCashfree;
   });
 
   /**
-   * Direct Cashfree checkout. Every ₹101/₹201 CTA opens this paywall with a
-   * saved phone — instead of asking the reader to confirm the same price again,
-   * start the Cashfree payment immediately. Without a saved phone the compact
-   * form below asks for one number, then the same checkout starts.
+   * Direct checkout. Every ₹101/₹201 CTA opens this paywall with a saved phone
+   * — instead of asking the reader to confirm the same price again, start the
+   * active gateway immediately. Without a saved phone the compact form below
+   * asks for one number, then the same checkout starts.
    */
   useEffect(() => {
     if (!open) {
       autoPayRef.current = false;
       return;
     }
-    if (!CASHFREE_ENABLED || alreadyPro || autoPayRef.current) return;
+    if (!GATEWAY_ENABLED || alreadyPro || autoPayRef.current) return;
     if (!/^[6-9]\d{9}$/.test(autoPhoneRef.current.replace(/\D/g, ""))) return;
     autoPayRef.current = true;
     const timer = window.setTimeout(() => {

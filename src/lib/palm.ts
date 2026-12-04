@@ -304,12 +304,13 @@ export function buildPalmReport(input: PalmInput): PalmReport {
   const suggestions = SECTIONS.suggestions.map((s) => fill(s, vars));
 
   // ---- past ---------------------------------------------------------------
-  // Ten past-event guesses the reader confirms with yes/no. Picked and ordered
-  // with a private deterministic rng stream (stable across server and client,
-  // and per reading), so the same statement never sits at the same number for
-  // every visitor — while a given reading keeps its own order.
+  // Fourteen palm-line statements about the reader's past: the ten core themes
+  // plus four extras. Picked and ordered with a private deterministic rng
+  // stream (stable across server and client, and per reading), so the same
+  // statement never sits at the same number for every visitor — while a given
+  // reading keeps its own order.
   const rngPast = mulberry32((seed ^ 0x9e3779b9) >>> 0);
-  const optional = seededShuffle([...PAST.optional], rngPast).slice(0, 3);
+  const optional = seededShuffle([...PAST.optional], rngPast).slice(0, 4);
   const past = seededShuffle([...PAST.always, ...optional].map((p) => fill(p, vars)), rngPast);
 
   // ---- graph --------------------------------------------------------------

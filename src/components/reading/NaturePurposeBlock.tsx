@@ -6,7 +6,6 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
 import type { ReadingDTO } from "@/lib/dto";
 import type { PalmReport } from "@/lib/palm";
-import type { Nakshatra, Rashi } from "@/lib/content";
 
 /**
  * Free, trust-building text block shown before the locked Pro life areas.
@@ -17,18 +16,15 @@ import type { Nakshatra, Rashi } from "@/lib/content";
 export default function NaturePurposeBlock({
   reading,
   report,
-  rashi,
 }: {
   reading: ReadingDTO;
   report: PalmReport;
-  rashi: Rashi;
 }) {
   const { L, cl } = useLang();
   const lang = cl;
   const vars = report.vars[lang];
   const name = vars.name || reading.fullName || "";
   const element = vars.element || "";
-  const rashiName = vars.rashi || "";
   const spirituality = report.scores.spirituality ?? 70;
   const career = report.scores.career ?? 70;
 
@@ -86,7 +82,7 @@ export default function NaturePurposeBlock({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">
-                <Star className="h-4 w-4" /> ✦ {L({ en: "Section", hi: "खंड" })} 4
+                <Star className="h-4 w-4" /> ✦ {L({ en: "Section", hi: "खंड" })} 2
               </p>
               <h2 className="mt-2 font-display text-3xl text-white sm:text-4xl">
                 {L({ en: "Your Nature & Life Purpose", hi: "आपका स्वभाव और जीवन-उद्देश्य" })}
@@ -103,12 +99,11 @@ export default function NaturePurposeBlock({
           {/* Intro */}
           <p className="mt-6 text-sm leading-relaxed text-slate-300">
             {L({
-              en: `{name}, your {element} nature and {rashi} Moon sign shape your personality, your choices and the field where you can shine.`,
-              hi: `{name}, आपकी {element} प्रकृति और {rashi} चंद्र राशि आपके व्यक्तित्व, आपके चुनाव और उस क्षेत्र को आकार देती है जहाँ आप चमक सकते हैं।`,
+              en: `{name}, your {element} nature shapes your personality, your choices and the field where you can shine.`,
+              hi: `{name}, आपकी {element} प्रकृति आपके व्यक्तित्व, आपके चुनाव और उस क्षेत्र को आकार देती है जहाँ आप चमक सकते हैं।`,
             })
               .replace("{name}", name)
-              .replace("{element}", element)
-              .replace("{rashi}", rashiName)}
+              .replace("{element}", element)}
           </p>
 
           {/* Grid of cards: nature, behavior, education, soul, purpose */}

@@ -416,9 +416,6 @@ export default function ReadingResult({
         <FreeReading
           reading={reading}
           report={report}
-          rashi={rashi}
-          nak={nak}
-          lagna={lagna}
           focus={focus}
           onUnlock={(plan = "pro", coupon) => openPaywall(plan, coupon)}
         />
