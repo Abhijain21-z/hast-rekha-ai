@@ -883,7 +883,7 @@ body:has([role="dialog"]) .music-fab {
   to { transform: translateX(-50%); }
 }
 .mantra-marquee {
-  animation: mantra-marquee 60s linear infinite;
+  animation: mantra-marquee 120s linear infinite;
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
