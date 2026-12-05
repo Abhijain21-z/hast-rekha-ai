@@ -186,6 +186,21 @@ const PLAN_INFO: Record<ProPlan, { title: Bi; sub: Bi }> = {
 const ORDER_TTL_MS = 10 * 60 * 1000;
 
 /**
+ * The code shown in the coupon box on first open. An explicit handover (the
+ * end-of-reading popup's "Apply Code", or a `?coupon=` link) is applied right
+ * away; a code remembered from an earlier visit is only pre-filled, so the
+ * price still starts at the list price until the reader taps "Apply". The
+ * server re-validates every code before creating an order either way.
+ */
+function initialCoupon(couponCode?: string): { code: string; apply: boolean } {
+  if (typeof window === "undefined") return { code: "", apply: false };
+  if (couponCode) return { code: couponCode.trim().toUpperCase(), apply: true };
+  const fromUrl = new URLSearchParams(window.location.search).get("coupon");
+  if (fromUrl) return { code: fromUrl.trim().toUpperCase(), apply: true };
+  return { code: savedCoupon(), apply: false };
+}
+
+/**
  * The single report paywall. Every download/print button and the premium
  * upsell open this same offer, so the price ladder and perks stay consistent.
  *
@@ -244,17 +259,16 @@ export function ProPaywallModal({
     return saved && /^[6-9]\d{9}$/.test(saved) ? saved : "";
   });
   const [waOptIn, setWaOptIn] = useState(false);
-  // Coupon support: the end-of-reading popup passes SAVE20 in, a hidden
-  // `?coupon=CODE99` URL parameter can pre-fill the box, and the last code is
-  // remembered. The server re-validates every code and recomputes the amount
-  // before creating the order, so the client price is display-only.
-  const [couponInput, setCouponInput] = useState(() => {
-    if (typeof window === "undefined") return "";
-    if (couponCode) return couponCode.trim().toUpperCase();
-    const fromUrl = new URLSearchParams(window.location.search).get("coupon");
-    if (fromUrl) return fromUrl.trim().toUpperCase();
-    return savedCoupon();
+  // Coupon support: the end-of-reading popup passes SAVE20 in, a `?coupon=`
+  // link can pre-fill the box, and the last applied code is remembered.
+  // `couponInput` is the draft; only a code the reader applied changes the
+  // price, so the default stays ₹101 until SAVE20 (or another code) is used.
+  const [couponInput, setCouponInput] = useState(() => initialCoupon(couponCode).code);
+  const [appliedCoupon, setAppliedCoupon] = useState(() => {
+    const initial = initialCoupon(couponCode);
+    return initial.apply && findCoupon(initial.code) ? initial.code : "";
   });
+  const [couponError, setCouponError] = useState("");
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpIssue, setHelpIssue] = useState<"checkout_closed" | "not_unlocked">("checkout_closed");
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
@@ -269,7 +283,7 @@ export function ProPaywallModal({
   const payRef = useRef<() => Promise<void>>(async () => {});
 
   const listPrice = PLAN_PRICES[plan];
-  const coupon = findCoupon(couponInput);
+  const coupon = findCoupon(appliedCoupon);
   const price = coupon ? couponPrice(listPrice, coupon) : listPrice;
   const perks =
     plan === "bundle"
@@ -434,7 +448,7 @@ export function ProPaywallModal({
         body: JSON.stringify({
           readingId,
           plan,
-          ...(couponInput ? { coupon: couponInput } : {}),
+          ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -499,6 +513,51 @@ export function ProPaywallModal({
     return `${planKey}:${phoneDigits}:${optIn ? "wa" : "no-wa"}:${couponCode || "-"}`;
   }
 
+  /** Remember the applied code for this browser (SAVE20 starts its 30-min window). */
+  function rememberCoupon(code: string) {
+    try {
+      if (!code) {
+        window.localStorage.removeItem(COUPON_STORAGE_KEY);
+        window.localStorage.removeItem(SAVE20_ENDS_KEY);
+        return;
+      }
+      window.localStorage.setItem(COUPON_STORAGE_KEY, code);
+      if (code === SAVE20_CODE) {
+        const endsAt = Number(window.localStorage.getItem(SAVE20_ENDS_KEY) ?? 0);
+        if (!Number.isFinite(endsAt) || endsAt <= Date.now()) {
+          window.localStorage.setItem(SAVE20_ENDS_KEY, String(Date.now() + SAVE20_WINDOW_MS));
+        }
+      }
+    } catch {
+      // Storage can be blocked in private mode; the code still applies here.
+    }
+  }
+
+  /** Apply the typed code. An unknown code keeps the list price. */
+  function applyCoupon() {
+    const code = couponInput.trim().toUpperCase();
+    setCouponInput(code);
+    if (!code) {
+      setAppliedCoupon("");
+      setCouponError("");
+      rememberCoupon("");
+      return;
+    }
+    if (!findCoupon(code)) {
+      setCouponError(
+        L({
+          en: "This coupon code is not valid. Check it and try again.",
+          hi: "यह कूपन कोड मान्य नहीं है। जाँचकर दोबारा लगाएँ।",
+        }),
+      );
+      return;
+    }
+    setCouponError("");
+    setAppliedCoupon(code);
+    rememberCoupon(code);
+    if (CASHFREE_ENABLED) prefetchOrder(plan, phone.replace(/\D/g, ""), waOptIn, code);
+  }
+
   /**
    * Kick off order creation as soon as a valid 10-digit number is typed. The
    * click handler below awaits the same promise, so most visitors skip the
@@ -506,7 +565,7 @@ export function ProPaywallModal({
    */
   function prefetchOrder(planKey: ProPlan, phoneDigits: string, optIn: boolean, couponOverride?: string) {
     if (!CASHFREE_ENABLED || !/^[6-9]\d{9}$/.test(phoneDigits)) return;
-    const code = couponOverride ?? couponInput;
+    const code = couponOverride ?? appliedCoupon;
     const key = orderKey(planKey, phoneDigits, optIn, code);
     const cached = prefetchRef.current;
     if (cached?.key === key && Date.now() - cached.at < ORDER_TTL_MS) return;
@@ -529,13 +588,13 @@ export function ProPaywallModal({
       return;
     }
     setCfBusy(true);
-    const key = orderKey(plan, phoneDigits, waOptIn, couponInput);
+    const key = orderKey(plan, phoneDigits, waOptIn, appliedCoupon);
     try {
       const cached = prefetchRef.current;
       const request =
         cached?.key === key && Date.now() - cached.at < ORDER_TTL_MS
           ? cached.promise
-          : fetchOrder(plan, phoneDigits, waOptIn, couponInput);
+          : fetchOrder(plan, phoneDigits, waOptIn, appliedCoupon);
       prefetchRef.current = { key, at: Date.now(), promise: request };
       const data = await request;
       if (!data.ok || !data.paymentSessionId || !data.orderId) {
@@ -609,7 +668,7 @@ export function ProPaywallModal({
           plan,
           phone: phoneDigits,
           whatsappOptIn: waOptIn,
-          ...(couponInput ? { coupon: couponInput } : {}),
+          ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as PayuOrderResult;
@@ -658,7 +717,7 @@ export function ProPaywallModal({
           plan,
           phone: phoneDigits,
           whatsappOptIn: waOptIn,
-          ...(couponInput ? { coupon: couponInput } : {}),
+          ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as PhonePeOrderResult;
@@ -852,6 +911,71 @@ export function ProPaywallModal({
           </div>
         )}
 
+        {/* Coupon: default price stays the list price until a valid code is applied. */}
+        <div className="mt-4 rounded-2xl border border-gold-400/25 bg-gold-400/[0.06] px-4 py-3.5">
+          <div className="flex items-baseline justify-between gap-3">
+            <label htmlFor="pro-coupon" className="text-xs font-semibold text-gold-200">
+              {L({ en: "Have a coupon code?", hi: "कूपन कोड है?" })}
+            </label>
+            <span className="text-[11px] text-slate-400">{L({ en: "optional", hi: "वैकल्पिक" })}</span>
+          </div>
+          <div className="mt-2 flex gap-2">
+            <Input
+              id="pro-coupon"
+              value={couponInput}
+              onChange={(e) => {
+                const v = e.target.value.trim().toUpperCase();
+                setCouponInput(v);
+                setCouponError("");
+                if (v !== appliedCoupon) {
+                  setAppliedCoupon("");
+                  rememberCoupon("");
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  applyCoupon();
+                }
+              }}
+              placeholder={L({ en: "Enter coupon code", hi: "कूपन कोड लिखें" })}
+              className="h-10 flex-1 text-sm"
+              maxLength={24}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+            />
+            <Button type="button" variant="outline" className="shrink-0 px-4" onClick={applyCoupon} disabled={!couponInput.trim()}>
+              {L({ en: "Apply", hi: "लागू करें" })}
+            </Button>
+          </div>
+          {couponError ? (
+            <p className="mt-2 text-xs leading-relaxed text-rose-300">{couponError}</p>
+          ) : coupon ? (
+            <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+              <Check className="h-3.5 w-3.5 shrink-0" />
+              {L({
+                en: `${coupon.code} applied — you pay ₹${price}`,
+                hi: `${coupon.code} लागू — अब ₹${price} का भुगतान करें`,
+              })}
+            </p>
+          ) : couponInput ? (
+            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+              {L({
+                en: "Tap Apply to use this code.",
+                hi: "कोड लगाने के लिए “लागू करें” दबाएँ।",
+              })}
+            </p>
+          ) : (
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              {L({
+                en: `The price stays ₹${listPrice} without a code.`,
+                hi: `बिना कोड कीमत ₹${listPrice} रहेगी।`,
+              })}
+            </p>
+          )}
+        </div>
+
         <div className="mt-5 border-t border-white/10 pt-5">
           {err && <p className="mb-3 text-center text-xs text-rose-300">{err}</p>}
 
@@ -865,41 +989,6 @@ export function ProPaywallModal({
                   })}
                 </p>
               )}
-
-              <div className="mb-3">
-                <div className="flex items-center gap-2">
-                  <Input
-                    value={couponInput}
-                    onChange={(e) => {
-                      const v = e.target.value.trim().toUpperCase();
-                      setCouponInput(v);
-                      if (v) {
-                        window.localStorage.setItem(COUPON_STORAGE_KEY, v);
-                        if (v === SAVE20_CODE) {
-                          const endsAt = Number(window.localStorage.getItem(SAVE20_ENDS_KEY) ?? 0);
-                          if (!Number.isFinite(endsAt) || endsAt <= Date.now()) {
-                            window.localStorage.setItem(SAVE20_ENDS_KEY, String(Date.now() + SAVE20_WINDOW_MS));
-                          }
-                        }
-                      } else {
-                        window.localStorage.removeItem(COUPON_STORAGE_KEY);
-                      }
-                    }}
-                    placeholder={L({ en: "Coupon code (optional)", hi: "कूपन कोड (वैकल्पिक)" })}
-                    className="h-9 text-xs"
-                    maxLength={24}
-                    autoComplete="off"
-                  />
-                </div>
-                {coupon && (
-                  <p className="mt-1.5 text-xs leading-relaxed text-emerald-300">
-                    {L({
-                      en: `✓ Coupon applied — you pay ₹${price}`,
-                      hi: `✓ कूपन लागू — अब ₹${price} में अनलॉक होगा`,
-                    })}
-                  </p>
-                )}
-              </div>
 
               {upiWaiting ? (
                 <div className="rounded-2xl border border-gold-400/30 bg-gold-400/10 px-4 py-4 text-center">
@@ -969,8 +1058,8 @@ export function ProPaywallModal({
                           hi: `कूपन लागू — सुरक्षित ${gatewayName} पेमेंट पेज छूट की कीमत पर खुलेगा।`,
                         })
                       : L({
-                          en: `One tap opens the secure ${gatewayName} payment page. No coupon needed.`,
-                          hi: `एक टैप में सुरक्षित ${gatewayName} पेमेंट पेज खुलेगा। किसी कूपन की ज़रूरत नहीं।`,
+                          en: `One tap opens the secure ${gatewayName} payment page.`,
+                          hi: `एक टैप में सुरक्षित ${gatewayName} पेमेंट पेज खुलेगा।`,
                         })}
                 </p>
               )}
@@ -1005,40 +1094,6 @@ export function ProPaywallModal({
                     <span className="mt-0.5 block text-slate-500">{t.pro.waOptInNote}</span>
                   </span>
                 </label>
-                {/* Hidden coupon box: never advertised, no hint text, no code shown. */}
-                <div className="mt-3 flex items-center gap-2">
-                  <Input
-                    value={couponInput}
-                    onChange={(e) => {
-                      const v = e.target.value.trim().toUpperCase();
-                      setCouponInput(v);
-                      if (v) {
-                        window.localStorage.setItem(COUPON_STORAGE_KEY, v);
-                        if (v === SAVE20_CODE) {
-                          const endsAt = Number(window.localStorage.getItem(SAVE20_ENDS_KEY) ?? 0);
-                          if (!Number.isFinite(endsAt) || endsAt <= Date.now()) {
-                            window.localStorage.setItem(SAVE20_ENDS_KEY, String(Date.now() + SAVE20_WINDOW_MS));
-                          }
-                        }
-                      } else {
-                        window.localStorage.removeItem(COUPON_STORAGE_KEY);
-                      }
-                      prefetchOrder(plan, phone, waOptIn, v);
-                    }}
-                    placeholder={L({ en: "Coupon code (optional)", hi: "कूपन कोड (वैकल्पिक)" })}
-                    className="h-9 text-xs"
-                    maxLength={24}
-                    autoComplete="off"
-                  />
-                </div>
-                {coupon && (
-                  <p className="mt-1.5 text-xs leading-relaxed text-emerald-300">
-                    {L({
-                      en: `✓ Coupon applied — you pay ₹${price}`,
-                      hi: `✓ कूपन लागू — अब ₹${price} में अनलॉक होगा`,
-                    })}
-                  </p>
-                )}
               </div>
               <Button className="w-full" size="lg" loading={cfBusy} onClick={PHONEPE_ENABLED ? payWithPhonePe : PAYU_ENABLED ? payWithPayu : payWithCashfree} icon={<ShieldCheck className="h-4 w-4" />}>
                 {cfBusy ? t.pro.cfStarting : tpl(t.pro.cfPay, { p: price })}

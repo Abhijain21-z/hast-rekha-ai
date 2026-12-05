@@ -4,9 +4,9 @@
  * The two-day launch coupons (SAVE50 / SPECIAL50) are retired. The Pro report
  * is a fixed ₹101 everywhere, with the ₹201 bundle as the only upgrade.
  *
- * SAVE20 is the end-of-reading offer: 20% off (₹101 → ₹80) shown in the
- * "Did you like your prediction?" popup with a 30-minute timer. CODE99 stays
- * private for payment-flow testing.
+ * SAVE20 is the 20%-off code (₹101 → ₹80) shown in the "Did you like your
+ * prediction?" popup with a 30-minute timer and accepted in the Pro paywall's
+ * coupon box. CODE99 stays private for payment-flow testing.
  *
  * The server never trusts a client-sent price — it re-resolves the code with
  * `findCoupon()` and recomputes the amount before creating the order.
