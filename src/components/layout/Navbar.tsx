@@ -213,6 +213,35 @@ export default function Navbar({ user }: { user: NavUser }) {
 
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled || open ? "glass-strong shadow-lg shadow-black/30" : "bg-cosmic-950/40 backdrop-blur-sm")}>
+      {/* Mantra ticker — one continuous single line above the utility bar. */}
+      <div className="flex h-[26px] items-center overflow-hidden border-b border-gold-400/20 bg-cosmic-950/85">
+        <div className="flex h-full shrink-0 items-center gap-1.5 border-r border-gold-400/25 bg-mystic-700/30 px-2.5 sm:px-3">
+          <span className="text-[9px] text-gold-400">✦</span>
+          <span className="whitespace-nowrap text-[10px] font-semibold tracking-wide text-gold-200 sm:text-[11px]">
+            जय हिनेन्द्र
+          </span>
+        </div>
+        <div className="relative min-w-0 flex-1 overflow-hidden" aria-hidden>
+          <div className="mantra-marquee flex w-max items-center whitespace-nowrap">
+            {/* Two identical halves, 24 copies each: enough that one half is
+                wider than even a 4K viewport, so the loop never shows a gap. */}
+            {[0, 1].map((half) => (
+              <div key={half} className="flex items-center">
+                {Array.from({ length: 24 }, (_, i) => (
+                  <span
+                    key={i}
+                    className="flex items-center gap-3 px-3 text-[10px] tracking-wide text-gold-100/90 sm:text-[11px]"
+                  >
+                    ॐ ह्रीं अर्हं अ सि आ उ सा नमः
+                    <span className="text-gold-400/50">✦</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <span className="sr-only">ॐ ह्रीं अर्हं अ सि आ उ सा नमः — जय हिनेन्द्र</span>
+      </div>
       {/* Top language bar — always visible so users can switch the whole site's language */}
       <div className="border-b border-gold-400/20 bg-gradient-to-r from-mystic-700/40 via-cosmic-800/60 to-mystic-700/40">
         <div className="mx-auto flex h-[34px] max-w-7xl items-center justify-center gap-2 px-4 text-xs sm:justify-between sm:gap-3 sm:px-6 lg:px-8">
