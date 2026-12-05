@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Clock, Lightbulb, Sparkles } from "lucide-react";
 import { cookies } from "next/headers";
 import BlogJsonLd from "@/components/blog/BlogJsonLd";
+import BlogFreePredictionBanner from "@/components/blog/BlogFreePredictionBanner";
 import ShareRow from "@/components/layout/ShareRow";
 import { BLOGS, blogImage, blogInlineImage, CAT_META, getBlog, relatedBlogs } from "@/lib/blogs";
 import { blogDeepLinks } from "@/lib/blog-links";
@@ -125,22 +126,7 @@ export default async function BlogPostPage({ params, searchParams }: { params: P
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-gold-400/30 bg-gradient-to-r from-gold-400/12 to-mystic-700/20 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="flex items-center gap-2 font-display text-lg text-white">
-            <Sparkles className="h-4 w-4 shrink-0 text-gold-300" /> {t.blog.promoTitle}
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-300">{t.blog.promoSub}</p>
-        </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <Link href="/reading" className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm">
-            {t.blog.promoFree} <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link href="/pricing" className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-5 py-2.5 text-sm text-gold-200 transition hover:border-gold-400/70 hover:text-gold-100">
-            {t.blog.promoPro}
-          </Link>
-        </div>
-      </div>
+      <BlogFreePredictionBanner lang={lang} />
 
       <div className="mt-10 space-y-10">
         {sections.map((s, i) => (

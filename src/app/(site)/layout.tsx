@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FreeReadingPopup from "@/components/reading/FreeReadingPopup";
 import { getCurrentUser } from "@/lib/auth";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
@@ -16,6 +17,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       />
       <main className="pt-[132px]">{children}</main>
       <Footer />
+      <FreeReadingPopup loggedIn={!!user} />
     </>
   );
 }

@@ -16,6 +16,10 @@ const UI = {
     en: "Get an AI-powered soulmate sketch and a Vedic astrology prediction.",
     hi: "अपने सोलमेट का AI-पावर्ड स्केच और वैदिक ज्योतिष भविष्यवाणी प्राप्त करें",
   },
+  about: {
+    en: "ShreeVA AI Astrologer is an AI + Vedic astrology website. It tells you about your future life partner — their nature, name initial, direction and marriage timing — and also creates an AI sketch of your future partner. If you are single and want to see what your future soulmate may look like, see your sketch below.",
+    hi: "श्रीVA AI एस्ट्रोलॉजर एक AI + वैदिक ज्योतिष वेबसाइट है। यह आपके होने वाले जीवनसाथी के बारे में बताती है — उनका स्वभाव, नाम का पहला अक्षर, दिशा और विवाह का समय — और साथ ही आपके future partner का AI sketch (चित्र) भी बनाती है। अगर आप single हैं और देखना चाहते हैं कि आपका होने वाला soulmate कैसा दिखेगा, तो नीचे अपना sketch देखें।",
+  },
   point1: {
     en: "Your future partner's name initial, direction and marriage timing",
     hi: "आपके भविष्य के जीवनसाथी का नाम अक्षर, दिशा और विवाह का समय",
@@ -24,11 +28,12 @@ const UI = {
     en: "Soulmate sketch, personality analysis and marriage timing — all in one place",
     hi: "सोलमेट स्केच, व्यक्तित्व विश्लेषण और विवाह समय — एक ही जगह",
   },
-  cta: { en: "See my Soulmate Sketch", hi: "सोलमेट स्केच देखें" },
+  cta: { en: "See your future soulmate's sketch", hi: "आपके होने वाले soulmate का sketch देखें" },
+  ctaCard: { en: "See soulmate sketch", hi: "सोलमेट स्केच देखें" },
   cardTitle: { en: "Your Soulmate Sketch", hi: "आपका सोलमेट स्केच" },
   cardBody: {
-    en: "Name initial, direction and marriage timing — AI sketch + Vedic prediction.",
-    hi: "नाम अक्षर, दिशा और विवाह का समय — AI स्केच + वैदिक भविष्यवाणी।",
+    en: "ShreeVA AI Astrologer uses AI + Vedic astrology to reveal your future partner's nature, name initial, direction and marriage timing — and creates their AI sketch.",
+    hi: "श्रीVA AI एस्ट्रोलॉजर AI + वैदिक ज्योतिष से आपके होने वाले जीवनसाथी का स्वभाव, नाम अक्षर, दिशा और विवाह समय बताता है — और उनका AI sketch भी बनाता है।",
   },
   compactBody: {
     en: "Soulmate sketch · Name initial · Marriage timing",
@@ -105,7 +110,7 @@ export default function ShreevaPromo({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-400/90">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-400/90">
               ✦ {L(UI.brand)}
             </p>
             <h3 className="mt-1 font-display text-xl leading-snug text-white sm:text-2xl">
@@ -120,7 +125,7 @@ export default function ShreevaPromo({
             rel="noopener noreferrer"
             className="btn-gold inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
-            <Heart className="h-4 w-4" /> {L(UI.cta)} <ArrowUpRight className="h-4 w-4" />
+            <Heart className="h-4 w-4" /> {L(UI.ctaCard)} <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </section>
@@ -148,13 +153,14 @@ export default function ShreevaPromo({
               </div>
             </div>
             <div className="text-center md:text-left">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-400/90 sm:text-base">
                 ✦ {L(UI.brand)}
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold leading-snug text-white sm:text-3xl">
                 {L(UI.title)}
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-gold-100">{L(UI.body)}</p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">{L(UI.about)}</p>
               <ul className="mt-4 space-y-2">
                 {[UI.point1, UI.point2].map((point) => (
                   <li
