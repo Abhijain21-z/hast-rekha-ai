@@ -10,6 +10,7 @@ import FocusSection from "./FocusSection";
 import FreeReportPoints from "./FreeReportPoints";
 import LockedReportPoints from "./LockedReportPoints";
 import ProPersuasion from "./ProPersuasion";
+import ProIncludes from "./ProIncludes";
 import PastSection from "./PastSection";
 import ExitIntentModal from "./ExitIntent";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
@@ -28,8 +29,9 @@ const reveal = {
  *   3. Six headline points, each closed by a bold Pro line
  *   4. The remaining report titles, with the real text blurred out
  *   5. A closing value argument (₹901 → ₹101) before the offer
- *   6. One final CTA with the two buttons: sample Pro PDF + ₹101 Pro plan
- *   7. A direct link to the sister site's soulmate sketch
+ *   6. A point-wise list of everything the Pro report includes
+ *   7. One final CTA with the two buttons: sample Pro PDF + ₹101 Pro plan
+ *   8. A direct link to the sister site's soulmate sketch
  */
 export default function FreeReading({
   reading,
@@ -74,7 +76,10 @@ export default function FreeReading({
       {/* 5. The closing argument: hesitation, social proof, ₹901 → ₹101 anchor. */}
       <ProPersuasion />
 
-      {/* 6. The final CTA: sample Pro PDF on the left, ₹101 Pro plan highlighted. */}
+      {/* 6. Point-wise list of everything included in the PRO report. */}
+      <ProIncludes />
+
+      {/* 7. The final CTA: sample Pro PDF on the left, ₹101 Pro plan highlighted. */}
       <motion.section
         {...reveal}
         className="relative mt-10 overflow-hidden rounded-3xl border-2 border-gold-400/50 bg-gradient-to-br from-gold-400/20 via-cosmic-800/75 to-mystic-700/25 p-6 text-center sm:p-8 gold-glow"
@@ -121,7 +126,7 @@ export default function FreeReading({
         </div>
       </motion.section>
 
-      {/* 7. Sister site: the AI soulmate sketch, linked directly. */}
+      {/* 8. Sister site: the AI soulmate sketch, linked directly. */}
       <ShreevaPromo variant="card" className="mt-10" />
 
       {/* Back-button exit popup: Pro paywall or a saved review. */}

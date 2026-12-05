@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Crown, Flame, Users } from "lucide-react";
+import { Crown, Flame, Users } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { PDF_PRICE, PDF_PRICE_ANCHOR } from "@/lib/flags";
 
@@ -13,13 +13,6 @@ import { PDF_PRICE, PDF_PRICE_ANCHOR } from "@/lib/flags";
  */
 export default function ProPersuasion() {
   const { L } = useLang();
-
-  const included = [
-    { en: "Detailed analysis of every life area", hi: "हर जीवन-क्षेत्र का विस्तृत विश्लेषण" },
-    { en: "Personal mantras and practical upay", hi: "व्यक्तिगत मंत्र एवं व्यावहारिक उपाय" },
-    { en: "The next 3-year roadmap", hi: "अगले 3 साल का roadmap" },
-    { en: "Lucky numbers, colours and gemstone", hi: "भाग्यशाली अंक, रंग और रत्न" },
-  ];
 
   return (
     <motion.section
@@ -97,15 +90,6 @@ export default function ProPersuasion() {
             hi: "एक पंडितजी की दक्षिणा ₹501 से शुरू होती है — वो भी इतने विस्तृत रूप से नहीं बताते जो हम आपको बता रहे हैं।",
           })}
         </p>
-
-        <ul className="mx-auto mt-5 grid max-w-2xl gap-2 sm:grid-cols-2">
-          {included.map((item) => (
-            <li key={item.en} className="flex items-start gap-2 text-sm text-slate-200">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-              <span>{L(item)}</span>
-            </li>
-          ))}
-        </ul>
 
         <p className="mt-6 flex items-center justify-center gap-2 text-center font-display text-lg text-gold-200 sm:text-xl">
           <Crown className="h-5 w-5 shrink-0" />
