@@ -5,6 +5,10 @@ import blogsUs03 from "@/content/blogs-us-03.json";
 import blogsUs04 from "@/content/blogs-us-04.json";
 import blogsUs05 from "@/content/blogs-us-05.json";
 import blogsUs06 from "@/content/blogs-us-06.json";
+import blogsUs07 from "@/content/blogs-us-07.json";
+import blogsUs08 from "@/content/blogs-us-08.json";
+import blogsUs09 from "@/content/blogs-us-09.json";
+import blogsUs10 from "@/content/blogs-us-10.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -40,6 +44,10 @@ const RETIRED_BLOG_SLUGS = new Set<string>(["diwali-pujan-vidhi"]);
  * the /blog listing.
  */
 const US_SERIES: Blog[] = [
+  ...(blogsUs07 as Blog[]),
+  ...(blogsUs08 as Blog[]),
+  ...(blogsUs09 as Blog[]),
+  ...(blogsUs10 as Blog[]),
   ...(blogsUs01 as Blog[]),
   ...(blogsUs02 as Blog[]),
   ...(blogsUs03 as Blog[]),

@@ -80,18 +80,18 @@ export default function HomePage() {
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <div className="border-t border-white/10 pt-10">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400/90">लेख</p>
-            <h2 className="mt-2 font-display text-3xl text-white">हस्तरेखा ज्ञान से जुड़े लेख</h2>
+            <h2 className="mt-2 font-display text-3xl text-white">हथेली के निशानों पर विस्तृत लेख</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-              हस्तरेखा, ग्रह, रत्न और उपाय पर विस्तृत द्विभाषी लेख पढ़ें।
+              तारा, क्रॉस, ॐ, शंख, सीढ़ी और दुर्लभ चिह्नों की परंपरागत व्याख्या — साथ में हस्तरेखा, ग्रह, रत्न और उपाय के द्विभाषी लेख।
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
+                "star-mark-on-palm-meaning",
+                "cross-mark-on-palm-meaning",
+                "om-symbol-on-palm-meaning",
                 "money-line-palm-wealth-signs",
                 "fate-line-palm-career",
-                "life-line-myths-debunked",
-                "head-line-palm-meaning",
                 "seven-mounts-of-palm",
-                "vedic-vs-western-palmistry",
               ].map((slug) => {
                 const b = BLOGS.find((x) => x.slug === slug);
                 if (!b) return null;

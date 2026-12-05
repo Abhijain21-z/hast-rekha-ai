@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Search, Clock, ArrowRight } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Input, cn } from "@/components/ui";
-import { BLOGS, blogImage, CAT_META, searchBlogs, type BlogCat } from "@/lib/blogs";
+import { BLOGS, blogImage, getBlog, CAT_META, searchBlogs, type BlogCat } from "@/lib/blogs";
 import { byLang } from "@/lib/i18n";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
 
@@ -25,6 +25,50 @@ export default function BlogList() {
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">{t.blog.eyebrow}</p>
         <h1 className="mt-3 font-display text-4xl text-white sm:text-5xl">{t.blog.title}</h1>
         <p className="mx-auto mt-3 max-w-2xl text-slate-300">{t.blog.sub}</p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="glass mt-8 overflow-hidden rounded-3xl border border-gold-400/25"
+      >
+        <div className="grid md:grid-cols-[1.05fr_1fr]">
+          <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[220px]">
+            <Image
+              src={blogImage(getBlog("star-mark-on-palm-meaning")!)}
+              alt={L({ en: "20 palm marks explained", hi: "हथेली के 20 निशान" })}
+              fill
+              sizes="(max-width:768px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-cosmic-950/70 via-transparent to-transparent md:bg-gradient-to-r" />
+            <span className="absolute left-4 top-4 rounded-full border border-gold-400/50 bg-cosmic-950/75 px-3 py-1 text-xs text-gold-200 backdrop-blur">
+              {L({ en: "20 articles", hi: "20 लेख" })}
+            </span>
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400/90">
+              {L({ en: "New series", hi: "नई श्रृंखला" })}
+            </p>
+            <h2 className="mt-2 font-display text-2xl text-white sm:text-3xl">
+              {L({ en: "20 Palm Marks, Explained in Detail", hi: "हथेली के 20 निशान, विस्तार से" })}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              {L({
+                en: "Star, cross, square, circle, grille, ladder, Om, conch, snake and crescent — where each mark sits, what tradition says, and a grounded reading you can use.",
+                hi: "तारा, क्रॉस, चौकोर, गोल, जाली, सीढ़ी, ॐ, शंख, साँप और अर्धचंद्र — हर निशान की जगह, परंपरागत अर्थ और व्यावहारिक पढ़ाई।",
+              })}
+            </p>
+            <Link
+              href="/blog/star-mark-on-palm-meaning"
+              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/15 px-4 py-2 text-sm text-gold-100 transition hover:bg-gold-400/25"
+            >
+              {L({ en: "Start the series", hi: "श्रृंखला शुरू करें" })}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
       </motion.div>
 
       <div className="sticky top-[140px] z-30 mt-8 -mx-4 px-4 sm:mx-0 sm:px-0">
