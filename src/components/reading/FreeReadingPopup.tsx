@@ -182,7 +182,7 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
     switch (current) {
       case "name":
         if (fullName.trim().length < 2) {
-          return L({ en: "Please enter your name (at least 2 letters).", hi: "कृपया अपना नाम लिखें (कम से कम 2 अक्षर)।" });
+          return L({ en: "Please enter your name (at least 2 letters).", hi: "कृपया अपना नाम दर्ज करें (कम से कम 2 अक्षर)।" });
         }
         return null;
       case "phone":
@@ -405,20 +405,23 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
 
                     {current === "name" && (
                       <>
-                        <h2 className="font-display text-2xl leading-snug text-white">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300/90">
+                          {L({ en: "Welcome to Hast Rekha AI", hi: "स्वागत है आपका हस्तरेखा AI में" })}
+                        </p>
+                        <h2 className="mt-1.5 font-display text-2xl leading-snug text-white">
                           {L({
-                            en: "Do you want to know what your palm lines say — for free?",
-                            hi: "क्या आप free में जानना चाहते हैं कि आपकी हथेली की रेखाएँ क्या कहती हैं?",
+                            en: "What do your palm lines say about you?",
+                            hi: "क्या कहती हैं आपकी हथेली की रेखाएँ आपके बारे में?",
                           })}
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-slate-400">
                           {L({
-                            en: "Enter your name and get your free palm + kundli report in about 60 seconds.",
-                            hi: "अपना नाम लिखें — लगभग 60 सेकंड में आपकी free हस्तरेखा + कुंडली रिपोर्ट तैयार हो जाएगी।",
+                            en: "Discover personal astrological insights from your palm and birth details. Get your free palm + kundli report in just 60 seconds.",
+                            hi: "अपनी हथेली और जन्म विवरण के आधार पर जानें खास ज्योतिषीय संकेत। अपनी Free हस्तरेखा + कुंडली रिपोर्ट पाएं सिर्फ 60 सेकंड में।",
                           })}
                         </p>
                         <div className="mt-5">
-                          <Label htmlFor="popup-name">{L({ en: "Your name", hi: "आपका नाम" })}</Label>
+                          <Label htmlFor="popup-name">{L({ en: "Enter your name", hi: "अपना नाम दर्ज करें" })}</Label>
                           <div className="relative">
                             <UserRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                             <Input
