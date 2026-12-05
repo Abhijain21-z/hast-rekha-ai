@@ -218,7 +218,7 @@ export default function Navbar({ user }: { user: NavUser }) {
         <div className="flex h-full shrink-0 items-center gap-1.5 border-r border-gold-400/25 bg-mystic-700/30 px-2.5 sm:px-3">
           <span className="text-[9px] text-gold-400">✦</span>
           <span className="whitespace-nowrap text-[10px] font-semibold tracking-wide text-gold-200 sm:text-[11px]">
-            जय हिनेन्द्र
+            जय जिनेन्द्र
           </span>
         </div>
         <div className="relative min-w-0 flex-1 overflow-hidden" aria-hidden>
@@ -240,7 +240,7 @@ export default function Navbar({ user }: { user: NavUser }) {
             ))}
           </div>
         </div>
-        <span className="sr-only">ॐ ह्रीं अर्हं अ सि आ उ सा नमः — जय हिनेन्द्र</span>
+        <span className="sr-only">ॐ ह्रीं अर्हं अ सि आ उ सा नमः — जय जिनेन्द्र</span>
       </div>
       {/* Top language bar — always visible so users can switch the whole site's language */}
       <div className="border-b border-gold-400/20 bg-gradient-to-r from-mystic-700/40 via-cosmic-800/60 to-mystic-700/40">
