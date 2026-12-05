@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import PanditjiPromo from "@/components/home/PanditjiPromo";
+import ShreevaPromo from "@/components/promo/ShreevaPromo";
 import PalmLines from "@/components/home/PalmLines";
 import HowItWorks from "@/components/home/HowItWorks";
 import ZodiacShowcase from "@/components/home/ZodiacShowcase";
@@ -142,6 +143,9 @@ export default function HomePage() {
             <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और अपनी कुंडली, 12 जीवन-क्षेत्र और भविष्य की भविष्यवाणी देखें।</p>
           </div>
         </section>
+
+        {/* Sister site: AI soulmate sketch + Vedic marriage prediction. */}
+        <ShreevaPromo />
       </div>
     </div>
   );

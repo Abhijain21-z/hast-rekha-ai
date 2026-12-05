@@ -12,6 +12,7 @@ import LockedReportPoints from "./LockedReportPoints";
 import ProPersuasion from "./ProPersuasion";
 import PastSection from "./PastSection";
 import ExitIntentModal from "./ExitIntent";
+import ShreevaPromo from "@/components/promo/ShreevaPromo";
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -28,6 +29,7 @@ const reveal = {
  *   4. The remaining report titles, with the real text blurred out
  *   5. A closing value argument (₹901 → ₹101) before the offer
  *   6. One final CTA with the two buttons: sample Pro PDF + ₹101 Pro plan
+ *   7. A direct link to the sister site's soulmate sketch
  */
 export default function FreeReading({
   reading,
@@ -118,6 +120,9 @@ export default function FreeReading({
           </p>
         </div>
       </motion.section>
+
+      {/* 7. Sister site: the AI soulmate sketch, linked directly. */}
+      <ShreevaPromo variant="card" className="mt-10" />
 
       {/* Back-button exit popup: Pro paywall or a saved review. */}
       <ExitIntentModal

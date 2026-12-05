@@ -9,6 +9,7 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { Input, cn } from "@/components/ui";
 import { BLOGS, blogImage, CAT_META, searchBlogs, type BlogCat } from "@/lib/blogs";
 import { byLang } from "@/lib/i18n";
+import ShreevaPromo from "@/components/promo/ShreevaPromo";
 
 const CATS: (BlogCat | "all")[] = ["all", "palm", "graha", "ratna", "upay", "rashi"];
 
@@ -26,7 +27,7 @@ export default function BlogList() {
         <p className="mx-auto mt-3 max-w-2xl text-slate-300">{t.blog.sub}</p>
       </motion.div>
 
-      <div className="sticky top-[110px] z-30 mt-8 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div className="sticky top-[140px] z-30 mt-8 -mx-4 px-4 sm:mx-0 sm:px-0">
         <div className="glass-strong flex flex-col gap-3 rounded-3xl p-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -82,6 +83,8 @@ export default function BlogList() {
           ))}
         </div>
       )}
+
+      <ShreevaPromo variant="card" className="mt-12" />
     </div>
   );
 }

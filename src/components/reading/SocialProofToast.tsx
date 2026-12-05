@@ -67,7 +67,7 @@ export default function SocialProofToast() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -14, scale: 0.97 }}
           transition={{ duration: 0.35 }}
-          className="fixed right-3 top-[104px] z-40 w-[calc(100%-24px)] max-w-[320px]"
+          className="fixed right-3 top-[140px] z-40 w-[calc(100%-24px)] max-w-[320px]"
         >
           <Link
             href="/pro-users"

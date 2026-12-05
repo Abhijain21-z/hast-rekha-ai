@@ -479,7 +479,7 @@ export default function ReadingResult({
       </motion.div>
 
       {/* Section navigator */}
-      <div className="no-print sticky top-[110px] z-30 mt-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="no-print sticky top-[140px] z-30 mt-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <div className="glass-strong flex w-max min-w-full items-center gap-1 rounded-full p-1.5 sm:w-full">
           <span className="hidden shrink-0 px-3 text-xs uppercase tracking-wider text-slate-400 lg:inline">{t.report.nav}</span>
           {nav.map((n) => (

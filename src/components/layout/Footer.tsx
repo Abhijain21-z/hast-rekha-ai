@@ -7,6 +7,7 @@ import { MessageCircle, Mail, Send, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Textarea, Label, SectionHeading } from "@/components/ui";
 import { PALM_FOOTER_LINKS, PALM_UI } from "@/content/palm/ui";
+import ShreevaPromo from "@/components/promo/ShreevaPromo";
 
 function ContactForm() {
   const { t } = useLang();
@@ -106,6 +107,7 @@ export default function Footer() {
                 <Mail className="h-4 w-4" />
               </a>
             </div>
+            <ShreevaPromo variant="compact" className="mt-6 max-w-sm" />
           </div>
           <div>
             <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-gold-300">{t.footer.quick}</p>
