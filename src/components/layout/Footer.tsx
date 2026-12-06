@@ -143,6 +143,7 @@ export default function Footer() {
               <li><Link href="/about" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.about}</Link></li>
               <li><Link href="/contact" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">{t.nav.contact}</Link></li>
               <li><Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Privacy Policy</Link></li>
+              <li><Link href="/data-protection" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Data Protection</Link></li>
               <li><Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Terms of Service</Link></li>
               <li><Link href="/refund-policy" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Refund Policy</Link></li>
               <li><Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-white sm:min-h-6">Disclaimer</Link></li>
@@ -154,6 +155,7 @@ export default function Footer() {
           <p className="text-slate-400">{t.footer.makers}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Privacy Policy</Link>
+            <Link href="/data-protection" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Data Protection</Link>
             <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Terms</Link>
             <Link href="/refund-policy" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Refunds</Link>
             <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-gold-300 sm:min-h-6">Disclaimer</Link>

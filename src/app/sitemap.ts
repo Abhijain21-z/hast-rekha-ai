@@ -6,6 +6,8 @@ import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
 const STATIC_UPDATED = new Date("2026-10-24T00:00:00+05:30");
+// Policies shipped later than the last sitewide static update.
+const DATA_PROTECTION_UPDATED = new Date("2026-12-05T00:00:00+05:30");
 // New knowledge hubs shipped after the last sitewide static update.
 const HUBS_UPDATED = new Date("2026-11-27T00:00:00+05:30");
 const HUB_PATHS = new Set(["/graha", "/ratna"]);
@@ -15,10 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /login and /register are deliberately noindex, so they must not be in the
   // sitemap (Google reports indexable/noindex conflicts as crawl noise).
   const staticPages = [
-    "", "/rashifal", "/chat", "/rashi", "/graha", "/ratna", "/reading", "/pricing", "/sample-pro-pdf", "/blog", "/about", "/contact", "/privacy-policy", "/terms", "/refund-policy", "/disclaimer",
+    "", "/rashifal", "/chat", "/rashi", "/graha", "/ratna", "/reading", "/pricing", "/sample-pro-pdf", "/blog", "/about", "/contact", "/privacy-policy", "/data-protection", "/terms", "/refund-policy", "/disclaimer",
   ].map((p) => ({
     url: `${BASE}${p}`,
-    lastModified: p === "" || p === "/blog" || p === "/rashifal" ? now : HUB_PATHS.has(p) ? HUBS_UPDATED : STATIC_UPDATED,
+    lastModified: p === "" || p === "/blog" || p === "/rashifal" ? now : p === "/data-protection" ? DATA_PROTECTION_UPDATED : HUB_PATHS.has(p) ? HUBS_UPDATED : STATIC_UPDATED,
     changeFrequency: (p === "" || p === "/blog" || p === "/rashifal" ? "daily" : "weekly") as MetadataRoute.Sitemap[number]["changeFrequency"],
     priority: p === "" ? 1 : p === "/reading" || p === "/blog" || p === "/rashifal" ? 0.9 : HUB_PATHS.has(p) ? 0.85 : 0.7,
   }));
