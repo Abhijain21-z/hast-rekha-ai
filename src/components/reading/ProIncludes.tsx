@@ -218,8 +218,8 @@ export default function ProIncludes() {
 
         <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">
           {L({
-            en: "These are traditional beliefs, not scientific facts. One-time payment · Pro PDF downloads instantly.",
-            hi: "ये पारंपरिक मान्यताएँ हैं, वैज्ञानिक तथ्य नहीं। एक बार का भुगतान · Pro PDF तुरंत डाउनलोड।",
+            en: "These are traditional beliefs, not scientific facts. One-time payment · Complete Vedic Report PDF downloads instantly.",
+            hi: "ये पारंपरिक मान्यताएँ हैं, वैज्ञानिक तथ्य नहीं। एक बार का भुगतान · पूरी वैदिक रिपोर्ट PDF तुरंत डाउनलोड।",
           })}
         </p>
       </div>

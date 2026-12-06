@@ -98,6 +98,12 @@ export default function FreeReading({
               hi: "PRO रिपोर्ट में विवाह, जीवनसाथी का स्वभाव, संतान, विदेश यात्रा, संपत्ति, नौकरी, व्यवसाय और जीवन के अन्य विषयों का विस्तृत विश्लेषण मिलेगा।",
             })}
           </p>
+          <p className="mx-auto mt-4 max-w-3xl rounded-2xl border border-gold-400/40 bg-cosmic-950/50 px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100 sm:text-base">
+            {L({
+              en: "Wait! You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹101 and saying don't do it — but this is your challenge, so accept it. One who keeps postponing never moves ahead in life.",
+              hi: "रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹101 खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।",
+            })}
+          </p>
           <div className="mx-auto mt-6 flex max-w-2xl flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/sample-pro-pdf"
@@ -119,8 +125,8 @@ export default function FreeReading({
           </div>
           <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-slate-400">
             {L({
-              en: "These are traditional beliefs, not scientific facts. One-time payment · Pro PDF downloads instantly.",
-              hi: "ये पारंपरिक मान्यताएँ हैं, वैज्ञानिक तथ्य नहीं। एक बार का भुगतान · Pro PDF तुरंत डाउनलोड।",
+              en: "These are traditional beliefs, not scientific facts. One-time payment · Complete Vedic Report PDF downloads instantly.",
+              hi: "ये पारंपरिक मान्यताएँ हैं, वैज्ञानिक तथ्य नहीं। एक बार का भुगतान · पूरी वैदिक रिपोर्ट PDF तुरंत डाउनलोड।",
             })}
           </p>
         </div>

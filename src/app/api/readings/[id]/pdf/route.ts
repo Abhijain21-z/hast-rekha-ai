@@ -42,7 +42,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     return new Response(new Blob([Buffer.from(pdfBytes)]), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="hast-rekha-${safeName}.pdf"`,
+        "Content-Disposition": `attachment; filename="hast-rekha-vaidik-report-${safeName}.pdf"`,
         "Cache-Control": "private, no-store",
       },
     });

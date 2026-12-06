@@ -31,8 +31,8 @@ export default function SamplePdfLink({
     >
       <FileText className="h-3.5 w-3.5 shrink-0" />
       {compact
-        ? L({ en: "Sample PDF", hi: "सैंपल PDF" })
-        : L({ en: "See sample Pro PDF", hi: "सैंपल Pro PDF देखें" })}
+        ? L({ en: "Sample Report", hi: "सैंपल रिपोर्ट" })
+        : L({ en: "See sample Vedic Report", hi: "सैंपल वैदिक रिपोर्ट देखें" })}
     </Link>
   );
 }

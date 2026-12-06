@@ -149,7 +149,7 @@ export default function ExitIntentModal({
           ? L({ en: "Your feedback", hi: "आपका फीडबैक" })
           : step === "thanks"
             ? L({ en: "Thank you", hi: "धन्यवाद" })
-            : L({ en: "One last question", hi: "एक आखिरी सवाल" })
+            : L({ en: "Wait — one moment", hi: "रुकिए! ज़रा रुकिए" })
       }
     >
       {step === "ask" && (
@@ -160,20 +160,29 @@ export default function ExitIntentModal({
           <div>
             <p className="font-display text-xl leading-snug text-white sm:text-2xl">
               {L({
-                en: "Why don't you want the PRO kundli for just ₹101?",
-                hi: "आप मात्र ₹101 में PRO कुंडली क्यों नहीं लेना चाहते?",
+                en: "Wait! Don't leave yet.",
+                hi: "रुकिए! अभी मत जाइए।",
               })}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {L({
-                en: "Your complete report — every life area, mantras, upay and the next 3-year roadmap — is only one tap away.",
-                hi: "आपकी पूरी रिपोर्ट — हर जीवन-क्षेत्र, मंत्र, उपाय और अगले 3 साल का roadmap — सिर्फ एक टैप दूर है।",
+                en: "You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹101 and saying don't do it — but this is your challenge, so accept it. Don't postpone — if not now, then never.",
+                hi: "आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹101 खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। टालिए नहीं — अभी नहीं तो कभी नहीं।",
+              })}
+            </p>
+            <p className="mt-3 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100">
+              {L({
+                en: "Try it once and you too will say — ₹101 is nothing, this is worth ₹1001. Remember, one who keeps postponing never moves ahead in life.",
+                hi: "एक बार विश्वास करके देखिए, आप भी कहेंगे — ₹101 नहीं, इसका मूल्य तो ₹1001 होना चाहिए था। ध्यान रखिए, जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।",
               })}
             </p>
           </div>
           <div className="grid gap-3">
             <Button size="lg" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
-              {L({ en: "Yes, I want it — ₹101", hi: "हाँ, लेना चाहते हैं — ₹101" })}
+              {L({
+                en: "Accept the challenge — Complete Vedic Report for ₹101",
+                hi: "चैलेंज एक्सेप्ट करें — पूरी वैदिक रिपोर्ट ₹101 में",
+              })}
             </Button>
             <button
               type="button"
@@ -286,7 +295,7 @@ export default function ExitIntentModal({
             </p>
           </div>
           <Button size="lg" className="w-full" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
-            {L({ en: "Now show me the Pro report — ₹101", hi: "अब PRO रिपोर्ट दिखाइए — ₹101" })}
+            {L({ en: "Now show me the Complete Vedic Report — ₹101", hi: "अब पूरी वैदिक रिपोर्ट दिखाइए — ₹101" })}
           </Button>
         </div>
       )}

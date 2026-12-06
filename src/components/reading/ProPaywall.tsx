@@ -57,7 +57,7 @@ function printReport() {
 }
 
 /** Filename the server sends; used when the header is unreadable. */
-const PDF_FALLBACK_NAME = "hast-rekha-pro-report.pdf";
+const PDF_FALLBACK_NAME = "puri-vaidik-report.pdf";
 
 /** Pull the filename out of a Content-Disposition header, if present. */
 function filenameFromDisposition(header: string | null): string {
@@ -160,10 +160,10 @@ const GRANTH_SPECIAL: Bi = {
 
 const PLAN_INFO: Record<ProPlan, { title: Bi; sub: Bi }> = {
   pro: {
-    title: { en: "Pro report", hi: "प्रो रिपोर्ट" },
+    title: { en: "Complete Vedic Report", hi: "पूरी वैदिक रिपोर्ट" },
     sub: {
-      en: "5-year roadmap, complete Pro PDF, 2 books FREE (₹500 value), partner report, upay & 200 AI chat tokens",
-      hi: "5-वर्षीय रोडमैप, पूरी प्रो PDF, 2 पुस्तकें FREE (₹500 मूल्य), जीवनसाथी रिपोर्ट, उपाय और 200 AI चैट टोकन",
+      en: "5-year roadmap, complete Vedic report PDF, 2 books FREE (₹500 value), partner report, upay & 200 AI chat tokens",
+      hi: "5-वर्षीय रोडमैप, पूरी वैदिक रिपोर्ट PDF, 2 पुस्तकें FREE (₹500 मूल्य), जीवनसाथी रिपोर्ट, उपाय और 200 AI चैट टोकन",
     },
   },
   bundle: {
@@ -328,7 +328,7 @@ export function ProPaywallModal({
       bundle: true,
     },
     {
-      label: { en: "Complete Pro PDF — print & download", hi: "पूरी प्रो PDF — प्रिंट व डाउनलोड" },
+      label: { en: "Complete Vedic Report — print & download", hi: "पूरी वैदिक रिपोर्ट — प्रिंट व डाउनलोड" },
       free: false,
       pro: true,
       bundle: true,
@@ -880,8 +880,8 @@ export function ProPaywallModal({
             </p>
             <p className="mt-2 text-xs font-semibold text-gold-300">
               {L({
-                en: "Without Guru Dakshina knowledge is incomplete. Give dakshina and receive the Pro report.",
-                hi: "गुरु दक्षिणा के बिना ज्ञान अधूरा है। दक्षिणा दें और प्रो रिपोर्ट प्राप्त करें।",
+                en: "Without Guru Dakshina knowledge is incomplete. Give dakshina and receive the Complete Vedic Report.",
+                hi: "गुरु दक्षिणा के बिना ज्ञान अधूरा है। दक्षिणा दें और पूरी वैदिक रिपोर्ट प्राप्त करें।",
               })}
             </p>
           </div>
@@ -984,8 +984,8 @@ export function ProPaywallModal({
               {!alreadyPro && (
                 <p className="mb-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-2 text-center text-xs leading-relaxed text-emerald-100">
                   {L({
-                    en: "One tap opens your UPI app with the exact amount. This page unlocks the full Pro report automatically in about 2 minutes.",
-                    hi: "एक टैप में सही राशि के साथ आपका UPI ऐप खुलेगा। यह पेज लगभग 2 मिनट में पूरी प्रो रिपोर्ट अपने आप अनलॉक कर देगा।",
+                    en: "One tap opens your UPI app with the exact amount. This page unlocks the Complete Vedic Report automatically in about 2 minutes.",
+                    hi: "एक टैप में सही राशि के साथ आपका UPI ऐप खुलेगा। यह पेज लगभग 2 मिनट में पूरी वैदिक रिपोर्ट अपने आप अनलॉक कर देगा।",
                   })}
                 </p>
               )}

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Check, Download, ExternalLink, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "सैंपल Pro PDF | Hast Rekha AI",
+  title: "सैंपल वैदिक रिपोर्ट | Hast Rekha AI",
   description:
-    "Pro रिपोर्ट की पूरी सैंपल PDF देखें — खरीदने से पहले जानें कि भविष्यवाणियाँ, उपाय और 5-वर्षीय रोडमैप कितने विस्तृत हैं।",
+    "पूरी वैदिक रिपोर्ट की सैंपल PDF देखें — खरीदने से पहले जानें कि भविष्यवाणियाँ, उपाय और 5-वर्षीय रोडमैप कितने विस्तृत हैं।",
   alternates: { canonical: "/sample-pro-pdf" },
   robots: { index: true, follow: true },
 };
@@ -25,13 +25,13 @@ export default function SampleProPdfPage() {
         <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/40 bg-gold-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-200">
           <FileText className="h-3.5 w-3.5" /> सैंपल · Sample
         </span>
-        <h1 className="mt-4 font-display text-3xl text-white sm:text-4xl">सैंपल Pro PDF</h1>
+        <h1 className="mt-4 font-display text-3xl text-white sm:text-4xl">सैंपल वैदिक रिपोर्ट</h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
-          यह पूरी Pro रिपोर्ट की सैंपल PDF है — जन्म कुंडली, 12 जीवन-क्षेत्र, 5-वर्षीय रोडमैप,
+          यह पूरी वैदिक रिपोर्ट की सैंपल PDF है — जन्म कुंडली, 12 जीवन-क्षेत्र, 5-वर्षीय रोडमैप,
           जीवनसाथी रिपोर्ट, उपाय और रत्न। आपकी असली रिपोर्ट आपके नाम, कुंडली और हस्तरेखा से बनेगी।
         </p>
         <p className="mx-auto mt-1 max-w-2xl text-xs leading-relaxed text-slate-400">
-          This is the complete sample Pro report. Your own report is generated from your birth
+          This is the complete sample Vedic report. Your own report is generated from your birth
           chart, name and palm — years, timings and remedies will be personal to you.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
@@ -62,14 +62,14 @@ export default function SampleProPdfPage() {
       <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-cosmic-900 shadow-2xl">
         <iframe
           src={`${PDF}#view=FitH`}
-          title="Sample Pro report PDF"
+          title="Sample Vedic report PDF"
           className="h-[78vh] min-h-[420px] w-full"
         />
       </div>
 
       <p className="mt-4 text-center text-xs leading-relaxed text-slate-400">
         PDF अंदर न दिखे तो ऊपर <b className="text-slate-200">“नई टैब में खोलें”</b> दबाएँ या{" "}
-        <a href={PDF} download="hast-rekha-sample-pro-report.pdf" className="text-gold-300 underline underline-offset-4">
+        <a href={PDF} download="hast-rekha-sample-vaidik-report.pdf" className="text-gold-300 underline underline-offset-4">
           सीधे डाउनलोड करें
         </a>
         . मोबाइल ब्राउज़र कभी-कभी PDF को पेज के अंदर नहीं दिखाते।

@@ -73,8 +73,8 @@ const SAMPLE_COPY = {
     en: "Sample only. Your real Pro report uses your own chart, name and palm — the years, timings and remedies will be personal to you.",
     hi: "केवल सैंपल। आपकी असली प्रो रिपोर्ट आपकी कुंडली, नाम और हस्तरेखा से बनेगी — वर्ष, समय और उपाय आपके अपने होंगे।",
   },
-  cta: { en: "Get my Pro report — ₹101", hi: "मेरी प्रो रिपोर्ट लें — ₹101" },
-  bonus: { en: "Complete Pro PDF included with Pro", hi: "प्रो के साथ पूरी प्रो PDF शामिल" },
+  cta: { en: "Get my Complete Vedic Report — ₹101", hi: "मेरी पूरी वैदिक रिपोर्ट लें — ₹101" },
+  bonus: { en: "Complete Vedic Report PDF included with Pro", hi: "प्रो के साथ पूरी वैदिक रिपोर्ट PDF शामिल" },
 } as const;
 
 const TONE_CLASS: Record<"gold" | "rose" | "emerald", string> = {

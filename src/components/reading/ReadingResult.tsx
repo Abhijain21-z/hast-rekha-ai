@@ -294,8 +294,8 @@ export default function ReadingResult({
         </h1>
         <p className="print-locked-text">
           {L({
-            en: "Your Pro report has not been unlocked yet, so it cannot be printed or saved as a PDF. Complete the Guru Dakshina payment to unlock the full report and download it instantly.",
-            hi: "आपकी Pro रिपोर्ट अभी अनलॉक नहीं हुई है, इसलिए इसे प्रिंट या PDF में सेव नहीं किया जा सकता। पूरी रिपोर्ट अनलॉक करने और तुरंत डाउनलोड करने के लिए गुरु दक्षिणा का भुगतान पूरा करें।",
+            en: "Your Complete Vedic Report has not been unlocked yet, so it cannot be printed or saved as a PDF. Complete the Guru Dakshina payment to unlock the full report and download it instantly.",
+            hi: "आपकी पूरी वैदिक रिपोर्ट अभी अनलॉक नहीं हुई है, इसलिए इसे प्रिंट या PDF में सेव नहीं किया जा सकता। पूरी रिपोर्ट अनलॉक करने और तुरंत डाउनलोड करने के लिए गुरु दक्षिणा का भुगतान पूरा करें।",
           })}
         </p>
         <p className="print-locked-text">
@@ -319,12 +319,12 @@ export default function ReadingResult({
             </p>
             <p className="mt-1 text-emerald-100/90">
               {pdfState === "preparing"
-                ? L({ en: "Preparing your Pro PDF — it will download automatically in a few seconds.", hi: "आपकी Pro PDF तैयार हो रही है — कुछ सेकंड में ऑटोमैटिक डाउनलोड शुरू हो जाएगा।" })
+                ? L({ en: "Preparing your Complete Vedic Report — it will download automatically in a few seconds.", hi: "आपकी पूरी वैदिक रिपोर्ट तैयार हो रही है — कुछ सेकंड में ऑटोमैटिक डाउनलोड शुरू हो जाएगा।" })
                 : pdfState === "done"
-                  ? L({ en: "Pro PDF downloaded — enjoy your report.", hi: "Pro PDF डाउनलोड हो गई — अपनी रिपोर्ट का आनंद लें।" })
+                  ? L({ en: "Complete Vedic Report downloaded — enjoy your report.", hi: "पूरी वैदिक रिपोर्ट डाउनलोड हो गई — अपनी रिपोर्ट का आनंद लें।" })
                   : L({
-                      en: "Your complete Pro report is open below and the PDF download has started. If it did not start, tap the button.",
-                      hi: "आपकी पूरी Pro रिपोर्ट नीचे खुल गई है और PDF डाउनलोड शुरू हो गया है। अगर डाउनलोड शुरू न हुआ हो तो नीचे बटन दबाएँ।",
+                      en: "Your complete Vedic report is open below and the PDF download has started. If it did not start, tap the button.",
+                      hi: "आपकी पूरी वैदिक रिपोर्ट नीचे खुल गई है और PDF डाउनलोड शुरू हो गया है। अगर डाउनलोड शुरू न हुआ हो तो नीचे बटन दबाएँ।",
                     })}
             </p>
             <button
@@ -333,7 +333,7 @@ export default function ReadingResult({
               className="mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-emerald-400/15 px-4 py-2 text-xs font-semibold text-emerald-50 transition hover:bg-emerald-400/25"
             >
               <Check className="h-3.5 w-3.5" />
-              {L({ en: "Download Pro PDF", hi: "Pro PDF डाउनलोड करें" })}
+              {L({ en: "Download Complete Vedic Report", hi: "पूरी वैदिक रिपोर्ट डाउनलोड करें" })}
             </button>
           </div>
         </div>
@@ -413,12 +413,43 @@ export default function ReadingResult({
       </motion.div>
 
       {!pro ? (
-        <FreeReading
-          reading={reading}
-          report={report}
-          focus={focus}
-          onUnlock={(plan = "pro", coupon) => openPaywall(plan, coupon)}
-        />
+        <>
+          <FreeReading
+            reading={reading}
+            report={report}
+            focus={focus}
+            onUnlock={(plan = "pro", coupon) => openPaywall(plan, coupon)}
+          />
+          {/* Bottom-of-free-reading CTAs: push the Pro plan again as free
+              readers reach the end of the preview. */}
+          {[1, 2, 3].map((i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mt-8 flex flex-col items-center gap-2 rounded-2xl border-2 border-gold-400/30 bg-gold-400/5 p-5 sm:p-7 text-center sm:text-left"
+            >
+              <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-300 sm:justify-start">
+                <Crown className="h-4 w-4" />
+                {L({
+                  en: "PRO PLAN is very special for you",
+                  hi: "PRO PLAN आपके लिए बहुत ख़ास है",
+                })}
+              </p>
+              <h3 className="font-display text-xl text-white sm:text-2xl">
+                {L({ en: "Click to know more", hi: "जानने के लिए क्लिक करें" })}
+              </h3>
+              <button
+                type="button"
+                onClick={() => openPaywall("pro")}
+                className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+              >
+                {L({ en: "Get PRO PLAN – ₹101", hi: "PRO PLAN लें – ₹101" })}
+              </button>
+            </motion.div>
+          ))}
+        </>
       ) : (
         <>
       {/* The problem the reader came for is always the first prediction. */}

@@ -574,8 +574,8 @@ function drawCover(doc: PDFDocument, fonts: ReportFonts, reading: PdfReading) {
   drawRich(page, "HAST REKHA AI", 58, PAGE_H - 86, 10, GOLD_LIGHT, true, fonts);
   drawRich(page, "वैदिक ज्योतिष · हस्तरेखा · अंक ज्योतिष", 58, PAGE_H - 108, 10, rgb(0.85, 0.83, 0.9), false, fonts);
   drawRich(page, "PRO", 58, PAGE_H - 190, 13, GOLD, true, fonts);
-  drawRich(page, "व्यक्तिगत वैदिक रिपोर्ट", 58, PAGE_H - 236, 30, WHITE, true, fonts);
-  drawRich(page, "Personal Vedic & Palm Report", 58, PAGE_H - 262, 12, rgb(0.78, 0.75, 0.85), false, fonts);
+  drawRich(page, "पूरी वैदिक रिपोर्ट", 58, PAGE_H - 236, 30, WHITE, true, fonts);
+  drawRich(page, "Complete Vedic & Palm Report", 58, PAGE_H - 262, 12, rgb(0.78, 0.75, 0.85), false, fonts);
 
   page.drawLine({ start: { x: 58, y: PAGE_H - 288 }, end: { x: PAGE_W - 58, y: PAGE_H - 288 }, thickness: 0.8, color: GOLD });
 
@@ -1114,7 +1114,7 @@ export async function generateReportPdf(reading: PdfReading): Promise<Uint8Array
   addUpay(w, report, mantra);
   addClosing(w, reading.diwaliPdf);
 
-  doc.setTitle(clean(`${reading.fullName} · Pro Vedic Report`));
+  doc.setTitle(clean(`${reading.fullName} · Complete Vedic Report`));
   doc.setAuthor("Hast Rekha AI");
   doc.setSubject(clean("व्यक्तिगत वैदिक ज्योतिष और हस्तरेखा रिपोर्ट"));
   doc.setCreator("Hast Rekha AI");
