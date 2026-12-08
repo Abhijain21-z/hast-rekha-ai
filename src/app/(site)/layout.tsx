@@ -15,7 +15,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             : null
         }
       />
-      <main className="pt-[132px]">{children}</main>
+      <main className="pt-[106px]">{children}</main>
       <Footer />
       <FreeReadingPopup loggedIn={!!user} />
     </>

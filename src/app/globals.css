@@ -52,9 +52,7 @@
   }
 }
 
-/* The fixed header grew by the 26px mantra ticker; this keeps every anchor
-   target (which already carries its own scroll-mt) clear of the extra strip. */
-html { scroll-behavior: smooth; scroll-padding-top: 26px; }
+html { scroll-behavior: smooth; }
 
 .flag-wave {
   animation: flag-wave 5s ease-in-out infinite;
@@ -875,20 +873,4 @@ body:has([role="dialog"]) .music-fab {
   display: none;
 }
 
-/* ---------- Top mantra ticker ---------- */
-/* One continuous line: two identical halves slide by 50%, so the loop has no
-   visible seam. Paused for readers who prefer reduced motion. */
-@keyframes mantra-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.mantra-marquee {
-  animation: mantra-marquee 120s linear infinite;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mantra-marquee {
-    animation: none;
-  }
-}
 
