@@ -73,7 +73,7 @@ export default function CtaGuide() {
       const below = best.top < 78;
       apply({
         x: Math.min(Math.max(best.left + best.width / 2, 44), window.innerWidth - 44),
-        y: below ? best.bottom + 10 : best.top - 54,
+        y: below ? best.bottom + 10 : best.top - 44,
         flip: !below,
       });
     };
@@ -122,9 +122,9 @@ export default function CtaGuide() {
         willChange: "transform",
       }}
     >
-      <div className={`cta-hand relative -translate-x-1/2 ${point.flip ? "rotate-180" : ""}`}>
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/60 bg-cosmic-950/90 text-[22px] leading-none shadow-[0_10px_30px_-8px_rgba(245,194,66,0.65)] backdrop-blur">
-          👆
+      <div className="cta-hand relative -translate-x-1/2">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-400/60 bg-cosmic-950/90 text-[17px] leading-none shadow-[0_8px_24px_-6px_rgba(245,194,66,0.7)] backdrop-blur">
+          {point.flip ? "👇" : "👆"}
         </span>
         <span className="cta-hand-ring" />
       </div>
