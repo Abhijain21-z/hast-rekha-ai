@@ -65,7 +65,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href="/reading" className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base">
+            <Link href="/reading" data-cta-guide className="btn-gold cta-glow inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base">
               {t.hero.cta} <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/rashi" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-8 py-4 text-base text-slate-100 transition hover:border-gold-400/50 hover:text-gold-300">

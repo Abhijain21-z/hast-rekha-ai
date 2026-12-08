@@ -15,6 +15,7 @@ import FAQ from "@/components/home/FAQ";
 import FaqJsonLd from "@/components/home/FaqJsonLd";
 import About from "@/components/home/About";
 import RishisSection from "@/components/home/RishisSection";
+import StartCta from "@/components/home/StartCta";
 import ConstellationBackdrop from "@/components/layout/Constellations";
 import { SITE_URL } from "@/lib/site";
 import { BLOGS, blogImage } from "@/lib/blogs";
@@ -72,10 +73,36 @@ export default function HomePage() {
         <PanditjiPromo />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="section-divider mt-6" /></div>
         <PalmLines />
+        <StartCta
+          eyebrow={{ en: "Your palm, explained", hi: "आपकी हथेली, विस्तार से" }}
+          title={{ en: "These lines are on your hand too", hi: "यही रेखाएँ आपके हाथ पर भी हैं" }}
+          sub={{
+            en: "Reading takes about 60 seconds. Enter your birth details once and see all 12 life areas free.",
+            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। एक बार जन्म विवरण भरें और 12 जीवन-क्षेत्र मुफ़्त देखें।",
+          }}
+        />
         <RishisSection />
         <HowItWorks />
+        <StartCta
+          compact
+          eyebrow={{ en: "Step 1 of 1", hi: "बस एक कदम" }}
+          title={{ en: "Start free — no card, no login", hi: "मुफ़्त शुरू करें — कार्ड या लॉगिन नहीं" }}
+          sub={{
+            en: "Name, date of birth and a photo of your palm. That is all the free reading needs.",
+            hi: "नाम, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए बस इतना ही चाहिए।",
+          }}
+          note={{ en: "No payment for the free report", hi: "मुफ़्त रिपोर्ट के लिए कोई भुगतान नहीं" }}
+        />
         <ZodiacShowcase />
         <Features />
+        <StartCta
+          eyebrow={{ en: "Free · instant", hi: "निःशुल्क · तुरंत" }}
+          title={{ en: "What do your lines say about you?", hi: "आपकी रेखाएँ आपके बारे में क्या कहती हैं?" }}
+          sub={{
+            en: "Career, money, marriage and health — read together with your kundli, in Hindi or English.",
+            hi: "करियर, धन, विवाह और स्वास्थ्य — आपकी कुंडली के साथ, हिंदी या English में।",
+          }}
+        />
 
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <div className="border-t border-white/10 pt-10">
@@ -128,6 +155,16 @@ export default function HomePage() {
           </div>
         </section>
 
+        <StartCta
+          compact
+          eyebrow={{ en: "Palmistry + Kundli", hi: "हस्तरेखा + कुंडली" }}
+          title={{ en: "Read your full report in one go", hi: "अपनी पूरी रिपोर्ट एक बार में पढ़ें" }}
+          sub={{
+            en: "Free 12 life-area reading first; the complete Vedic PDF is optional at ₹101.",
+            hi: "पहले 12 जीवन-क्षेत्र की मुफ़्त रीडिंग; पूरी वैदिक PDF ₹101 में वैकल्पिक।",
+          }}
+        />
+
         <Pricing />
         <Reviews />
         <FAQ />
@@ -141,6 +178,13 @@ export default function HomePage() {
           <div className="relative z-10 text-center">
             <h2 className="font-display text-2xl sm:text-3xl text-white">हस्तरेखा — अपने भविष्य को जानें</h2>
             <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और अपनी कुंडली, 12 जीवन-क्षेत्र और भविष्य की भविष्यवाणी देखें।</p>
+            <Link
+              href="/reading"
+              data-cta-guide
+              className="btn-gold cta-glow mt-6 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm"
+            >
+              अपनी हस्तरेखा जानें <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 
