@@ -70,11 +70,11 @@ export default function CtaGuide() {
         return;
       }
 
-      const flip = vh - best.bottom < 86 && best.top > 96;
+      const below = best.top < 78;
       apply({
         x: Math.min(Math.max(best.left + best.width / 2, 44), window.innerWidth - 44),
-        y: flip ? best.top - 54 : best.bottom + 10,
-        flip,
+        y: below ? best.bottom + 10 : best.top - 54,
+        flip: !below,
       });
     };
 

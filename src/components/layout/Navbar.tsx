@@ -291,7 +291,7 @@ export default function Navbar({ user }: { user: NavUser }) {
                 <Avatar name={user.name} size={30} />
                 <span className="max-w-[110px] truncate">{user.name.split(" ")[0]}</span>
               </Link>
-              <Link href="/reading" data-cta-guide className="btn-gold cta-glow whitespace-nowrap rounded-full px-4 py-2.5 text-[13px]">
+              <Link href="/reading" className="btn-gold cta-glow whitespace-nowrap rounded-full px-4 py-2.5 text-[13px]">
                 {t.nav.getReading}
               </Link>
             </>
@@ -300,7 +300,7 @@ export default function Navbar({ user }: { user: NavUser }) {
               <Link href="/login" className="whitespace-nowrap rounded-full px-3 py-2 text-[13px] text-slate-200 hover:text-white">
                 {t.nav.login}
               </Link>
-              <Link href="/reading" data-cta-guide className="btn-gold cta-glow whitespace-nowrap rounded-full px-4 py-2.5 text-[13px]">
+              <Link href="/reading" className="btn-gold cta-glow whitespace-nowrap rounded-full px-4 py-2.5 text-[13px]">
                 {t.nav.getReading}
               </Link>
             </>
