@@ -380,6 +380,13 @@ const SLUG_MOTIF = {
   "ai-palm-reading-online": "scan",
   "seven-mounts-of-palm": "mounts",
   "vedic-vs-western-palmistry": "twowheels",
+  "single-ho-to-girlfriend-boyfriend-kab-milega": "heartline",
+  "akele-rah-jaoge-kya-single-life-hast-rekha": "handmap",
+  "vivah-mein-deri-kundli-karan": "vedicwheel",
+  "marriage-line-nahi-hai-to-kya-hoga": "marriageline",
+  "single-logo-ke-liye-upay-rishta": "phases",
+  "rahu-rekha-crorepati-video-review": "money",
+  "astrojan-palmistry-video-22-minutes": "scan",
 };
 
 const wrap = (w, h, body) =>

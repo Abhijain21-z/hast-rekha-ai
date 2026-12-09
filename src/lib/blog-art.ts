@@ -135,4 +135,11 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "diamond-mark-on-palm-meaning": { hero: "/images/blog/diamond-mark-on-palm-meaning.svg", inline: "/images/blog/diamond-mark-on-palm-meaning-inline.svg" },
   "letter-v-on-palm-meaning": { hero: "/images/blog/letter-v-on-palm-meaning.svg", inline: "/images/blog/letter-v-on-palm-meaning-inline.svg" },
   "eye-mark-on-palm-meaning": { hero: "/images/blog/eye-mark-on-palm-meaning.svg", inline: "/images/blog/eye-mark-on-palm-meaning-inline.svg" },
+  "single-ho-to-girlfriend-boyfriend-kab-milega": { hero: "/images/blog/single-ho-to-girlfriend-boyfriend-kab-milega.svg", inline: "/images/blog/single-ho-to-girlfriend-boyfriend-kab-milega-inline.svg" },
+  "akele-rah-jaoge-kya-single-life-hast-rekha": { hero: "/images/blog/akele-rah-jaoge-kya-single-life-hast-rekha.svg", inline: "/images/blog/akele-rah-jaoge-kya-single-life-hast-rekha-inline.svg" },
+  "vivah-mein-deri-kundli-karan": { hero: "/images/blog/vivah-mein-deri-kundli-karan.svg", inline: "/images/blog/vivah-mein-deri-kundli-karan-inline.svg" },
+  "marriage-line-nahi-hai-to-kya-hoga": { hero: "/images/blog/marriage-line-nahi-hai-to-kya-hoga.svg", inline: "/images/blog/marriage-line-nahi-hai-to-kya-hoga-inline.svg" },
+  "single-logo-ke-liye-upay-rishta": { hero: "/images/blog/single-logo-ke-liye-upay-rishta.svg", inline: "/images/blog/single-logo-ke-liye-upay-rishta-inline.svg" },
+  "rahu-rekha-crorepati-video-review": { hero: "/images/blog/rahu-rekha-crorepati-video-review.svg", inline: "/images/blog/rahu-rekha-crorepati-video-review-inline.svg" },
+  "astrojan-palmistry-video-22-minutes": { hero: "/images/blog/astrojan-palmistry-video-22-minutes.svg", inline: "/images/blog/astrojan-palmistry-video-22-minutes-inline.svg" },
 };

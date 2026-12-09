@@ -9,6 +9,9 @@ import blogsUs07 from "@/content/blogs-us-07.json";
 import blogsUs08 from "@/content/blogs-us-08.json";
 import blogsUs09 from "@/content/blogs-us-09.json";
 import blogsUs10 from "@/content/blogs-us-10.json";
+import blogsDaily from "@/content/blogs-daily.json";
+import blogsSingle01 from "@/content/blogs-single-01.json";
+import blogsSingle02 from "@/content/blogs-single-02.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -56,7 +59,13 @@ const US_SERIES: Blog[] = [
   ...(blogsUs06 as Blog[]),
 ];
 
-export const BLOGS: Blog[] = [...US_SERIES, ...(blogsJson as Blog[])]
+export const BLOGS: Blog[] = [
+  ...(blogsSingle01 as Blog[]),
+  ...(blogsSingle02 as Blog[]),
+  ...(blogsDaily as Blog[]),
+  ...US_SERIES,
+  ...(blogsJson as Blog[]),
+]
   .filter((b) => !RETIRED_BLOG_SLUGS.has(b.slug))
   .map((b) => ({ ...b, extra: EXTRA[b.slug], mins: b.mins + 3 }));
 
