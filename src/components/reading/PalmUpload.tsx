@@ -6,7 +6,7 @@ import { Hand, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
 
-export async function downscaleImage(file: File, max = 900, quality = 0.82): Promise<string> {
+export async function downscaleImage(file: File, max = 720, quality = 0.7): Promise<string> {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {

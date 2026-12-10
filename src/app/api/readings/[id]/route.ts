@@ -78,7 +78,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (body.notes !== undefined) patch.notes = body.notes ? String(body.notes).slice(0, 5000) : null;
   if (typeof body.isFavorite === "boolean") patch.isFavorite = body.isFavorite;
   if (body.palmImage !== undefined) {
-    patch.palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 2_500_000 ? body.palmImage : null;
+    patch.palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 1_200_000 ? body.palmImage : null;
     patch.palmSeed = patch.palmImage ? hashString(patch.palmImage.slice(0, 4000) + patch.palmImage.length) : null;
     if (!patch.palmImage) patch.palmHand = null;
   }

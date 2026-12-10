@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || Number.isNaN(Date.parse(birthDate))) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
     if (!placeName || !Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 89.9 || Math.abs(longitude) > 180)
       return NextResponse.json({ error: "Invalid place" }, { status: 400 });
-    const palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 2_500_000 ? body.palmImage : null;
+    const palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 1_200_000 ? body.palmImage : null;
     const palmHand = body.palmHand === "left" || body.palmHand === "right" ? body.palmHand : null;
     const gender = body.gender === "male" || body.gender === "female" || body.gender === "trans" ? body.gender : null;
     if (!gender) return NextResponse.json({ error: "Gender is required" }, { status: 400 });
