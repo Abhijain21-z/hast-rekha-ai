@@ -21,6 +21,19 @@ function firstSentences(text: string, count: number): string {
 }
 
 /**
+ * Split a point into the first sentence (visible) and everything after the first
+ * purnviram (rendered in place but blurred), so the reader sees one clean line
+ * of the reading and how much analysis is still locked.
+ */
+function splitFirstSentence(text: string): { visible: string; hidden: string } {
+  const clean = text.trim();
+  if (!clean) return { visible: "", hidden: "" };
+  const match = clean.match(/^([\s\S]*?[।.!?])(?:\s+|$)([\s\S]*)$/);
+  if (!match) return { visible: clean, hidden: "" };
+  return { visible: match[1].trim(), hidden: match[2].trim() };
+}
+
+/**
  * The free report's six headline points. Each one is written from the reader's
  * own palm data (shape, element, line paragraphs and scores) and closes with a
  * clickable line that opens the ₹101 Pro report.
@@ -96,8 +109,8 @@ export default function FreeReportPoints({
     {
       title: hi ? "दुर्घटना एवं जीवन की चुनौतियाँ (Accident & Challenges)" : "Accident & Challenges",
       body: hi
-        ? "आपकी हथेली की रेखाएँ बताती हैं कि आप कई बार गंभीर दुर्घटनाओं से बाल-बाल बचे हैं, ईश्वरीय कृपा से कई बड़ी दुर्घटनाएँ छोटी सी घटना के रूप में बदल गईं।"
-        : "The lines on your palm show that you have narrowly escaped serious accidents several times; by divine grace, many big accidents turned into small incidents.",
+        ? "आपकी हथेली की रेखाएँ बताती हैं कि आप कई बार गंभीर दुर्घटनाओं से बाल-बाल बचे हैं, ईश्वरीय कृपा से कई बड़ी दुर्घटनाएँ छोटी सी घटना के रूप में बदल गईं। आगे की रेखाएँ बताती हैं कि सावधानी, नियमित दिनचर्या और सही समय पर लिए गए निर्णय इन चुनौतियों को कम कर सकते हैं।"
+        : "The lines on your palm show that you have narrowly escaped serious accidents several times; by divine grace, many big accidents turned into small incidents. The lines ahead suggest that caution, a steady routine and well-timed decisions can reduce these challenges.",
     },
   ];
 
@@ -125,43 +138,56 @@ export default function FreeReportPoints({
       </div>
 
       <div className="space-y-4">
-        {points.map((point, i) => (
-          <Fragment key={point.title}>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
-              className="glass-strong relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6"
-            >
-              <div className="flex items-start gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 font-display text-base text-gold-200">
-                  {i + 1}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-xl text-white sm:text-2xl">{point.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-[15px]">{point.body}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-gold-200/85">
-                    {unlockPrefix}
-                    {onUnlock ? (
-                      <button
-                        type="button"
-                        onClick={onUnlock}
-                        className="font-semibold text-gold-300 underline decoration-gold-400/60 underline-offset-4 transition hover:text-gold-100"
-                      >
-                        {unlockLink}
-                      </button>
-                    ) : (
-                      <span>{unlockLink}</span>
-                    )}
-                  </p>
+        {points.map((point, i) => {
+          const { visible, hidden } = splitFirstSentence(point.body);
+          return (
+            <Fragment key={point.title}>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
+                className="glass-strong relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 font-display text-base text-gold-200">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-xl text-white sm:text-2xl">{point.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+                      {visible}
+                      {hidden ? (
+                        <span
+                          aria-hidden
+                          className="mt-1 block select-none text-slate-300 opacity-70 blur-[4px]"
+                        >
+                          {hidden}
+                        </span>
+                      ) : null}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-gold-200/85">
+                      {unlockPrefix}
+                      {onUnlock ? (
+                        <button
+                          type="button"
+                          onClick={onUnlock}
+                          className="font-semibold text-gold-300 underline decoration-gold-400/60 underline-offset-4 transition hover:text-gold-100"
+                        >
+                          {unlockLink}
+                        </button>
+                      ) : (
+                        <span>{unlockLink}</span>
+                      )}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {(i + 1) % 2 === 0 && onUnlock && <ReportDownloadCta onUnlock={onUnlock} className="my-1" />}
-          </Fragment>
-        ))}
+              {(i + 1) % 2 === 0 && onUnlock && <ReportDownloadCta onUnlock={onUnlock} className="my-1" />}
+            </Fragment>
+          );
+        })}
       </div>
     </section>
   );
