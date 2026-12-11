@@ -8,9 +8,16 @@ import { supportWhatsAppNumber } from "@/lib/support";
 
 /**
  * free2 sample section, placed directly under the free prediction.
- * Embeds the real 17-page sample PDF in a fixed-height viewer so the reader can
- * scroll through every page before opening the paywall.
+ * Shows the real 17-page sample report as page images inside one fixed-height
+ * scrollable box. Images are used instead of a PDF iframe because Chrome on
+ * Android and Safari on iOS do not render PDFs inline — they only offer a
+ * download — and the built-in viewer can paint blank inside a dark theme.
  */
+const SAMPLE_PAGES = Array.from(
+  { length: 17 },
+  (_, i) => `/images/sample-report/page-${String(i + 1).padStart(2, "0")}.webp`,
+);
+
 export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
   const { L } = useLang();
   const wa = `https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent(
@@ -46,19 +53,36 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
             </p>
           </div>
 
-          {/* The whole 17-page sample scrolls inside one fixed-height viewer. */}
-          <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-cosmic-950 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
-            <iframe
-              src="/sample-amuk-report.pdf#view=FitH"
-              title={L({ en: "Sample Pro report — all 17 pages", hi: "सैंपल Pro रिपोर्ट — सभी 17 पेज" })}
-              loading="lazy"
-              className="h-[420px] min-h-[320px] w-full sm:h-[520px]"
-            />
+          {/* All 17 pages scroll inside one fixed-height box, rendered as images
+              so they display inline on every phone and desktop browser. */}
+          <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-cosmic-950 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+            <div
+              role="region"
+              aria-label={L({ en: "Sample Pro report — scroll all 17 pages", hi: "सैंपल Pro रिपोर्ट — सभी 17 पेज स्क्रॉल करें" })}
+              className="max-h-[440px] space-y-2 overflow-y-auto overscroll-contain rounded-xl sm:max-h-[560px]"
+            >
+              {SAMPLE_PAGES.map((src, index) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={src}
+                  src={src}
+                  alt={L({
+                    en: `Sample Pro report page ${index + 1} of 17`,
+                    hi: `सैंपल Pro रिपोर्ट पेज ${index + 1} / 17`,
+                  })}
+                  width={827}
+                  height={1170}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="block w-full rounded-lg bg-[#f6efe2]"
+                />
+              ))}
+            </div>
           </div>
           <p className="mt-2 text-center text-[11px] text-slate-500">
             {L({
-              en: "Scroll inside the box to see all 17 pages. If the PDF does not open on your phone,",
-              hi: "बॉक्स के अंदर स्क्रॉल करके सभी 17 पेज देखें। फोन पर PDF न दिखे तो",
+              en: "Scroll inside the box to see all 17 pages. Want the file itself?",
+              hi: "बॉक्स के अंदर स्क्रॉल करके सभी 17 पेज देखें। पूरी PDF फ़ाइल चाहिए?",
             })}{" "}
             <Link
               href="/sample-amuk-report.pdf"
@@ -66,7 +90,7 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
               rel="noopener noreferrer"
               className="text-gold-300 underline underline-offset-4"
             >
-              {L({ en: "open it in a new tab", hi: "नई टैब में खोलें" })}
+              {L({ en: "open the PDF in a new tab", hi: "PDF नई टैब में खोलें" })}
             </Link>
             .
           </p>

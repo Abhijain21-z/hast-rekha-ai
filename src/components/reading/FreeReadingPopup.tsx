@@ -23,6 +23,7 @@ import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
 import { FOCUS_OPTIONS } from "@/lib/focus";
 import { FREE_POPUP_EVENT } from "@/lib/free-popup";
+import { parseTime12, to24Time } from "@/lib/clock";
 
 const STEPS = ["name", "phone", "birth", "place", "about", "focus", "palm"] as const;
 type Step = (typeof STEPS)[number];
@@ -72,7 +73,6 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [optIn, setOptIn] = useState(true);
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");
   const [timeUnknown, setTimeUnknown] = useState(false);
@@ -86,6 +86,7 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
   const [hand, setHand] = useState<"left" | "right">("right");
 
   const current = STEPS[step] ?? "name";
+  const timeParts = parseTime12(birthTime || "12:00");
   const cityLabel = city ? `${city.name}${city.region ? `, ${city.region}` : ""}` : "";
   const searching = !!placeQuery.trim() && placeQuery !== cityLabel;
   const { results: suggestions, ensure: ensureCityData } = useCitySearch(placeQuery, searching);
@@ -210,7 +211,11 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
         if (!married) return L({ en: "Please select your marital status.", hi: "कृपया वैवाहिक स्थिति चुनें।" });
         return null;
       case "focus":
+        return null;
       case "palm":
+        if (!palm) {
+          return L({ en: "Please upload your palm photo to see the reading.", hi: "रीडिंग देखने के लिए कृपया अपनी हथेली की फ़ोटो अपलोड करें।" });
+        }
         return null;
       default:
         return null;
@@ -264,8 +269,11 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
           married: married === "yes",
           focus: focus || null,
           whatsappPhone: `+91${phone}`,
-          dailyRashifalOptIn: optIn,
-          marketingOptIn: optIn,
+          // No separate WhatsApp checkbox: the privacy policy explains that
+          // the number receives payment/report updates, the twice-weekly
+          // rashifal and Pro information, and STOP opts out.
+          dailyRashifalOptIn: true,
+          marketingOptIn: true,
         }),
       });
       if (!res.ok) throw new Error(`request failed: ${res.status}`);
@@ -482,24 +490,10 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
                           </div>
                           <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
                             {L({
-                              en: "10-digit Indian number. Used only for your report and updates.",
-                              hi: "10 अंकों का भारतीय नंबर। सिर्फ़ रिपोर्ट और ज़रूरी अपडेट के लिए।",
+                              en: "10-digit Indian number. Your report link, payment updates and the twice-weekly rashifal are sent here. Reply STOP anytime.",
+                              hi: "10 अंकों का भारतीय नंबर। आपकी रिपोर्ट लिंक, payment updates और हफ़्ते में 2 दिन का राशिफल इसी नंबर पर आएगा। कभी भी STOP लिखकर बंद करें।",
                             })}
                           </p>
-                          <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl border border-gold-400/15 bg-gold-400/[0.04] p-3">
-                            <input
-                              type="checkbox"
-                              checked={optIn}
-                              onChange={(event) => setOptIn(event.target.checked)}
-                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
-                            />
-                            <span className="text-xs leading-relaxed text-slate-300">
-                              {L({
-                                en: "Send daily rashifal and Pro report updates on WhatsApp (STOP anytime).",
-                                hi: "WhatsApp पर डेली राशिफल और PRO रिपोर्ट की जानकारी भेजें (कभी भी STOP लिखकर बंद करें)।",
-                              })}
-                            </span>
-                          </label>
                         </div>
                       </>
                     )}
@@ -540,15 +534,46 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
                               {L({ en: "Time of birth", hi: "जन्म समय" })}
                             </Label>
                             <div className="relative">
-                              <Clock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                              <Input
-                                id="popup-tob"
-                                type="time"
-                                value={timeUnknown ? "12:00" : birthTime}
-                                onChange={(event) => setBirthTime(event.target.value)}
-                                className="pl-10 disabled:opacity-50"
-                                disabled={timeUnknown}
-                              />
+                              <Clock className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                              <div className="grid grid-cols-[1fr_1fr_auto] gap-1.5 pl-10">
+                                <select
+                                  id="popup-tob"
+                                  aria-label={L({ en: "Birth time — hour", hi: "जन्म समय — घंटा" })}
+                                  value={timeParts.hour}
+                                  disabled={timeUnknown}
+                                  onChange={(event) => setBirthTime(to24Time(Number(event.target.value), timeParts.minute, timeParts.meridiem))}
+                                  className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                                >
+                                  {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
+                                    <option key={h} value={h} className="bg-cosmic-900 text-slate-100">
+                                      {h}
+                                    </option>
+                                  ))}
+                                </select>
+                                <select
+                                  aria-label={L({ en: "Birth time — minute", hi: "जन्म समय — मिनट" })}
+                                  value={timeParts.minute}
+                                  disabled={timeUnknown}
+                                  onChange={(event) => setBirthTime(to24Time(timeParts.hour, Number(event.target.value), timeParts.meridiem))}
+                                  className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                                >
+                                  {Array.from({ length: 60 }, (_, i) => i).map((m) => (
+                                    <option key={m} value={m} className="bg-cosmic-900 text-slate-100">
+                                      {String(m).padStart(2, "0")}
+                                    </option>
+                                  ))}
+                                </select>
+                                <select
+                                  aria-label={L({ en: "Birth time — AM or PM", hi: "जन्म समय — AM या PM" })}
+                                  value={timeParts.meridiem}
+                                  disabled={timeUnknown}
+                                  onChange={(event) => setBirthTime(to24Time(timeParts.hour, timeParts.minute, event.target.value as "AM" | "PM"))}
+                                  className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                                >
+                                  <option value="AM" className="bg-cosmic-900 text-slate-100">AM</option>
+                                  <option value="PM" className="bg-cosmic-900 text-slate-100">PM</option>
+                                </select>
+                              </div>
                             </div>
                             <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs text-slate-400">
                               <input
@@ -741,12 +766,12 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
                     {current === "palm" && (
                       <>
                         <h2 className="font-display text-2xl leading-snug text-white">
-                          {L({ en: "Palm photo (optional)", hi: "हथेली की फोटो (ऑप्शनल)" })}
+                          {L({ en: "Palm photo", hi: "हथेली की फोटो" })}
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-slate-400">
                           {L({
-                            en: "A clear photo makes the palm analysis sharper. You still get the report without it.",
-                            hi: "साफ़ फोटो से हस्तरेखा विश्लेषण और गहरा होता है। फोटो के बिना भी रिपोर्ट मिलेगी।",
+                            en: "A clear palm photo is required for your reading — it is how the palm lines and mounts are read.",
+                            hi: "आपकी रीडिंग के लिए साफ़ हथेली की फोटो आवश्यक है — इसी से हथेली की रेखाएँ और पर्वत पढ़े जाते हैं।",
                           })}
                         </p>
                         <div className="mt-4">

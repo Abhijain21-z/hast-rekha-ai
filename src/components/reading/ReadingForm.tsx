@@ -14,6 +14,7 @@ import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
 import { tzLabel } from "@/lib/dto";
 import { FOCUS_OPTIONS, isFocusKey } from "@/lib/focus";
+import { parseTime12, to24Time } from "@/lib/clock";
 
 interface Props { loggedIn: boolean }
 
@@ -25,8 +26,6 @@ export default function ReadingForm({ loggedIn }: Props) {
   const [fullName, setFullName] = useState(params.get("name") ?? "");
   const [whatsappPhone, setWhatsappPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
-  const [dailyRashifal, setDailyRashifal] = useState(true);
-  const [marketingOptIn, setMarketingOptIn] = useState(true);
   const [birthDate, setBirthDate] = useState(params.get("dob") ?? "");
   const [birthTime, setBirthTime] = useState(params.get("tob") ?? "");
   const [timeUnknown, setTimeUnknown] = useState(false);
@@ -55,6 +54,7 @@ export default function ReadingForm({ loggedIn }: Props) {
   const [progress, setProgress] = useState<number | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
+  const timeParts = parseTime12(birthTime || "12:00");
 
   useEffect(() => () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); }, []);
 
@@ -119,6 +119,7 @@ export default function ReadingForm({ loggedIn }: Props) {
     if (!gender) errs.gender = t.form.errGender;
     if (!married) errs.married = t.form.errMarried;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) errs.birthDate = t.form.errDate;
+    if (!palm) errs.palm = t.form.errPalm;
     let latN = Number(lat), lngN = Number(lng);
     let tzN = tz.trim() === "" ? 5.5 : Number(tz);
     if (!Number.isFinite(tzN)) tzN = 5.5;
@@ -143,6 +144,7 @@ export default function ReadingForm({ loggedIn }: Props) {
       else if (errs.whatsappPhone) document.getElementById("wa-phone")?.focus();
       else if (errs.gender) document.getElementById("gender-male")?.focus();
       else if (errs.married) document.getElementById("married-yes")?.focus();
+      else if (errs.palm) document.getElementById("palm")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
@@ -169,8 +171,12 @@ export default function ReadingForm({ loggedIn }: Props) {
         married: married === "yes",
         focus: focus || null,
         whatsappPhone: countryCode + waDigits,
-        dailyRashifalOptIn: dailyRashifal,
-        marketingOptIn: marketingOptIn,
+        // The form no longer shows separate WhatsApp checkboxes. The privacy
+        // policy explains that submitting a number opts in to payment/report
+        // updates, the twice-weekly rashifal and Pro information, with STOP
+        // available in every message.
+        dailyRashifalOptIn: true,
+        marketingOptIn: true,
       }),
     }).then(async (res) => {
       if (!res.ok) throw new Error("request failed");
@@ -273,41 +279,8 @@ export default function ReadingForm({ loggedIn }: Props) {
               </div>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{t.form.whatsappHint}</p>
-            <label
-              htmlFor="daily-rashifal"
-              className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-gold-400/15 bg-gold-400/[0.04] p-3"
-            >
-              <input
-                id="daily-rashifal"
-                type="checkbox"
-                checked={dailyRashifal}
-                onChange={(e) => setDailyRashifal(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
-              />
-              <span className="text-xs leading-relaxed">
-                <span className="font-medium text-slate-200">{t.form.dailyWhatsapp}</span>
-                {/* Note removed — kept only for reference: हफ़्ते में दो तय दिन, सुबह 9 बजे — दिन आपके opt-in पर तय होते हैं ताकि messages पूरे हफ़्ते में बँट जाएँ। कभी भी STOP लिखकर बंद कर सकते हैं। वैकल्पिक। */}
-              </span>
-            </label>
             <ErrorText>{errors.whatsappPhone}</ErrorText>
           </div>
-
-          <label
-            htmlFor="marketing-opt-in"
-            className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-gold-400/15 bg-gold-400/[0.04] p-3"
-          >
-            <input
-              id="marketing-opt-in"
-              type="checkbox"
-              checked={marketingOptIn}
-              onChange={(e) => setMarketingOptIn(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
-            />
-            <span className="text-xs leading-relaxed">
-              <span className="font-medium text-slate-200">मुझे व्हाट्सऐप पर प्रो प्लान की जानकारी भेजें</span>
-              <span className="mt-0.5 block text-slate-500">(ऐच्छिक — कभी भी STOP लिखकर बंद कर सकते हैं)</span>
-            </span>
-          </label>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -321,8 +294,46 @@ export default function ReadingForm({ loggedIn }: Props) {
             <div>
               <Label htmlFor="tob">{t.form.tob}</Label>
               <div className="relative">
-                <Clock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                <Input id="tob" type="time" value={timeUnknown ? "12:00" : birthTime} disabled={timeUnknown} onChange={(e) => setBirthTime(e.target.value)} className="pl-10 disabled:opacity-50" />
+                <Clock className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <div className="grid grid-cols-[1fr_1fr_auto] gap-1.5 pl-10">
+                  <select
+                    id="tob"
+                    aria-label={L({ en: `${t.form.tob} — hour`, hi: `${t.form.tob} — घंटा` })}
+                    value={timeParts.hour}
+                    disabled={timeUnknown}
+                    onChange={(e) => setBirthTime(to24Time(Number(e.target.value), timeParts.minute, timeParts.meridiem))}
+                    className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
+                      <option key={h} value={h} className="bg-cosmic-900 text-slate-100">
+                        {h}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label={L({ en: `${t.form.tob} — minute`, hi: `${t.form.tob} — मिनट` })}
+                    value={timeParts.minute}
+                    disabled={timeUnknown}
+                    onChange={(e) => setBirthTime(to24Time(timeParts.hour, Number(e.target.value), timeParts.meridiem))}
+                    className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                  >
+                    {Array.from({ length: 60 }, (_, i) => i).map((m) => (
+                      <option key={m} value={m} className="bg-cosmic-900 text-slate-100">
+                        {String(m).padStart(2, "0")}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label={L({ en: `${t.form.tob} — AM or PM`, hi: `${t.form.tob} — AM या PM` })}
+                    value={timeParts.meridiem}
+                    disabled={timeUnknown}
+                    onChange={(e) => setBirthTime(to24Time(timeParts.hour, timeParts.minute, e.target.value as "AM" | "PM"))}
+                    className="rounded-xl border border-white/25 bg-white/[0.05] px-2 py-3 text-sm text-slate-100 outline-none transition focus:border-gold-400/80 focus:ring-2 focus:ring-gold-400/30 disabled:opacity-50"
+                  >
+                    <option value="AM" className="bg-cosmic-900 text-slate-100">AM</option>
+                    <option value="PM" className="bg-cosmic-900 text-slate-100">PM</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
@@ -472,8 +483,11 @@ export default function ReadingForm({ loggedIn }: Props) {
 
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="flex flex-col gap-6">
           <div id="palm" className="glass-strong rounded-3xl p-6 sm:p-8">
-            <Label hint={t.common.optional}>{t.form.palm}</Label>
+            <Label>
+              {t.form.palm} <span className="text-rose-300" aria-hidden="true">*</span>
+            </Label>
             <PalmUpload value={palm} onChange={setPalm} hand={hand} onHandChange={setHand} />
+            <ErrorText>{errors.palm}</ErrorText>
           </div>
 
           <div className="glass rounded-3xl p-6">

@@ -80,6 +80,7 @@ export async function POST(req: Request) {
     if (!placeName || !Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 89.9 || Math.abs(longitude) > 180)
       return NextResponse.json({ error: "Invalid place" }, { status: 400 });
     const palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 1_200_000 ? body.palmImage : null;
+    if (!palmImage) return NextResponse.json({ error: "Palm photo is required" }, { status: 400 });
     const palmHand = body.palmHand === "left" || body.palmHand === "right" ? body.palmHand : null;
     const gender = body.gender === "male" || body.gender === "female" || body.gender === "trans" ? body.gender : null;
     if (!gender) return NextResponse.json({ error: "Gender is required" }, { status: 400 });

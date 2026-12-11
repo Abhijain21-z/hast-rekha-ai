@@ -89,21 +89,20 @@ export default function Free2Reading({
       {/* 3. Six headline points, each with a clickable Pro line. */}
       <FreeReportPoints reading={reading} report={report} onUnlock={() => unlock("pro")} />
 
-      {/* 4. Sample Pro PDF, immediately below the free prediction. */}
+      {/* 4. Sample Pro PDF in one box, then the reader's own report page 1
+          readable with the remaining pages blurred underneath. */}
       <ProSample onUnlock={() => unlock("pro")} />
+      <PersonalizedPreview reading={reading} report={report} onUnlock={() => unlock("pro")} />
 
       {/* 5. Three personalized locked answers. */}
       <SuspenseCards report={report} onUnlock={() => unlock("pro")} />
       <ReportDownloadCta onUnlock={() => unlock("pro")} className="mt-4" />
 
-      {/* 6. Remaining report titles: first four readable, the rest blurred. */}
+      {/* 6. Remaining report titles: first four sentences readable, rest blurred. */}
       <LockedReportPoints report={report} onUnlock={() => unlock("pro")} />
 
-      {/* 7. The reader's own report: page 1 readable, the rest blurred. */}
-      <PersonalizedPreview reading={reading} report={report} onUnlock={() => unlock("pro")} />
-
-      {/* 8. The closing argument and the inclusion list. */}
-      <ProPersuasion />
+      {/* 7. The closing argument and the inclusion list. */}
+      <ProPersuasion onUnlock={() => unlock("pro")} />
       <ProIncludes />
 
       {/* 9. The "one step" mystery line with its own full-report CTA. */}
@@ -149,8 +148,8 @@ export default function Free2Reading({
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-sm font-bold leading-relaxed text-gold-100 sm:text-base">
             {L({
-              en: "The PRO report includes a detailed analysis of marriage, your partner's nature, children, foreign travel, property, job, business and other areas of life.",
-              hi: "PRO रिपोर्ट में विवाह, जीवनसाथी का स्वभाव, संतान, विदेश यात्रा, संपत्ति, नौकरी, व्यवसाय और जीवन के अन्य विषयों का विस्तृत विश्लेषण मिलेगा।",
+              en: "Your complete Vedic kundli report includes a detailed analysis of marriage, your partner's nature, children, foreign travel, property, job, business and other areas of life.",
+              hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट में विवाह, जीवनसाथी का स्वभाव, संतान, विदेश यात्रा, संपत्ति, नौकरी, व्यवसाय और जीवन के अन्य विषयों का विस्तृत विश्लेषण मिलेगा।",
             })}
           </p>
           <p className="mx-auto mt-3 flex max-w-2xl items-center justify-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/[0.08] px-4 py-2 text-xs font-bold leading-relaxed text-amber-200">
@@ -176,7 +175,7 @@ export default function Free2Reading({
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold ring-2 ring-gold-200/70 shadow-[0_0_32px_rgba(245,194,66,0.35)] transition hover:brightness-110"
             >
               <Lock className="h-4 w-4" />
-              {L({ en: `Unlock PRO report — ₹${PDF_PRICE}`, hi: `PRO रिपोर्ट अनलॉक करें – ₹${PDF_PRICE}` })}
+              {L({ en: `Unlock your complete Vedic kundli report — ₹${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट अनलॉक करें – ₹${PDF_PRICE}` })}
             </button>
           </div>
 

@@ -182,7 +182,7 @@ export default function ProIncludes() {
       <div className="relative">
         <div className="text-center">
           <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">
-            <Crown className="h-4 w-4" /> {L({ en: "Everything in the PRO PLAN", hi: "PRO PLAN में क्या-क्या मिलेगा" })}
+            <Crown className="h-4 w-4" /> {L({ en: "Everything in your complete Vedic kundli report", hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट में क्या-क्या मिलेगा" })}
           </p>
           <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl leading-snug text-white sm:text-3xl">
             {L({ en: "Your complete report — point by point", hi: "आपकी पूरी रिपोर्ट — point wise" })}

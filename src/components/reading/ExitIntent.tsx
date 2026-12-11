@@ -203,7 +203,7 @@ export default function ExitIntentModal({
         <div className="space-y-5">
           <div className="text-center">
             <p className="font-display text-xl leading-snug text-white">
-              {L({ en: "Why don't you want the PRO PLAN?", hi: "आप PRO PLAN क्यों नहीं लेना चाहते?" })}
+              {L({ en: "Why don't you want your complete Vedic kundli report?", hi: "आप अपनी पूरी वैदिक कुंडली रिपोर्ट क्यों नहीं लेना चाहते?" })}
             </p>
             <p className="mt-1 text-sm text-slate-400">
               {L({

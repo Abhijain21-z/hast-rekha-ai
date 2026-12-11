@@ -1,17 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Crown, Flame, Users } from "lucide-react";
+import { ArrowRight, Crown, Flame } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { PDF_PRICE, PDF_PRICE_ANCHOR } from "@/lib/flags";
 
 /**
- * The closing argument before the final CTA. It names the reader's hesitation
- * (negative planets), gives social proof, anchors the ₹901 value against the
- * ₹101 price, and compares it with a pandit's dakshina — then sends them to the
- * two buttons below without adding a third CTA of its own.
+ * The closing argument before the final CTA. It frames ₹101 as a decision, not
+ * an expense: one right choice today can return knowledge worth thousands.
+ * The challenge button opens the same paywall as the CTA buttons below.
  */
-export default function ProPersuasion() {
+export default function ProPersuasion({ onUnlock }: { onUnlock?: () => void }) {
   const { L } = useLang();
 
   return (
@@ -20,46 +19,29 @@ export default function ProPersuasion() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55 }}
-      className="relative mt-8 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/90 via-cosmic-950/95 to-mystic-950/90 p-4 sm:p-5"
+      className="relative mt-8 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/90 via-cosmic-950/95 to-mystic-950/90 p-4 sm:p-6"
     >
       <div className="mandala-bg pointer-events-none absolute inset-0 opacity-25" />
       <div className="relative">
         <p className="flex items-center justify-center gap-2 text-center text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">
-          <Flame className="h-4 w-4" /> {L({ en: "You are one step away", hi: "आप सिर्फ एक कदम दूर हैं" })}
+          <Flame className="h-4 w-4" /> {L({ en: "One decision is enough", hi: "एक सही निर्णय ही काफी है" })}
         </p>
 
         <h2 className="mx-auto mt-2 max-w-2xl text-center font-display text-xl leading-snug text-white sm:text-2xl">
           {L({
-            en: "Your planetary period says the PRO PLAN was made for you",
-            hi: "आपकी ग्रह दशा कहती है — PRO PLAN आपके लिए ही बना है",
+            en: "Your complete Vedic kundli report is ready for you",
+            hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट आपके लिए तैयार है",
           })}
         </h2>
 
-        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+        <p className="mx-auto mt-3 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
           {L({
-            en: "According to your planetary period, you want to see your detailed analysis with the PRO PLAN — but your negative planets are telling you not to take it. That is only a doubt in the mind. You are just one step away.",
-            hi: "आपकी ग्रह दशा के अनुसार आप PRO PLAN लेकर अपना विस्तृत विश्लेषण देखना चाहते हैं, पर आपकी नकारात्मक ग्रह आपके मन में PRO PLAN लेने से मना कर रहे हैं। यह सिर्फ मन का भ्रम है — आप सिर्फ एक कदम दूर हैं।",
+            en: "One right decision today and just ₹101 spent today can tell you knowledge worth thousands of rupees.",
+            hi: "आपका आज एक सही निर्णय और आज खर्च किए गए मात्र ₹101 आपको हज़ारों रुपये का बहुमूल्य ज्ञान बता सकते हैं।",
           })}
         </p>
 
-        <div className="mx-auto mt-3 flex max-w-2xl items-start gap-2.5 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.08] px-3 py-2">
-          <Users className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-          <p className="text-xs font-semibold leading-relaxed text-emerald-100 sm:text-sm">
-            {L({
-              en: "Hundreds of people have already received their detailed PDF with the PRO PLAN — why are you holding back?",
-              hi: "सैकड़ों लोग PRO PLAN में अपनी विस्तृत PDF प्राप्त कर चुके हैं — आप क्यों पीछे रह रहे हैं?",
-            })}
-          </p>
-        </div>
-
-        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-          {L({
-            en: "You spend thousands on things that add nothing. This report gives you a detailed reading of every area of your life, mantras, upay, the next 3-year roadmap and much more.",
-            hi: "आप हजारों रुपये उन चीजों में खर्च कर देते हैं जो व्यर्थ की होती हैं, परंतु इस बहुमूल्य रिपोर्ट में आपको आपके हर क्षेत्र की विस्तृत जानकारी, मंत्र, उपाय, अगले 3 साल का roadmap और भी बहुत कुछ मिलेगा।",
-          })}
-        </p>
-
-        <div className="mx-auto mt-3 flex max-w-xl flex-col items-center justify-center gap-1 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-2.5 text-center sm:flex-row sm:gap-5">
+        <div className="mx-auto mt-4 flex max-w-xl flex-col items-center justify-center gap-1 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-2.5 text-center sm:flex-row sm:gap-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
               {L({ en: "Real value", hi: "वास्तविक कीमत" })}
@@ -84,23 +66,32 @@ export default function ProPersuasion() {
           </div>
         </div>
 
-        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+        <p className="mx-auto mt-4 max-w-2xl text-center font-display text-lg leading-snug text-gold-100 sm:text-xl">
           {L({
-            en: "A pandit's dakshina starts at ₹501 — and even then, he does not explain everything in this much detail the way we do for you.",
-            hi: "एक पंडितजी की दक्षिणा ₹501 से शुरू होती है — वो भी इतने विस्तृत रूप से नहीं बताते जो हम आपको बता रहे हैं।",
+            en: "Are you ready to accept this challenge?",
+            hi: "क्या आप ये चैलेंज लेने को तैयार हैं?",
           })}
         </p>
 
-        <p className="mx-auto mt-2 text-center text-xs font-semibold leading-relaxed text-amber-200">
+        {onUnlock && (
+          <div className="mt-3 flex justify-center">
+            <button
+              type="button"
+              onClick={onUnlock}
+              className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold ring-2 ring-gold-200/60 transition hover:brightness-110"
+            >
+              <Crown className="h-5 w-5" />
+              {L({ en: "Accept the challenge", hi: "चैलेंज स्वीकार करें" })}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        <p className="mx-auto mt-3 text-center text-xs font-semibold leading-relaxed text-amber-200">
           {L({
             en: `The ₹${PDF_PRICE} offer is only for today — after this the price goes back to ₹${PDF_PRICE_ANCHOR}.`,
             hi: `₹${PDF_PRICE} वाला offer सिर्फ आज के लिए है, इसके बाद कीमत वापस ₹${PDF_PRICE_ANCHOR} हो जाएगी।`,
           })}
-        </p>
-
-        <p className="mt-3 flex items-center justify-center gap-2 text-center font-display text-lg text-gold-200 sm:text-xl">
-          <Crown className="h-5 w-5 shrink-0" />
-          {L({ en: "Do not let this opportunity slip away.", hi: "तो इस अवसर को हाथ से न जाने दें।" })}
         </p>
       </div>
     </motion.section>

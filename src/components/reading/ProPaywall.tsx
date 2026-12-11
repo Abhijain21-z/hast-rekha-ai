@@ -273,14 +273,6 @@ export function ProPaywallModal({
   const [helpIssue, setHelpIssue] = useState<"checkout_closed" | "not_unlocked">("checkout_closed");
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
   const prefetchRef = useRef<{ key: string; at: number; promise: Promise<CashfreeOrderResult> } | null>(null);
-  // Direct checkout guard + a stable handle so the auto-pay effect never needs
-  // to re-run when unrelated state (busy, errors) changes.
-  const autoPayRef = useRef(false);
-  // Phone saved by the reading form at mount time. The modal is keyed by open
-  // state, so this is the number the reader arrived with — typing a new number
-  // in the form below must not auto-charge.
-  const autoPhoneRef = useRef(phone);
-  const payRef = useRef<() => Promise<void>>(async () => {});
 
   const listPrice = PLAN_PRICES[plan];
   const coupon = findCoupon(appliedCoupon);
@@ -741,36 +733,6 @@ export function ProPaywallModal({
       setCfBusy(false);
     }
   }
-
-  // Keep the auto-pay handle pointed at whichever gateway is live.
-  useEffect(() => {
-    payRef.current = PHONEPE_ENABLED ? payWithPhonePe : PAYU_ENABLED ? payWithPayu : payWithCashfree;
-  });
-
-  /**
-   * Direct checkout. Every ₹101/₹201 CTA opens this paywall with a saved phone
-   * — instead of asking the reader to confirm the same price again, start the
-   * active gateway immediately. Without a saved phone the compact form below
-   * asks for one number, then the same checkout starts.
-   */
-  useEffect(() => {
-    if (!open) {
-      autoPayRef.current = false;
-      return;
-    }
-    if (!GATEWAY_ENABLED || alreadyPro || autoPayRef.current) return;
-    if (!/^[6-9]\d{9}$/.test(autoPhoneRef.current.replace(/\D/g, ""))) return;
-    autoPayRef.current = true;
-    const timer = window.setTimeout(() => {
-      void payRef.current();
-    }, 200);
-    return () => {
-      // StrictMode runs mount → cleanup → mount. Reset here so the second pass
-      // schedules the timer instead of being blocked by the first one.
-      autoPayRef.current = false;
-      window.clearTimeout(timer);
-    };
-  }, [open, alreadyPro]);
 
   function planTitle(key: ProPlan) {
     if (alreadyPro && key === "bundle") return L({ en: "47 Upay e-book", hi: "47 उपाय e-book" });

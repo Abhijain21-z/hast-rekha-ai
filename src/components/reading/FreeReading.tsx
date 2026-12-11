@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Crown, FileText } from "lucide-react";
+import { Crown } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { resolveReportPattern } from "@/lib/report-pattern";
 import type { PalmReport } from "@/lib/palm";
@@ -17,6 +16,8 @@ import ProIncludes from "./ProIncludes";
 import PastSection from "./PastSection";
 import ExitIntentModal from "./ExitIntent";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
+import ProSample from "./free2/ProSample";
+import PersonalizedPreview from "./free2/PersonalizedPreview";
 
 // The free2 layout is an opt-in preview. Loading it as its own chunk keeps the
 // default free1 page (and production, which defaults to free1) untouched.
@@ -94,13 +95,18 @@ export default function FreeReading({
       {/* 4. The remaining report titles with their real text blurred out. */}
       <LockedReportPoints report={report} onUnlock={() => unlock("pro")} />
 
-      {/* 5. The closing argument: hesitation, social proof, ₹901 → ₹101 anchor. */}
-      <ProPersuasion />
+      {/* 5. The full sample PDF in one scrollable box, then the reader's own
+          report with page 1 readable and the rest blurred. */}
+      <ProSample onUnlock={() => unlock("pro")} />
+      <PersonalizedPreview reading={reading} report={report} onUnlock={() => unlock("pro")} />
 
-      {/* 6. Point-wise list of everything included in the PRO report. */}
+      {/* 6. The closing argument: one right decision, ₹901 → ₹101 anchor. */}
+      <ProPersuasion onUnlock={() => unlock("pro")} />
+
+      {/* 7. Point-wise list of everything included in the complete report. */}
       <ProIncludes />
 
-      {/* 7. The final CTA: sample Pro PDF on the left, ₹101 Pro plan highlighted. */}
+      {/* 8. The final CTA: ₹101 complete-report button highlighted. */}
       <motion.section
         {...reveal}
         className="relative mt-10 overflow-hidden rounded-3xl border-2 border-gold-400/50 bg-gradient-to-br from-gold-400/20 via-cosmic-800/75 to-mystic-700/25 p-6 text-center sm:p-8 gold-glow"
@@ -111,12 +117,12 @@ export default function FreeReading({
             <Crown className="h-4 w-4" /> {L({ en: "Your complete report", hi: "आपकी पूरी रिपोर्ट" })}
           </p>
           <h2 className="mx-auto mt-3 max-w-3xl font-display text-2xl leading-snug text-white sm:text-3xl">
-            {L({ en: "Know your complete palm report", hi: "अपनी पूरी हस्तरेखा रिपोर्ट जानें" })}
+            {L({ en: "See your complete Vedic kundli report", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट जानें" })}
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-sm font-bold leading-relaxed text-gold-100 sm:text-base">
             {L({
-              en: "The PRO report includes a detailed analysis of marriage, your partner's nature, children, foreign travel, property, job, business and other areas of life.",
-              hi: "PRO रिपोर्ट में विवाह, जीवनसाथी का स्वभाव, संतान, विदेश यात्रा, संपत्ति, नौकरी, व्यवसाय और जीवन के अन्य विषयों का विस्तृत विश्लेषण मिलेगा।",
+              en: "Your complete Vedic kundli report includes a detailed analysis of marriage, your partner's nature, children, foreign travel, property, job, business and other areas of life.",
+              hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट में विवाह, जीवनसाथी का स्वभाव, संतान, विदेश यात्रा, संपत्ति, नौकरी, व्यवसाय और जीवन के अन्य विषयों का विस्तृत विश्लेषण मिलेगा।",
             })}
           </p>
           <p className="mx-auto mt-4 max-w-3xl rounded-2xl border border-gold-400/40 bg-cosmic-950/50 px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100 sm:text-base">
@@ -125,23 +131,14 @@ export default function FreeReading({
               hi: "रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹101 खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।",
             })}
           </p>
-          <div className="mx-auto mt-6 flex max-w-2xl flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/sample-pro-pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold-400/50 bg-cosmic-950/50 px-6 py-3 text-sm font-semibold text-gold-100 transition hover:border-gold-400/80 hover:bg-gold-400/10"
-            >
-              <FileText className="h-4 w-4" />
-              {L({ en: "See Sample PRO PDF", hi: "Sample PRO PDF देखें" })}
-            </Link>
+          <div className="mx-auto mt-6 flex max-w-2xl justify-center">
             <button
               type="button"
               onClick={() => unlock("pro")}
-              className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+              className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
             >
               <Crown className="h-4 w-4" />
-              {L({ en: "Get PRO PLAN – ₹101", hi: "PRO PLAN लें – ₹101" })}
+              {L({ en: "Get your complete Vedic kundli report – ₹101", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹101" })}
             </button>
           </div>
           <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-slate-400">

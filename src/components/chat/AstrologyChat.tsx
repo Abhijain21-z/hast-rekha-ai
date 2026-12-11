@@ -118,7 +118,7 @@ const UI = {
     hi: "पंडितजी के आगे के जवाब — आपकी पूरी कुंडली, हथेली और मुख्य समस्या के साथ — ₹101 की प्रो रिपोर्ट में हैं। इसमें 200 AI चैट टोकन (20 मैसेज) भी मिलते हैं।",
   },
   supportCta: { en: "Chat with our team", hi: "हमारी टीम से बात करें" },
-  proCta: { en: "See the Pro plan", hi: "प्रो प्लान देखें" },
+  proCta: { en: "See your complete Vedic kundli report", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट देखें" },
   minuteNote: {
     en: "10 coins per message. Coins are deducted only when Panditji replies.",
     hi: "हर मैसेज पर 10 कॉइन। कॉइन तभी कटते हैं जब पंडितजी जवाब देते हैं।",

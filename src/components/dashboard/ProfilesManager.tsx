@@ -11,6 +11,7 @@ import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
 import { formatDate, formatTime12, tzLabel, type ProfileDTO } from "@/lib/dto";
 import { RELATIONS, type Relation } from "@/lib/validation";
+import { parseTime12, to24Time } from "@/lib/clock";
 
 type FormState = { name: string; relation: Relation; birthDate: string; birthTime: string; placeName: string; latitude: string; longitude: string; tzOffset: string; consent: boolean };
 const empty: FormState = { name: "", relation: "self", birthDate: "", birthTime: "12:00", placeName: "", latitude: "", longitude: "", tzOffset: "5.5", consent: false };
@@ -35,6 +36,7 @@ export default function ProfilesManager({
   const [showSug, setShowSug] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [limitOpen, setLimitOpen] = useState(false);
+  const timeParts = parseTime12(form.birthTime || "12:00");
 
   const { results: suggestions, ensure: ensureCityData } = useCitySearch(form.placeName, showSug);
 
@@ -208,7 +210,37 @@ export default function ProfilesManager({
             </div>
             <div>
               <Label>{t.form.tob}</Label>
-              <Input type="time" value={form.birthTime} onChange={(e) => setForm({ ...form, birthTime: e.target.value })} />
+              <div className="grid grid-cols-[1fr_1fr_auto] gap-1.5">
+                <select
+                  aria-label={L({ en: `${t.form.tob} — hour`, hi: `${t.form.tob} — घंटा` })}
+                  value={timeParts.hour}
+                  onChange={(e) => setForm({ ...form, birthTime: to24Time(Number(e.target.value), timeParts.minute, timeParts.meridiem) })}
+                  className="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-sm text-white outline-none focus:border-gold-400/70"
+                >
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
+                    <option key={h} value={h} className="bg-cosmic-900 text-slate-100">{h}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label={L({ en: `${t.form.tob} — minute`, hi: `${t.form.tob} — मिनट` })}
+                  value={timeParts.minute}
+                  onChange={(e) => setForm({ ...form, birthTime: to24Time(timeParts.hour, Number(e.target.value), timeParts.meridiem) })}
+                  className="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-sm text-white outline-none focus:border-gold-400/70"
+                >
+                  {Array.from({ length: 60 }, (_, i) => i).map((m) => (
+                    <option key={m} value={m} className="bg-cosmic-900 text-slate-100">{String(m).padStart(2, "0")}</option>
+                  ))}
+                </select>
+                <select
+                  aria-label={L({ en: `${t.form.tob} — AM or PM`, hi: `${t.form.tob} — AM या PM` })}
+                  value={timeParts.meridiem}
+                  onChange={(e) => setForm({ ...form, birthTime: to24Time(timeParts.hour, timeParts.minute, e.target.value as "AM" | "PM") })}
+                  className="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-sm text-white outline-none focus:border-gold-400/70"
+                >
+                  <option value="AM" className="bg-cosmic-900 text-slate-100">AM</option>
+                  <option value="PM" className="bg-cosmic-900 text-slate-100">PM</option>
+                </select>
+              </div>
             </div>
           </div>
           <div className="relative">

@@ -117,14 +117,14 @@ export default function DetailedSections({
                             <div className="mt-4 rounded-2xl border border-gold-400/35 bg-gold-400/[0.08] p-4">
                               <p className="text-sm font-semibold text-gold-100">
                                 {L({
-                                  en: "The Pro plan gives you the vistrat (detailed) analysis of this field.",
-                                  hi: "प्रो प्लान में इस क्षेत्र का विस्तृत (detailed) विश्लेषण मिलेगा।",
+                                  en: "Your complete Vedic kundli report gives you the vistrat (detailed) analysis of this field.",
+                                  hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट में इस क्षेत्र का विस्तृत (detailed) विश्लेषण मिलेगा।",
                                 })}
                               </p>
                               <p className="mt-1 text-xs leading-relaxed text-slate-300">
                                 {L({
-                                  en: "5-year predictions, exact timing, personal upay and remedies — all based on your own chart. Do you want to see Pro?",
-                                  hi: "5 साल की भविष्यवाणी, सटीक समय, व्यक्तिगत उपाय और रत्न — सब आपकी कुंडली के अनुसार। क्या आप प्रो देखना चाहते हैं?",
+                                  en: "5-year predictions, exact timing, personal upay and remedies — all based on your own chart. Do you want to see your complete report?",
+                                  hi: "5 साल की भविष्यवाणी, सटीक समय, व्यक्तिगत उपाय और रत्न — सब आपकी कुंडली के अनुसार। क्या आप अपनी पूरी वैदिक कुंडली रिपोर्ट देखना चाहते हैं?",
                                 })}
                               </p>
                               <div className="mt-3 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function DetailedSections({
                                   className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                                 >
                                   <Crown className="h-4 w-4" />
-                                  {L({ en: "Yes, show me Pro — ₹101", hi: "हाँ, प्रो दिखाएँ — ₹101" })}
+                                  {L({ en: "Yes, show my complete Vedic kundli report — ₹101", hi: "हाँ, मेरी पूरी वैदिक कुंडली रिपोर्ट दिखाएँ — ₹101" })}
                                 </button>
                                 <button
                                   type="button"

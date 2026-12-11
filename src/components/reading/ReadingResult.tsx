@@ -347,8 +347,8 @@ export default function ReadingResult({
         </p>
         <p className="print-locked-text">
           {L({
-            en: "Open your reading on hastrekhaai.online and tap “Choose Pro plan”.",
-            hi: "hastrekhaai.online पर अपनी रीडिंग खोलें और “Pro plan चुनें” पर टैप करें।",
+            en: "Your complete Vedic kundli report is ready. Open your reading on hastrekhaai.online and tap “Get your complete Vedic kundli report”.",
+            hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट तैयार है। hastrekhaai.online पर अपनी रीडिंग खोलें और “अपनी पूरी वैदिक कुंडली रिपोर्ट लें” पर टैप करें।",
           })}
         </p>
         <p className="print-locked-url">www.hastrekhaai.online</p>
@@ -482,8 +482,8 @@ export default function ReadingResult({
               <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-300 sm:justify-start">
                 <Crown className="h-4 w-4" />
                 {L({
-                  en: "PRO PLAN is very special for you",
-                  hi: "PRO PLAN आपके लिए बहुत ख़ास है",
+                  en: "Your complete Vedic kundli report is ready for you",
+                  hi: "आपकी पूरी वैदिक कुंडली रिपोर्ट आपके लिए तैयार है",
                 })}
               </p>
               <h3 className="font-display text-xl text-white sm:text-2xl">
@@ -494,7 +494,7 @@ export default function ReadingResult({
                 onClick={() => openPaywall("pro")}
                 className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
               >
-                {L({ en: "Get PRO PLAN – ₹101", hi: "PRO PLAN लें – ₹101" })}
+                {L({ en: "Get your complete Vedic kundli report – ₹101", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹101" })}
               </button>
             </motion.div>
           ))}
