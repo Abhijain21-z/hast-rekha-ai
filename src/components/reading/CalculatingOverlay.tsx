@@ -8,7 +8,7 @@ import { cn } from "@/components/ui";
 
 const THRESHOLDS = [0, 20, 44, 66, 86];
 
-export default function CalculatingOverlay({ progress, palmScan = false }: { progress: number | null; palmScan?: boolean }) {
+export default function CalculatingOverlay({ progress, palmScan = false, palmPreview = null }: { progress: number | null; palmScan?: boolean; palmPreview?: string | null }) {
   const { t, L } = useLang();
   const open = progress !== null;
   const p = progress ?? 0;
@@ -28,17 +28,45 @@ export default function CalculatingOverlay({ progress, palmScan = false }: { pro
                   calculation rings. */}
               {scanning ? (
                 <div className="relative mx-auto h-44 w-36 overflow-hidden rounded-[1.5rem] border border-gold-400/40 bg-cosmic-900/70">
-                  <Image src="/images/hand.png" alt="" fill sizes="144px" className="blend-screen object-contain p-2 opacity-90" />
-                  <motion.div
-                    aria-hidden
-                    className="absolute inset-x-0 h-12 bg-gradient-to-b from-transparent via-gold-300/45 to-transparent"
-                    initial={{ top: "-20%" }}
-                    animate={{ top: "105%" }}
-                    transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
-                  />
+                  {palmPreview ? (
+                    <>
+                      {/* The reader's own uploaded palm, not a stock image. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={palmPreview} alt="" className="h-full w-full object-cover" />
+                      <motion.div
+                        aria-hidden
+                        className="absolute inset-x-0 h-12 bg-gradient-to-b from-transparent via-gold-300/45 to-transparent"
+                        initial={{ top: "-20%" }}
+                        animate={{ top: "105%" }}
+                        transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+                      />
+                      {/* Lens: a circular magnifier that travels over the palm. */}
+                      <motion.div
+                        aria-hidden
+                        data-scan-lens
+                        className="absolute z-10 h-16 w-16 rounded-full border-2 border-gold-300 bg-gold-200/[0.08] shadow-[0_0_26px_rgba(245,194,66,0.7)] backdrop-brightness-125 backdrop-saturate-150"
+                        initial={{ left: "6%", top: "8%" }}
+                        animate={{ left: ["6%", "62%", "20%", "6%"], top: ["8%", "24%", "58%", "8%"] }}
+                        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <span className="absolute left-1/2 top-1/2 h-px w-9 -translate-x-1/2 bg-gold-200/70" />
+                        <span className="absolute left-1/2 top-1/2 h-9 w-px -translate-y-1/2 bg-gold-200/70" />
+                        <span className="absolute inset-2 rounded-full border border-gold-200/30" />
+                      </motion.div>
+                      {/* Corner brackets: screening HUD. */}
+                      <span className="pointer-events-none absolute left-1.5 top-1.5 h-5 w-5 rounded-tl-md border-l-2 border-t-2 border-gold-300/70" />
+                      <span className="pointer-events-none absolute right-1.5 top-1.5 h-5 w-5 rounded-tr-md border-r-2 border-t-2 border-gold-300/70" />
+                      <span className="pointer-events-none absolute bottom-6 left-1.5 h-5 w-5 rounded-bl-md border-b-2 border-l-2 border-gold-300/70" />
+                      <span className="pointer-events-none absolute bottom-6 right-1.5 h-5 w-5 rounded-br-md border-b-2 border-r-2 border-gold-300/70" />
+                    </>
+                  ) : (
+                    <Image src="/images/hand.png" alt="" fill sizes="144px" className="blend-screen object-contain p-2 opacity-90" />
+                  )}
                   <div className="pointer-events-none absolute inset-0 border-[3px] border-gold-300/20" />
-                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-cosmic-950/80 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-200">
-                    {L({ en: "Scanning palm", hi: "हथेली स्कैन" })}
+                  <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cosmic-950/80 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+                    {palmPreview
+                      ? L({ en: "AI lens · scanning palm", hi: "AI लेंस · हथेली स्कैन" })
+                      : L({ en: "Scanning palm", hi: "हथेली स्कैन" })}
                   </span>
                 </div>
               ) : (

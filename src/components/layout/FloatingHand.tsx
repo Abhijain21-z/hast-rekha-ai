@@ -38,6 +38,7 @@ export default function FloatingHand() {
         alt=""
         width={1131}
         height={1414}
+        sizes="(max-width: 640px) 92px, (max-width: 768px) 150px, 200px"
         className="relative h-auto w-full"
       />
     </motion.div>

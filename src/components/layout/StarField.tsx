@@ -8,7 +8,7 @@ export default function StarField() {
   const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
-    const count = window.innerWidth < 640 ? 70 : 140;
+    const count = window.innerWidth < 640 ? 48 : 96;
     // Client-only random stars generated after mount so the server HTML stays stable
     // (a lazy initial value would cause a hydration mismatch on this decorative layer).
     // eslint-disable-next-line react-hooks/set-state-in-effect

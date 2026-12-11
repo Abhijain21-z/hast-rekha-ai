@@ -30,6 +30,11 @@ const RASHI_ALIASES: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  // AVIF first: the sample-report pages are large PNGs, and AVIF cuts them by
+  // more than half on supporting browsers (WebP remains the fallback).
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   // The report PDF is generated in Node routes (payment webhook/verify and the
   // download endpoint). Vercel's file tracing must include the embedded
   // Devanagari font, which is read from disk at runtime.
