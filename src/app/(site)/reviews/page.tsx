@@ -24,6 +24,8 @@ export default async function ReviewsPage() {
     text: string;
     interfaceRating: string | null;
     agrees: boolean | null;
+    accuracy: number | null;
+    verifiedPro: boolean;
     createdAt: string | undefined;
     expiresAt: string | null | undefined;
   }[] = [];
@@ -37,6 +39,8 @@ export default async function ReviewsPage() {
       text: r.text,
       interfaceRating: r.interfaceRating ?? null,
       agrees: r.agrees ?? null,
+      accuracy: r.accuracy ?? null,
+      verifiedPro: r.verifiedPro,
       createdAt: r.createdAt?.toISOString(),
       expiresAt: r.expiresAt?.toISOString() ?? null,
     }));

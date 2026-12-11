@@ -24,6 +24,10 @@ export interface PublicReview {
   lang: string;
   interfaceRating: string | null;
   agrees: boolean | null;
+  /** free2: self-reported accuracy 0–100, null when not answered. */
+  accuracy: number | null;
+  /** True only when the review is linked to a reading with a paid Pro unlock. */
+  verifiedPro: boolean;
   isNegative: boolean;
   expiresAt: Date | null;
   createdAt: Date;
@@ -36,7 +40,12 @@ export interface PublicReview {
  */
 export async function listPublicReviews(limit = 200): Promise<PublicReview[]> {
   const [active, archived] = await Promise.all([
-    db.select().from(reviews).orderBy(desc(reviews.createdAt)).limit(limit),
+    db
+      .select()
+      .from(reviews)
+      .where(eq(reviews.hidden, false))
+      .orderBy(desc(reviews.createdAt))
+      .limit(limit),
     db.select().from(reviewArchive).orderBy(desc(reviewArchive.createdAt)).limit(limit),
   ]);
 
@@ -51,6 +60,8 @@ export async function listPublicReviews(limit = 200): Promise<PublicReview[]> {
       lang: review.lang,
       interfaceRating: review.interfaceRating ?? null,
       agrees: review.agrees ?? null,
+      accuracy: review.accuracy ?? null,
+      verifiedPro: review.verifiedPro ?? false,
       isNegative: review.isNegative || isNegativeReview(review.rating),
       expiresAt: review.expiresAt ?? null,
       createdAt: review.createdAt,
@@ -67,6 +78,8 @@ export async function listPublicReviews(limit = 200): Promise<PublicReview[]> {
       lang: review.lang,
       interfaceRating: review.interfaceRating ?? null,
       agrees: review.agrees ?? null,
+      accuracy: null,
+      verifiedPro: false,
       isNegative: isNegativeReview(review.rating),
       expiresAt: null,
       createdAt: review.createdAt,

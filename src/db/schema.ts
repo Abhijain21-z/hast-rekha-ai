@@ -330,6 +330,8 @@ export const reviews = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    /** The paid reading this review is about (free2 review capture). */
+    readingId: uuid("reading_id").references(() => readings.id, { onDelete: "set null" }),
     name: varchar("name", { length: 80 }).notNull(),
     rating: real("rating").notNull().default(5),
     text: text("text").notNull(),
@@ -338,6 +340,12 @@ export const reviews = pgTable(
     interfaceRating: varchar("interface_rating", { length: 20 }),
     /** Did the prediction feel accurate to them? null = not answered. */
     agrees: boolean("agrees"),
+    /** free2: self-reported accuracy of the report, 0–100. */
+    accuracy: integer("accuracy"),
+    /** True only when the linked reading has a verified Pro payment. */
+    verifiedPro: boolean("verified_pro").notNull().default(false),
+    /** Owner can hide an abusive review without deleting it. */
+    hidden: boolean("hidden").notNull().default(false),
     /** Low-star reviews are public briefly, then moved to review_archive. */
     isNegative: boolean("is_negative").notNull().default(false),
     /** Public visibility deadline for a negative review; null for positive. */
@@ -347,6 +355,8 @@ export const reviews = pgTable(
   (t) => [
     index("reviews_created_idx").on(t.createdAt),
     index("reviews_visibility_idx").on(t.isNegative, t.expiresAt),
+    index("reviews_reading_idx").on(t.readingId),
+    index("reviews_hidden_idx").on(t.hidden, t.createdAt),
   ],
 );
 
@@ -392,6 +402,16 @@ export const exitFeedback = pgTable(
     rating: real("rating").notNull().default(0),
     text: text("text").notNull().default(""),
     lang: varchar("lang", { length: 2 }).notNull().default("hi"),
+    /** free2 decline survey: price | trust | payment | more_info | other. */
+    reason: varchar("reason", { length: 40 }),
+    /** free2 decline survey: free-text problem description. */
+    problem: text("problem"),
+    /** free2 decline survey: 0–100 accuracy of the free prediction. */
+    accuracy: integer("accuracy"),
+    /** free2 decline survey: great | good | okay | poor. */
+    predictionRating: varchar("prediction_rating", { length: 20 }),
+    /** exit (back-button) or payment_decline (closed paywall). */
+    source: varchar("source", { length: 20 }).notNull().default("exit"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("exit_feedback_created_idx").on(t.createdAt)],

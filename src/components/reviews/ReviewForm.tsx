@@ -15,6 +15,10 @@ export interface ReviewRow {
   text: string;
   interfaceRating?: InterfaceRating | string | null;
   agrees?: boolean | null;
+  /** free2: self-reported accuracy 0–100. */
+  accuracy?: number | null;
+  /** Set by the API only when the linked reading has a paid Pro unlock. */
+  verifiedPro?: boolean;
   createdAt?: string;
   expiresAt?: string | null;
 }

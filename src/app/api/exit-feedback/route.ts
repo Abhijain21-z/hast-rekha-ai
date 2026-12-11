@@ -31,14 +31,31 @@ export async function POST(req: Request) {
     rating?: number;
     text?: string;
     lang?: string;
+    name?: string;
+    reason?: string;
+    problem?: string;
+    accuracy?: number;
+    predictionRating?: string;
+    source?: string;
   };
 
   const text = (body.text ?? "").trim().slice(0, 1200);
+  const problem = (body.problem ?? "").trim().slice(0, 1200);
   const rawRating = Number(body.rating);
   const rating = Number.isFinite(rawRating) ? Math.min(5, Math.max(0, Math.round(rawRating))) : 0;
+  const REASONS = new Set(["price", "trust", "payment", "more_info", "other"]);
+  const reason = body.reason && REASONS.has(body.reason) ? body.reason : null;
+  const PREDICTIONS = new Set(["great", "good", "okay", "poor"]);
+  const predictionRating =
+    body.predictionRating && PREDICTIONS.has(body.predictionRating) ? body.predictionRating : null;
+  const rawAccuracy = Number(body.accuracy);
+  const accuracy = Number.isFinite(rawAccuracy)
+    ? Math.min(100, Math.max(0, Math.round(rawAccuracy)))
+    : null;
+  const source = body.source === "payment_decline" ? "payment_decline" : "exit";
 
-  // A submission with neither a star nor a comment carries no information.
-  if (rating === 0 && !text) {
+  // A submission with no star, comment, problem or reason carries no information.
+  if (rating === 0 && !text && !problem && !reason) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
   }
 
@@ -59,13 +76,21 @@ export async function POST(req: Request) {
   }
 
   try {
+    const providedName = (body.name ?? "").trim();
     await db.insert(exitFeedback).values({
       readingId: reading?.id ?? null,
       userId: reading?.userId ?? null,
-      name: reading?.fullName?.slice(0, 80) ?? null,
+      name: providedName
+        ? providedName.slice(0, 80)
+        : (reading?.fullName?.slice(0, 80) ?? null),
       rating,
       text,
       lang: body.lang === "en" ? "en" : "hi",
+      reason,
+      problem,
+      accuracy,
+      predictionRating,
+      source,
     });
     return NextResponse.json({ ok: true });
   } catch {

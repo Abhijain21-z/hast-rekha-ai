@@ -30,7 +30,18 @@ export default function PublicReviews({ initial }: { initial: ReviewRow[] }) {
   }, []);
 
   // Every review is public now, including old negative reviews restored from
-  // the archive. No client-side expiry filter.
+  // the archive. No client-side expiry filter. Positive reviews (4–5 stars)
+  // are shown first, then 1–3 star reviews; each group newest-first.
+  const ordered = useMemo(() => {
+    const ts = (r: ReviewRow) => (r.createdAt ? new Date(r.createdAt).getTime() : 0);
+    return [...items].sort((a, b) => {
+      const aNeg = (Number(a.rating) || 0) < 4 ? 1 : 0;
+      const bNeg = (Number(b.rating) || 0) < 4 ? 1 : 0;
+      if (aNeg !== bNeg) return aNeg - bNeg;
+      return ts(b) - ts(a);
+    });
+  }, [items]);
+
   const stats = useMemo(() => {
     if (!items.length) return null;
     const avg = items.reduce((a, r) => a + (Number(r.rating) || 0), 0) / items.length;
@@ -74,54 +85,81 @@ export default function PublicReviews({ initial }: { initial: ReviewRow[] }) {
       {items.length === 0 ? (
         <p className="glass mt-10 rounded-3xl p-10 text-center text-sm text-slate-400">{t.reviews.allEmpty}</p>
       ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {items.map((r, i) => (
-            <article key={r.id ?? `${r.name}-${i}`} className="glass relative flex flex-col rounded-3xl p-6">
-              <Quote className="absolute right-5 top-5 h-7 w-7 text-gold-400/20" />
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-1">
-                  {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className={cn("h-4 w-4", s < r.rating ? "fill-gold-400 text-gold-400" : "text-slate-600")} />
+        <>
+          {[
+            { key: "positive", rows: ordered.filter((r) => (Number(r.rating) || 0) >= 4) },
+            { key: "negative", rows: ordered.filter((r) => (Number(r.rating) || 0) < 4) },
+          ]
+            .filter((group) => group.rows.length > 0)
+            .map((group) => (
+              <div key={group.key} className="mt-8">
+                {group.key === "negative" && (
+                  <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    {lang === "hi" ? "कुछ कम रेटिंग वाले अनुभव" : "Some lower-rated experiences"}
+                  </p>
+                )}
+                <div className="grid gap-4 md:grid-cols-2">
+                  {group.rows.map((r, i) => (
+                    <article key={r.id ?? `${r.name}-${i}`} className="glass relative flex flex-col rounded-3xl p-6">
+                      <Quote className="absolute right-5 top-5 h-7 w-7 text-gold-400/20" />
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex gap-1">
+                          {Array.from({ length: 5 }).map((_, s) => (
+                            <Star key={s} className={cn("h-4 w-4", s < r.rating ? "fill-gold-400 text-gold-400" : "text-slate-600")} />
+                          ))}
+                        </div>
+                        {r.createdAt && (
+                          <time dateTime={r.createdAt} className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                            <CalendarDays className="h-3.5 w-3.5" /> {formatReviewDateTime(r.createdAt, lang)}
+                          </time>
+                        )}
+                      </div>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-200">“{r.text}”</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {r.interfaceRating && IFACE_LABEL[r.interfaceRating] && (
+                          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">
+                            {t.reviews[IFACE_LABEL[r.interfaceRating]]}
+                          </span>
+                        )}
+                        {typeof r.agrees === "boolean" && (
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px]",
+                              r.agrees ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-rose-400/30 bg-rose-400/10 text-rose-200",
+                            )}
+                          >
+                            {r.agrees ? <ThumbsUp className="h-3 w-3" /> : <ThumbsDown className="h-3 w-3" />}
+                            {r.agrees ? t.reviews.agreeYes : t.reviews.agreeNo}
+                          </span>
+                        )}
+                        {typeof r.accuracy === "number" && (
+                          <span className="rounded-full border border-gold-400/25 bg-gold-400/10 px-2.5 py-1 text-[11px] text-gold-200">
+                            {t.reviews.accuracy}: {r.accuracy}%
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-4 flex items-center gap-3 border-t border-white/8 pt-4">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-mystic-600 to-cosmic-800 text-sm font-semibold text-white ring-2 ring-gold-400/40">
+                          {r.name.slice(0, 1).toUpperCase()}
+                        </span>
+                        <p className="text-sm font-semibold text-white">{r.name}</p>
+                        {r.verifiedPro ? (
+                          <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-gold-400/40 bg-gold-400/10 px-2.5 py-1 text-[11px] font-semibold text-gold-200">
+                            <BadgeCheck className="h-3.5 w-3.5" />
+                            {t.reviews.verifiedPro}
+                          </span>
+                        ) : (
+                          <span className="ml-auto inline-flex items-center gap-1 text-xs text-slate-400">
+                            <Users className="h-3.5 w-3.5" /> {t.reviews.community}
+                          </span>
+                        )}
+                      </div>
+                    </article>
                   ))}
                 </div>
-                {r.createdAt && (
-                  <time dateTime={r.createdAt} className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-                    <CalendarDays className="h-3.5 w-3.5" /> {formatReviewDateTime(r.createdAt, lang)}
-                  </time>
-                )}
               </div>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-200">“{r.text}”</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {r.interfaceRating && IFACE_LABEL[r.interfaceRating] && (
-                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">
-                    {t.reviews[IFACE_LABEL[r.interfaceRating]]}
-                  </span>
-                )}
-                {typeof r.agrees === "boolean" && (
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px]",
-                      r.agrees ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-rose-400/30 bg-rose-400/10 text-rose-200",
-                    )}
-                  >
-                    {r.agrees ? <ThumbsUp className="h-3 w-3" /> : <ThumbsDown className="h-3 w-3" />}
-                    {r.agrees ? t.reviews.agreeYes : t.reviews.agreeNo}
-                  </span>
-                )}
-              </div>
-              <div className="mt-4 flex items-center gap-3 border-t border-white/8 pt-4">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-mystic-600 to-cosmic-800 text-sm font-semibold text-white ring-2 ring-gold-400/40">
-                  {r.name.slice(0, 1).toUpperCase()}
-                </span>
-                <p className="text-sm font-semibold text-white">{r.name}</p>
-                <span className="ml-auto inline-flex items-center gap-1 text-xs text-emerald-300">
-                  <Users className="h-3.5 w-3.5" /> {t.reviews.community}
-                  <BadgeCheck className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
+            ))}
+        </>
       )}
 
       {/* Write after reading: the list comes first so a visitor can see real
