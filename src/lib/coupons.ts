@@ -1,8 +1,9 @@
 /**
  * Discount codes. Client-safe: codes, percentages and copy only.
  *
- * The two-day launch coupons (SAVE50 / SPECIAL50) are retired. The Pro report
- * is a fixed ₹101 everywhere, with the ₹201 bundle as the only upgrade.
+ * SPECIAL50 is retired. SAVE50 is a private, unadvertised code the owner can
+ * share directly (₹101 → ₹51) and is re-validated on the server. The Pro report
+ * is otherwise a fixed ₹101, with the ₹201 bundle as the only upgrade.
  *
  * SAVE20 is the 20%-off code (₹101 → ₹80) shown in the "Did you like your
  * prediction?" popup with a 30-minute timer and accepted in the Pro paywall's
@@ -44,6 +45,17 @@ export const COUPONS: Record<string, Coupon> = {
     percentOff: 20,
     roundDown: true,
     label: { en: "20% off — end-of-reading offer", hi: "20% छूट — रीडिंग के अंत का ऑफ़र" },
+  },
+  /**
+   * Private half-price code. Never shown anywhere on the site — no banner, no
+   * hint, no pre-filled box. The owner shares it directly; typing it in the
+   * paywall turns ₹101 into ₹51 (Math.round(50.5) = 51). The server re-validates
+   * it in every payment-order route like any other code.
+   */
+  SAVE50: {
+    code: "SAVE50",
+    percentOff: 50,
+    label: { en: "50% off — private code", hi: "50% छूट — निजी कोड" },
   },
 };
 

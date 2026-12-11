@@ -1,12 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { History } from "lucide-react";
+import { History, Lock } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
-import type { Bi } from "@/lib/i18n";
+import type { PastItem } from "@/lib/palm";
+import { PDF_PRICE } from "@/lib/flags";
 import { ProReadMore, ProText } from "./ProTeaser";
 
-export default function PastSection({ items, readingId, unlocked, onUnlocked }: { items: Bi[]; readingId: string; unlocked: boolean; onUnlocked: () => void }) {
+/**
+ * The reader's past, written line by line. In the free2 layout every point
+ * closes with a small, clickable "unlock the full Vedic report" line tied to
+ * the exact palm line that point just discussed.
+ */
+export default function PastSection({
+  items,
+  readingId,
+  unlocked,
+  onUnlocked,
+  showUnlockLinks = false,
+}: {
+  items: PastItem[];
+  readingId: string;
+  unlocked: boolean;
+  onUnlocked: () => void;
+  showUnlockLinks?: boolean;
+}) {
   const { t, L } = useLang();
 
   return (
@@ -35,10 +53,29 @@ export default function PastSection({ items, readingId, unlocked, onUnlocked }: 
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-400/15 font-display text-xs text-gold-300">{i + 1}</span>
                   <div className="flex-1">
                     {isLast ? (
-                      <ProReadMore readingId={readingId} unlocked={unlocked} onUnlocked={onUnlocked} text={L(p)} className="mt-0" />
+                      <ProReadMore readingId={readingId} unlocked={unlocked} onUnlocked={onUnlocked} text={L({ en: p.en, hi: p.hi })} className="mt-0" />
                     ) : (
                       <p className="text-sm leading-relaxed text-slate-100">
-                        <ProText text={L(p)} unlocked={unlocked} />
+                        <ProText text={L({ en: p.en, hi: p.hi })} unlocked={unlocked} />
+                      </p>
+                    )}
+
+                    {showUnlockLinks && (
+                      <p className="mt-2 text-xs leading-relaxed text-gold-200/85">
+                        {L({ en: "Also,", hi: "इसके अलावा" })}{" "}
+                        {L(p.theme)}{" "}
+                        {L({ en: "—", hi: "में —" })}{" "}
+                        <button
+                          type="button"
+                          onClick={onUnlocked}
+                          className="inline-flex items-center gap-1 font-semibold text-gold-300 underline decoration-gold-400/60 underline-offset-4 transition hover:text-gold-100"
+                        >
+                          <Lock className="h-3 w-3 shrink-0" />
+                          {L({
+                            en: `unlock the full Vedic report for just ₹${PDF_PRICE}`,
+                            hi: `पूरी वैदिक रिपोर्ट अनलॉक करें मात्र ₹${PDF_PRICE} में`,
+                          })}
+                        </button>
                       </p>
                     )}
                   </div>

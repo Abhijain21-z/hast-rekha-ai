@@ -176,7 +176,7 @@ export default function ProIncludes() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55 }}
-      className="relative mt-12 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/95 via-cosmic-950/95 to-mystic-950/90 p-6 sm:p-8"
+      className="relative mt-8 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/95 via-cosmic-950/95 to-mystic-950/90 p-4 sm:p-5"
     >
       <div className="mandala-bg pointer-events-none absolute inset-0 opacity-25" />
       <div className="relative">
@@ -195,7 +195,7 @@ export default function ProIncludes() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {ITEMS.map((item, i) => (
             <motion.div
               key={item.title.en}
@@ -203,20 +203,20 @@ export default function ProIncludes() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.4, delay: Math.min(i, 6) * 0.03 }}
-              className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+              className="flex gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-gold-200">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-gold-200">
                 <item.icon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <h3 className="font-display text-base leading-snug text-white">{L(item.title)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{L(item.text)}</p>
+                <h3 className="font-display text-[15px] leading-snug text-white">{L(item.title)}</h3>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-slate-300">{L(item.text)}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">
+        <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">
           {L({
             en: "These are traditional beliefs, not scientific facts. One-time payment · Complete Vedic Report PDF downloads instantly.",
             hi: "ये पारंपरिक मान्यताएँ हैं, वैज्ञानिक तथ्य नहीं। एक बार का भुगतान · पूरी वैदिक रिपोर्ट PDF तुरंत डाउनलोड।",

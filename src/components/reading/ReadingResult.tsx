@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Copy, Crown, Sparkles, Moon, Sun, Star, ArrowRight, Info, Check, CheckCircle2, History, BarChart3, TrendingUp, Orbit, ScrollText, Hand, ListChecks, CalendarDays, MessageCircle, Target } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -13,6 +13,7 @@ import { formatDegree } from "@/lib/format-degree";
 import { formatDate, formatTime12, tzLabel, type ReadingDTO } from "@/lib/dto";
 import { buildPalmReport, AREAS } from "@/lib/palm";
 import { focusArea, parseFocus } from "@/lib/focus";
+import { resolveReportPattern } from "@/lib/report-pattern";
 import AdvancedChartPanel from "./AdvancedChart";
 import { Gauge, LifeGraph, RadarChart, Tilt } from "./ReportCharts";
 import PastSection from "./PastSection";
@@ -34,6 +35,8 @@ import {
   upiRemainingMs,
 } from "@/lib/upi-direct-client";
 import FreeReading from "./FreeReading";
+import PaymentRecovery from "./free2/PaymentRecovery";
+import PostPurchaseReview, { proReviewAsked } from "./free2/PostPurchaseReview";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
 const AREA_COLORS = ["#fbbf24", "#fb7185", "#34d399", "#f5c242", "#60a5fa", "#c084fc", "#22d3ee", "#f97316"];
@@ -47,6 +50,8 @@ export default function ReadingResult({
 }) {
   const { t, L, lang, cl } = useLang();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isFree2 = resolveReportPattern(searchParams.get("pattern")) === "free2";
   const r = reading.result;
   const rashi = rashiAt(r.moonRashi);
   const nak = nakshatraAt(r.nakshatra);
@@ -134,13 +139,39 @@ export default function ReadingResult({
   // SAVE20 is handed over by the end-of-reading popup so "Apply Code" opens the
   // paywall already priced at ₹80 (the server still re-validates the code).
   const [paywallCoupon, setPaywallCoupon] = useState<string | null>(null);
+  // free2: closing the paywall without paying opens the payment-recovery popup.
+  // `seq` remounts the popup on every open so its form starts clean.
+  const [recovery, setRecovery] = useState<{ open: boolean; stage: "offer" | "form"; seq: number }>({
+    open: false,
+    stage: "offer",
+    seq: 0,
+  });
+  // free2: ask for a review once, right after a successful Pro purchase.
+  const [reviewOpen, setReviewOpen] = useState(false);
+  // ProPaywall calls onUnlocked() and then onClose(); this ref stops the second
+  // call from opening the "payment incomplete" popup after a successful payment.
+  const paidRef = useRef(false);
   const openPaywall = (plan: ProPlan = "pro", coupon?: string) => {
+    paidRef.current = false;
     setPaywallCoupon(coupon ?? null);
     setPaywallPlan(plan);
   };
-  const closePaywall = () => {
+  const closePaywall = (paid = false) => {
+    const wasOpen = paywallPlan !== null;
     setPaywallPlan(null);
     setPaywallCoupon(null);
+    if (paid) paidRef.current = true;
+    if (!paid && !paidRef.current && wasOpen && isFree2 && !pro) {
+      const key = `hr-recovery:${reading.id}`;
+      let stage: "offer" | "form" = "offer";
+      try {
+        if (window.sessionStorage.getItem(key) === "1") stage = "form";
+        else window.sessionStorage.setItem(key, "1");
+      } catch {
+        // Storage blocked: still show the recovery offer.
+      }
+      setRecovery((prev) => ({ open: true, stage, seq: prev.seq + 1 }));
+    }
   };
 
   // The browser's own Ctrl+P must not print an unpaid report either. The
@@ -187,9 +218,25 @@ export default function ReadingResult({
   // downloading immediately — the server route re-checks `premium` first.
   const unlockPro = useCallback(() => {
     setUnlockedLocally(true);
+    setJustPaid(true);
+    setRecovery((prev) => ({ ...prev, open: false }));
+    try {
+      window.sessionStorage.removeItem(`hr-recovery:${reading.id}`);
+    } catch {
+      // Ignore.
+    }
     router.refresh();
     void downloadPdf();
-  }, [downloadPdf, router]);
+  }, [downloadPdf, reading.id, router, setRecovery]);
+
+  // free2: after a successful purchase, ask for a review once — after the PDF
+  // download has started, so the reader first sees the payoff.
+  useEffect(() => {
+    if (!isFree2 || !pro || !justPaid) return;
+    if (proReviewAsked(reading.id)) return;
+    const timer = window.setTimeout(() => setReviewOpen(true), 3200);
+    return () => window.clearTimeout(timer);
+  }, [isFree2, pro, justPaid, reading.id]);
 
   // A direct-UPI payment confirms on a timer in the paywall. If the reader
   // reloads, closes the modal, or returns from the UPI app after that timer was
@@ -422,7 +469,9 @@ export default function ReadingResult({
           />
           {/* Bottom-of-free-reading CTAs: push the Pro plan again as free
               readers reach the end of the preview. */}
-          {[1, 2, 3].map((i) => (
+          {/* Free readers on free2 get one final nudge inside the layout itself. */}
+          {!isFree2 &&
+            [1, 2, 3].map((i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 16 }}
@@ -770,15 +819,41 @@ export default function ReadingResult({
       <ProPaywallModal
         key={`${paywallPlan ?? "closed"}:${paywallCoupon ?? ""}`}
         open={paywallPlan !== null}
-        onClose={closePaywall}
+        onClose={() => closePaywall()}
         readingId={reading.id}
         defaultPlan={paywallPlan ?? "pro"}
         couponCode={paywallCoupon ?? undefined}
         onUnlocked={() => {
-          closePaywall();
+          closePaywall(true);
           unlockPro();
         }}
       />
+
+      {/* free2: payment recovery + private decline feedback. */}
+      {isFree2 && !pro && (
+        <PaymentRecovery
+          key={recovery.seq}
+          open={recovery.open}
+          initialStage={recovery.stage}
+          readingId={reading.id}
+          fullName={reading.fullName}
+          onClose={() => setRecovery((state) => ({ ...state, open: false }))}
+          onRetry={() => {
+            setRecovery((state) => ({ ...state, open: false }));
+            openPaywall("pro");
+          }}
+        />
+      )}
+
+      {/* free2: one-time review ask after a verified Pro purchase. */}
+      {isFree2 && pro && (
+        <PostPurchaseReview
+          open={reviewOpen}
+          readingId={reading.id}
+          fullName={reading.fullName}
+          onClose={() => setReviewOpen(false)}
+        />
+      )}
     </>
   );
 }

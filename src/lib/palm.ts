@@ -36,7 +36,8 @@ interface PalmAdvanced { minorLines: MinorLineDef[]; fingers: FingerDef[]; skin:
 export type Visual = "radar" | "meter" | "range" | "bars" | "graph";
 export interface SectionDef { key: string; icon: string; area: Area | null; visual: Visual; title: Bi; variants: Bi[][] }
 interface Sections { sections: SectionDef[]; elementNotes: Record<string, Record<Element, Bi>>; suggestions: Bi[] }
-interface Past { always: Bi[]; optional: Bi[] }
+export interface PastItem { en: string; hi: string; theme: Bi }
+interface Past { always: PastItem[]; optional: PastItem[] }
 
 export const ANATOMY = anatomyJson as Anatomy;
 const SIGNS = signsJson as Signs;
@@ -93,7 +94,7 @@ export interface PalmReport {
   vars: Record<Lang, Record<string, string>>;
   sections: { def: SectionDef; paragraphs: Bi[] }[];
   suggestions: Bi[];
-  past: Bi[];
+  past: PastItem[];
   graph: { age: number; value: number }[];
   decades: { label: string; value: number }[];
 }
@@ -311,7 +312,13 @@ export function buildPalmReport(input: PalmInput): PalmReport {
   // reading keeps its own order.
   const rngPast = mulberry32((seed ^ 0x9e3779b9) >>> 0);
   const optional = seededShuffle([...PAST.optional], rngPast).slice(0, 4);
-  const past = seededShuffle([...PAST.always, ...optional].map((p) => fill(p, vars)), rngPast);
+  const past = seededShuffle(
+    [...PAST.always, ...optional].map((p) => ({
+      ...fill({ en: p.en, hi: p.hi }, vars),
+      theme: fill(p.theme, vars),
+    })),
+    rngPast,
+  );
 
   // ---- graph --------------------------------------------------------------
   const mid = ([a, b]: [number, number]) => (a + b) / 2;

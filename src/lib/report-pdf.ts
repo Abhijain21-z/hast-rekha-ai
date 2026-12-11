@@ -655,7 +655,7 @@ function addPast(w: Writer, report: PalmReport) {
     "इन संकेतों को अपने बीते वर्षों से मिलाइए। जो बातें सही लगें, उन्हीं को आगे की भविष्यवाणी का आधार मानिए।",
     { color: MUTED, size: 10 },
   );
-  report.past.forEach((item) => w.bullet(hi(item)));
+  report.past.forEach((item) => w.bullet(hi({ en: item.en, hi: item.hi })));
 }
 
 function addLifeGraph(w: Writer, report: PalmReport) {

@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import { Lock, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
+import { cn } from "@/components/ui";
 import type { PalmReport } from "@/lib/palm";
+import ReportDownloadCta from "./ReportDownloadCta";
 
 /** First `count` sentences of a paragraph — keeps each teaser to two lines. */
 function firstSentences(text: string, count: number): string {
@@ -18,12 +20,17 @@ function firstSentences(text: string, count: number): string {
 }
 
 /**
- * The report has more sections than the six free points. Their titles stay
- * visible and the first two lines of the real, personalised text sit behind a
- * blur, so the reader can see exactly what the Pro report adds without being
- * able to read it for free.
+ * The report has more sections than the six free points. The first four are
+ * readable here; the remaining titles stay visible with their real text
+ * blurred, so the reader can see exactly what the Pro report adds.
  */
-export default function LockedReportPoints({ report }: { report: PalmReport }) {
+export default function LockedReportPoints({
+  report,
+  onUnlock,
+}: {
+  report: PalmReport;
+  onUnlock?: () => void;
+}) {
   const { L, cl } = useLang();
   const hi = cl === "hi";
   const vars = report.vars[cl];
@@ -95,55 +102,61 @@ export default function LockedReportPoints({ report }: { report: PalmReport }) {
   ];
 
   return (
-    <section id="sec-locked-points" className="mt-12 scroll-mt-28">
-      <div className="mb-5 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">
-          🔒 {hi ? "PRO में और भी" : "MORE IN PRO"}
-        </p>
-        <h2 className="mt-2 font-display text-2xl text-white sm:text-3xl">
-          {hi ? "आपकी रिपोर्ट में ये भी है" : "Your report also covers"}
-        </h2>
-        <p className="mx-auto mt-1 max-w-2xl text-sm text-slate-400">
-          {hi
-            ? "इन विषयों के शीर्षक आपके सामने हैं — पूरी जानकारी PRO PLAN में विस्तार से मिलेगी।"
-            : "The titles are visible here — the full details are unlocked in the PRO PLAN."}
-        </p>
-      </div>
-
+    <section id="sec-locked-points" className="mt-8 scroll-mt-28">
       <div className="grid gap-3 sm:grid-cols-2">
-        {items.map((item, i) => (
-          <motion.div
-            key={item.title.en}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.04 }}
-            className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-gold-300">
-                <Lock className="h-3.5 w-3.5" />
-              </span>
-              <h3 className="font-display text-base leading-snug text-white sm:text-lg">
-                {L(item.title)}
-              </h3>
-            </div>
-
-            <p
-              aria-hidden
-              className="mt-2 select-none text-sm leading-relaxed text-slate-300 opacity-70 blur-[4px]"
+        {items.map((item, i) => {
+          const visible = i < 4;
+          return (
+            <motion.div
+              key={item.title.en}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.04 }}
+              className={cn(
+                "relative overflow-hidden rounded-2xl border p-4",
+                visible ? "border-emerald-400/20 bg-emerald-400/[0.04]" : "border-white/10 bg-white/[0.03]",
+              )}
             >
-              {firstSentences(item.text, 2) ||
-                (hi ? "आपकी हस्तरेखा से जुड़ी व्यक्तिगत जानकारी।" : "Personal details read from your palm.")}
-            </p>
+              <div className="flex items-center gap-2.5">
+                <span className={cn(
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
+                  visible ? "bg-emerald-400/15 text-emerald-300" : "bg-gold-400/15 text-gold-300",
+                )}>
+                  {visible ? <Sparkles className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                </span>
+                <h3 className="font-display text-base leading-snug text-white sm:text-lg">
+                  {L(item.title)}
+                </h3>
+              </div>
 
-            <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-gold-300">
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              {hi ? "यह जानने के लिए PRO PLAN लें" : "Get the PRO PLAN to know this"}
-            </p>
-          </motion.div>
-        ))}
+              <p
+                aria-hidden={!visible}
+                className={cn(
+                  "mt-2 text-sm leading-relaxed",
+                  visible
+                    ? "text-slate-200"
+                    : "select-none text-slate-300 opacity-70 blur-[4px]",
+                )}
+              >
+                {visible
+                  ? item.text
+                  : firstSentences(item.text, 2) ||
+                    (hi ? "आपकी हस्तरेखा से जुड़ी व्यक्तिगत जानकारी।" : "Personal details read from your palm.")}
+              </p>
+
+              {!visible && (
+                <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-gold-300">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  {hi ? "यह जानने के लिए PRO PLAN लें" : "Get the PRO PLAN to know this"}
+                </p>
+              )}
+            </motion.div>
+          );
+        })}
       </div>
+
+      {onUnlock && <ReportDownloadCta onUnlock={onUnlock} className="mt-5" />}
 
       <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">
         {hi

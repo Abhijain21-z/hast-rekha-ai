@@ -1,10 +1,12 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion } from "framer-motion";
-import { Crown } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { PalmReport } from "@/lib/palm";
 import type { ReadingDTO } from "@/lib/dto";
+import { PDF_PRICE } from "@/lib/flags";
+import ReportDownloadCta from "./ReportDownloadCta";
 
 /** Take the first `count` sentences of a paragraph; used to keep each point short. */
 function firstSentences(text: string, count: number): string {
@@ -20,15 +22,17 @@ function firstSentences(text: string, count: number): string {
 
 /**
  * The free report's six headline points. Each one is written from the reader's
- * own palm data (shape, element, line paragraphs and scores) and ends with a
- * bold Pro line, so the reader sees exactly what the paid report adds.
+ * own palm data (shape, element, line paragraphs and scores) and closes with a
+ * clickable line that opens the ₹101 Pro report.
  */
 export default function FreeReportPoints({
   reading,
   report,
+  onUnlock,
 }: {
   reading: ReadingDTO;
   report: PalmReport;
+  onUnlock?: () => void;
 }) {
   const { L, cl } = useLang();
   const name = report.vars[cl].name || reading.fullName.split(/\s+/)[0] || "";
@@ -39,7 +43,6 @@ export default function FreeReportPoints({
   const love = section("love");
   const money = section("money");
   const family = section("family");
-  const square = report.signs.find((s) => s.key === "square");
 
   const personalityTrait =
     report.scores.fame >= 70
@@ -65,56 +68,45 @@ export default function FreeReportPoints({
       body: hi
         ? `${name} जी, आपकी ${element} प्रकृति और आपकी हथेली की बनावट बताती है कि आप स्वभाव से भावुक होने के साथ-साथ आत्मसम्मान को भी महत्व देने वाले व्यक्ति हो सकते हैं। कई बार आप अपनी परेशानियाँ दूसरों से साझा करने के बजाय खुद तक रख लेते हैं। ${personalityTrait}`
         : `${name}, your ${element} nature and the shape of your hand suggest that you are emotional yet value self-respect. Many times you keep your problems to yourself instead of sharing them. ${personalityTrait}`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको अपने स्वभाव, खूबियों, कमजोरियों और जीवन में आने वाली चुनौतियों की विस्तृत जानकारी मिलेगी।"
-        : "With the PRO PLAN you get a detailed reading of your nature, strengths, weaknesses and the challenges ahead.",
     },
     {
       title: hi ? "प्रेम जीवन (Love Life)" : "Love Life",
       body: hi
         ? `${firstSentences(love[0] ? L(love[0]) : "", 2)} किसी पुराने रिश्ते में आपने दिल से निभाने की कोशिश की होगी, पर परिणाम मन के अनुसार नहीं मिला होगा।`
         : `${firstSentences(love[0] ? L(love[0]) : "", 2)} In an old relationship you may have tried with all your heart, but the result did not match what you hoped for.`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको प्रेम जीवन, पुराने रिश्तों और भविष्य में संबंधों की संभावनाओं का विस्तृत विश्लेषण मिलेगा।"
-        : "With the PRO PLAN you get a detailed analysis of your love life, past relationships and future possibilities.",
     },
     {
       title: hi ? "शिक्षा एवं करियर (Education & Career)" : "Education & Career",
       body: hi
         ? `जीवन में कभी ऐसा समय आया होगा जब आपने अपने करियर को लेकर असमंजस महसूस किया हो। ${careerLine}`
         : `There may have been a time when you felt unsure about your career. ${careerLine}`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको करियर की दिशा, नौकरी, व्यवसाय और उन्नति के संभावित समय की विस्तृत जानकारी मिलेगी।"
-        : "With the PRO PLAN you get your career direction, job or business path and the likely timing of growth.",
     },
     {
       title: hi ? "धन एवं आर्थिक स्थिति (Money & Finance)" : "Money & Finance",
       body: hi
         ? `${firstSentences(money[0] ? L(money[0]) : "", 2)} कमाई अच्छी होने पर भी बचत करना चुनौतीपूर्ण रहा होगा, क्योंकि खर्च परिवार और ज़रूरतों में निकल जाता रहा।`
         : `${firstSentences(money[0] ? L(money[0]) : "", 2)} Even when income was good, saving may have been difficult because expenses went into family needs.`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको धन लाभ, आर्थिक स्थिरता, संपत्ति और भविष्य की आर्थिक संभावनाओं का विस्तृत विश्लेषण मिलेगा।"
-        : "With the PRO PLAN you get a detailed analysis of money gains, financial stability, property and future prospects.",
     },
     {
       title: hi ? "परिवार एवं रिश्ते (Family & Relationships)" : "Family & Relationships",
       body: hi
         ? `${firstSentences(family[0] ? L(family[0]) : "", 2)} कभी-कभी आपने दूसरों की खुशी के लिए अपनी इच्छाओं को पीछे रखा होगा।`
         : `${firstSentences(family[0] ? L(family[0]) : "", 2)} At times you may have set your own wishes aside for the happiness of others.`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको पारिवारिक संबंधों, जीवनसाथी के स्वभाव और वैवाहिक जीवन से जुड़ी विस्तृत जानकारी मिलेगी।"
-        : "With the PRO PLAN you get details on family relationships, your partner's nature and married life.",
     },
     {
       title: hi ? "दुर्घटना एवं जीवन की चुनौतियाँ (Accident & Challenges)" : "Accident & Challenges",
       body: hi
-        ? `हस्तरेखा की पारंपरिक मान्यताओं के अनुसार ${firstSentences(square ? L(square.text) : "", 2)} इन संकेतों से किसी वास्तविक दुर्घटना की पुष्टि नहीं की जा सकती।`
-        : `Traditional palm reading points to this sign on your life line: ${firstSentences(square ? L(square.text) : "", 2)} These signs cannot confirm any real accident.`,
-      pro: hi
-        ? "PRO PLAN लेने पर आपको हस्तरेखा में दिखाई देने वाले चुनौतीपूर्ण समय और उनसे जुड़ी पारंपरिक व्याख्याओं की विस्तृत जानकारी मिलेगी।"
-        : "With the PRO PLAN you get the challenging periods shown in your palm and their traditional interpretations in detail.",
+        ? "आपकी हथेली की रेखाएँ बताती हैं कि आप कई बार गंभीर दुर्घटनाओं से बाल-बाल बचे हैं, ईश्वरीय कृपा से कई बड़ी दुर्घटनाएँ छोटी सी घटना के रूप में बदल गईं।"
+        : "The lines on your palm show that you have narrowly escaped serious accidents several times; by divine grace, many big accidents turned into small incidents.",
     },
   ];
+
+  const unlockPrefix = hi
+    ? "इसके अलावा आपके भीतर कई खास विशेषताएँ और कमियाँ हैं जिनके बारे में आपको जानना आवश्यक है — "
+    : "Beyond this, there are many special traits and shortcomings inside you that you need to know about — ";
+  const unlockLink = hi
+    ? `इसे जानने के लिए आपकी पूरी वैदिक रिपोर्ट अनलॉक करें मात्र ₹${PDF_PRICE} में`
+    : `unlock your full Vedic report for just ₹${PDF_PRICE} to know them`;
 
   return (
     <section id="sec-free-points" className="mt-14 scroll-mt-28">
@@ -127,35 +119,48 @@ export default function FreeReportPoints({
         </h2>
         <p className="mt-1 text-sm text-slate-400">
           {hi
-            ? "आपकी हस्तरेखा और जन्म कुंडली के आधार पर तैयार — हर पॉइंट के नीचे बताया गया है कि PRO PLAN में और क्या मिलेगा।"
-            : "Prepared from your palm and birth chart — each point also shows what the PRO PLAN adds."}
+            ? "आपकी हस्तरेखा और जन्म कुंडली के आधार पर तैयार — हर पॉइंट के नीचे पूरी रिपोर्ट अनलॉक करने का विकल्प है।"
+            : "Prepared from your palm and birth chart — each point has a link to unlock the complete report."}
         </p>
       </div>
 
       <div className="space-y-4">
         {points.map((point, i) => (
-          <motion.div
-            key={point.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
-            className="glass-strong relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6"
-          >
-            <div className="flex items-start gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 font-display text-base text-gold-200">
-                {i + 1}
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-display text-xl text-white sm:text-2xl">{point.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-[15px]">{point.body}</p>
-                <p className="mt-3 flex items-start gap-2 rounded-2xl border border-gold-400/40 bg-gold-400/[0.1] px-4 py-3 text-sm font-bold leading-relaxed text-gold-100">
-                  <Crown className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
-                  <span>{point.pro}</span>
-                </p>
+          <Fragment key={point.title}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.05 }}
+              className="glass-strong relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6"
+            >
+              <div className="flex items-start gap-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400/15 font-display text-base text-gold-200">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-xl text-white sm:text-2xl">{point.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-[15px]">{point.body}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-gold-200/85">
+                    {unlockPrefix}
+                    {onUnlock ? (
+                      <button
+                        type="button"
+                        onClick={onUnlock}
+                        className="font-semibold text-gold-300 underline decoration-gold-400/60 underline-offset-4 transition hover:text-gold-100"
+                      >
+                        {unlockLink}
+                      </button>
+                    ) : (
+                      <span>{unlockLink}</span>
+                    )}
+                  </p>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {(i + 1) % 2 === 0 && onUnlock && <ReportDownloadCta onUnlock={onUnlock} className="my-1" />}
+          </Fragment>
         ))}
       </div>
     </section>

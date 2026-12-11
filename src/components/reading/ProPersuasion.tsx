@@ -20,7 +20,7 @@ export default function ProPersuasion() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55 }}
-      className="relative mt-12 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/90 via-cosmic-950/95 to-mystic-950/90 p-6 sm:p-8"
+      className="relative mt-8 overflow-hidden rounded-3xl border border-gold-400/35 bg-gradient-to-b from-cosmic-900/90 via-cosmic-950/95 to-mystic-950/90 p-4 sm:p-5"
     >
       <div className="mandala-bg pointer-events-none absolute inset-0 opacity-25" />
       <div className="relative">
@@ -28,23 +28,23 @@ export default function ProPersuasion() {
           <Flame className="h-4 w-4" /> {L({ en: "You are one step away", hi: "आप सिर्फ एक कदम दूर हैं" })}
         </p>
 
-        <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-2xl leading-snug text-white sm:text-3xl">
+        <h2 className="mx-auto mt-2 max-w-2xl text-center font-display text-xl leading-snug text-white sm:text-2xl">
           {L({
             en: "Your planetary period says the PRO PLAN was made for you",
             hi: "आपकी ग्रह दशा कहती है — PRO PLAN आपके लिए ही बना है",
           })}
         </h2>
 
-        <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
           {L({
             en: "According to your planetary period, you want to see your detailed analysis with the PRO PLAN — but your negative planets are telling you not to take it. That is only a doubt in the mind. You are just one step away.",
             hi: "आपकी ग्रह दशा के अनुसार आप PRO PLAN लेकर अपना विस्तृत विश्लेषण देखना चाहते हैं, पर आपकी नकारात्मक ग्रह आपके मन में PRO PLAN लेने से मना कर रहे हैं। यह सिर्फ मन का भ्रम है — आप सिर्फ एक कदम दूर हैं।",
           })}
         </p>
 
-        <div className="mx-auto mt-5 flex max-w-2xl items-start gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.08] px-4 py-3">
-          <Users className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
-          <p className="text-sm font-semibold leading-relaxed text-emerald-100">
+        <div className="mx-auto mt-3 flex max-w-2xl items-start gap-2.5 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.08] px-3 py-2">
+          <Users className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+          <p className="text-xs font-semibold leading-relaxed text-emerald-100 sm:text-sm">
             {L({
               en: "Hundreds of people have already received their detailed PDF with the PRO PLAN — why are you holding back?",
               hi: "सैकड़ों लोग PRO PLAN में अपनी विस्तृत PDF प्राप्त कर चुके हैं — आप क्यों पीछे रह रहे हैं?",
@@ -52,14 +52,14 @@ export default function ProPersuasion() {
           </p>
         </div>
 
-        <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
           {L({
             en: "You spend thousands on things that add nothing. This report gives you a detailed reading of every area of your life, mantras, upay, the next 3-year roadmap and much more.",
             hi: "आप हजारों रुपये उन चीजों में खर्च कर देते हैं जो व्यर्थ की होती हैं, परंतु इस बहुमूल्य रिपोर्ट में आपको आपके हर क्षेत्र की विस्तृत जानकारी, मंत्र, उपाय, अगले 3 साल का roadmap और भी बहुत कुछ मिलेगा।",
           })}
         </p>
 
-        <div className="mx-auto mt-6 flex max-w-xl flex-col items-center justify-center gap-1 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-5 py-4 text-center sm:flex-row sm:gap-5">
+        <div className="mx-auto mt-3 flex max-w-xl flex-col items-center justify-center gap-1 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-2.5 text-center sm:flex-row sm:gap-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
               {L({ en: "Real value", hi: "वास्तविक कीमत" })}
@@ -84,14 +84,21 @@ export default function ProPersuasion() {
           </div>
         </div>
 
-        <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+        <p className="mx-auto mt-2 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-[15px]">
           {L({
             en: "A pandit's dakshina starts at ₹501 — and even then, he does not explain everything in this much detail the way we do for you.",
             hi: "एक पंडितजी की दक्षिणा ₹501 से शुरू होती है — वो भी इतने विस्तृत रूप से नहीं बताते जो हम आपको बता रहे हैं।",
           })}
         </p>
 
-        <p className="mt-6 flex items-center justify-center gap-2 text-center font-display text-lg text-gold-200 sm:text-xl">
+        <p className="mx-auto mt-2 text-center text-xs font-semibold leading-relaxed text-amber-200">
+          {L({
+            en: `The ₹${PDF_PRICE} offer is only for today — after this the price goes back to ₹${PDF_PRICE_ANCHOR}.`,
+            hi: `₹${PDF_PRICE} वाला offer सिर्फ आज के लिए है, इसके बाद कीमत वापस ₹${PDF_PRICE_ANCHOR} हो जाएगी।`,
+          })}
+        </p>
+
+        <p className="mt-3 flex items-center justify-center gap-2 text-center font-display text-lg text-gold-200 sm:text-xl">
           <Crown className="h-5 w-5 shrink-0" />
           {L({ en: "Do not let this opportunity slip away.", hi: "तो इस अवसर को हाथ से न जाने दें।" })}
         </p>

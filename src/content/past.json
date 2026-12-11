@@ -1,24 +1,150 @@
 {
   "always": [
-    { "en": "Your heart line shows that someone you trusted completely once let you down — the help you gave from the heart came back as betrayal, and after that you began trusting people more carefully.", "hi": "आपकी हृदय रेखा बताती है कि जिस किसी पर आपने पूरा भरोसा किया, उसी से कभी धोखा मिला — दिल से की गई मदद का बदला विश्वासघात में मिला, और उसके बाद आपने लोगों पर भरोसा करने का तरीका बदल लिया।" },
-    { "en": "Your heart line carries one deep attachment that you never fully expressed — you loved someone truly, but something held you back, and that feeling still lives quietly inside you.", "hi": "आपकी हृदय रेखा में एक गहरा लगाव छिपा है जिसे आप कभी पूरी तरह कह नहीं पाए — आपने किसी से सच्चा प्रेम किया, पर कुछ ऐसा रोका कि बात अधूरी रह गई, और वह भावना आज भी आपके भीतर चुपचाप जीवित है।" },
-    { "en": "Your life line shows a protective square — more than once you have narrowly escaped an accident or a serious danger that could have been much worse.", "hi": "आपकी जीवन रेखा पर रक्षक वर्ग का संकेत है — एक से अधिक बार आप कोई दुर्घटना या गंभीर संकट बाल-बाल टाल चुके हैं, जो कहीं बड़ी हो सकती थी।" },
-    { "en": "Your money line shows money arriving but not staying — whatever you earned was spent on family needs or on helping others, and very little remained for yourself.", "hi": "आपकी धन रेखा बताती है कि पैसा आता रहा पर टिकता नहीं — आपकी कमाई परिवार की ज़रूरतों या दूसरों की मदद में निकल जाती रही, और अपने लिए बहुत कम बचा।" },
-    { "en": "Your fate line begins close to the life line — from a young age family responsibilities sat on your shoulders, and you learned to manage things before your age.", "hi": "आपकी भाग्य रेखा जीवन रेखा के नज़दीक से शुरू होती दिखती है — कम उम्र से ही परिवार की ज़िम्मेदारियाँ आपके कंधों पर आईं, और आपने उम्र से पहले ही सब संभालना सीख लिया।" },
-    { "en": "Your hand shows many acquaintance lines but few deep friend lines — people enjoy your company, yet only one or two have truly stood with you in difficult times.", "hi": "आपकी हथेली पर परिचय की रेखाएँ ज़्यादा और गहरे मित्रों की रेखाएँ कम दिखती हैं — लोग आपके साथ रहना पसंद करते हैं, पर मुश्किल समय में सच्चे साथी बस एक-दो ही निकले।" },
-    { "en": "There is a gap between your heart line and head line — even in a crowd you have often felt alone, as if no one fully understands what is going on inside you.", "hi": "आपकी हृदय रेखा और मस्तिष्क रेखा के बीच एक अंतर दिखता है — भीड़ में भी आपको अकेलापन महसूस हुआ है, जैसे कोई आपके भीतर चल रही बात को पूरी तरह नहीं समझता।" },
-    { "en": "Your Moon mount and the base of your fingers show emotional distance from a parent — either their expectations were heavy, or their silence taught you to hide your own feelings.", "hi": "आपके चंद्र पर्वत और उँगलियों के आधार पर माता या पिता से भावनात्मक दूरी का संकेत है — या तो उनकी अपेक्षाएँ भारी रहीं, या उनकी चुप्पी ने आपको अपनी भावनाएँ छिपाना सिखा दिया।" },
-    { "en": "Your sun line is faint in the beginning and stronger later — in your job or work you have done more effort than others, yet the credit often went to someone else.", "hi": "आपकी सूर्य रेखा शुरुआत में हल्की और बाद में मज़बूत दिखती है — नौकरी या काम में आपने दूसरों से ज़्यादा मेहनत की, पर श्रेय अक्सर किसी और को मिला।" },
-    { "en": "Your head line is long and curved toward the Moon mount — at night your mind replays old conversations and thinks of the future more than you show to the world.", "hi": "आपकी मस्तिष्क रेखा लंबी और चंद्र पर्वत की ओर मुड़ी दिखती है — रात में आपका मन पुरानी बातचीत दोहराता है और भविष्य की चिंता दुनिया को दिखाए जाने से कहीं ज़्यादा करता है।" }
+    {
+      "en": "Your heart line shows that someone you trusted completely once let you down — the help you gave from the heart came back as betrayal, and after that you began trusting people more carefully.",
+      "hi": "आपकी हृदय रेखा बताती है कि जिस किसी पर आपने पूरा भरोसा किया, उसी से कभी धोखा मिला — दिल से की गई मदद का बदला विश्वासघात में मिला, और उसके बाद आपने लोगों पर भरोसा करने का तरीका बदल लिया।",
+      "theme": {
+        "en": "your heart line",
+        "hi": "आपकी हृदय रेखा"
+      }
+    },
+    {
+      "en": "Your heart line carries one deep attachment that you never fully expressed — you loved someone truly, but something held you back, and that feeling still lives quietly inside you.",
+      "hi": "आपकी हृदय रेखा में एक गहरा लगाव छिपा है जिसे आप कभी पूरी तरह कह नहीं पाए — आपने किसी से सच्चा प्रेम किया, पर कुछ ऐसा रोका कि बात अधूरी रह गई, और वह भावना आज भी आपके भीतर चुपचाप जीवित है।",
+      "theme": {
+        "en": "your heart line",
+        "hi": "आपकी हृदय रेखा"
+      }
+    },
+    {
+      "en": "Your life line shows a protective square — more than once you have narrowly escaped an accident or a serious danger that could have been much worse.",
+      "hi": "आपकी जीवन रेखा पर रक्षक वर्ग का संकेत है — एक से अधिक बार आप कोई दुर्घटना या गंभीर संकट बाल-बाल टाल चुके हैं, जो कहीं बड़ी हो सकती थी।",
+      "theme": {
+        "en": "your life line",
+        "hi": "आपकी जीवन रेखा"
+      }
+    },
+    {
+      "en": "Your money line shows money arriving but not staying — whatever you earned was spent on family needs or on helping others, and very little remained for yourself.",
+      "hi": "आपकी धन रेखा बताती है कि पैसा आता रहा पर टिकता नहीं — आपकी कमाई परिवार की ज़रूरतों या दूसरों की मदद में निकल जाती रही, और अपने लिए बहुत कम बचा।",
+      "theme": {
+        "en": "your money line",
+        "hi": "आपकी धन रेखा"
+      }
+    },
+    {
+      "en": "Your fate line begins close to the life line — from a young age family responsibilities sat on your shoulders, and you learned to manage things before your age.",
+      "hi": "आपकी भाग्य रेखा जीवन रेखा के नज़दीक से शुरू होती दिखती है — कम उम्र से ही परिवार की ज़िम्मेदारियाँ आपके कंधों पर आईं, और आपने उम्र से पहले ही सब संभालना सीख लिया।",
+      "theme": {
+        "en": "your fate line",
+        "hi": "आपकी भाग्य रेखा"
+      }
+    },
+    {
+      "en": "Your hand shows many acquaintance lines but few deep friend lines — people enjoy your company, yet only one or two have truly stood with you in difficult times.",
+      "hi": "आपकी हथेली पर परिचय की रेखाएँ ज़्यादा और गहरे मित्रों की रेखाएँ कम दिखती हैं — लोग आपके साथ रहना पसंद करते हैं, पर मुश्किल समय में सच्चे साथी बस एक-दो ही निकले।",
+      "theme": {
+        "en": "your friendship lines",
+        "hi": "आपकी मित्रता रेखाएँ"
+      }
+    },
+    {
+      "en": "There is a gap between your heart line and head line — even in a crowd you have often felt alone, as if no one fully understands what is going on inside you.",
+      "hi": "आपकी हृदय रेखा और मस्तिष्क रेखा के बीच एक अंतर दिखता है — भीड़ में भी आपको अकेलापन महसूस हुआ है, जैसे कोई आपके भीतर चल रही बात को पूरी तरह नहीं समझता।",
+      "theme": {
+        "en": "your heart and head line",
+        "hi": "आपकी हृदय और मस्तिष्क रेखा"
+      }
+    },
+    {
+      "en": "Your Moon mount and the base of your fingers show emotional distance from a parent — either their expectations were heavy, or their silence taught you to hide your own feelings.",
+      "hi": "आपके चंद्र पर्वत और उँगलियों के आधार पर माता या पिता से भावनात्मक दूरी का संकेत है — या तो उनकी अपेक्षाएँ भारी रहीं, या उनकी चुप्पी ने आपको अपनी भावनाएँ छिपाना सिखा दिया।",
+      "theme": {
+        "en": "your Moon mount",
+        "hi": "आपका चंद्र पर्वत"
+      }
+    },
+    {
+      "en": "Your sun line is faint in the beginning and stronger later — in your job or work you have done more effort than others, yet the credit often went to someone else.",
+      "hi": "आपकी सूर्य रेखा शुरुआत में हल्की और बाद में मज़बूत दिखती है — नौकरी या काम में आपने दूसरों से ज़्यादा मेहनत की, पर श्रेय अक्सर किसी और को मिला।",
+      "theme": {
+        "en": "your sun line",
+        "hi": "आपकी सूर्य रेखा"
+      }
+    },
+    {
+      "en": "Your head line is long and curved toward the Moon mount — at night your mind replays old conversations and thinks of the future more than you show to the world.",
+      "hi": "आपकी मस्तिष्क रेखा लंबी और चंद्र पर्वत की ओर मुड़ी दिखती है — रात में आपका मन पुरानी बातचीत दोहराता है और भविष्य की चिंता दुनिया को दिखाए जाने से कहीं ज़्यादा करता है।",
+      "theme": {
+        "en": "your head line",
+        "hi": "आपकी मस्तिष्क रेखा"
+      }
+    }
   ],
   "optional": [
-    { "en": "A small mark under your little finger points to a childhood attachment — a first crush or a school-time friendship that you still remember with a soft smile.", "hi": "आपकी कनिष्ठिका के नीचे एक छोटा चिह्न बचपन के किसी लगाव की ओर इशारा करता है — पहला प्यार या स्कूल के दिनों की दोस्ती, जिसे आप आज भी हल्की मुस्कान के साथ याद करते हैं।" },
-    { "en": "Your hand shows a change of phase in the money line — you have seen both a tight period and a better period, which is why you value every rupee today.", "hi": "आपकी धन रेखा में दौर बदलने का संकेत है — आपने तंगी का समय भी देखा है और बेहतर समय भी, इसीलिए आज आप हर रुपये की कीमत समझते हैं।" },
-    { "en": "Your fate line has small branches toward the family side — relatives have expected a lot from you, and at times their words felt heavier than the work itself.", "hi": "आपकी भाग्य रेखा से परिवार की ओर छोटी शाखाएँ निकलती दिखती हैं — रिश्तेदारों ने आपसे बहुत उम्मीदें रखीं, और कई बार उनकी बातें काम से भी भारी लगीं।" },
-    { "en": "A mount under your index finger shows the influence of an elder — a grandparent, teacher or mentor whose words still guide you in difficult decisions.", "hi": "आपकी तर्जनी के नीचे का पर्वत किसी बुज़ुर्ग के प्रभाव को दिखाता है — दादा-दादी, गुरु या मार्गदर्शक, जिनकी बातें आज भी मुश्किल फैसलों में आपका रास्ता दिखाती हैं।" },
-    { "en": "A break in your fate line shows a big opportunity that slipped away because of someone else's delay or wrong advice — but that turn quietly pushed you toward a better path.", "hi": "आपकी भाग्य रेखा में एक व्यवधान किसी बड़े अवसर के हाथ से निकलने का संकेत है — किसी और की देरी या गलत सलाह से — पर उसी मोड़ ने आपको चुपचाप बेहतर रास्ते की ओर धकेल दिया।" },
-    { "en": "Your heart line ends with a small fork — distance from someone dear has been a hidden sorrow, not because of a fight but because of circumstances.", "hi": "आपकी हृदय रेखा के अंत में छोटा द्विशाखा संकेत है — किसी अपने से दूरी आपका छिपा हुआ दुःख रही है, झगड़े की वजह से नहीं, परिस्थितियों की वजह से।" },
-    { "en": "Your fate line rises again after a gap — you have often felt you were born for something bigger than your present situation, and that inner push has not left you.", "hi": "आपकी भाग्य रेखा एक अंतराल के बाद फिर ऊपर उठती दिखती है — आपको अक्सर लगा है कि आप अपनी वर्तमान स्थिति से कुछ बड़ा करने के लिए जन्मे हैं, और वह भीतरी धक्का आज भी आपके साथ है।" },
-    { "en": "Your head line shows a small island — under pressure, in emotion or for someone else's sake you have taken decisions you did not want, and later regretted them.", "hi": "आपकी मस्तिष्क रेखा पर छोटा द्वीप-चिह्न है — दबाव में, भावना में या किसी और की खातिर आपने न चाहते हुए भी कुछ फैसले लिए, और बाद में उन पर पछताए।" }
+    {
+      "en": "A small mark under your little finger points to a childhood attachment — a first crush or a school-time friendship that you still remember with a soft smile.",
+      "hi": "आपकी कनिष्ठिका के नीचे एक छोटा चिह्न बचपन के किसी लगाव की ओर इशारा करता है — पहला प्यार या स्कूल के दिनों की दोस्ती, जिसे आप आज भी हल्की मुस्कान के साथ याद करते हैं।",
+      "theme": {
+        "en": "your little finger",
+        "hi": "आपकी कनिष्ठिका"
+      }
+    },
+    {
+      "en": "Your hand shows a change of phase in the money line — you have seen both a tight period and a better period, which is why you value every rupee today.",
+      "hi": "आपकी धन रेखा में दौर बदलने का संकेत है — आपने तंगी का समय भी देखा है और बेहतर समय भी, इसीलिए आज आप हर रुपये की कीमत समझते हैं।",
+      "theme": {
+        "en": "your money line",
+        "hi": "आपकी धन रेखा"
+      }
+    },
+    {
+      "en": "Your fate line has small branches toward the family side — relatives have expected a lot from you, and at times their words felt heavier than the work itself.",
+      "hi": "आपकी भाग्य रेखा से परिवार की ओर छोटी शाखाएँ निकलती दिखती हैं — रिश्तेदारों ने आपसे बहुत उम्मीदें रखीं, और कई बार उनकी बातें काम से भी भारी लगीं।",
+      "theme": {
+        "en": "your fate line",
+        "hi": "आपकी भाग्य रेखा"
+      }
+    },
+    {
+      "en": "A mount under your index finger shows the influence of an elder — a grandparent, teacher or mentor whose words still guide you in difficult decisions.",
+      "hi": "आपकी तर्जनी के नीचे का पर्वत किसी बुज़ुर्ग के प्रभाव को दिखाता है — दादा-दादी, गुरु या मार्गदर्शक, जिनकी बातें आज भी मुश्किल फैसलों में आपका रास्ता दिखाती हैं।",
+      "theme": {
+        "en": "your Jupiter mount",
+        "hi": "आपका गुरु पर्वत"
+      }
+    },
+    {
+      "en": "A break in your fate line shows a big opportunity that slipped away because of someone else's delay or wrong advice — but that turn quietly pushed you toward a better path.",
+      "hi": "आपकी भाग्य रेखा में एक व्यवधान किसी बड़े अवसर के हाथ से निकलने का संकेत है — किसी और की देरी या गलत सलाह से — पर उसी मोड़ ने आपको चुपचाप बेहतर रास्ते की ओर धकेल दिया।",
+      "theme": {
+        "en": "your fate line",
+        "hi": "आपकी भाग्य रेखा"
+      }
+    },
+    {
+      "en": "Your heart line ends with a small fork — distance from someone dear has been a hidden sorrow, not because of a fight but because of circumstances.",
+      "hi": "आपकी हृदय रेखा के अंत में छोटा द्विशाखा संकेत है — किसी अपने से दूरी आपका छिपा हुआ दुःख रही है, झगड़े की वजह से नहीं, परिस्थितियों की वजह से।",
+      "theme": {
+        "en": "your heart line",
+        "hi": "आपकी हृदय रेखा"
+      }
+    },
+    {
+      "en": "Your fate line rises again after a gap — you have often felt you were born for something bigger than your present situation, and that inner push has not left you.",
+      "hi": "आपकी भाग्य रेखा एक अंतराल के बाद फिर ऊपर उठती दिखती है — आपको अक्सर लगा है कि आप अपनी वर्तमान स्थिति से कुछ बड़ा करने के लिए जन्मे हैं, और वह भीतरी धक्का आज भी आपके साथ है।",
+      "theme": {
+        "en": "your fate line",
+        "hi": "आपकी भाग्य रेखा"
+      }
+    },
+    {
+      "en": "Your head line shows a small island — under pressure, in emotion or for someone else's sake you have taken decisions you did not want, and later regretted them.",
+      "hi": "आपकी मस्तिष्क रेखा पर छोटा द्वीप-चिह्न है — दबाव में, भावना में या किसी और की खातिर आपने न चाहते हुए भी कुछ फैसले लिए, और बाद में उन पर पछताए।",
+      "theme": {
+        "en": "your head line",
+        "hi": "आपकी मस्तिष्क रेखा"
+      }
+    }
   ]
 }

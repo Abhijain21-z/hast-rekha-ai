@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Crown, FileText } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
+import { resolveReportPattern } from "@/lib/report-pattern";
 import type { PalmReport } from "@/lib/palm";
 import type { ReadingDTO } from "@/lib/dto";
 import FocusSection from "./FocusSection";
@@ -14,6 +17,10 @@ import ProIncludes from "./ProIncludes";
 import PastSection from "./PastSection";
 import ExitIntentModal from "./ExitIntent";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
+
+// The free2 layout is an opt-in preview. Loading it as its own chunk keeps the
+// default free1 page (and production, which defaults to free1) untouched.
+const Free2Reading = dynamic(() => import("./free2/Free2Reading"));
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -45,6 +52,20 @@ export default function FreeReading({
   onUnlock: (plan?: "pro" | "bundle", coupon?: string) => void;
 }) {
   const { L } = useLang();
+  const params = useSearchParams();
+  const pattern = resolveReportPattern(params.get("pattern"));
+
+  // free2 is an opt-in preview layout. free1 (the default) is untouched.
+  if (pattern === "free2") {
+    return (
+      <Free2Reading
+        reading={reading}
+        report={report}
+        focus={focus}
+        onUnlock={onUnlockRequest}
+      />
+    );
+  }
 
   const unlock = (plan: "pro" | "bundle" = "pro", coupon?: string) => {
     onUnlockRequest(plan, coupon);
@@ -68,10 +89,10 @@ export default function FreeReading({
       />
 
       {/* 3. Six headline points, each with a bold Pro line. */}
-      <FreeReportPoints reading={reading} report={report} />
+      <FreeReportPoints reading={reading} report={report} onUnlock={() => unlock("pro")} />
 
       {/* 4. The remaining report titles with their real text blurred out. */}
-      <LockedReportPoints report={report} />
+      <LockedReportPoints report={report} onUnlock={() => unlock("pro")} />
 
       {/* 5. The closing argument: hesitation, social proof, ₹901 → ₹101 anchor. */}
       <ProPersuasion />

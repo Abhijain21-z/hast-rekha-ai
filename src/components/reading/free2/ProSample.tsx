@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, Check, Download, FileText, MessageCircle } from "lucide-react";
+import { useLang } from "@/components/providers/LanguageProvider";
+import { supportWhatsAppNumber } from "@/lib/support";
+
+/**
+ * free2 sample section, placed directly under the free prediction.
+ * Embeds the real 17-page sample PDF in a fixed-height viewer so the reader can
+ * scroll through every page before opening the paywall.
+ */
+export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
+  const { L } = useLang();
+  const wa = `https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent(
+    "Namaste Hast Rekha AI team 🙏\nMujhe Pro kundli ke baare mein sawal poochna hai.",
+  )}`;
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5 }}
+      className="mt-12"
+    >
+      <div className="relative overflow-hidden rounded-3xl border border-gold-400/30 bg-gradient-to-b from-cosmic-900/90 via-cosmic-950/95 to-mystic-950/80 p-5 sm:p-7">
+        <div className="mandala-bg pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">
+              ✦ {L({ en: "Sample report", hi: "सैंपल रिपोर्ट" })}
+            </p>
+            <h2 className="mx-auto mt-2 max-w-2xl font-display text-2xl leading-snug text-white sm:text-3xl">
+              {L({
+                en: "This is how your complete Vedic kundli will look — for just ₹101",
+                hi: "ऐसी दिखेगी आपकी पूरी वैदिक कुंडली – सिर्फ ₹101 में",
+              })}
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+              {L({
+                en: "Want to see what your complete Vedic kundli will look like? Below is a real sample of our Pro Vedic report. If you like it, you can order the same for yourself. Your Pro kundli is also ready — you are just one step away. Pay ₹101 and get the PDF instantly.",
+                hi: "आप देखना चाहते हैं कि आपकी पूरी वैदिक कुंडली कैसी दिखेगी? नीचे हमारी Pro वैदिक कुंडली की एक सैंपल PDF दिखाई गई है। पसंद आए तो आप अपने लिए भी ऐसी ही कुंडली ऑर्डर कर सकते हैं। आपकी Pro वैदिक कुंडली भी तैयार है, बस आप एक स्टेप दूर हैं। मात्र ₹101 का भुगतान करें और PDF तुरंत पाएँ।",
+              })}
+            </p>
+          </div>
+
+          {/* The whole 17-page sample scrolls inside one fixed-height viewer. */}
+          <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-cosmic-950 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+            <iframe
+              src="/sample-amuk-report.pdf#view=FitH"
+              title={L({ en: "Sample Pro report — all 17 pages", hi: "सैंपल Pro रिपोर्ट — सभी 17 पेज" })}
+              loading="lazy"
+              className="h-[420px] min-h-[320px] w-full sm:h-[520px]"
+            />
+          </div>
+          <p className="mt-2 text-center text-[11px] text-slate-500">
+            {L({
+              en: "Scroll inside the box to see all 17 pages. If the PDF does not open on your phone,",
+              hi: "बॉक्स के अंदर स्क्रॉल करके सभी 17 पेज देखें। फोन पर PDF न दिखे तो",
+            })}{" "}
+            <Link
+              href="/sample-amuk-report.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold-300 underline underline-offset-4"
+            >
+              {L({ en: "open it in a new tab", hi: "नई टैब में खोलें" })}
+            </Link>
+            .
+          </p>
+
+          <ul className="mx-auto mt-5 max-w-xl space-y-2">
+            {[
+              {
+                icon: FileText,
+                text: L({
+                  en: "Your Pro Vedic kundli opens the moment the payment succeeds",
+                  hi: "पेमेंट होते ही आपकी Pro वैदिक कुंडली तुरंत खुल जाएगी",
+                }),
+              },
+              {
+                icon: Download,
+                text: L({
+                  en: "The PDF also downloads automatically — save it forever",
+                  hi: "साथ ही PDF अपने आप डाउनलोड भी हो जाएगी — हमेशा के लिए सेव करें",
+                }),
+              },
+              {
+                icon: MessageCircle,
+                text: L({
+                  en: "Any problem? Message our WhatsApp support — the team helps immediately",
+                  hi: "कोई समस्या आए तो हमारे WhatsApp नंबर पर संपर्क करें — हमारी टीम तुरंत मदद करेगी",
+                }),
+              },
+            ].map((item) => (
+              <li key={item.text} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-400/10">
+                  <Check className="h-3 w-3 text-emerald-300" />
+                </span>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+            <button
+              type="button"
+              onClick={onUnlock}
+              className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+            >
+              {L({ en: "Get my Pro kundli — ₹101", hi: "₹101 में Pro कुंडली पाएँ" })}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-400/10 px-6 py-3 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-400/20"
+            >
+              <MessageCircle className="h-4 w-4" />
+              {L({ en: "WhatsApp support", hi: "WhatsApp सपोर्ट" })}
+            </a>
+          </div>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
