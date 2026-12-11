@@ -38,11 +38,24 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     const reading = { ...toReadingDTO({ ...row, result: ensureAdvanced(row) }), palmImage: row.palmImage };
     const pdfBytes = await generateReportPdf(reading);
     const safeName = row.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "report";
+    // HTTP headers are ByteStrings: a Devanagari filename here throws before the
+    // PDF is sent, so the visible filename stays ASCII and the UTF-8 original
+    // rides along in RFC 5987 `filename*`.
+    const asciiName =
+      safeName
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "report";
+    const utf8Name = encodeURIComponent(`hast-rekha-vaidik-report-${safeName}.pdf`).replace(
+      /['()]/g,
+      (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+    );
 
     return new Response(new Blob([Buffer.from(pdfBytes)]), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="hast-rekha-vaidik-report-${safeName}.pdf"`,
+        "Content-Disposition": `attachment; filename="hast-rekha-vaidik-report-${asciiName}.pdf"; filename*=UTF-8''${utf8Name}`,
         "Cache-Control": "private, no-store",
       },
     });
