@@ -125,7 +125,22 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 /* ---------- Modal ---------- */
-export function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title?: string; children: ReactNode; wide?: boolean }) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  wide,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  children: ReactNode;
+  /** Pinned below the scroll area so the primary action is always reachable. */
+  footer?: ReactNode;
+  wide?: boolean;
+}) {
   return (
     <AnimatePresence>
       {open && (
@@ -146,17 +161,24 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
             exit={{ opacity: 0, y: 30, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
             className={cn(
-              "glass-strong max-h-[92vh] w-full overflow-y-auto rounded-t-3xl p-6 shadow-2xl sm:rounded-3xl",
+              "glass-strong flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl shadow-2xl sm:rounded-3xl",
               wide ? "sm:max-w-3xl" : "sm:max-w-lg",
             )}
           >
-            <div className="mb-4 flex items-center justify-between">
-              {title ? <h3 className="font-display text-xl text-white">{title}</h3> : <span />}
-              <button onClick={onClose} className="rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close">
-                <X className="h-5 w-5" />
-              </button>
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">
+              <div className="mb-4 flex items-center justify-between">
+                {title ? <h3 className="font-display text-xl text-white">{title}</h3> : <span />}
+                <button onClick={onClose} className="rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close">
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              {children}
             </div>
-            {children}
+            {footer ? (
+              <div className="shrink-0 border-t border-white/10 bg-slate-950/85 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+                {footer}
+              </div>
+            ) : null}
           </motion.div>
         </motion.div>
       )}

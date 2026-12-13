@@ -259,6 +259,7 @@ export function ProPaywallModal({
     return saved && /^[6-9]\d{9}$/.test(saved) ? saved : "";
   });
   const [waOptIn, setWaOptIn] = useState(false);
+  const [phoneErr, setPhoneErr] = useState("");
   // Coupon support: the end-of-reading popup passes SAVE20 in, a `?coupon=`
   // link can pre-fill the box, and the last applied code is remembered.
   // `couponInput` is the draft; only a code the reader applied changes the
@@ -746,6 +747,38 @@ export function ProPaywallModal({
   }
 
   const gatewayName = PHONEPE_ENABLED ? "PhonePe" : PAYU_ENABLED ? "PayU" : "Cashfree";
+  const payBusy = UPI_DIRECT_ENABLED ? upiBusy : cfBusy;
+
+  /**
+   * The pinned bar's action. It runs the same checkout as the in-page button,
+   * but if the saved number is missing it brings the phone field into view
+   * instead of silently failing below the fold.
+   */
+  function payNow() {
+    setPhoneErr("");
+    setErr("");
+    if (UPI_DIRECT_ENABLED) {
+      void payWithUpi();
+      return;
+    }
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      setPhoneErr(
+        L({
+          en: "Enter your 10-digit WhatsApp number above, then tap pay.",
+          hi: "ऊपर 10 अंकों का WhatsApp नंबर डालें, फिर भुगतान दबाएँ।",
+        }),
+      );
+      const input = document.getElementById("cf-phone");
+      input?.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => input?.focus(), 350);
+      return;
+    }
+    if (PHONEPE_ENABLED) void payWithPhonePe();
+    else if (PAYU_ENABLED) void payWithPayu();
+    else void payWithCashfree();
+  }
+
 
   return (
     <>
@@ -758,6 +791,41 @@ export function ProPaywallModal({
             : t.pro.title
         }
         wide
+        footer={
+          <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span className="font-display text-2xl gold-text">₹{price}</span>
+                {anchor ? <span className="text-xs text-slate-400 line-through">₹{anchor}</span> : null}
+                {coupon ? (
+                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">{coupon.code}</span>
+                ) : null}
+              </p>
+              {phoneErr ? (
+                <p className="mt-0.5 max-w-[12rem] text-[10px] leading-tight text-rose-300">{phoneErr}</p>
+              ) : (
+                <p className="mt-0.5 text-[10px] leading-tight text-slate-500">
+                  {alreadyPro
+                    ? L({ en: "Optional add-on", hi: "वैकल्पिक ऐड-ऑन" })
+                    : L({ en: "Secure · one-time", hi: "सुरक्षित · एक बार" })}
+                </p>
+              )}
+            </div>
+            <Button
+              type="button"
+              size="lg"
+              className="ml-auto shrink-0"
+              loading={payBusy}
+              disabled={upiWaiting}
+              onClick={payNow}
+              icon={<ShieldCheck className="h-4 w-4" />}
+            >
+              {payBusy
+                ? t.pro.cfStarting
+                : tpl(L({ en: "Pay ₹{p} now", hi: "₹{p} का भुगतान करें" }), { p: price })}
+            </Button>
+          </div>
+        }
       >
         <p className="text-sm leading-relaxed text-slate-300">
           {alreadyPro
@@ -1033,6 +1101,7 @@ export function ProPaywallModal({
                   onChange={(e) => {
                     const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
                     setPhone(digits);
+                    setPhoneErr("");
                     if (digits.length === 10) {
                       window.localStorage.setItem("hr-whatsapp", digits);
                       prefetchOrder(plan, digits, waOptIn);
