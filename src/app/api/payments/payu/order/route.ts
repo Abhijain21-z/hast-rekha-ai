@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { PLAN_PRICES, isPaidPlan, type PaidPlan } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { resolveReportPattern } from "@/lib/report-pattern";
 import {
   buildPayuForm,
   newPayuOrderId,
@@ -62,8 +63,10 @@ export async function POST(req: Request) {
     phone?: unknown;
     whatsappOptIn?: unknown;
     coupon?: unknown;
+    pattern?: unknown;
   };
   const plan = isPaidPlan(body.plan) ? body.plan : null;
+  const pattern = resolveReportPattern(typeof body.pattern === "string" ? body.pattern : null);
   const readingId =
     typeof body.readingId === "string" && body.readingId.length > 0 ? body.readingId : null;
   const phone = typeof body.phone === "string" ? body.phone.replace(/\D/g, "") : "";
@@ -158,6 +161,7 @@ export async function POST(req: Request) {
       raw: {
         provider: "payu",
         mode: payuMode(),
+        pattern,
         coupon: coupon?.code ?? null,
         callbackUrl,
       },

@@ -893,12 +893,28 @@ html[data-theme="light"] [class*="bg-black/30"] {
   body.hast-print #sec-graph svg line[stroke="#fff"] { stroke: #111 !important; }
 }
 
+/* ---------- Hindi eyebrow labels ---------- */
+/* Wide tracking pulls Devanagari matras away from their consonants. Keep the
+   same uppercase eyebrow look, but tighten it when the page is in Hindi. */
+html[lang="hi"] [class~="tracking-[0.3em]"],
+html[lang="hi"] [class~="tracking-[0.25em]"],
+html[lang="hi"] [class~="tracking-[0.22em]"] {
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Sticky buy bar vs. corner widgets ---------- */
 /* The locked-report CTA bar sits on the bottom edge. Lift the ambient-music
    button above it, otherwise the music pill covers the bar's price and label
    (and eats the tap on mobile). */
 body[data-sticky-cta="1"] .music-fab {
   bottom: calc(5.75rem + env(safe-area-inset-bottom));
+}
+/* On phones the music pill's label runs across the sticky CTA; keep only the
+   round button so the price and unlock button stay readable and tappable. */
+@media (max-width: 639px) {
+  body[data-sticky-cta="1"] .music-fab > span.glass {
+    display: none;
+  }
 }
 @media (min-width: 640px) {
   body[data-sticky-cta="1"] .music-fab {

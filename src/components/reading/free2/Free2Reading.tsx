@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Crown, FileText, Flame, HeartHandshake, Lock, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -52,11 +53,14 @@ export default function Free2Reading({
   report,
   focus,
   onUnlock: onUnlockRequest,
+  top,
 }: {
   reading: ReadingDTO;
   report: PalmReport;
   focus: string | null;
   onUnlock: (plan?: "pro" | "bundle", coupon?: string) => void;
+  /** free3 swaps the free-report block above the shared promo/sample stack. */
+  top?: ReactNode;
 }) {
   const { L } = useLang();
   const unlock = (plan: "pro" | "bundle" = "pro", coupon?: string) => {
@@ -65,29 +69,33 @@ export default function Free2Reading({
 
   return (
     <>
-      {/* 1. Past events + the reader's own small "yes". */}
-      <div className="mt-10">
-        <PastSection
-          items={report.past}
-          readingId={reading.id}
-          unlocked={reading.premium}
-          onUnlocked={() => unlock("pro")}
-          showUnlockLinks={!reading.premium}
-        />
-      </div>
-      <MicroCommitment onUnlock={() => unlock("pro")} />
+      {top ?? (
+        <>
+          {/* 1. Past events + the reader's own small "yes". */}
+          <div className="mt-10">
+            <PastSection
+              items={report.past}
+              readingId={reading.id}
+              unlocked={reading.premium}
+              onUnlocked={() => unlock("pro")}
+              showUnlockLinks={!reading.premium}
+            />
+          </div>
+          <MicroCommitment onUnlock={() => unlock("pro")} />
 
-      {/* 2. The problem the reader came for. */}
-      <FocusSection
-        focus={focus}
-        report={report}
-        readingId={reading.id}
-        unlocked={false}
-        onUnlocked={() => unlock("pro")}
-      />
+          {/* 2. The problem the reader came for. */}
+          <FocusSection
+            focus={focus}
+            report={report}
+            readingId={reading.id}
+            unlocked={false}
+            onUnlocked={() => unlock("pro")}
+          />
 
-      {/* 3. Six headline points, each with a clickable Pro line. */}
-      <FreeReportPoints reading={reading} report={report} onUnlock={() => unlock("pro")} />
+          {/* 3. Six headline points, each with a clickable Pro line. */}
+          <FreeReportPoints reading={reading} report={report} onUnlock={() => unlock("pro")} />
+        </>
+      )}
 
       {/* 4. Sample Pro PDF in one box, then the reader's own report page 1
           readable with the remaining pages blurred underneath. */}

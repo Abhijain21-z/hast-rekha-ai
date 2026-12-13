@@ -10,8 +10,9 @@ export const runtime = "nodejs";
  * GET /api/admin/sales-summary
  *
  * Owner-only sales counter. Returns one row per day + plan + status + payment
- * method for the last `days` (default 30), plus all-time totals and the latest
- * payment timestamp. No customer name, phone or order id leaves this route.
+ * method + free-report pattern for the last `days` (default 30), plus all-time
+ * totals, a per-pattern conversion table and the latest payment timestamp. No
+ * customer name, phone or order id leaves this route.
  *
  * Auth: x-admin-key header or ?key= query param (same owner key as the other
  * admin endpoints). `?days=7` narrows the window; max 90.
@@ -34,12 +35,25 @@ export async function GET(req: Request) {
       status,
       case when order_id like 'hr_upi_%' then 'upi_direct' else 'gateway' end as flow,
       coalesce(payment_method, 'none') as payment_method,
+      coalesce(raw->>'pattern', 'unknown') as pattern,
       count(*)::int as count,
       coalesce(sum(amount), 0)::int as amount
     from payments
     where created_at >= now() - (${days}::int * interval '1 day')
-    group by 1, 2, 3, 4, 5
+    group by 1, 2, 3, 4, 5, 6
     order by 1 desc, 2 asc, 3 asc
+  `);
+
+  const patterns = await db.execute(sql`
+    select
+      coalesce(raw->>'pattern', 'unknown') as pattern,
+      count(*)::int as attempts,
+      count(*) filter (where status = 'paid')::int as paid,
+      coalesce(sum(amount) filter (where status = 'paid'), 0)::int as paid_amount
+    from payments
+    where created_at >= now() - (${days}::int * interval '1 day')
+    group by 1
+    order by paid desc, attempts desc
   `);
 
   const totals = await db.execute(sql`
@@ -70,6 +84,7 @@ export async function GET(req: Request) {
     ok: true,
     days,
     daily: daily.rows,
+    patterns: patterns.rows,
     totals: totals.rows[0] ?? null,
     recent: recent.rows,
     // Non-secret diagnostics: which checkout the server is configured for.

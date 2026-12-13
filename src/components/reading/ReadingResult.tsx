@@ -51,7 +51,10 @@ export default function ReadingResult({
   const { t, L, lang, cl } = useLang();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isFree2 = resolveReportPattern(searchParams.get("pattern")) === "free2";
+  const freePattern = resolveReportPattern(searchParams.get("pattern"));
+  // free3 reuses the free2 recovery/review flow and the same "no duplicate
+  // bottom CTAs" rule.
+  const isFree2 = freePattern === "free2" || freePattern === "free3";
   const r = reading.result;
   const rashi = rashiAt(r.moonRashi);
   const nak = nakshatraAt(r.nakshatra);

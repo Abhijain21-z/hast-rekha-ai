@@ -6,6 +6,7 @@ import { payments, readings } from "@/db/schema";
 import { PLAN_PRICES } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { resolveReportPattern } from "@/lib/report-pattern";
 import { directUpiIntent, UPI_CONFIRM_AFTER_MS } from "@/lib/upi-server";
 import { UPI_ORDER_PREFIX, isUpiReportPlan } from "@/lib/upi";
 
@@ -36,9 +37,11 @@ export async function POST(req: Request) {
     readingId?: unknown;
     plan?: unknown;
     coupon?: unknown;
+    pattern?: unknown;
   };
 
   const plan = isUpiReportPlan(body.plan) ? body.plan : null;
+  const pattern = resolveReportPattern(typeof body.pattern === "string" ? body.pattern : null);
   const readingId =
     typeof body.readingId === "string" && UUID_RE.test(body.readingId) ? body.readingId : null;
   const couponCode = typeof body.coupon === "string" ? body.coupon.trim() : "";
@@ -86,6 +89,7 @@ export async function POST(req: Request) {
     paymentMethod: "upi",
     raw: {
       provider: "upi_direct",
+      pattern,
       coupon: coupon?.code ?? null,
       intentCreatedAt: new Date().toISOString(),
     },

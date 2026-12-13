@@ -19,9 +19,11 @@ import ShreevaPromo from "@/components/promo/ShreevaPromo";
 import ProSample from "./free2/ProSample";
 import PersonalizedPreview from "./free2/PersonalizedPreview";
 
-// The free2 layout is an opt-in preview. Loading it as its own chunk keeps the
-// default free1 page (and production, which defaults to free1) untouched.
+// The free2/free3 layouts are opt-in previews. Loading each as its own chunk
+// keeps the default free1 page (and production, which defaults to free1)
+// untouched.
 const Free2Reading = dynamic(() => import("./free2/Free2Reading"));
+const Free3Reading = dynamic(() => import("./free3/Free3Reading"));
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -56,7 +58,18 @@ export default function FreeReading({
   const params = useSearchParams();
   const pattern = resolveReportPattern(params.get("pattern"));
 
-  // free2 is an opt-in preview layout. free1 (the default) is untouched.
+  // free2 and free3 are opt-in preview layouts. free1 (the default) is untouched.
+  if (pattern === "free3") {
+    return (
+      <Free3Reading
+        reading={reading}
+        report={report}
+        focus={focus}
+        onUnlock={onUnlockRequest}
+      />
+    );
+  }
+
   if (pattern === "free2") {
     return (
       <Free2Reading

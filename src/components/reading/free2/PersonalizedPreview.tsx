@@ -43,7 +43,20 @@ export default function PersonalizedPreview({
     value: Math.max(5, Math.min(100, Math.round(report.scores[area]))),
   }));
   const firstSections = report.sections.slice(0, 2);
-  const hiddenPages = [report.sections.slice(2, 4), report.sections.slice(4, 6), report.sections.slice(6, 8)];
+
+  // The page 1 preview is readable; pages 2–17 are all rendered (blurred) so
+  // the reader can scroll the whole 17-page report instead of stopping at 4.
+  const hiddenBlocks = report.sections.slice(2).flatMap((section) =>
+    section.paragraphs.map((paragraph, index) => ({
+      key: `${section.def.key}-${index}`,
+      title: section.def.title,
+      text: byLang<string>(paragraph, cl),
+    })),
+  );
+  const HIDDEN_PAGES = 16;
+  const hiddenPages = Array.from({ length: HIDDEN_PAGES }, (_, pageIndex) =>
+    hiddenBlocks.filter((_, blockIndex) => blockIndex % HIDDEN_PAGES === pageIndex),
+  );
 
   return (
     <section className="mt-12">
@@ -120,8 +133,8 @@ export default function PersonalizedPreview({
               </div>
             </div>
 
-            {/* Pages 2–4 — real content, blurred, scrollable. */}
-            {hiddenPages.map((group, pageIndex) => (
+            {/* Pages 2–17 — real content, blurred, scrollable. */}
+            {hiddenPages.map((blocks, pageIndex) => (
               <div key={pageIndex} className="border-t border-white/10 px-5 py-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
@@ -130,12 +143,10 @@ export default function PersonalizedPreview({
                   <Lock className="h-3.5 w-3.5 text-gold-300/80" />
                 </div>
                 <div aria-hidden className="mt-2 select-none space-y-2 blur-[5px]">
-                  {group.map((s) => (
-                    <div key={s.def.key}>
-                      <p className="text-sm font-semibold text-white">{L(s.def.title)}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                        {byLang(s.paragraphs[0] ?? s.def.title, cl)}
-                      </p>
+                  {blocks.map((block) => (
+                    <div key={block.key}>
+                      <p className="text-sm font-semibold text-white">{L(block.title)}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{block.text}</p>
                     </div>
                   ))}
                 </div>

@@ -28,6 +28,7 @@ import {
   SAVE20_WINDOW_MS,
 } from "@/lib/coupons";
 import type { Bi } from "@/lib/i18n";
+import { resolveReportPattern } from "@/lib/report-pattern";
 import { getCashfree } from "@/lib/cashfree-client";
 import { submitPayuCheckout } from "@/lib/payu-client";
 import {
@@ -42,6 +43,15 @@ import SamplePdfLink from "./SamplePdfLink";
 /** Fill `{placeholders}` in a translated template. */
 function tpl(text: string, vars: Record<string, string | number>) {
   return text.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ""));
+}
+
+/**
+ * Which free-report layout sent this visitor to checkout. Stored with the
+ * payment so Pro conversion can be compared per layout in the sales summary.
+ */
+function checkoutPattern(): string {
+  if (typeof window === "undefined") return "free1";
+  return resolveReportPattern(new URLSearchParams(window.location.search).get("pattern"));
 }
 
 /** The report prints through the print stylesheet — the browser's "Save as PDF". */
@@ -441,6 +451,7 @@ export function ProPaywallModal({
         body: JSON.stringify({
           readingId,
           plan,
+          pattern: checkoutPattern(),
           ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });
@@ -491,6 +502,7 @@ export function ProPaywallModal({
         plan: planKey,
         phone: phoneDigits,
         whatsappOptIn: optIn,
+        pattern: checkoutPattern(),
         ...(couponCode ? { coupon: couponCode } : {}),
       }),
     })
@@ -661,6 +673,7 @@ export function ProPaywallModal({
           plan,
           phone: phoneDigits,
           whatsappOptIn: waOptIn,
+          pattern: checkoutPattern(),
           ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });
@@ -710,6 +723,7 @@ export function ProPaywallModal({
           plan,
           phone: phoneDigits,
           whatsappOptIn: waOptIn,
+          pattern: checkoutPattern(),
           ...(appliedCoupon ? { coupon: appliedCoupon } : {}),
         }),
       });

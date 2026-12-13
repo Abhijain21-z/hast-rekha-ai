@@ -12,7 +12,13 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
  */
 export default function FloatingHand() {
   const pathname = usePathname();
-  const show = !pathname.startsWith("/dashboard") && !pathname.startsWith("/login") && !pathname.startsWith("/register");
+  // Report pages are dense, personalised text; a palm drifting over them
+  // obscures the reading and the locked block on small screens.
+  const show =
+    !pathname.startsWith("/reading") &&
+    !pathname.startsWith("/dashboard") &&
+    !pathname.startsWith("/login") &&
+    !pathname.startsWith("/register");
   const { scrollYProgress } = useScroll();
   const p = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.6 });
 

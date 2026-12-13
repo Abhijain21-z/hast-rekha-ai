@@ -19,23 +19,23 @@ function sentences(text: string): string[] {
 }
 
 /**
- * The free preview of a long report section: the first four sentences stay
- * readable and the rest of the real text stays in place under a blur, so the
- * reader can see how much analysis is still locked instead of an empty box.
+ * The free preview of a long report section: only the first line of the first
+ * sentence stays readable and the rest of the real text stays in place under a
+ * blur, so the reader can check the tone without reading the paid analysis.
  */
 function teaser(text: string, fallback: string): { visible: string; hidden: string } {
   const parts = sentences(text);
   if (!parts.length) return { visible: "", hidden: fallback };
   return {
-    visible: parts.slice(0, 4).join(" "),
-    hidden: parts.slice(4).join(" ") || fallback,
+    visible: parts.slice(0, 1).join(" "),
+    hidden: parts.slice(1).join(" ") || fallback,
   };
 }
 
 /**
- * The report has more sections than the six free points. Every card shows the
- * first four sentences; everything after that is blurred, so the reader can
- * check the tone of the real analysis before buying the complete report.
+ * The report has more sections than the six free points. Every card shows only
+ * the first line of its teaser; everything after that is blurred, so the reader
+ * can check the tone of the real analysis before buying the complete report.
  */
 export default function LockedReportPoints({
   report,
@@ -148,8 +148,8 @@ export default function LockedReportPoints({
               </div>
 
               <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                {visible}{" "}
-                <span aria-hidden className="select-none text-slate-300 opacity-70 blur-[4px]">
+                <span className="line-clamp-1">{visible}</span>
+                <span aria-hidden className="mt-1 block select-none text-slate-300 opacity-60 blur-[5px]">
                   {hidden}
                 </span>
               </p>

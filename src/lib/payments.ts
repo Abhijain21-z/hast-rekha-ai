@@ -28,13 +28,26 @@ export async function fulfillCashfreePayment(
   // actually flips `created` → `paid` may send WhatsApp or grant tokens twice.
   let firstPayment = false;
   if (payment.status !== "paid") {
+    // Keep checkout-side metadata (coupon, free-report pattern) when the
+    // gateway payload is stored at fulfilment; it is the only conversion
+    // attribution we have for which free layout produced the sale.
+    const previous = payment.raw;
+    const mergedRaw =
+      info.raw &&
+      previous &&
+      typeof info.raw === "object" &&
+      typeof previous === "object" &&
+      !Array.isArray(info.raw) &&
+      !Array.isArray(previous)
+        ? { ...previous, ...info.raw }
+        : (info.raw ?? previous);
     const claimed = await db
       .update(payments)
       .set({
         status: "paid",
         cfPaymentId: info.cfPaymentId ?? payment.cfPaymentId,
         paymentMethod: info.method ?? payment.paymentMethod,
-        raw: (info.raw ?? payment.raw) as Payment["raw"],
+        raw: mergedRaw as Payment["raw"],
         updatedAt: new Date(),
       })
       .where(and(eq(payments.orderId, orderId), ne(payments.status, "paid")))
