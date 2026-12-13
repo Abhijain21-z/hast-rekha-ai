@@ -142,4 +142,7 @@ export const BLOG_ART: Record<string, BlogArt> = {
   "single-logo-ke-liye-upay-rishta": { hero: "/images/blog/single-logo-ke-liye-upay-rishta.svg", inline: "/images/blog/single-logo-ke-liye-upay-rishta-inline.svg" },
   "rahu-rekha-crorepati-video-review": { hero: "/images/blog/rahu-rekha-crorepati-video-review.svg", inline: "/images/blog/rahu-rekha-crorepati-video-review-inline.svg" },
   "astrojan-palmistry-video-22-minutes": { hero: "/images/blog/astrojan-palmistry-video-22-minutes.svg", inline: "/images/blog/astrojan-palmistry-video-22-minutes-inline.svg" },
+  "mobile-se-hath-ki-rekha-kaise-dekhe": { hero: "/images/blog/mobile-se-hath-ki-rekha-kaise-dekhe.svg", inline: "/images/blog/mobile-se-hath-ki-rekha-kaise-dekhe-inline.svg" },
+  "free-ai-hast-rekha-report-guide": { hero: "/images/blog/free-ai-hast-rekha-report-guide.svg", inline: "/images/blog/free-ai-hast-rekha-report-guide-inline.svg" },
+  "ai-palm-reading-sach-ya-jhooth": { hero: "/images/blog/ai-palm-reading-sach-ya-jhooth.svg", inline: "/images/blog/ai-palm-reading-sach-ya-jhooth-inline.svg" },
 };

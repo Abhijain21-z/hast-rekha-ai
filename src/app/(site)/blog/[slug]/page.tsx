@@ -141,6 +141,23 @@ export default async function BlogPostPage({ params, searchParams }: { params: P
                   <p key={j} className="text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">{L(p)}</p>
                 ))}
               </div>
+              {s.img && (
+                <figure className="mt-5 overflow-hidden rounded-3xl border border-white/10">
+                  <Image
+                    src={s.img}
+                    alt={s.imgAlt ? L(s.imgAlt) : `${L(blog.title)} — ${lang === "hi" ? "चित्र" : "illustration"}`}
+                    width={800}
+                    height={450}
+                    sizes="(max-width:896px) 100vw, 896px"
+                    className="h-auto w-full"
+                  />
+                  {s.imgCaption && (
+                    <figcaption className="border-t border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs leading-relaxed text-slate-400">
+                      {L(s.imgCaption)}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
             </section>
             {i === 1 && (
               <figure className="overflow-hidden rounded-3xl border border-white/10">

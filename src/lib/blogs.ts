@@ -12,6 +12,9 @@ import blogsUs10 from "@/content/blogs-us-10.json";
 import blogsDaily from "@/content/blogs-daily.json";
 import blogsSingle01 from "@/content/blogs-single-01.json";
 import blogsSingle02 from "@/content/blogs-single-02.json";
+import blogsLong01 from "@/content/blogs-long-01.json";
+import blogsLong02 from "@/content/blogs-long-02.json";
+import blogsLong03 from "@/content/blogs-long-03.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -27,7 +30,18 @@ export interface Blog {
   date: string;
   mins: number;
   intro: Bi[];
-  sections: { h: Bi; p: Bi[] }[];
+  /**
+   * `img` is optional so the old archive keeps its single in-article figure.
+   * Long-form posts can attach one illustration per section without changing
+   * the shape of existing JSON files.
+   */
+  sections: {
+    h: Bi;
+    p: Bi[];
+    img?: string;
+    imgAlt?: Bi;
+    imgCaption?: Bi;
+  }[];
   extra?: { h: Bi; p: Bi[] };
   tip: Bi;
 }
@@ -60,6 +74,9 @@ const US_SERIES: Blog[] = [
 ];
 
 export const BLOGS: Blog[] = [
+  ...(blogsLong01 as Blog[]),
+  ...(blogsLong02 as Blog[]),
+  ...(blogsLong03 as Blog[]),
   ...(blogsSingle01 as Blog[]),
   ...(blogsSingle02 as Blog[]),
   ...(blogsDaily as Blog[]),
@@ -117,6 +134,23 @@ export function searchBlogs(query: string, cat: BlogCat | "all"): Blog[] {
  */
 const RELATED_OVERRIDES: Record<string, string[]> = {
   "ungliyon-se-roshni-dhan-hani": ["money-lines-palm", "money-triangle-wealth", "x-mark-wealth"],
+  // The three long-form guides form one reading funnel: photograph the palm,
+  // get a free report, then judge what the report can and cannot claim.
+  "mobile-se-hath-ki-rekha-kaise-dekhe": [
+    "free-ai-hast-rekha-report-guide",
+    "ai-palm-reading-sach-ya-jhooth",
+    "palm-reading-guide-beginners",
+  ],
+  "free-ai-hast-rekha-report-guide": [
+    "mobile-se-hath-ki-rekha-kaise-dekhe",
+    "ai-palm-reading-sach-ya-jhooth",
+    "ai-palm-report-reality",
+  ],
+  "ai-palm-reading-sach-ya-jhooth": [
+    "free-ai-hast-rekha-report-guide",
+    "mobile-se-hath-ki-rekha-kaise-dekhe",
+    "ai-palmistry-future",
+  ],
 };
 
 export function relatedBlogs(blog: Blog, n = 3) {
