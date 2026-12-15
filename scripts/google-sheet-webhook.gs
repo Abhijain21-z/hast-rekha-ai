@@ -1,6 +1,6 @@
 ﻿/**
  * PRODUCTION MIRROR — this is the code deployed in Apps Script
- * (project: Hastrekhaai free user data, deployment Version 6, 15 Dec 2026).
+ * (project: Hastrekhaai free user data, deployment Version 7, 15 Dec 2026).
  *
  * What it does:
  *   - POST /exec receives { secret, sheetName, headers, rows[], syncedAt }.
@@ -266,6 +266,21 @@ function doPost(e) {
     for (var o = 0; o < order.length; o++) finalRows.push(merged[order[o]]);
 
     sheet.clearContents();
+
+    // Date columns stay plain text: "dd/MM/yyyy HH:mm" is ambiguous in a
+    // US-locale sheet (09/11 becomes 11 September) and a custom number format
+    // on an old cell can hide the value completely.
+    var textCols = [
+      col_(headers, ["synced (ist)", "synced"]),
+      col_(headers, ["created (ist)", "created"]),
+      col_(headers, ["follow-up sent (ist)", "follow-up sent"])
+    ];
+    for (var tc = 0; tc < textCols.length; tc++) {
+      if (textCols[tc] >= 0) {
+        sheet.getRange(1, textCols[tc] + 1, finalRows.length, 1).setNumberFormat("@");
+      }
+    }
+
     sheet.getRange(1, 1, finalRows.length, width).setValues(finalRows);
     sheet.getRange(1, 1, 1, width).setFontWeight("bold");
     sheet.setFrozenRows(1);
