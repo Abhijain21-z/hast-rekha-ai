@@ -15,6 +15,14 @@ import blogsSingle02 from "@/content/blogs-single-02.json";
 import blogsLong01 from "@/content/blogs-long-01.json";
 import blogsLong02 from "@/content/blogs-long-02.json";
 import blogsLong03 from "@/content/blogs-long-03.json";
+import blogsLong04 from "@/content/blogs-long-04.json";
+import blogsLong05 from "@/content/blogs-long-05.json";
+import blogsLong06 from "@/content/blogs-long-06.json";
+import blogsLong07 from "@/content/blogs-long-07.json";
+import blogsLong08 from "@/content/blogs-long-08.json";
+import blogsLong09 from "@/content/blogs-long-09.json";
+import blogsLong10 from "@/content/blogs-long-10.json";
+import blogsLong11 from "@/content/blogs-long-11.json";
 import extraJson from "@/content/blogs-extra.json";
 import { BLOG_ART } from "./blog-art";
 import type { Bi } from "./i18n";
@@ -74,6 +82,14 @@ const US_SERIES: Blog[] = [
 ];
 
 export const BLOGS: Blog[] = [
+  ...(blogsLong04 as Blog[]),
+  ...(blogsLong05 as Blog[]),
+  ...(blogsLong06 as Blog[]),
+  ...(blogsLong07 as Blog[]),
+  ...(blogsLong08 as Blog[]),
+  ...(blogsLong09 as Blog[]),
+  ...(blogsLong10 as Blog[]),
+  ...(blogsLong11 as Blog[]),
   ...(blogsLong01 as Blog[]),
   ...(blogsLong02 as Blog[]),
   ...(blogsLong03 as Blog[]),

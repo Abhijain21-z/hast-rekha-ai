@@ -99,6 +99,20 @@ const PALM_GUIDES: Record<string, string[]> = {
   "diamond-mark-on-palm-meaning": ["palm-signs", "money-line", "hast-rekha-palmistry"],
   "letter-v-on-palm-meaning": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
   "eye-mark-on-palm-meaning": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
+  "palm-reading-career-switch": ["career-line", "fate-line", "learn-palmistry"],
+  "palm-reading-exam-focus": ["sun-line", "career-line", "learn-palmistry"],
+  "palm-money-line-no-growth": ["money-line", "fate-line", "palm-signs"],
+  "palm-heart-line-trust": ["heart-line", "marriage-line", "learn-palmistry"],
+  "palm-career-after-marriage": ["career-line", "marriage-line", "heart-line"],
+  "palm-entrepreneur-vs-employee": ["career-line", "money-line", "fate-line"],
+  "palm-finger-gaps-meaning": ["learn-palmistry", "hast-rekha-palmistry", "palm-signs"],
+  "palm-nail-shape-caution": ["health-line", "life-line", "hast-rekha-palmistry"],
+  "palm-sweaty-palms-lines": ["learn-palmistry", "which-hand-to-read", "hast-rekha-palmistry"],
+  "palm-fake-reader-checklist": ["best-palmistry-india", "hast-rekha-palmistry", "palmistry-vs-astrology"],
+  "palm-free-vs-paid-report": ["best-palmistry-india", "hast-rekha-palmistry", "palm-signs"],
+  "palm-reading-kundli-milan": ["palmistry-vs-astrology", "marriage-line", "heart-line"],
+  "palmistry-2027-reality": ["palmistry-vs-astrology", "learn-palmistry", "hast-rekha-palmistry"],
+  "palm-moon-mount-intuition": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
 };
 
 /** Category hubs used when a blog has no matching palmistry guide yet. */
