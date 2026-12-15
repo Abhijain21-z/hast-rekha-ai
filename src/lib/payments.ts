@@ -8,13 +8,43 @@
  * message never rolls back a payment or leaves a report locked.
  */
 import { and, eq, ne, sql } from "drizzle-orm";
+import { after } from "next/server";
 import { db } from "@/db";
 import { payments, readings, users, type Payment } from "@/db/schema";
 import { extendMembership } from "./membership";
+import { syncFreeUsersToSheet, syncProUsersToSheet } from "./google-sheets";
 import { DIWALI_ENTITLEMENT_CUTOFF } from "./flags";
 import { includesBook, includesDiwaliPdf, includesProReport, type PaidPlan } from "./plans";
 import { sendProReportWhatsApp } from "./whatsapp-report";
 import { tokenLedger } from "@/db/schema";
+
+/**
+ * Refresh both sheet tabs after a verified first payment. The Pro tab only
+ * syncs from this path (and the owner button), so a new buyer would otherwise
+ * wait for a manual sync. Runs after the response: payment never waits on it.
+ */
+function scheduleSheetRefresh() {
+  const run = async () => {
+    const results = await Promise.allSettled([
+      syncFreeUsersToSheet(),
+      syncProUsersToSheet(),
+    ]);
+    for (const result of results) {
+      if (result.status === "rejected") {
+        console.error("[sheet] post-payment sync failed:", result.reason);
+      } else if (!result.value.ok) {
+        console.error("[sheet] post-payment sync failed:", result.value.error ?? "unknown");
+      }
+    }
+  };
+
+  try {
+    after(run);
+  } catch {
+    // Outside a request scope (scripts/tests): best effort only.
+    void run();
+  }
+}
 
 export async function fulfillCashfreePayment(
   orderId: string,
@@ -152,6 +182,10 @@ export async function fulfillCashfreePayment(
       console.error("[tokens] Pro bonus grant failed for user", reading.userId);
     }
   }
+
+  // New buyer (or membership): refresh the sheet so the Pro tab and the
+  // Free tab's Plan Status are correct without waiting for a manual sync.
+  if (firstPayment) scheduleSheetRefresh();
 
   if (!reading && plan !== "membership") return null;
   return { reading, plan, orderId: payment.orderId, membershipUntil };

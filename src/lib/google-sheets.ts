@@ -10,8 +10,9 @@ import { ensureOutreachTables } from "./outreach-db";
  *
  * The sheet is written through a small Google Apps Script web app
  * (`scripts/google-sheet-webhook.gs`). The app POSTs the complete, deduped
- * free-reader table; the script clears the "Free Users" tab and writes it
- * again, so a retried daily sync can never create duplicate rows.
+ * free-reader table; the script merges it into the "Free Users" tab by phone
+ * (or Reading ID) and rewrites it newest-first, so retries never duplicate
+ * rows and a plan upgrade updates the existing row in place.
  *
  * Required env vars:
  *   GOOGLE_SHEETS_WEBHOOK_URL     Apps Script /exec URL
@@ -138,7 +139,7 @@ export interface FreeUsersSheetData {
  * whether the user has upgraded to Pro or Ultra.
  */
 export async function buildFreeUsersSheetData(): Promise<FreeUsersSheetData> {
-  const [readingRows, paidRows, premiumRows, ultraRows, memberRows] = await Promise.all([
+  const [readingRows, paidRows, memberRows] = await Promise.all([
     db
       .select({
         id: readings.id,
@@ -163,39 +164,30 @@ export async function buildFreeUsersSheetData(): Promise<FreeUsersSheetData> {
       .orderBy(desc(readings.createdAt))
       .limit(10_000),
     db
-      .select({ phone: payments.customerPhone })
+      .select({
+        phone: payments.customerPhone,
+        readingId: payments.readingId,
+        plan: payments.plan,
+      })
       .from(payments)
       .where(eq(payments.status, "paid")),
-    db
-      .select({ phone: readings.whatsappPhone })
-      .from(readings)
-      .where(eq(readings.premium, true)),
-    db
-      .select({ phone: readings.whatsappPhone })
-      .from(readings)
-      .where(eq(readings.ultra, true)),
     db
       .select({ id: users.id })
       .from(users)
       .where(sql`${users.membershipUntil} > now()`),
   ]);
 
-  const paidPhones = new Set<string>();
+  // Plan label comes from the paid payment, not from `readings.ultra`: Pro now
+  // includes the books, so fulfilment sets `ultra` for Pro buyers too.
+  const paidPlanByPhone = new Map<string, "pro" | "ultra">();
+  const paidPlanByReading = new Map<string, "pro" | "ultra">();
   for (const row of paidRows) {
+    const plan: "pro" | "ultra" = row.plan === "ultra" ? "ultra" : "pro";
     const phone = toIndiaTenDigits(row.phone);
-    if (phone) paidPhones.add(phone);
-  }
-
-  const premiumPhones = new Set<string>();
-  for (const row of premiumRows) {
-    const phone = toIndiaTenDigits(row.phone);
-    if (phone) premiumPhones.add(phone);
-  }
-
-  const ultraPhones = new Set<string>();
-  for (const row of ultraRows) {
-    const phone = toIndiaTenDigits(row.phone);
-    if (phone) ultraPhones.add(phone);
+    if (phone && paidPlanByPhone.get(phone) !== "ultra") paidPlanByPhone.set(phone, plan);
+    if (row.readingId && paidPlanByReading.get(row.readingId) !== "ultra") {
+      paidPlanByReading.set(row.readingId, plan);
+    }
   }
 
   const memberIds = new Set(memberRows.map((row) => row.id));
@@ -208,16 +200,20 @@ export async function buildFreeUsersSheetData(): Promise<FreeUsersSheetData> {
   for (const row of readingRows) {
     const phone = toIndiaTenDigits(row.phone);
 
-    // Determine plan status for this user
+    // Paid plan wins; legacy unlocks (no payment row) fall back to the flags.
+    const paidPlan =
+      paidPlanByReading.get(row.id) ?? (phone ? paidPlanByPhone.get(phone) : undefined);
     let planStatus = "Free";
-    if (phone && ultraPhones.has(phone)) {
+    if (paidPlan === "ultra") {
       planStatus = "Ultra";
-    } else if (phone && (premiumPhones.has(phone) || paidPhones.has(phone))) {
+    } else if (paidPlan) {
       planStatus = "Pro";
-    } else if (row.premium) {
+    } else if (row.userId && memberIds.has(row.userId)) {
       planStatus = "Pro";
     } else if (row.ultra) {
       planStatus = "Ultra";
+    } else if (row.premium) {
+      planStatus = "Pro";
     }
 
     const key = phone
@@ -272,7 +268,8 @@ export interface SheetSyncResult {
 
 /**
  * POST the complete free-reader table to the Apps Script webhook. The script
- * clears and rewrites the sheet, so this is safe to retry.
+ * merges by phone/Reading ID and rewrites the tab newest-first, so this is
+ * safe to retry.
  */
 export async function syncFreeUsersToSheet(
   options: { dryRun?: boolean } = {},
@@ -448,7 +445,9 @@ export async function buildProUsersSheetData(): Promise<ProUsersSheetData> {
   const syncedAt = ist(new Date());
 
   for (const row of proReadings) {
-    const plan = row.ultra ? "Ultra" : paidByReading.get(row.id) === "ultra" ? "Ultra" : "Pro";
+    const paidPlan = paidByReading.get(row.id);
+    const plan =
+      paidPlan === "ultra" ? "Ultra" : paidPlan ? "Pro" : row.ultra ? "Ultra" : "Pro";
     const token = tokenByReading.get(row.id);
     const downloadLink = token ? `https://hastrekhaai.online/api/report/${token}` : "";
     const key = row.userId ?? row.id;
@@ -492,7 +491,8 @@ export interface ProSheetSyncResult {
 
 /**
  * POST the Pro/Ultra buyer table to the Apps Script webhook under the
- * "Pro Users" tab. Clears + rewrites that tab so retries never duplicate rows.
+ * "Pro Users" tab. The script merges by phone/Reading ID, so retries never
+ * duplicate rows.
  */
 export async function syncProUsersToSheet(
   options: { dryRun?: boolean } = {},
