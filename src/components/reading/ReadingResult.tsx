@@ -25,6 +25,7 @@ import PremiumSection from "./PremiumSection";
 import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
+import PendingPaymentNotice from "./PendingPaymentNotice";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -176,6 +177,12 @@ export default function ReadingResult({
       setRecovery((prev) => ({ open: true, stage, seq: prev.seq + 1 }));
     }
   };
+  // A Back press from PhonePe restores the page with the paywall still open.
+  // Close it quietly so the reassuring notice is unobstructed (no recovery popup).
+  const closePaywallForPendingNotice = useCallback(() => {
+    setPaywallPlan(null);
+    setPaywallCoupon(null);
+  }, []);
 
   // The browser's own Ctrl+P must not print an unpaid report either. The
   // beforeprint hook swaps the report for a paywall notice in the print output.
@@ -830,6 +837,14 @@ export default function ReadingResult({
           closePaywall(true);
           unlockPro();
         }}
+      />
+
+      {/* PhonePe Back press: unlock if paid, otherwise reassure + WhatsApp help. */}
+      <PendingPaymentNotice
+        readingId={reading.id}
+        active={!pro}
+        onUnlocked={unlockPro}
+        onNoticeShown={closePaywallForPendingNotice}
       />
 
       {/* free2: payment recovery + private decline feedback. */}

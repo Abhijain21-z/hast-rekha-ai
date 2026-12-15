@@ -26,7 +26,7 @@ export interface PaymentHelpDetails {
   orderId?: string | null;
   phone?: string | null;
   /** What the visitor was doing when the payment failed. */
-  issue?: "checkout_closed" | "not_unlocked" | "return_page";
+  issue?: "checkout_closed" | "not_unlocked" | "return_page" | "pending_back";
 }
 
 export function supportWhatsAppNumber() {
@@ -48,21 +48,27 @@ export function paymentHelpUrl(details: PaymentHelpDetails = {}) {
   const planLabel = details.plan
     ? `${PLAN_LABEL[details.plan]} (₹${PLAN_PRICES[details.plan]})`
     : "";
-  const issue =
-    details.issue === "not_unlocked" || details.issue === "return_page"
+  const isPendingBack = details.issue === "pending_back";
+  const issue = isPendingBack
+    ? "Payment PhonePe page par pending chhod kar main wapas aa gaya hoon. Kripya status check karke report unlock karne me madad karein."
+    : details.issue === "not_unlocked" || details.issue === "return_page"
       ? "Payment ke baad report unlock nahi hui."
       : "Payment checkout complete nahi hua / payment drop ho gaya.";
 
   const lines = [
     "Namaste Hast Rekha AI team 🙏",
-    "Mera payment safaltapoorvak nahi ho paya, lekin meri premium kundali/report taiyar hai.",
+    isPendingBack
+      ? "Mera PhonePe payment abhi pending hai, meri premium kundali/report taiyar hai."
+      : "Mera payment safaltapoorvak nahi ho paya, lekin meri premium kundali/report taiyar hai.",
     issue,
     planLabel ? `Plan: ${planLabel}` : "",
     typeof details.amount === "number" ? `Amount: ₹${details.amount}` : "",
     details.readingId ? `Reading: ${SITE_URL}/reading/${details.readingId}` : "",
     details.orderId ? `Order ID: ${details.orderId}` : "",
     details.phone ? `Mera WhatsApp number: ${details.phone}` : "",
-    "Kripya meri premium kundali/report unlock karne me madad karein. Main abhi pay karna chahta hoon.",
+    isPendingBack
+      ? "Kripya mera payment check karein aur report unlock karne me madad karein."
+      : "Kripya meri premium kundali/report unlock karne me madad karein. Main abhi pay karna chahta hoon.",
   ].filter(Boolean);
 
   return `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;

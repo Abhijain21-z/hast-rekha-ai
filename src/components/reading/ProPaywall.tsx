@@ -37,6 +37,7 @@ import {
   savePendingUpi,
   type PendingUpiPayment,
 } from "@/lib/upi-direct-client";
+import { savePendingOrder } from "@/lib/pending-order-client";
 import { PaymentHelpModal } from "./PaymentHelp";
 import SamplePdfLink from "./SamplePdfLink";
 
@@ -148,6 +149,7 @@ type PhonePeOrderResult = {
   ok: boolean;
   redirectUrl?: string;
   orderId?: string;
+  amount?: number;
   error?: string;
 };
 
@@ -739,6 +741,15 @@ export function ProPaywallModal({
         sessionStorage.setItem("hr_order_id", data.orderId);
         sessionStorage.setItem("hr_order_plan", plan);
       }
+      // Remember the order so a Back press from PhonePe can check the
+      // authoritative status and show the reassuring WhatsApp help notice.
+      savePendingOrder({
+        orderId: data.orderId,
+        readingId,
+        plan,
+        amount: data.amount ?? price,
+        phone: phoneDigits,
+      });
       window.location.assign(data.redirectUrl);
     } catch {
       setErr(t.pro.cfError);
