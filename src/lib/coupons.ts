@@ -1,9 +1,10 @@
 /**
  * Discount codes. Client-safe: codes, percentages and copy only.
  *
- * SPECIAL50 is retired. SAVE50 is a private, unadvertised code the owner can
- * share directly (₹101 → ₹51) and is re-validated on the server. The Pro report
- * is otherwise a fixed ₹101, with the ₹201 bundle as the only upgrade.
+ * SPECIAL50 is retired. SAVE50 is the half-price code (₹101 → ₹51) shown in
+ * the 5-minute back-from-payment offer popup and re-validated on the server.
+ * The Pro report is otherwise a fixed ₹101, with the ₹201 bundle as the only
+ * upgrade.
  *
  * SAVE20 is the 20%-off code (₹101 → ₹80) shown in the "Did you like your
  * prediction?" popup with a 30-minute timer and accepted in the Pro paywall's
@@ -47,10 +48,10 @@ export const COUPONS: Record<string, Coupon> = {
     label: { en: "20% off — end-of-reading offer", hi: "20% छूट — रीडिंग के अंत का ऑफ़र" },
   },
   /**
-   * Private half-price code. Never shown anywhere on the site — no banner, no
-   * hint, no pre-filled box. The owner shares it directly; typing it in the
-   * paywall turns ₹101 into ₹51 (Math.round(50.5) = 51). The server re-validates
-   * it in every payment-order route like any other code.
+   * Half-price code shown in the 5-minute back-from-payment offer popup.
+   * ₹101 becomes ₹51 (Math.round(50.5) = 51). Typing it in the paywall also
+   * works; the server re-validates it in every payment-order route like any
+   * other code.
    */
   SAVE50: {
     code: "SAVE50",
@@ -95,6 +96,10 @@ export const SAVE20_CODE = "SAVE20";
 export const SAVE20_WINDOW_MS = 30 * 60 * 1000;
 /** When the visitor's 30-minute SAVE20 window ends (Unix ms). */
 export const SAVE20_ENDS_KEY = "hr-save20-ends";
+
+/** The back-from-payment offer code and the 5-minute window it is shown for. */
+export const SAVE50_CODE = "SAVE50";
+export const SAVE50_WINDOW_MS = 5 * 60 * 1000;
 
 /**
  * Read the coupon saved in this browser. SAVE20 is dropped once its 30-minute

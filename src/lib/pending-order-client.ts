@@ -5,8 +5,8 @@
  *
  * The paywall saves the order in localStorage right before handing the browser
  * to PhonePe. When the reader presses Back without paying, the reading page
- * uses this entry to check the authoritative status once and show a reassuring
- * notice with WhatsApp help instead of losing them silently.
+ * uses this entry to check the authoritative status once and show a 5-minute
+ * SAVE50 offer popup instead of losing them silently.
  */
 
 export interface PendingGatewayOrder {
@@ -18,7 +18,7 @@ export interface PendingGatewayOrder {
   phone: string;
   /** Unix ms when the gateway page was opened. */
   startedAt: number;
-  /** Set once the reassuring "don't worry" notice has been shown. */
+  /** Set once the back-from-payment offer popup has been shown. */
   noticeShownAt?: number;
 }
 

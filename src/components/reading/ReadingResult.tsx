@@ -28,6 +28,7 @@ import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type 
 import PendingPaymentNotice from "./PendingPaymentNotice";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
+import { SAVE50_CODE } from "@/lib/coupons";
 import { copyToClipboard } from "@/lib/clipboard";
 import {
   clearPendingUpi,
@@ -178,7 +179,8 @@ export default function ReadingResult({
     }
   };
   // A Back press from PhonePe restores the page with the paywall still open.
-  // Close it quietly so the reassuring notice is unobstructed (no recovery popup).
+  // Close it quietly so the back-from-payment offer popup is unobstructed
+  // (no recovery popup).
   const closePaywallForPendingNotice = useCallback(() => {
     setPaywallPlan(null);
     setPaywallCoupon(null);
@@ -839,12 +841,15 @@ export default function ReadingResult({
         }}
       />
 
-      {/* PhonePe Back press: unlock if paid, otherwise reassure + WhatsApp help. */}
+      {/* PhonePe Back press: unlock if paid, otherwise show the 5-minute
+          SAVE50 offer with a Claim button that redirects to pay ₹51. */}
       <PendingPaymentNotice
         readingId={reading.id}
         active={!pro}
         onUnlocked={unlockPro}
         onNoticeShown={closePaywallForPendingNotice}
+        onClaimOffer={() => openPaywall("pro", SAVE50_CODE)}
+        onPayRegular={() => openPaywall("pro")}
       />
 
       {/* free2: payment recovery + private decline feedback. */}
