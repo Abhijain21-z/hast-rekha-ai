@@ -44,7 +44,7 @@ const UI = {
 
 /**
  * Promotion for the sister site, ShreeVA AI Astrologer
- * (shreevaaiastrologer.hastrekhaai.online).
+ * (shrivaaiastrologer.site).
  *
  * `section` is the large homepage banner, `card` is the compact banner used at
  * the end of the free reading and on the blog index, and `compact` is the small

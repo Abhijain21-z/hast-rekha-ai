@@ -19,4 +19,4 @@ const raw = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_ORIGIN).replace(/\/+$/,
 export const SITE_URL = OUR_DOMAIN.test(raw) ? DEFAULT_ORIGIN : raw;
 
 /** Sister site — AI soulmate sketch and Vedic marriage prediction. */
-export const SHREEVA_URL = "https://shreevaaiastrologer.hastrekhaai.online";
+export const SHREEVA_URL = "https://shrivaaiastrologer.site";
