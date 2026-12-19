@@ -48,6 +48,10 @@ export const COUPONS: Record<string, Coupon> = {
     label: { en: "20% off — end-of-reading offer", hi: "20% छूट — रीडिंग के अंत का ऑफ़र" },
   },
   /**
+   * 20-second gift offer shown after a free report is read.
+   * ₹101 becomes ₹80 (rounded down) when applied within the 20-second window.
+   */
+  /**
    * Half-price code shown in the 5-minute back-from-payment offer popup.
    * ₹101 becomes ₹51 (Math.round(50.5) = 51). Typing it in the paywall also
    * works; the server re-validates it in every payment-order route like any
@@ -57,6 +61,16 @@ export const COUPONS: Record<string, Coupon> = {
     code: "SAVE50",
     percentOff: 50,
     label: { en: "50% off — private code", hi: "50% छूट — निजी कोड" },
+  },
+  /**
+   * 20-second gift offer shown after a free report is read.
+   * ₹101 becomes ₹80 (rounded down) when applied within the 20-second window.
+   */
+  GIFT20: {
+    code: "GIFT20",
+    percentOff: 20,
+    roundDown: true,
+    label: { en: "20% off — gift offer", hi: "20% छूट — Gift offer" },
   },
 };
 
@@ -100,6 +114,10 @@ export const SAVE20_ENDS_KEY = "hr-save20-ends";
 /** The back-from-payment offer code and the 5-minute window it is shown for. */
 export const SAVE50_CODE = "SAVE50";
 export const SAVE50_WINDOW_MS = 5 * 60 * 1000;
+
+/** The end-of-reading gift offer code and the 20-second window it is shown for. */
+export const GIFT20_CODE = "GIFT20";
+export const GIFT20_WINDOW_MS = 20 * 1000;
 
 /**
  * Read the coupon saved in this browser. SAVE20 is dropped once its 30-minute

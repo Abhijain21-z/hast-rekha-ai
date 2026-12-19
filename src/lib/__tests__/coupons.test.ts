@@ -12,8 +12,8 @@ const beforeAnyDeadline = 0;
 const farFuture = Date.parse("2030-01-01T00:00:00Z");
 
 describe("findCoupon", () => {
-  it("keeps CODE99 and SAVE50 private, and SAVE20 as the end-of-reading offer", () => {
-    expect(Object.keys(COUPONS)).toEqual(["CODE99", "SAVE20", "SAVE50"]);
+  it("keeps CODE99 and SAVE50 private, and SAVE20/GIFT20 as the reading offers", () => {
+    expect(Object.keys(COUPONS)).toEqual(["CODE99", "SAVE20", "SAVE50", "GIFT20"]);
 
     const code99 = findCoupon("code99");
     expect(code99).not.toBeNull();

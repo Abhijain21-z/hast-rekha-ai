@@ -18,6 +18,7 @@ import ExitIntentModal from "./ExitIntent";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
 import ProSample from "./free2/ProSample";
 import PersonalizedPreview from "./free2/PersonalizedPreview";
+import GiftOffer from "./GiftOffer";
 
 // The free2/free3 layouts are opt-in previews. Loading each as its own chunk
 // keeps the default free1 page (and production, which defaults to free1)
@@ -165,6 +166,16 @@ export default function FreeReading({
 
       {/* 8. Sister site: the AI soulmate sketch, linked directly. */}
       <ShreevaPromo variant="card" className="mt-10" />
+
+      {/* 9. Gift offer — 20% off Pro report after 20 seconds of reading */}
+      <GiftOffer
+        readingId={reading.id}
+        onClaimOffer={(couponCode) => {
+          // Apply the GIFT20/SAVE20 coupon and unlock Pro at ₹80
+          unlock("pro", couponCode);
+        }}
+        onClose={() => {}}
+      />
 
       {/* Back-button exit popup: Pro paywall or a saved review. */}
       <ExitIntentModal
