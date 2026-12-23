@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, ErrorText, Input, Label, cn } from "@/components/ui";
+import DateInput from "@/components/ui/DateInput";
 import PalmUpload from "./PalmUpload";
 import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
@@ -302,8 +303,6 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
       : loadProgress < 72
         ? L({ en: "Reading your palm lines and life areas…", hi: "हथेली की रेखाओं और जीवन-क्षेत्रों का विश्लेषण हो रहा है…" })
         : L({ en: "Writing your personalised report…", hi: "आपकी व्यक्तिगत रिपोर्ट लिखी जा रही है…" });
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   return (
     <AnimatePresence>
@@ -514,17 +513,15 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
                             <Label htmlFor="popup-dob">{L({ en: "Date of birth", hi: "जन्म तिथि" })}</Label>
                             <div className="relative">
                               <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                              <Input
+                              <DateInput
                                 id="popup-dob"
-                                type="date"
                                 value={birthDate}
-                                onChange={(event) => {
-                                  setBirthDate(event.target.value);
+                                onChange={(iso) => {
+                                  setBirthDate(iso);
                                   setError("");
                                 }}
                                 className="pl-10"
-                                min="1900-01-01"
-                                max={today}
+                                aria-invalid={!!error}
                                 autoFocus
                               />
                             </div>

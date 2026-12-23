@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { nakshatraAt, rashiAt } from "@/lib/content";
-import type { ReadingDTO } from "@/lib/dto";
+import { formatDate, type ReadingDTO } from "@/lib/dto";
 import { byLang } from "@/lib/i18n";
 import { AREAS, type PalmReport } from "@/lib/palm";
 import ReportDownloadCta from "../ReportDownloadCta";
@@ -104,7 +104,8 @@ export default function PersonalizedPreview({
                 {L(rashi.name)} {L({ en: "Moon sign", hi: "चंद्र राशि" })} · {L(nak.name)} {L({ en: "Nakshatra", hi: "नक्षत्र" })}
               </p>
               <p className="mt-1 text-[11px] text-slate-400">
-                {reading.birthDate} · {reading.placeName} · {L({ en: "Report ID", hi: "रिपोर्ट ID" })} {reading.id.slice(0, 8).toUpperCase()}
+                {formatDate(reading.birthDate)} · {reading.placeName} · {L({ en: "Report ID", hi: "रिपोर्ट ID" })}{" "}
+                {reading.id.slice(0, 8).toUpperCase()}
               </p>
             </div>
 

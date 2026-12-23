@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MapPin, Sparkles, Clock, CalendarDays, UserRound, LogIn, Phone } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Label, ErrorText, cn } from "@/components/ui";
+import DateInput from "@/components/ui/DateInput";
 import PalmUpload from "./PalmUpload";
 import CalculatingOverlay from "./CalculatingOverlay";
 import FloatingBtn from "./FloatingBtn";
@@ -287,7 +288,7 @@ export default function ReadingForm({ loggedIn }: Props) {
               <Label htmlFor="dob">{t.form.dob}</Label>
               <div className="relative">
                 <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                <Input id="dob" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="pl-10" max="2100-12-31" min="1800-01-01" />
+                <DateInput id="dob" value={birthDate} onChange={setBirthDate} className="pl-10" aria-invalid={!!errors.birthDate} />
               </div>
               <ErrorText>{errors.birthDate}</ErrorText>
             </div>

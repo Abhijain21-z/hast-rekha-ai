@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -25,10 +25,9 @@ import PremiumSection from "./PremiumSection";
 import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
-import PendingPaymentNotice from "./PendingPaymentNotice";
+import PaymentDropFlow from "./PaymentDropFlow";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
-import { SAVE50_CODE } from "@/lib/coupons";
 import { copyToClipboard } from "@/lib/clipboard";
 import {
   clearPendingUpi,
@@ -37,7 +36,6 @@ import {
   upiRemainingMs,
 } from "@/lib/upi-direct-client";
 import FreeReading from "./FreeReading";
-import PaymentRecovery from "./free2/PaymentRecovery";
 import PostPurchaseReview, { proReviewAsked } from "./free2/PostPurchaseReview";
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.55 } };
@@ -54,8 +52,7 @@ export default function ReadingResult({
   const router = useRouter();
   const searchParams = useSearchParams();
   const freePattern = resolveReportPattern(searchParams.get("pattern"));
-  // free3 reuses the free2 recovery/review flow and the same "no duplicate
-  // bottom CTAs" rule.
+  // free3 reuses the free2 layout and the same "no duplicate bottom CTAs" rule.
   const isFree2 = freePattern === "free2" || freePattern === "free3";
   const r = reading.result;
   const rashi = rashiAt(r.moonRashi);
@@ -141,50 +138,20 @@ export default function ReadingResult({
   // Every "choose Pro" button on the free page opens this paywall. It must never
   // set `pro` directly — only a server-verified payment may do that.
   const [paywallPlan, setPaywallPlan] = useState<ProPlan | null>(null);
-  // SAVE20 is handed over by the end-of-reading popup so "Apply Code" opens the
-  // paywall already priced at ₹80 (the server still re-validates the code).
+  // SAVE20 / SAVE50 are handed over by the payment-drop offers so the
+  // paywall opens already priced at the discounted amount (the server still
+  // re-validates the code).
   const [paywallCoupon, setPaywallCoupon] = useState<string | null>(null);
-  // free2: closing the paywall without paying opens the payment-recovery popup.
-  // `seq` remounts the popup on every open so its form starts clean.
-  const [recovery, setRecovery] = useState<{ open: boolean; stage: "offer" | "form"; seq: number }>({
-    open: false,
-    stage: "offer",
-    seq: 0,
-  });
   // free2: ask for a review once, right after a successful Pro purchase.
   const [reviewOpen, setReviewOpen] = useState(false);
-  // ProPaywall calls onUnlocked() and then onClose(); this ref stops the second
-  // call from opening the "payment incomplete" popup after a successful payment.
-  const paidRef = useRef(false);
   const openPaywall = (plan: ProPlan = "pro", coupon?: string) => {
-    paidRef.current = false;
     setPaywallCoupon(coupon ?? null);
     setPaywallPlan(plan);
   };
-  const closePaywall = (paid = false) => {
-    const wasOpen = paywallPlan !== null;
+  const closePaywall = () => {
     setPaywallPlan(null);
     setPaywallCoupon(null);
-    if (paid) paidRef.current = true;
-    if (!paid && !paidRef.current && wasOpen && isFree2 && !pro) {
-      const key = `hr-recovery:${reading.id}`;
-      let stage: "offer" | "form" = "offer";
-      try {
-        if (window.sessionStorage.getItem(key) === "1") stage = "form";
-        else window.sessionStorage.setItem(key, "1");
-      } catch {
-        // Storage blocked: still show the recovery offer.
-      }
-      setRecovery((prev) => ({ open: true, stage, seq: prev.seq + 1 }));
-    }
   };
-  // A Back press from PhonePe restores the page with the paywall still open.
-  // Close it quietly so the back-from-payment offer popup is unobstructed
-  // (no recovery popup).
-  const closePaywallForPendingNotice = useCallback(() => {
-    setPaywallPlan(null);
-    setPaywallCoupon(null);
-  }, []);
 
   // The browser's own Ctrl+P must not print an unpaid report either. The
   // beforeprint hook swaps the report for a paywall notice in the print output.
@@ -231,15 +198,9 @@ export default function ReadingResult({
   const unlockPro = useCallback(() => {
     setUnlockedLocally(true);
     setJustPaid(true);
-    setRecovery((prev) => ({ ...prev, open: false }));
-    try {
-      window.sessionStorage.removeItem(`hr-recovery:${reading.id}`);
-    } catch {
-      // Ignore.
-    }
     router.refresh();
     void downloadPdf();
-  }, [downloadPdf, reading.id, router, setRecovery]);
+  }, [downloadPdf, router]);
 
   // free2: after a successful purchase, ask for a review once — after the PDF
   // download has started, so the reader first sees the payoff.
@@ -831,42 +792,25 @@ export default function ReadingResult({
       <ProPaywallModal
         key={`${paywallPlan ?? "closed"}:${paywallCoupon ?? ""}`}
         open={paywallPlan !== null}
-        onClose={() => closePaywall()}
+        onClose={closePaywall}
         readingId={reading.id}
         defaultPlan={paywallPlan ?? "pro"}
         couponCode={paywallCoupon ?? undefined}
         onUnlocked={() => {
-          closePaywall(true);
+          closePaywall();
           unlockPro();
         }}
       />
 
-      {/* PhonePe Back press: unlock if paid, otherwise show the 5-minute
-          SAVE50 offer with a Claim button that redirects to pay ₹51. */}
-      <PendingPaymentNotice
+      {/* Back-from-payment / paywall-dismissed ladder while the report is locked:
+          SAVE20 ₹80 (5 min) → SAVE50 ₹51 (5 min) → private review ask. */}
+      <PaymentDropFlow
         readingId={reading.id}
+        fullName={reading.fullName}
         active={!pro}
         onUnlocked={unlockPro}
-        onNoticeShown={closePaywallForPendingNotice}
-        onClaimOffer={() => openPaywall("pro", SAVE50_CODE)}
-        onPayRegular={() => openPaywall("pro")}
+        onOpenPaywall={(coupon) => openPaywall("pro", coupon)}
       />
-
-      {/* free2: payment recovery + private decline feedback. */}
-      {isFree2 && !pro && (
-        <PaymentRecovery
-          key={recovery.seq}
-          open={recovery.open}
-          initialStage={recovery.stage}
-          readingId={reading.id}
-          fullName={reading.fullName}
-          onClose={() => setRecovery((state) => ({ ...state, open: false }))}
-          onRetry={() => {
-            setRecovery((state) => ({ ...state, open: false }));
-            openPaywall("pro");
-          }}
-        />
-      )}
 
       {/* free2: one-time review ask after a verified Pro purchase. */}
       {isFree2 && pro && (

@@ -38,6 +38,10 @@ import {
   type PendingUpiPayment,
 } from "@/lib/upi-direct-client";
 import { savePendingOrder } from "@/lib/pending-order-client";
+import {
+  emitPaywallDismissed,
+  onPaywallForceClose,
+} from "@/lib/payment-drop-client";
 import { PaymentHelpModal } from "./PaymentHelp";
 import SamplePdfLink from "./SamplePdfLink";
 
@@ -615,6 +619,7 @@ export function ProPaywallModal({
       if (typeof sessionStorage !== "undefined") {
         sessionStorage.setItem("hr_order_id", data.orderId);
         sessionStorage.setItem("hr_order_plan", plan);
+        sessionStorage.setItem("hr_order_reading", readingId);
       }
       const cashfree = await getCashfree(CASHFREE_MODE);
       const result = await cashfree.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: "_self" });
@@ -690,6 +695,7 @@ export function ProPaywallModal({
       if (typeof sessionStorage !== "undefined") {
         sessionStorage.setItem("hr_order_id", data.orderId);
         sessionStorage.setItem("hr_order_plan", plan);
+        sessionStorage.setItem("hr_order_reading", readingId);
       }
       submitPayuCheckout(data.action, data.fields);
     } catch {
@@ -740,6 +746,7 @@ export function ProPaywallModal({
       if (typeof sessionStorage !== "undefined") {
         sessionStorage.setItem("hr_order_id", data.orderId);
         sessionStorage.setItem("hr_order_plan", plan);
+        sessionStorage.setItem("hr_order_reading", readingId);
       }
       // Remember the order so a Back press from PhonePe can check the
       // authoritative status and show the reassuring WhatsApp help notice.
@@ -805,11 +812,27 @@ export function ProPaywallModal({
   }
 
 
+  // Closing the modal without paying starts the back-out offer ladder on the
+  // report page. Paid flows call the `onClose` prop directly after
+  // `onUnlocked()` and never emit the dismissal event.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  function dismiss() {
+    emitPaywallDismissed(readingId);
+    onClose();
+  }
+  useEffect(() => {
+    if (!open) return;
+    return onPaywallForceClose((id) => {
+      if (id === readingId) onCloseRef.current();
+    });
+  }, [open, readingId]);
+
   return (
     <>
       <Modal
         open={open}
-        onClose={onClose}
+        onClose={dismiss}
         title={
           alreadyPro
             ? L({ en: "Add to your Pro report", hi: "अपनी प्रो रिपोर्ट में जोड़ें" })
@@ -1243,7 +1266,7 @@ export function ProPaywallModal({
         </div>
 
         <div className="mt-5 flex justify-center">
-          <button onClick={onClose} className="rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 hover:border-white/30">
+          <button onClick={dismiss} className="rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 hover:border-white/30">
             {t.pro.close}
           </button>
         </div>

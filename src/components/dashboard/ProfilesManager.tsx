@@ -7,6 +7,7 @@ import { Users, Plus, Pencil, Trash2, Sparkles, MapPin, ShieldCheck, Crown } fro
 import { useLang } from "@/components/providers/LanguageProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { Avatar, Button, EmptyState, ErrorText, Input, Label, Modal, Select } from "@/components/ui";
+import DateInput from "@/components/ui/DateInput";
 import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
 import { formatDate, formatTime12, tzLabel, type ProfileDTO } from "@/lib/dto";
@@ -206,7 +207,7 @@ export default function ProfilesManager({
             </div>
             <div>
               <Label>{t.form.dob}</Label>
-              <Input type="date" value={form.birthDate} onChange={(e) => setForm({ ...form, birthDate: e.target.value })} />
+              <DateInput value={form.birthDate} onChange={(iso) => setForm({ ...form, birthDate: iso })} />
             </div>
             <div>
               <Label>{t.form.tob}</Label>
