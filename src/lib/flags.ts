@@ -130,8 +130,8 @@ export const DIWALI_ENTITLEMENT_CUTOFF = new Date("2026-11-09T00:00:00+05:30");
  */
 export const BUNDLE_PRICE = 201;
 
-/** 900/300-granth library added with the bundle. Public read-only website. */
-export const BOOKS_LIBRARY_URL = "https://granthalay-one.vercel.app/";
+/** OmniRush Granth library added with the bundle. Public read-only website. */
+export const BOOKS_LIBRARY_URL = "https://library-phi-murex.vercel.app/";
 
 /**
  * Show the ₹201 bundle instead of the ₹351 Ultra Pro card. The two offers
