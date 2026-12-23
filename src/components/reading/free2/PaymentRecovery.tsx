@@ -25,15 +25,16 @@ const PREDICTION = [
 ] as const;
 
 /**
- * free2 payment recovery.
+ * Private decline feedback / review ask.
  *
- * First close of the paywall shows the recovery message with three actions.
- * If the reader opens and closes the paywall again, the same modal opens
- * directly on the private feedback form. Nothing here is public.
+ * Used by the payment-drop ladder as its final step (review only, no "Back"),
+ * and by any flow that opens the recovery message first and lets the reader
+ * move on to the private feedback form. Nothing here is public.
  */
 export default function PaymentRecovery({
   open,
   initialStage,
+  hideBack = false,
   readingId,
   fullName,
   onClose,
@@ -42,6 +43,8 @@ export default function PaymentRecovery({
 }: {
   open: boolean;
   initialStage: Stage;
+  /** Used by the drop ladder's final review ask, which has no offer to go back to. */
+  hideBack?: boolean;
   readingId: string;
   fullName?: string | null;
   onClose: () => void;
@@ -112,7 +115,7 @@ export default function PaymentRecovery({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[92] flex items-end justify-center bg-cosmic-950/80 p-3 backdrop-blur-md sm:items-center sm:p-4"
+          className="fixed inset-0 z-[124] flex items-end justify-center bg-cosmic-950/80 p-3 backdrop-blur-md sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
         >
@@ -349,13 +352,15 @@ export default function PaymentRecovery({
                     ? L({ en: "Saving…", hi: "सेव हो रहा है…" })
                     : L({ en: "Send feedback", hi: "फीडबैक भेजें" })}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setStage("offer")}
-                  className="mt-2 w-full rounded-full px-4 py-2 text-xs text-slate-400 transition hover:text-gold-200"
-                >
-                  {L({ en: "Back", hi: "वापस" })}
-                </button>
+                {!hideBack && (
+                  <button
+                    type="button"
+                    onClick={() => setStage("offer")}
+                    className="mt-2 w-full rounded-full px-4 py-2 text-xs text-slate-400 transition hover:text-gold-200"
+                  >
+                    {L({ en: "Back", hi: "वापस" })}
+                  </button>
+                )}
               </>
             )}
           </motion.div>

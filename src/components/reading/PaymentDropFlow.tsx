@@ -1,0 +1,525 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Clock3, Gift, Loader2, X } from "lucide-react";
+import { useLang } from "@/components/providers/LanguageProvider";
+import { cn } from "@/components/ui";
+import { PDF_PRICE, PHONEPE_ENABLED } from "@/lib/flags";
+import {
+  SAVE20_CODE,
+  SAVE50_CODE,
+  couponPrice,
+  findCoupon,
+} from "@/lib/coupons";
+import { resolveReportPattern } from "@/lib/report-pattern";
+import {
+  clearPendingOrder,
+  markPendingOrderNoticeShown,
+  readPendingOrder,
+  savePendingOrder,
+} from "@/lib/pending-order-client";
+import {
+  clearPaymentDropStage,
+  emitPaywallForceClose,
+  markPaymentDropStage,
+  nextPaymentDropStage,
+  onPaywallDismissed,
+  paymentDropStageShown,
+  PAYMENT_DROP_WINDOW_MS,
+  type PaymentDropStage,
+} from "@/lib/payment-drop-client";
+import PaymentRecovery from "./free2/PaymentRecovery";
+
+type OfferStage = "save20" | "save50";
+type Stage = OfferStage | "review" | null;
+
+const OFFERS: Record<OfferStage, { coupon: string; percent: number; stage: PaymentDropStage }> = {
+  save20: { coupon: SAVE20_CODE, percent: 20, stage: 1 },
+  save50: { coupon: SAVE50_CODE, percent: 50, stage: 2 },
+};
+
+function offerPrice(couponCode: string): number {
+  const coupon = findCoupon(couponCode);
+  return coupon ? couponPrice(PDF_PRICE, coupon) : PDF_PRICE;
+}
+
+/**
+ * Back-from-payment drop flow for an unpaid report.
+ *
+ * Triggered when the reader closes the paywall without paying, presses Back
+ * from PhonePe, or returns from a PhonePe checkout without a completed
+ * payment. It walks a one-time ladder:
+ *   - SAVE20 — Pro at ₹80, 5-minute timer ("Pay Now")
+ *   - SAVE50 — Pro at ₹51, 5-minute timer ("Pay Now")
+ *   - a private review/feedback ask
+ *
+ * The pending-order status check is authoritative: a PAID order unlocks the
+ * report immediately, while failed/pending/unknown orders advance the ladder
+ * once per saved order. `Pay Now` creates a fresh PhonePe order at the
+ * discounted price (server re-validated); when PhonePe or a saved number is
+ * unavailable it hands over to the paywall with the coupon pre-applied.
+ */
+export default function PaymentDropFlow({
+  readingId,
+  fullName,
+  active,
+  onUnlocked,
+  onOpenPaywall,
+}: {
+  readingId: string;
+  fullName?: string | null;
+  /** False once the report is unlocked; also clears the saved pending order. */
+  active: boolean;
+  onUnlocked: () => void;
+  /** Fallback: open the paywall with the stage coupon already applied. */
+  onOpenPaywall: (coupon?: string) => void;
+}) {
+  const { L } = useLang();
+  const [stage, setStage] = useState<Stage>(null);
+  const [endsAt, setEndsAt] = useState(0);
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  const [claiming, setClaiming] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
+  const [reviewSeq, setReviewSeq] = useState(0);
+
+  const aliveRef = useRef(true);
+  const busyRef = useRef(false);
+  const unlockedRef = useRef(false);
+  const activeRef = useRef(active);
+  const onUnlockedRef = useRef(onUnlocked);
+  const onOpenPaywallRef = useRef(onOpenPaywall);
+
+  useEffect(() => {
+    activeRef.current = active;
+    onUnlockedRef.current = onUnlocked;
+    onOpenPaywallRef.current = onOpenPaywall;
+  });
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+
+  // Once unlocked, clear all recovery state for this reading. The render
+  // below is hidden by `active`, so no state update is needed here.
+  useEffect(() => {
+    if (active) return;
+    clearPendingOrder(undefined, readingId);
+    clearPaymentDropStage(readingId);
+  }, [active, readingId]);
+
+  const showStage = useCallback(
+    (next: Stage) => {
+      // A Back press from PhonePe (or a restored page) can leave a paywall
+      // open; close every paywall quietly so the offer popup is unobstructed.
+      emitPaywallForceClose(readingId);
+      setClaimError(null);
+      setClaiming(false);
+      if (next === "review") setReviewSeq((seq) => seq + 1);
+      if (next === "save20" || next === "save50") {
+        const now = Date.now();
+        setNowTick(now);
+        setEndsAt(now + PAYMENT_DROP_WINDOW_MS);
+      }
+      setStage(next);
+    },
+    [readingId],
+  );
+
+  const advanceFlow = useCallback(() => {
+    if (!activeRef.current || unlockedRef.current) return;
+    const next = nextPaymentDropStage(paymentDropStageShown(readingId));
+    if (!next) {
+      setStage(null);
+      return;
+    }
+    markPaymentDropStage(readingId, next);
+    showStage(next === 1 ? "save20" : next === 2 ? "save50" : "review");
+  }, [readingId, showStage]);
+
+  const check = useCallback(
+    async (fromReturnRedirect = false) => {
+      if (!activeRef.current || busyRef.current) return;
+      const saved = readPendingOrder(readingId);
+      if (!saved) {
+        if (fromReturnRedirect) advanceFlow();
+        return;
+      }
+      busyRef.current = true;
+      try {
+        let status = "UNKNOWN";
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 6000);
+        try {
+          const res = await fetch(
+            `/api/payments/phonepe/status?order_id=${encodeURIComponent(saved.orderId)}`,
+            { cache: "no-store", signal: controller.signal },
+          );
+          const data = (await res.json().catch(() => ({}))) as { status?: unknown };
+          if (typeof data.status === "string") status = data.status;
+        } catch {
+          // Network failure or timeout: treat it as still pending so the
+          // reader still gets the offer instead of a silent dead end.
+        } finally {
+          window.clearTimeout(timeout);
+        }
+        if (!aliveRef.current) return;
+        if (status === "PAID") {
+          clearPendingOrder(saved.orderId);
+          clearPaymentDropStage(readingId);
+          if (!unlockedRef.current) {
+            unlockedRef.current = true;
+            setStage(null);
+            onUnlockedRef.current();
+          }
+          return;
+        }
+        // Paid amount mismatch: leave the report locked and let the payment
+        // help link handle it rather than asking the reader to pay again.
+        if (status === "MISMATCH") return;
+        if (status === "failed" || status === "FAILED") {
+          // The gateway definitively failed this order — clear it so the
+          // reader can retry, then continue the ladder.
+          clearPendingOrder(saved.orderId);
+          advanceFlow();
+          return;
+        }
+        // Pending/unknown: the return-page redirect (`?payment_drop=1`) always
+        // advances one step. A bfcache / focus restore of the same pending
+        // order advances only once so one return cannot skip a stage.
+        if (fromReturnRedirect || !saved.noticeShownAt) {
+          markPendingOrderNoticeShown(saved.orderId);
+          advanceFlow();
+        }
+      } finally {
+        busyRef.current = false;
+      }
+    },
+    [readingId, advanceFlow],
+  );
+
+  // Mount check covers a normal Back navigation (fresh page load); pageshow
+  // covers a bfcache restore, and visibility/focus cover returning from the
+  // PhonePe app. `?payment_drop=1` is set by the return page redirect when the
+  // saved pending order is unavailable.
+  useEffect(() => {
+    if (!active) return;
+    let dropFlag = false;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("payment_drop") === "1") {
+        dropFlag = true;
+        url.searchParams.delete("payment_drop");
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch {
+      // Ignore URL parsing errors.
+    }
+    const timer = window.setTimeout(() => void check(dropFlag), 0);
+    const onPageShow = () => void check();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [active, check]);
+
+  // Any paywall modal dismissed without paying continues the ladder. Paid
+  // paths call the caller's onClose directly and never emit this event.
+  useEffect(
+    () =>
+      onPaywallDismissed((id) => {
+        if (id !== readingId || !activeRef.current || unlockedRef.current) return;
+        advanceFlow();
+      }),
+    [readingId, advanceFlow],
+  );
+
+  // Countdown ticks against the wall clock so it stays accurate after the tab
+  // is backgrounded or restored from bfcache.
+  useEffect(() => {
+    if (stage !== "save20" && stage !== "save50") return;
+    const id = window.setInterval(() => setNowTick(Date.now()), 500);
+    return () => window.clearInterval(id);
+  }, [stage]);
+
+  const dismissOffer = useCallback(() => {
+    setStage(null);
+    advanceFlow();
+  }, [advanceFlow]);
+
+  useEffect(() => {
+    if (stage !== "save20" && stage !== "save50") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismissOffer();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [stage, dismissOffer]);
+
+  const claimOffer = useCallback(async () => {
+    if (!stage || stage === "review" || claiming) return;
+    if (endsAt - Date.now() <= 0) return;
+    const offer = OFFERS[stage];
+    setClaimError(null);
+
+    const saved = readPendingOrder(readingId);
+    let phoneDigits = (saved?.phone ?? "").replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      try {
+        phoneDigits = (window.localStorage.getItem("hr-whatsapp") ?? "").replace(/\D/g, "");
+      } catch {
+        phoneDigits = "";
+      }
+    }
+
+    // Without PhonePe or a usable phone, hand over to the paywall with the
+    // stage coupon pre-applied so the discounted price is still honoured.
+    if (!PHONEPE_ENABLED || !/^[6-9]\d{9}$/.test(phoneDigits)) {
+      setStage(null);
+      onOpenPaywallRef.current(offer.coupon);
+      return;
+    }
+
+    setClaiming(true);
+    try {
+      const res = await fetch("/api/payments/phonepe/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          readingId,
+          plan: "pro",
+          phone: phoneDigits,
+          whatsappOptIn: false,
+          pattern: resolveReportPattern(new URLSearchParams(window.location.search).get("pattern")),
+          coupon: offer.coupon,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        redirectUrl?: string;
+        orderId?: string;
+        amount?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.redirectUrl || !data.orderId) {
+        setClaimError(
+          data.error ||
+            L({
+              en: "Could not start the offer payment just now. Please try again.",
+              hi: "अभी ऑफ़र का पेमेंट शुरू नहीं हो सका। कृपया दोबारा कोशिश करें।",
+            }),
+        );
+        setClaiming(false);
+        return;
+      }
+      // Remember the discounted order so another Back press / return continues
+      // the same status-check / ladder flow instead of losing the reader.
+      savePendingOrder({
+        orderId: data.orderId,
+        readingId,
+        plan: "pro",
+        amount: data.amount ?? offerPrice(offer.coupon),
+        phone: phoneDigits,
+      });
+      try {
+        window.sessionStorage.setItem("hr_order_reading", readingId);
+      } catch {
+        // Ignore storage errors.
+      }
+      window.location.assign(data.redirectUrl);
+    } catch {
+      setClaimError(
+        L({
+          en: "Could not start the offer payment just now. Please check your connection and try again.",
+          hi: "अभी ऑफ़र का पेमेंट शुरू नहीं हो सका। इंटरनेट जाँचकर दोबारा कोशिश करें।",
+        }),
+      );
+      setClaiming(false);
+    }
+  }, [claiming, L, stage, endsAt, readingId]);
+
+  if (!active) return null;
+
+  const offerStage: OfferStage | null =
+    stage === "save20" || stage === "save50" ? stage : null;
+
+  if (typeof document !== "undefined" && offerStage) {
+    const offer = OFFERS[offerStage];
+    const price = offerPrice(offer.coupon);
+    const remainingMs = Math.max(0, endsAt - nowTick);
+    const expired = remainingMs <= 0;
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const mm = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+    const ss = String(totalSeconds % 60).padStart(2, "0");
+    const isFirst = offerStage === "save20";
+
+    return createPortal(
+      <div
+        className="fixed inset-0 z-[125] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+        onClick={dismissOffer}
+        role="presentation"
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="payment-drop-title"
+          onClick={(event) => event.stopPropagation()}
+          className="glass-strong relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-gold-400/35 p-6 text-center shadow-2xl sm:max-w-md sm:rounded-3xl"
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold-400/15 text-gold-300">
+              <Gift className="h-5 w-5" />
+            </span>
+            <button
+              type="button"
+              onClick={dismissOffer}
+              className="rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white"
+              aria-label={L({ en: "Close", hi: "बंद करें" })}
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400/90">
+            ✦{" "}
+            {isFirst
+              ? L({ en: "Special offer for you", hi: "आपके लिए विशेष ऑफ़र" })
+              : L({ en: "Final offer for you", hi: "आपके लिए आखिरी ऑफ़र" })}
+          </p>
+          <h3 id="payment-drop-title" className="mt-2 font-display text-xl leading-snug text-white sm:text-2xl">
+            {isFirst
+              ? L({
+                  en: "Wait, don't go — we have a special offer for you",
+                  hi: "रुकिए, जाइए नहीं — हमारे पास आपके लिए एक विशेष ऑफ़र है",
+                })
+              : L({
+                  en: "Wait! 50% off — Pro report for just ₹51",
+                  hi: "रुकिए! 50% छूट — Pro रिपोर्ट मात्र ₹51 में",
+                })}
+          </h3>
+
+          <div className="mt-4 rounded-2xl border border-gold-400/35 bg-gold-400/[0.08] px-4 py-4">
+            <p className="flex items-baseline justify-center gap-2.5">
+              <span className="font-display text-xl text-slate-400 line-through decoration-rose-400/80 decoration-2">
+                ₹{PDF_PRICE}
+              </span>
+              <span className="font-display text-4xl gold-text">₹{price}</span>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
+                {isFirst
+                  ? L({ en: "20% OFF", hi: "20% छूट" })
+                  : L({ en: "50% OFF", hi: "50% छूट" })}
+              </span>
+            </p>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-gold-50">
+              {isFirst
+                ? L({
+                    en: "Now not ₹101 — just ₹80 for the Pro report",
+                    hi: "अब ₹101 नहीं, मात्र ₹80 में Pro रिपोर्ट",
+                  })
+                : L({
+                    en: "50% off — now not ₹101, just ₹51 for the Pro report",
+                    hi: "50% छूट — अब ₹101 नहीं, मात्र ₹51 में Pro रिपोर्ट",
+                  })}
+            </p>
+            <p className="mt-1.5 text-[11px] text-slate-400">
+              {L({
+                en: `${offer.coupon} applied automatically`,
+                hi: `${offer.coupon} अपने आप लागू`,
+              })}
+            </p>
+          </div>
+
+          <div
+            className={cn(
+              "mt-3 flex items-center justify-center gap-2 rounded-2xl border px-4 py-3",
+              expired
+                ? "border-rose-400/30 bg-rose-500/10 text-rose-200"
+                : "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
+            )}
+          >
+            <Clock3 className={cn("h-4 w-4 shrink-0", !expired && "animate-pulse")} />
+            {expired ? (
+              <span className="text-sm font-semibold">
+                {L({ en: "This offer has expired", hi: "यह ऑफ़र समाप्त हो गया है" })}
+              </span>
+            ) : (
+              <span className="text-sm font-medium">
+                {L({ en: "Offer ends in", hi: "ऑफ़र समाप्त होने में" })}{" "}
+                <span className="font-mono text-base font-bold tabular-nums" aria-live="polite">
+                  {mm}:{ss}
+                </span>
+              </span>
+            )}
+          </div>
+
+          {claimError && (
+            <p className="mt-3 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs leading-relaxed text-rose-200">
+              {claimError}
+            </p>
+          )}
+
+          <button
+            type="button"
+            onClick={() => void claimOffer()}
+            disabled={expired || claiming}
+            className="btn-gold mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {claiming ? <Loader2 className="h-4 w-4 animate-spin" /> : <Gift className="h-4 w-4" />}
+            {claiming
+              ? L({ en: "Opening secure payment…", hi: "सुरक्षित पेमेंट खुल रहा है…" })
+              : L({
+                  en: `Pay Now — ₹${price}`,
+                  hi: `अभी भुगतान करें — ₹${price}`,
+                })}
+          </button>
+
+          {expired && (
+            <button
+              type="button"
+              onClick={() => {
+                setStage(null);
+                onOpenPaywallRef.current();
+              }}
+              className="mt-3 w-full rounded-full border border-gold-400/40 bg-gold-400/[0.06] px-5 py-2.5 text-sm font-medium text-gold-100 transition hover:border-gold-400/70 hover:bg-gold-400/10"
+            >
+              {L({ en: "Pay regular price — ₹101", hi: "सामान्य कीमत पर भुगतान करें — ₹101" })}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={dismissOffer}
+            className="mt-3 w-full rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 transition hover:border-white/30 hover:text-white"
+          >
+            {L({ en: "No thanks", hi: "नहीं, धन्यवाद" })}
+          </button>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
+  // Final stage of the drop ladder: a private review/feedback ask.
+  return (
+    <PaymentRecovery
+      key={`drop-review-${reviewSeq}`}
+      open={stage === "review"}
+      initialStage="form"
+      hideBack
+      readingId={readingId}
+      fullName={fullName}
+      onClose={() => setStage(null)}
+      onRetry={() => {}}
+    />
+  );
+}

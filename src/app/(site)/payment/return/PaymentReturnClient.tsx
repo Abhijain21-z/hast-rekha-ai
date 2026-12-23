@@ -1,12 +1,13 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Clock3, Loader2, XCircle } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button } from "@/components/ui";
 import type { PaidPlan } from "@/lib/plans";
 import { PaymentHelpButton } from "@/components/reading/PaymentHelp";
+import { readPendingOrder } from "@/lib/pending-order-client";
 
 interface VerifyResponse {
   status?: string;
@@ -19,11 +20,34 @@ interface VerifyResponse {
 const MAX_POLLS = 6;
 const POLL_MS = 3000;
 
+/**
+ * The report the reader came from, when the status response has no readingId
+ * yet. The checkout saves the pending order in localStorage and the reading id
+ * in sessionStorage before leaving for the gateway.
+ */
+function fallbackReadingId(): string | null {
+  if (typeof window === "undefined") return null;
+  const pending = readPendingOrder();
+  if (pending?.readingId) return pending.readingId;
+  try {
+    return window.sessionStorage.getItem("hr_order_reading");
+  } catch {
+    return null;
+  }
+}
+
 export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   const { t, L } = useLang();
   const [result, setResult] = useState<VerifyResponse | null>(null);
   const [checking, setChecking] = useState(true);
-  const polls = useRef(0);
+  const [pollCount, setPollCount] = useState(0);
+  const [savedReadingId, setSavedReadingId] = useState<string | null>(null);
+
+  // Read browser storage after mount only, so the server-rendered HTML and the
+  // first client render match.
+  useEffect(() => {
+    setSavedReadingId(fallbackReadingId());
+  }, []);
 
   // If the URL has no order_id (Cashfree sometimes redirects without it), fall
   // back to the order id saved in sessionStorage when checkout was opened.
@@ -36,7 +60,10 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
   }, [orderId]);
 
   const check = useCallback(async () => {
-    if (!resolvedOrderId) return;
+    if (!resolvedOrderId) {
+      setChecking(false);
+      return;
+    }
     try {
       // PhonePe, PayU and Cashfree orders have different id prefixes; each
       // provider has its own authoritative status endpoint.
@@ -61,18 +88,26 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
     return () => window.clearTimeout(timer);
   }, [check]);
 
+  const paid = result?.status === "PAID";
+  const mismatch = result?.status === "MISMATCH";
+  const failed =
+    mismatch ||
+    result?.status === "EXPIRED" ||
+    result?.status === "TERMINATED" ||
+    result?.status === "failed" ||
+    result?.status === "FAILED";
+
   useEffect(() => {
     if (!resolvedOrderId || checking) return;
-    if (result?.status === "PAID" || result?.status === "MISMATCH") return;
-    if (polls.current >= MAX_POLLS) return;
+    if (paid || failed) return;
+    if (pollCount >= MAX_POLLS) return;
     const timer = window.setTimeout(() => {
-      polls.current += 1;
+      setPollCount((count) => count + 1);
+      setChecking(true);
       void check();
     }, POLL_MS);
     return () => window.clearTimeout(timer);
-  }, [resolvedOrderId, checking, result, check]);
-
-  const paid = result?.status === "PAID";
+  }, [resolvedOrderId, checking, paid, failed, pollCount, check]);
 
   // A paid report must open immediately. Use a full navigation (not a Next
   // <Link>) so the client router can never replay the pre-payment cached
@@ -84,20 +119,39 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
     }, 900);
     return () => window.clearTimeout(timer);
   }, [paid, result?.readingId]);
-  const failed = result?.status === "MISMATCH" || result?.status === "EXPIRED" || result?.status === "TERMINATED" || result?.status === "failed" || result?.status === "FAILED";
+
+  // No completed payment (cancelled at the gateway, failed, or still pending):
+  // send the reader back to their own report page with `payment_drop=1` so the
+  // SAVE20 → SAVE50 → review ladder starts there instead of the home page.
+  const reportId = result?.readingId ?? savedReadingId;
+  const pollsExhausted = pollCount >= MAX_POLLS;
+  const returnToReport =
+    !paid &&
+    !mismatch &&
+    Boolean(reportId) &&
+    (!resolvedOrderId || (!checking && (failed || pollsExhausted)));
+
+  useEffect(() => {
+    if (!returnToReport || !reportId) return;
+    const timer = window.setTimeout(() => {
+      window.location.replace(`/reading/${reportId}?payment_drop=1`);
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [returnToReport, reportId]);
+
   const isMembership = result?.plan === "membership";
 
   const successMessage = isMembership
     ? L({
-          en: "Payment received — your 30-day membership is active. New readings unlock automatically.",
-          hi: "भुगतान मिल गया — आपकी 30-दिन की मेंबरशिप सक्रिय है। नई रीडिंग अपने आप अनलॉक होंगी।",
+        en: "Payment received — your 30-day membership is active. New readings unlock automatically.",
+        hi: "भुगतान मिल गया — आपकी 30-दिन की मेंबरशिप सक्रिय है। नई रीडिंग अपने आप अनलॉक होंगी।",
+      })
+    : result?.plan === "bundle" || result?.plan === "ultra"
+      ? L({
+          en: "Payment received — Pro, the complete Pro PDF and the OmniRush Granth library are unlocked.",
+          hi: "भुगतान मिल गया — प्रो, पूरी प्रो PDF और ओमनीरश ग्रंथालय अनलॉक हैं।",
         })
-      : result?.plan === "bundle" || result?.plan === "ultra"
-        ? L({
-            en: "Payment received — Pro, the complete Pro PDF and the OmniRush Granth library are unlocked.",
-            hi: "भुगतान मिल गया — प्रो, पूरी प्रो PDF और ओमनीरश ग्रंथालय अनलॉक हैं।",
-          })
-        : t.payReturn.success;
+      : t.payReturn.success;
 
   const ctaHref = isMembership
     ? "/membership"
@@ -110,17 +164,30 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
       ? t.payReturn.open
       : t.dash.overview;
 
+  const returningLabel = L({
+    en: "Taking you back to your report…",
+    hi: "आपकी रिपोर्ट पर वापस ले जा रहे हैं…",
+  });
+
   return (
     <section className="mx-auto max-w-xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="glass-strong rounded-3xl border border-gold-400/25 p-7 text-center sm:p-10">
         {!resolvedOrderId ? (
           <>
-            <XCircle className="mx-auto h-12 w-12 text-rose-300" />
+            {reportId ? (
+              <Loader2 className="mx-auto h-12 w-12 animate-spin text-gold-300" />
+            ) : (
+              <XCircle className="mx-auto h-12 w-12 text-rose-300" />
+            )}
             <h1 className="mt-4 font-display text-2xl text-white sm:text-3xl">{t.payReturn.title}</h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">{t.payReturn.missing}</p>
-            <Link href="/reading" className="btn-gold mt-6 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
-              {t.payReturn.open}
-            </Link>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              {reportId ? returningLabel : t.payReturn.missing}
+            </p>
+            {!reportId && (
+              <Link href="/reading" className="btn-gold mt-6 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
+                {t.payReturn.open}
+              </Link>
+            )}
           </>
         ) : paid ? (
           <>
@@ -131,10 +198,13 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
               <a href={ctaHref} className="btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm">
                 {ctaLabel}
               </a>
-              <Link href="/" className="text-sm text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline">
-                {t.payReturn.home}
-              </Link>
             </div>
+          </>
+        ) : returnToReport ? (
+          <>
+            <Loader2 className="mx-auto h-12 w-12 animate-spin text-gold-300" />
+            <h1 className="mt-4 font-display text-2xl text-white sm:text-3xl">{t.payReturn.title}</h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">{returningLabel}</p>
           </>
         ) : (
           <>
@@ -158,7 +228,7 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
                   <PaymentHelpButton
                     className="max-w-sm"
                     details={{
-                      readingId: result?.readingId,
+                      readingId: result?.readingId ?? savedReadingId,
                       plan: result?.plan,
                       orderId: resolvedOrderId,
                       issue: "return_page",
@@ -167,18 +237,23 @@ export default function PaymentReturnClient({ orderId }: { orderId: string }) {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      polls.current = 0;
+                      setPollCount(0);
                       setChecking(true);
                       void check();
                     }}
                   >
                     {t.payReturn.again}
                   </Button>
+                  {reportId && (
+                    <Link
+                      href={`/reading/${reportId}`}
+                      className="text-sm text-gold-200 underline-offset-4 hover:text-gold-100 hover:underline"
+                    >
+                      {L({ en: "Back to my report", hi: "मेरी रिपोर्ट पर वापस जाएँ" })}
+                    </Link>
+                  )}
                 </>
               )}
-              <Link href="/" className="text-sm text-slate-400 underline-offset-4 hover:text-slate-200 hover:underline">
-                {t.payReturn.home}
-              </Link>
             </div>
           </>
         )}

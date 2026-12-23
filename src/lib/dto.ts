@@ -79,11 +79,12 @@ export const toProfileDTO = (p: BirthProfile): ProfileDTO => ({
   updatedAt: p.updatedAt.toISOString(),
 });
 
+/** Show an ISO date (or `YYYY-MM-DD` prefix of a timestamp) as `dd/mm/yyyy`. */
 export function formatDate(iso: string, lang: Lang = "en") {
-  const [y, m, d] = iso.split("-").map(Number);
-  const date = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
-  const locale = lang === "hi" ? "hi-IN" : lang === "en" ? "en-IN" : `${lang}-IN`;
-  return date.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  void lang;
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  if (!match) return iso ?? "";
+  return `${match[3]}/${match[2]}/${match[1]}`;
 }
 
 export function formatTime12(hhmm: string) {
