@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BLOG_ART } from "@/lib/blog-art";
@@ -65,11 +65,28 @@ describe("blog promotion links", () => {
   });
 
   it("only links to routes that exist on disk", () => {
+    // Static segments resolve directly; a literal segment such as `mesha` also
+    // resolves through a dynamic folder like `[sign]`.
+    const hasRoute = (href: string, dir = SITE_DIR): boolean => {
+      const segments = href.replace(/^\//, "").split("/").filter(Boolean);
+      const walk = (current: string, rest: string[]): boolean => {
+        if (rest.length === 0) return existsSync(join(current, "page.tsx"));
+        const [seg, ...tail] = rest;
+        if (existsSync(join(current, seg)) && walk(join(current, seg), tail)) return true;
+        if (!existsSync(current)) return false;
+        return readdirSync(current, { withFileTypes: true }).some(
+          (entry) =>
+            entry.isDirectory() &&
+            /^\[.+\]$/.test(entry.name) &&
+            walk(join(current, entry.name), tail),
+        );
+      };
+      return walk(dir, segments);
+    };
     for (const blog of BLOGS) {
       for (const link of blogDeepLinks(blog)) {
         expect(link.href.startsWith("/")).toBe(true);
-        const page = join(SITE_DIR, link.href.replace(/^\//, ""), "page.tsx");
-        expect(existsSync(page), `${blog.slug} links to missing route ${link.href}`).toBe(true);
+        expect(hasRoute(link.href), `${blog.slug} links to missing route ${link.href}`).toBe(true);
       }
     }
   });

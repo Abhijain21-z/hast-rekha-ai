@@ -115,6 +115,26 @@ const PALM_GUIDES: Record<string, string[]> = {
   "palm-moon-mount-intuition": ["palm-signs", "learn-palmistry", "hast-rekha-palmistry"],
 };
 
+/**
+ * New Year 2027 rashi series: each article belongs to one Moon sign, so its
+ * promotion row points at that sign's evergreen guide, today's rashifal and
+ * the free reading page instead of the generic hub alone.
+ */
+const RASHI_2027_SERIES: Record<string, { key: string; en: string; hi: string }> = {
+  "mesh-rashi-new-year-2027-rashifal": { key: "mesha", en: "Mesh", hi: "मेष" },
+  "vrishabh-rashi-new-year-2027-rashifal": { key: "vrishabha", en: "Vrishabh", hi: "वृषभ" },
+  "mithun-rashi-new-year-2027-rashifal": { key: "mithuna", en: "Mithun", hi: "मिथुन" },
+  "kark-rashi-new-year-2027-rashifal": { key: "karka", en: "Kark", hi: "कर्क" },
+  "simha-rashi-new-year-2027-rashifal": { key: "simha", en: "Simha", hi: "सिंह" },
+  "kanya-rashi-new-year-2027-rashifal": { key: "kanya", en: "Kanya", hi: "कन्या" },
+  "tula-rashi-new-year-2027-rashifal": { key: "tula", en: "Tula", hi: "तुला" },
+  "vrishchik-rashi-new-year-2027-rashifal": { key: "vrishchika", en: "Vrishchik", hi: "वृश्चिक" },
+  "dhanu-rashi-new-year-2027-rashifal": { key: "dhanu", en: "Dhanu", hi: "धनु" },
+  "makar-rashi-new-year-2027-rashifal": { key: "makara", en: "Makar", hi: "मकर" },
+  "kumbh-rashi-new-year-2027-rashifal": { key: "kumbha", en: "Kumbh", hi: "कुंभ" },
+  "meen-rashi-new-year-2027-rashifal": { key: "meena", en: "Meen", hi: "मीन" },
+};
+
 /** Category hubs used when a blog has no matching palmistry guide yet. */
 const CAT_HUBS: Record<BlogCat, { href: string; label: Bi }[]> = {
   palm: [],
@@ -140,6 +160,14 @@ const CAT_HUBS: Record<BlogCat, { href: string; label: Bi }[]> = {
 
 /** Resolve the in-article promotion links for one blog. */
 export function blogDeepLinks(blog: Blog): { href: string; label: Bi }[] {
+  const series = RASHI_2027_SERIES[blog.slug];
+  if (series) {
+    return [
+      { href: `/rashi/${series.key}`, label: { en: `${series.en} Rashi guide`, hi: `${series.hi} राशि गाइड` } },
+      { href: `/rashifal/${series.key}`, label: { en: `Today's ${series.en} rashifal`, hi: `आज का ${series.hi} राशिफल` } },
+      { href: "/reading", label: { en: "Free palm reading on Hastrekha AI", hi: "Hastrekha AI पर मुफ़्त रिपोर्ट" } },
+    ];
+  }
   if (blog.cat !== "palm") return CAT_HUBS[blog.cat];
   return palmLinks(PALM_GUIDES[blog.slug] ?? ["hast-rekha-palmistry"]).map((l) => ({
     href: `/${l.slug}`,
