@@ -26,6 +26,7 @@ import { buildPremiumReport, type PremiumReport } from "./premium";
 import { buildMantraReport, type MantraReport } from "./mantra";
 import { nakshatraAt, rashiAt } from "./content";
 import { DIWALI_PUJA_PDF_URL } from "./diwali-pdf-url";
+import { BOOKS_LIBRARY_URL } from "./flags";
 import type { AdvancedChart, Graha, PlanetPosition } from "./astro/types";
 
 const PAGE_W = 595.28;
@@ -1053,6 +1054,29 @@ function addClosing(w: Writer, diwaliPdf: boolean) {
     { size: 9, color: MUTED },
   );
   w.paragraph("हस्त रेखा AI · hastrekhaai.online", { size: 9, color: GOLD_DARK });
+
+  // OmniRush Granth library ships with every Pro report, so its link belongs
+  // inside the report itself and not only on the unlocked web page.
+  w.subheading("ओमनीरश ग्रंथालय");
+  w.paragraph("Pro रिपोर्ट के साथ शामिल: दुर्लभ तंत्र-मंत्र ग्रंथ ऑनलाइन पढ़ें", {
+    size: 9,
+    color: MUTED,
+    gap: 4,
+  });
+  w.ensure(64);
+  w.y -= 8;
+  w.page.drawRectangle({
+    x: M,
+    y: w.y - 44,
+    width: CONTENT_W,
+    height: 44,
+    color: rgb(0.96, 0.92, 0.78),
+    borderColor: GOLD,
+    borderWidth: 0.8,
+  });
+  w.text("OmniRush Granth Library", M + 12, w.y - 30, 10, NAVY, true);
+  w.text(BOOKS_LIBRARY_URL, M + 12, w.y - 16, 7.5, GOLD_DARK, true);
+  w.y -= 54;
 
   if (diwaliPdf) {
     // Diwali special PDF link (clickable) for Pro holders
