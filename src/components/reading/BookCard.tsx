@@ -10,7 +10,7 @@ import { BUNDLE_ENABLED, BUNDLE_PRICE } from "@/lib/flags";
  * Books unlocked by a paid Pro / bundle / Ultra Pro report (₹101 and up).
  *
  * Every book-entitled reading gets the Dhandayak (Gupt Khazana) PDF and the
- * OmniRush Granth library — 300+ rare tantra-mantra texts, read-only online,
+ * OmniRush Granth library — 900+ rare tantra-mantra texts, read-only online,
  * offered as a SPECIAL OFFER with Pro.
  */
 export default function BookCard({ readingId, onAddBundle }: { readingId: string; onAddBundle?: () => void }) {
@@ -56,7 +56,7 @@ export default function BookCard({ readingId, onAddBundle }: { readingId: string
           </a>
           {library ? (
             <a href={library} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gold-400/60 bg-gold-400/10 px-6 py-3 text-sm text-gold-100 transition hover:bg-gold-400/20">
-              <Library className="h-4 w-4" /> {L({ en: "Open OmniRush Granth (300+ books)", hi: "ओमनीरश ग्रंथालय खोलें (300+ पुस्तकें)" })}
+              <Library className="h-4 w-4" /> {L({ en: "Open OmniRush Granth (900+ books)", hi: "ओमनीरश ग्रंथालय खोलें (900+ पुस्तकें)" })}
             </a>
           ) : null}
         </div>
@@ -73,8 +73,8 @@ export default function BookCard({ readingId, onAddBundle }: { readingId: string
       {state === "ready" && library && (
         <p className="mt-4 text-xs leading-relaxed text-emerald-100/90">
           {L({
-            en: "🎁 SPECIAL OFFER — FREE with Pro: OmniRush Granth — 300+ rare tantra-mantra texts (read-only online): रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक (हिंदी), विगिआन भैरव तंत्र and more.",
-            hi: "🎁 विशेष ऑफ़र — Pro के साथ FREE: ओमनीरश ग्रंथालय — 300+ दुर्लभ तंत्र-मंत्र ग्रंथ (सिर्फ़ पढ़ने के लिए ऑनलाइन): रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक (हिंदी), विगिआन भैरव तंत्र और अन्य।",
+            en: "🎁 SPECIAL OFFER — FREE with Pro: OmniRush Granth — 900+ rare tantra-mantra texts (read-only online): रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक (हिंदी), विगिआन भैरव तंत्र and more.",
+            hi: "🎁 विशेष ऑफ़र — Pro के साथ FREE: ओमनीरश ग्रंथालय — 900+ दुर्लभ तंत्र-मंत्र ग्रंथ (सिर्फ़ पढ़ने के लिए ऑनलाइन): रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक (हिंदी), विगिआन भैरव तंत्र और अन्य।",
           })}
         </p>
       )}

@@ -15,7 +15,7 @@
   ],
   "book": {
     "title": { "en": "Dhandayak book + OmniRush Granth library", "hi": "धनदायक पुस्तक + ओमनीरश ग्रंथालय" },
-    "sub": { "en": "The traditional Dhandayak (Gupt Khazana) book as a PDF — plus OmniRush Granth, 300+ rare tantra-mantra texts, read-only online. Both INCLUDED FREE with every Pro report (special offer).", "hi": "पारंपरिक धनदायक (गुप्त खजाना) पुस्तक की PDF — साथ में ओमनीरश ग्रंथालय, 300+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए ऑनलाइन। दोनों हर Pro रिपोर्ट के साथ FREE (विशेष ऑफ़र)।" },
+    "sub": { "en": "The traditional Dhandayak (Gupt Khazana) book as a PDF — plus OmniRush Granth, 900+ rare tantra-mantra texts, read-only online. Both INCLUDED FREE with every Pro report (special offer).", "hi": "पारंपरिक धनदायक (गुप्त खजाना) पुस्तक की PDF — साथ में ओमनीरश ग्रंथालय, 900+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए ऑनलाइन। दोनों हर Pro रिपोर्ट के साथ FREE (विशेष ऑफ़र)।" },
     "cta": { "en": "Open the Dhandayak book (PDF)", "hi": "धनदायक पुस्तक खोलें (PDF)" },
     "opening": { "en": "Opening…", "hi": "खुल रहा है…" },
     "private": { "en": "Private link — visible only when the book is unlocked.", "hi": "प्राइवेट लिंक — सिर्फ़ अनलॉक होने पर दिखता है।" },
@@ -24,7 +24,7 @@
   },
   "bookPerks": [
     { "en": "The complete Dhandayak (Gupt Khazana) book — PDF access", "hi": "पूरी धनदायक (गुप्त खजाना) पुस्तक — PDF एक्सेस" },
-    { "en": "OmniRush Granth — 300+ rare tantra-mantra texts, read-only online", "hi": "ओमनीरश ग्रंथालय — 300+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए" }
+    { "en": "OmniRush Granth — 900+ rare tantra-mantra texts, read-only online", "hi": "ओमनीरश ग्रंथालय — 900+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए" }
   ],
   "fields": {
     "Fire": { "en": "leadership, defence, sports, surgery, entrepreneurship, energy & engineering", "hi": "नेतृत्व, रक्षा, खेल, सर्जरी, उद्यमिता, ऊर्जा व इंजीनियरिंग" },

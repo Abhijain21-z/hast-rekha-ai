@@ -107,8 +107,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "What is the ₹351 Ultra Pro plan?", hi: "₹351 का अल्ट्रा प्रो प्लान क्या है?" },
     a: {
-      en: "Ultra Pro is the original ₹351 book plan, kept only for existing buyers — it is not offered to new visitors. The ₹101 Pro report already includes the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book, the complete Pro PDF and the 300+ text OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
-      hi: "अल्ट्रा प्रो मूल ₹351 वाला पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹101 की प्रो रिपोर्ट में 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक, पूरी प्रो PDF और 300+ ग्रंथों वाली ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
+      en: "Ultra Pro is the original ₹351 book plan, kept only for existing buyers — it is not offered to new visitors. The ₹101 Pro report already includes the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book, the complete Pro PDF and the 900+ text OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
+      hi: "अल्ट्रा प्रो मूल ₹351 वाला पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹101 की प्रो रिपोर्ट में 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक, पूरी प्रो PDF और 900+ ग्रंथों वाली ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
     },
   },
   {

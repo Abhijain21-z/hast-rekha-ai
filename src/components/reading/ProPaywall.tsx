@@ -168,10 +168,10 @@ const GUIDE_PERK: Bi = {
   hi: "Pro के साथ 2 पुस्तकें FREE — हस्तरेखा पूर्ण गाइड (₹500 मूल्य) + धनदायक (गुप्त खजाना)",
 };
 
-/** Pro special offer: OmniRush Granth — 300+ rare tantra-mantra texts, read-only online. */
+/** Pro special offer: OmniRush Granth — 900+ rare tantra-mantra texts, read-only online. */
 const GRANTH_SPECIAL: Bi = {
-  en: "🎁 SPECIAL OFFER — OmniRush Granth: 300+ rare tantra-mantra texts, read-only online (रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक, विगिआन भैरव तंत्र…) — FREE with Pro",
-  hi: "🎁 विशेष ऑफ़र — ओमनीरश ग्रंथालय: 300+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए ऑनलाइन (रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक, विगिआन भैरव तंत्र…) — Pro के साथ FREE",
+  en: "🎁 SPECIAL OFFER — OmniRush Granth: 900+ rare tantra-mantra texts, read-only online (रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक, विगिआन भैरव तंत्र…) — FREE with Pro",
+  hi: "🎁 विशेष ऑफ़र — ओमनीरश ग्रंथालय: 900+ दुर्लभ तंत्र-मंत्र ग्रंथ, सिर्फ़ पढ़ने के लिए ऑनलाइन (रुद्रयामल तंत्रम्, रावण संहिता, मंत्र महोदधि, तंत्र सिद्धि, शबर मंत्र सागर, महानिर्वाण तंत्रम्, तंत्रलोक, विगिआन भैरव तंत्र…) — Pro के साथ FREE",
 };
 
 const PLAN_INFO: Record<ProPlan, { title: Bi; sub: Bi }> = {
@@ -361,7 +361,7 @@ export function ProPaywallModal({
       bundle: true,
     },
     {
-      label: { en: "OmniRush Granth — 300+ rare tantra-mantra texts library (special offer)", hi: "ओमनीरश ग्रंथालय — 300+ दुर्लभ तंत्र-मंत्र ग्रंथ (विशेष ऑफ़र)" },
+      label: { en: "OmniRush Granth — 900+ rare tantra-mantra texts library (special offer)", hi: "ओमनीरश ग्रंथालय — 900+ दुर्लभ तंत्र-मंत्र ग्रंथ (विशेष ऑफ़र)" },
       free: false,
       pro: true,
       bundle: true,
@@ -934,8 +934,8 @@ export function ProPaywallModal({
                 })}
               </b>{" "}
               {L({
-                en: "The Hast Rekha Complete Guide (worth ₹500), the Dhandayak (Gupt Khazana) book and OmniRush Granth — 300+ rare texts — are included at no extra cost (SPECIAL OFFER).",
-                hi: "हस्तरेखा पूर्ण गाइड (₹500 मूल्य), धनदायक (गुप्त खजाना) पुस्तक और ओमनीरश ग्रंथालय (300+ दुर्लभ ग्रंथ) — बिना किसी अतिरिक्त खर्च के शामिल (विशेष ऑफ़र)।",
+                en: "The Hast Rekha Complete Guide (worth ₹500), the Dhandayak (Gupt Khazana) book and OmniRush Granth — 900+ rare texts — are included at no extra cost (SPECIAL OFFER).",
+                hi: "हस्तरेखा पूर्ण गाइड (₹500 मूल्य), धनदायक (गुप्त खजाना) पुस्तक और ओमनीरश ग्रंथालय (900+ दुर्लभ ग्रंथ) — बिना किसी अतिरिक्त खर्च के शामिल (विशेष ऑफ़र)।",
               })}
             </span>
           </p>
