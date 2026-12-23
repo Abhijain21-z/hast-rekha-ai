@@ -447,7 +447,7 @@ export async function sendProReminderTemplate(input: {
  * Follow-up message for free readers who opted into marketing.
  * Uses a WhatsApp marketing template (must be approved by Meta first).
  *
- * The plan details (₹101 Pro, with both free books and the 300+ Granth
+ * The plan details (₹101 Pro, with both free books and the 900+ Granth
  * library) live inside the approved template body, and the "Plan dekhein" URL
  * button is static, so this call only fills {{1}} with the reader's name.
  * The ₹201 47 Upay e-book bundle is paused until that e-book is ready.

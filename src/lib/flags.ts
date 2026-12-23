@@ -126,7 +126,7 @@ export const DIWALI_ENTITLEMENT_CUTOFF = new Date("2026-11-09T00:00:00+05:30");
 
 /**
  * ₹201 bundle: Pro report + complete Pro PDF + the OmniRush Granth library
- * (300+ rare tantra-mantra-sadhana books, read-only online at BOOKS_LIBRARY_URL).
+ * (900+ rare tantra-mantra-sadhana books, read-only online at BOOKS_LIBRARY_URL).
  */
 export const BUNDLE_PRICE = 201;
 

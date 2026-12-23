@@ -7,7 +7,7 @@ describe("pro follow-up copy", () => {
     expect(message).toContain("₹101");
     expect(message).not.toContain("₹201");
     expect(message).not.toContain("47 उपाय");
-    expect(message).toContain("300+");
+    expect(message).toContain("900+");
     expect(message).toContain("पूरी PDF");
     expect(message).toContain("नमस्ते Aarav जी");
   });
