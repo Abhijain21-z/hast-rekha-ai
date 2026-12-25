@@ -39,6 +39,7 @@ export interface ProReminderResult {
     | "already_sent"
     | "paid_phone"
     | "member"
+    | "reminder_paused"
     | "not_configured"
     | "send_failed";
   error?: string;
@@ -141,6 +142,12 @@ async function recordSend(
 
 /** Send (or decide not to send) the reminder for one reading. */
 export async function sendProReminder(readingId: string): Promise<ProReminderResult> {
+  // Owner wants exactly one WhatsApp message per reader: the outreach
+  // follow-up (pro_followup_v4) is the single send. The 10-minute reminder
+  // stays off unless WHATSAPP_REMINDER_ENABLED=1.
+  if (process.env.WHATSAPP_REMINDER_ENABLED !== "1") {
+    return { sent: false, reason: "reminder_paused" };
+  }
   if (!/^[0-9a-f-]{36}$/i.test(readingId)) return { sent: false, reason: "invalid_id" };
 
   await ensureOutreachTables();
@@ -209,6 +216,9 @@ export async function sendProReminder(readingId: string): Promise<ProReminderRes
 export async function sendDueProReminders(
   options: { limit?: number; dryRun?: boolean } = {},
 ): Promise<ProReminderBatchResult> {
+  if (process.env.WHATSAPP_REMINDER_ENABLED !== "1") {
+    return { total: 0, sent: 0, skipped: 0, errors: 0, dryRun: options.dryRun === true };
+  }
   const limit = Math.min(Math.max(Math.floor(options.limit ?? 40), 1), 100);
   const dryRun = options.dryRun === true;
 
