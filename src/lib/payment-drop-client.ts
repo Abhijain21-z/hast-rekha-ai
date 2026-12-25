@@ -4,11 +4,10 @@
  * Browser-side state for the staged payment-drop offers.
  *
  * When a reader backs out before paying (closes the paywall, presses Back from
- * PhonePe, or returns without a completed payment), the reading page walks
- * through a one-time ladder:
- *   1. SAVE20 — Pro report at ₹80 (5-minute timer)
- *   2. SAVE50 — Pro report at ₹51 (5-minute timer)
- *   3. a private review/feedback ask
+ * PhonePe, or returns without a completed payment), the reading page shows a
+ * single one-time offer:
+ *   1. SAVE50 — Pro report at ₹51 (5-minute timer)
+ *   2. a private review/feedback ask
  *
  * The highest stage already shown is stored per reading so reloads and Back
  * presses continue the ladder instead of repeating the first offer. Nothing
@@ -90,11 +89,12 @@ export function onPaywallForceClose(handler: (readingId: string) => void): () =>
 
 /**
  * The next offer stage after `shown` has already been displayed for this
- * reading: 0 → 1 (SAVE20), 1 → 2 (SAVE50), 2 → 3 (review), 3 → null (done).
+ * reading: none → 2 (SAVE50, the single offer), 2 → 3 (review), 3 → null
+ * (done). Stage 1 was the retired SAVE20 step; a legacy stored 1 still
+ * advances to SAVE50.
  */
 export function nextPaymentDropStage(shown: number): PaymentDropStage | null {
-  if (!Number.isFinite(shown) || shown < 1) return 1;
-  if (shown < 2) return 2;
+  if (!Number.isFinite(shown) || shown < 2) return 2;
   if (shown < 3) return 3;
   return null;
 }

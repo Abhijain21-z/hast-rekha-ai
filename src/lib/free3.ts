@@ -12,7 +12,15 @@
  * Total copy is kept under 380 words.
  */
 import type { PalmReport } from "./palm";
+import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
+
+/** One "special sign" / "kundli signal" line shown below the free preview. */
+export interface Free3Point {
+  title: string;
+  body: string;
+  pro: string;
+}
 
 export interface Free3Content {
   paragraphs: string[];
@@ -20,9 +28,88 @@ export interface Free3Content {
   bullets: { title: string; body: string }[];
   twentyPercent: string;
   cta: string;
+  /** Six "विशेष चिह्न" visible in this hand (signs, cautions and line marks). */
+  signs: Free3Point[];
+  signsHeading: string;
+  signsFooter: string;
+  /** Four kundli signals: real yogas first, then the money/peak timing. */
+  kundli: Free3Point[];
+  kundliHeading: string;
+  kundliFooter: string;
 }
 
-export function buildFree3(fullName: string, report: PalmReport): Free3Content {
+/** Short, printable meaning for each palm sign (kept out of the long JSON text). */
+const SIGN_SHORT: Record<string, string> = {
+  trident: "भाग्य या सूर्य रेखा के अंत में त्रिशूल — जीवन के उत्तरार्ध में धन, यश और सम्मान का संकेत।",
+  fish: "हथेली के आधार पर मत्स्य — समृद्धि, पुण्य और वृद्धावस्था में सुख।",
+  star: "गुरु या सूर्य पर्वत पर तारा — अपनी मेहनत से अचानक उन्नति और पहचान।",
+  lotus: "कमल चिह्न — कलात्मक, उदार स्वभाव और आंतरिक शांति।",
+  square: "जीवन रेखा पर रक्षक वर्ग — संकट में बचाव का चिह्न।",
+  flag: "ध्वज चिह्न — दूर की यात्रा या विदेश से लाभ।",
+  triangle: "त्रिभुज चिह्न — बुद्धि और धन संचय का योग।",
+  cross_jupiter: "गुरु पर्वत पर क्रॉस — जिम्मेदारी उठाने का स्वभाव।",
+  temple: "मंदिर चिह्न — श्रद्धा, तीर्थ और सात्विक जीवन का योग।",
+};
+
+/** Short meaning for each caution mark. */
+const CAUTION_SHORT: Record<string, string> = {
+  island: "हृदय या मस्तिष्क रेखा पर द्वीप — मन में उलझन और फैसले टालने की आदत।",
+  chain: "जीवन रेखा का श्रृंखलाबद्ध आरंभ — शुरुआती वर्षों में कमजोरी, बाद में मजबूती।",
+  break: "भाग्य रेखा पर टूट — करियर की दिशा बीच में बदलती है।",
+  grille: "चंद्र पर्वत पर जाली — मन बेचैन रहता है, नींद कम आती है।",
+  cross_mars: "मंगल क्षेत्र पर क्रॉस — जल्दबाजी में रिश्तों में टकराव।",
+};
+
+/** What each yoga actually gives or takes, in one short line. */
+const YOGA_SHORT: Record<string, string> = {
+  gajakesari: "यश, विवेक और सम्मानित लोगों का सहयोग",
+  budhaditya: "वाणी, विश्लेषण और प्रशासनिक कौशल की तीव्रता",
+  "chandra-mangala": "धन कमाने की लगन और व्यापारिक साहस",
+  ruchaka: "साहस और नेतृत्व",
+  bhadra: "बुद्धि और वाणी का बल",
+  hamsa: "विवेक, संयम और सम्मान",
+  malavya: "सुख, कला और आकर्षण",
+  sasa: "अनुशासन से स्थायी सफलता",
+  saraswati: "विद्या, लेखन और कला से आय",
+  lakshmi: "भाग्य, आश्रय और स्थिर समृद्धि",
+  raja: "पद, प्रतिष्ठा और मान-सम्मान",
+  dhana: "आय, संपत्ति और सही अवसर",
+  amala: "स्वच्छ छवि और ईमानदार करियर वृद्धि",
+  adhi: "नेतृत्व, सुख और संकट में रक्षा",
+  "shubha-kartari": "चारों ओर से रक्षा, कठिनाई कम",
+  "vipreet-raja": "शुरुआती बाधा बाद में असामान्य लाभ बनती है",
+  "neecha-bhanga": "शुरुआती कमजोरी बाद में विशिष्ट शक्ति",
+  "mangal-dosha": "मंगल लग्न से रिश्तों में भावना प्रबल, फैसले जल्दबाजी में",
+  "kaal-sarp": "सभी ग्रह एक ओर — प्रगति में देरी, फिर केंद्रित उछाल",
+  kemadruma: "चंद्रमा अकेला — मन में अकेलापन और सहयोग की कमी",
+  "guru-chandal": "गुरु नोड के साथ — गलत सलाह और शॉर्टकट पर भरोसा",
+  grahan: "सूर्य या चंद्रमा ग्रहण में — आत्मविश्वास का उतार-चढ़ाव",
+  shakat: "चंद्र-गुरु 6/8/12 में — मन और अवसर विपरीत चलते हैं",
+  "papa-kartari": "पाप ग्रह लग्न को दबाते हैं — संसाधन और ऊर्जा तंग",
+  pitra: "नवम भाव प्रभावित — पैतृक दायित्व का बोझ",
+};
+
+const MARK_PRO = [
+  "इस चिह्न का पूरा फल और सही समय Pro में विस्तार से है।",
+  "यह चिह्न आपके लिए कब फल देगा — Pro में सटीक समय के साथ है।",
+  "इस चिह्न का असली रहस्य जानना है तो Pro रिपोर्ट लें।",
+];
+const CAUTION_PRO = [
+  "इसका असर कब तक रहेगा और कैसे खत्म होगा — उपाय Pro में है।",
+  "इस बाधा को काटने का सरल उपाय Pro रिपोर्ट में है।",
+];
+/** Pro prompts for difficult yogas: obstacle + remedy, never benefit. */
+const CHALLENGING_PRO = [
+  "इसका असली मतलब और इसे ठीक करने का तरीका जानने के लिए Pro लें।",
+  "इससे रुकावट कैसे हटेगी और इसका उपाय क्या है — सब Pro रिपोर्ट में है।",
+];
+/** Pro prompts for benefic yogas and the timing fallbacks. */
+const BENEFIC_PRO = [
+  "यह योग आपको क्या लाभ देगा और कब — पूरा फल Pro में है।",
+  "इस योग की सटीक दशा और पूरा फल Pro रिपोर्ट में है।",
+];
+
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -74,11 +161,164 @@ export function buildFree3(fullName: string, report: PalmReport): Free3Content {
     },
   ];
 
+  // ---------- 6 "विशेष चिह्न" ----------
+  // Three auspicious marks from the report plus three cautions. The caution list
+  // can be as short as one, so the rest are topped up from line observations
+  // that are actually present in this hand (never invented).
+  const signs: Free3Point[] = [];
+  report.signs.slice(0, 3).forEach((s, i) => {
+    signs.push({
+      title: s.name.hi,
+      body: SIGN_SHORT[s.key] ?? s.text.hi,
+      pro: MARK_PRO[i % MARK_PRO.length],
+    });
+  });
+
+  const lineNotes: Free3Point[] = [];
+  const pushLineNote = (key: string, title: string, body: string) => {
+    const found = report.lines.find((l) => l.def.key === key);
+    if (!found) return;
+    lineNotes.push({ title, body, pro: CAUTION_PRO[lineNotes.length % CAUTION_PRO.length] });
+  };
+  const moneyLabel = line("money");
+  const grille = report.mounts.find((m) => m.def.key === "moon");
+  pushLineNote(
+    "fate",
+    "भाग्य रेखा पर उतार-चढ़ाव",
+    "भाग्य रेखा एक सीध में नहीं चलती — बीच में दिशा बदलती है, इसलिए मेहनत का फल कभी देर से मिलता है।",
+  );
+  if (moneyLabel.includes("खुला")) {
+    lineNotes.push({
+      title: "धन त्रिभुज का खुला हिस्सा",
+      body: "धन त्रिभुज पूरा बंद नहीं है — कमाई आती है पर बचत टिकती नहीं।",
+      pro: CAUTION_PRO[0],
+    });
+  }
+  if (grille) {
+    lineNotes.push({
+      title: "चंद्र पर्वत पर हल्की जाली",
+      body: "मन में बेचैनी और रात को सोच ज्यादा चलता है, जिससे फैसले टलते हैं।",
+      pro: CAUTION_PRO[1],
+    });
+  }
+
+  const cautions: Free3Point[] = report.cautions.map((c, i) => ({
+    title: c.name.hi,
+    body: CAUTION_SHORT[c.key] ?? c.text.hi,
+    pro: CAUTION_PRO[i % CAUTION_PRO.length],
+  }));
+  for (const note of lineNotes) {
+    if (signs.length + cautions.length >= 6) break;
+    if (cautions.some((c) => c.title === note.title)) continue;
+    cautions.push(note);
+  }
+  for (const c of cautions) {
+    if (signs.length >= 6) break;
+    signs.push(c);
+  }
+
+  // ---------- 4 कुंडली संकेत ----------
+  // Real yogas first (challenging ones explain "रुकावट"), then the money window
+  // and the peak age from the same chart, so four points are always available.
+  const yogas = advanced?.yogas ?? [];
+  const pick = (type: "challenging" | "benefic", limit: number) =>
+    yogas
+      .filter((y) => y.type === type && YOGA_SHORT[y.key])
+      .sort((a, b) => b.strength - a.strength)
+      .slice(0, limit);
+
+  const kundli: Free3Point[] = [];
+  let challengingCount = 0;
+  let beneficCount = 0;
+  const addYoga = (y: (typeof yogas)[number], cause: boolean) => {
+    const effect = YOGA_SHORT[y.key];
+    kundli.push({
+      title: y.name.hi,
+      body: cause
+        ? `${effect} — यही कारण है कि आपके काम में रुकावट आ रही है या फल देर से मिल रहा है।`
+        : `${effect} — यह शुभ योग आपके पक्ष में बना हुआ है।`,
+      // The prompt line must match the yoga type: a dosha never gets a
+      // "benefit" line, and a benefic yoga never gets a remedy line.
+      pro: cause
+        ? CHALLENGING_PRO[challengingCount++ % CHALLENGING_PRO.length]
+        : BENEFIC_PRO[beneficCount++ % BENEFIC_PRO.length],
+    });
+  };
+
+  for (const y of pick("challenging", 2)) {
+    if (kundli.length >= 2) break;
+    addYoga(y, true);
+  }
+  for (const y of pick("benefic", 1)) {
+    if (kundli.length >= 3) break;
+    addYoga(y, false);
+  }
+
+  const timing = report.timing;
+  if (kundli.length < 4) {
+    const [from, to] = timing.peak1;
+    kundli.push({
+      title: "धन वृद्धि की सटीक उम्र",
+      body: `आपकी कुंडली और हथेली दोनों ${from}–${to} वर्ष के बीच धन वृद्धि का सबसे मजबूत दौर दिखाते हैं — पर इस दौर में सही समय पर सही कदम उठाना जरूरी है।`,
+      pro: BENEFIC_PRO[beneficCount++ % BENEFIC_PRO.length],
+    });
+  }
+  if (kundli.length < 4) {
+    const lucky = timing.luckyAges.slice(0, 2).join(" और ");
+    kundli.push({
+      title: "भाग्यशाली वर्ष",
+      body: `${lucky} वर्ष आपके लिए विशेष हैं — बड़ा निवेश या नया काम शुरू करने के लिए यही समय अनुकूल रहेगा।`,
+      pro: BENEFIC_PRO[beneficCount++ % BENEFIC_PRO.length],
+    });
+  }
+  // Extra fallbacks so sparse charts still show exactly four points.
+  if (kundli.length < 4) {
+    const [from, to] = timing.peak2;
+    kundli.push({
+      title: "दूसरा धन वृद्धि दौर",
+      body: `पहले दौर के बाद ${from}–${to} वर्ष में दूसरा मजबूत धन योग बनता है — दोनों दौरों का सही उपयोग Pro रिपोर्ट में बताया गया है।`,
+      pro: BENEFIC_PRO[beneficCount++ % BENEFIC_PRO.length],
+    });
+  }
+  if (kundli.length < 4) {
+    const [from, to] = timing.moneyStart;
+    kundli.push({
+      title: "धन प्राप्ति की शुरुआत",
+      body: `${from}–${to} वर्ष की उम्र से धन का प्रवाह धीरे-धीरे शुरू होगा — इस दौर में किन कामों को बढ़ाएँ और किनसे बचें, यह Pro में विस्तार से है।`,
+      pro: BENEFIC_PRO[beneficCount++ % BENEFIC_PRO.length],
+    });
+  }
+
+  // Guarantee exactly six: three auspicious marks first, cautions after.
+  // Duplicate prompts are swapped within the same pool (sign lines never land
+  // under a yoga point and vice versa).
+  const varyPros = (points: Free3Point[], pool: string[]) => {
+    let previous = "";
+    return points.map((point) => {
+      if (point.pro !== previous) {
+        previous = point.pro;
+        return point;
+      }
+      const next = pool.find((line) => line !== previous) ?? point.pro;
+      previous = next;
+      return { ...point, pro: next };
+    });
+  };
+
+  const finalSigns = varyPros(signs, [...MARK_PRO, ...CAUTION_PRO]);
+  const finalKundli = varyPros(kundli, [...CHALLENGING_PRO, ...BENEFIC_PRO]);
+
   return {
     paragraphs,
     lockedHeading: "आपकी पूरी रिपोर्ट तैयार हो चुकी है, जिसमें ये बड़े राज़ छिपे हैं:",
     bullets,
     twentyPercent: `${name} जी, यह आपकी रिपोर्ट का केवल 20% था, बाकी विस्तार से Pro में मिलेगा।`,
     cta: `अब तक हजारों लोग इस रिपोर्ट से जीवन की दिशा बदल चुके हैं। ${name} जी, आपने अब तक हज़ारों रुपये ऐसी चीज़ों पर खर्च किए जिनसे कुछ नहीं मिला। भरोसा करके Pro लीजिए — हज़ारों नहीं, मात्र ₹${PDF_PRICE}। पढ़कर आप खुद मानेंगे, हज़ारों की चीज़ ₹${PDF_PRICE} में मिल गई। इसका एक हिस्सा गौ-सेवा और वृक्षारोपण में जाता है।`,
+    signs: finalSigns,
+    signsHeading: "आपकी हथेली में ये 6 विशेष चिह्न हैं",
+    signsFooter: `${name} जी, ये सिर्फ़ चिह्न हैं — इनका असली मतलब, कब फल देंगे और रुकावट कैसे हटेगी, यह सब Pro रिपोर्ट में विस्तार से है।`,
+    kundli: finalKundli,
+    kundliHeading: "आपकी कुंडली के ये संकेत सबसे ज़रूरी हैं",
+    kundliFooter: `${name} जी, ऊपर के योग इसी जन्म-कुंडली से बने हैं। इनका पूरा फल, सटीक दशा और इन्हें ठीक करने का तरीका Pro रिपोर्ट में दिया गया है।`,
   };
 }

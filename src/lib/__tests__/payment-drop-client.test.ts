@@ -37,13 +37,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("payment drop ladder", () => {
-  it("walks SAVE20 → SAVE50 → review and then stops", () => {
-    expect(nextPaymentDropStage(0)).toBe(1);
+describe("payment drop offer", () => {
+  it("goes straight to SAVE50, then review, then stops", () => {
+    expect(nextPaymentDropStage(0)).toBe(2);
     expect(nextPaymentDropStage(1)).toBe(2);
     expect(nextPaymentDropStage(2)).toBe(3);
     expect(nextPaymentDropStage(3)).toBeNull();
-    expect(nextPaymentDropStage(Number.NaN)).toBe(1);
+    expect(nextPaymentDropStage(Number.NaN)).toBe(2);
   });
 
   it("remembers the highest stage per reading", () => {

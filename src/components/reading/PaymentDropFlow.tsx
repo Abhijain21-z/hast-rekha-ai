@@ -6,12 +6,7 @@ import { Clock3, Gift, Loader2, X } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
 import { PDF_PRICE, PHONEPE_ENABLED } from "@/lib/flags";
-import {
-  SAVE20_CODE,
-  SAVE50_CODE,
-  couponPrice,
-  findCoupon,
-} from "@/lib/coupons";
+import { SAVE50_CODE, couponPrice, findCoupon } from "@/lib/coupons";
 import { resolveReportPattern } from "@/lib/report-pattern";
 import {
   clearPendingOrder,
@@ -31,11 +26,10 @@ import {
 } from "@/lib/payment-drop-client";
 import PaymentRecovery from "./free2/PaymentRecovery";
 
-type OfferStage = "save20" | "save50";
+type OfferStage = "save50";
 type Stage = OfferStage | "review" | null;
 
 const OFFERS: Record<OfferStage, { coupon: string; percent: number; stage: PaymentDropStage }> = {
-  save20: { coupon: SAVE20_CODE, percent: 20, stage: 1 },
   save50: { coupon: SAVE50_CODE, percent: 50, stage: 2 },
 };
 
@@ -49,10 +43,9 @@ function offerPrice(couponCode: string): number {
  *
  * Triggered when the reader closes the paywall without paying, presses Back
  * from PhonePe, or returns from a PhonePe checkout without a completed
- * payment. It walks a one-time ladder:
- *   - SAVE20 — Pro at ₹80, 5-minute timer ("Pay Now")
+ * payment. It shows a single one-time offer:
  *   - SAVE50 — Pro at ₹51, 5-minute timer ("Pay Now")
- *   - a private review/feedback ask
+ *   - then a private review/feedback ask
  *
  * The pending-order status check is authoritative: a PAID order unlocks the
  * report immediately, while failed/pending/unknown orders advance the ladder
@@ -119,7 +112,7 @@ export default function PaymentDropFlow({
       setClaimError(null);
       setClaiming(false);
       if (next === "review") setReviewSeq((seq) => seq + 1);
-      if (next === "save20" || next === "save50") {
+      if (next === "save50") {
         const now = Date.now();
         setNowTick(now);
         setEndsAt(now + PAYMENT_DROP_WINDOW_MS);
@@ -137,7 +130,7 @@ export default function PaymentDropFlow({
       return;
     }
     markPaymentDropStage(readingId, next);
-    showStage(next === 1 ? "save20" : next === 2 ? "save50" : "review");
+    showStage(next === 3 ? "review" : "save50");
   }, [readingId, showStage]);
 
   const check = useCallback(
@@ -248,7 +241,7 @@ export default function PaymentDropFlow({
   // Countdown ticks against the wall clock so it stays accurate after the tab
   // is backgrounded or restored from bfcache.
   useEffect(() => {
-    if (stage !== "save20" && stage !== "save50") return;
+    if (stage !== "save50") return;
     const id = window.setInterval(() => setNowTick(Date.now()), 500);
     return () => window.clearInterval(id);
   }, [stage]);
@@ -259,7 +252,7 @@ export default function PaymentDropFlow({
   }, [advanceFlow]);
 
   useEffect(() => {
-    if (stage !== "save20" && stage !== "save50") return;
+    if (stage !== "save50") return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") dismissOffer();
     };
@@ -350,8 +343,7 @@ export default function PaymentDropFlow({
 
   if (!active) return null;
 
-  const offerStage: OfferStage | null =
-    stage === "save20" || stage === "save50" ? stage : null;
+  const offerStage: OfferStage | null = stage === "save50" ? stage : null;
 
   if (typeof document !== "undefined" && offerStage) {
     const offer = OFFERS[offerStage];
@@ -361,7 +353,6 @@ export default function PaymentDropFlow({
     const totalSeconds = Math.ceil(remainingMs / 1000);
     const mm = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
     const ss = String(totalSeconds % 60).padStart(2, "0");
-    const isFirst = offerStage === "save20";
 
     return createPortal(
       <div
@@ -392,20 +383,13 @@ export default function PaymentDropFlow({
 
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400/90">
             ✦{" "}
-            {isFirst
-              ? L({ en: "Special offer for you", hi: "आपके लिए विशेष ऑफ़र" })
-              : L({ en: "Final offer for you", hi: "आपके लिए आखिरी ऑफ़र" })}
+            {L({ en: "Final offer for you", hi: "आपके लिए आखिरी ऑफ़र" })}
           </p>
           <h3 id="payment-drop-title" className="mt-2 font-display text-xl leading-snug text-white sm:text-2xl">
-            {isFirst
-              ? L({
-                  en: "Wait, don't go — we have a special offer for you",
-                  hi: "रुकिए, जाइए नहीं — हमारे पास आपके लिए एक विशेष ऑफ़र है",
-                })
-              : L({
-                  en: "Wait! 50% off — Pro report for just ₹51",
-                  hi: "रुकिए! 50% छूट — Pro रिपोर्ट मात्र ₹51 में",
-                })}
+            {L({
+              en: "Wait! 50% off — Pro report for just ₹51",
+              hi: "रुकिए! 50% छूट — Pro रिपोर्ट मात्र ₹51 में",
+            })}
           </h3>
 
           <div className="mt-4 rounded-2xl border border-gold-400/35 bg-gold-400/[0.08] px-4 py-4">
@@ -415,21 +399,14 @@ export default function PaymentDropFlow({
               </span>
               <span className="font-display text-4xl gold-text">₹{price}</span>
               <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
-                {isFirst
-                  ? L({ en: "20% OFF", hi: "20% छूट" })
-                  : L({ en: "50% OFF", hi: "50% छूट" })}
+                {L({ en: "50% OFF", hi: "50% छूट" })}
               </span>
             </p>
             <p className="mt-2 text-sm font-medium leading-relaxed text-gold-50">
-              {isFirst
-                ? L({
-                    en: "Now not ₹101 — just ₹80 for the Pro report",
-                    hi: "अब ₹101 नहीं, मात्र ₹80 में Pro रिपोर्ट",
-                  })
-                : L({
-                    en: "50% off — now not ₹101, just ₹51 for the Pro report",
-                    hi: "50% छूट — अब ₹101 नहीं, मात्र ₹51 में Pro रिपोर्ट",
-                  })}
+              {L({
+                en: "50% off — now not ₹101, just ₹51 for the Pro report",
+                hi: "50% छूट — अब ₹101 नहीं, मात्र ₹51 में Pro रिपोर्ट",
+              })}
             </p>
             <p className="mt-1.5 text-[11px] text-slate-400">
               {L({

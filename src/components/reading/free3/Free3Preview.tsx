@@ -1,11 +1,66 @@
 "use client";
 
-import { Crown, Lock } from "lucide-react";
+import { Crown, Lock, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
-import { buildFree3 } from "@/lib/free3";
+import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
+
+/** Renders one numbered list of "sign / yoga" points with a Pro line each. */
+function PointBlock({
+  heading,
+  points,
+  footer,
+  icon,
+  onUnlock,
+}: {
+  heading: string;
+  points: Free3Point[];
+  footer: string;
+  icon: React.ReactNode;
+  onUnlock: () => void;
+}) {
+  if (points.length === 0) return null;
+
+  return (
+    <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
+          {icon}
+        </span>
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">{heading}</h3>
+      </div>
+
+      <ol className="mt-4 space-y-4">
+        {points.map((point, i) => (
+          <li key={`${point.title}-${i}`} className="flex gap-3">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-400/15 text-[11px] font-bold text-gold-200">
+              {i + 1}
+            </span>
+            <div className="text-sm leading-relaxed sm:text-[15px]">
+              <p className="font-semibold text-gold-200">{point.title}</p>
+              <p className="mt-1 text-slate-300">{point.body}</p>
+              <p className="mt-1 text-[13px] font-medium text-slate-400">{point.pro}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-5 border-t border-white/10 pt-4">
+        <p className="text-sm leading-relaxed text-slate-300">{footer}</p>
+        <button
+          type="button"
+          onClick={onUnlock}
+          className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200"
+        >
+          <Crown className="h-4 w-4" />
+          Pro रिपोर्ट खोलें — ₹{PDF_PRICE}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /**
  * free3 free report: one continuous, personalised Hindi preview, then the
@@ -22,7 +77,7 @@ export default function Free3Preview({
   onUnlock: () => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report);
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null);
 
   return (
     <section className="mt-10">
@@ -40,6 +95,22 @@ export default function Free3Preview({
           </p>
         ))}
       </div>
+
+      <PointBlock
+        heading={text.signsHeading}
+        points={text.signs}
+        footer={text.signsFooter}
+        icon={<Sparkles className="h-4 w-4 text-gold-200" />}
+        onUnlock={onUnlock}
+      />
+
+      <PointBlock
+        heading={text.kundliHeading}
+        points={text.kundli}
+        footer={text.kundliFooter}
+        icon={<Moon className="h-4 w-4 text-gold-200" />}
+        onUnlock={onUnlock}
+      />
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gradient-to-br from-gold-400/[0.08] via-cosmic-900/75 to-mystic-900/30 p-5 sm:p-7">
         <div className="mandala-bg pointer-events-none absolute inset-0 opacity-20" />
