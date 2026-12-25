@@ -93,6 +93,13 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
+  // Rashifal sends are paused by the owner (follow-up messages only for now,
+  // so the prepaid balance is spent only on payment follow-ups). Set
+  // WHATSAPP_RASHIFAL_ENABLED=1 in the environment to resume them.
+  if (process.env.WHATSAPP_RASHIFAL_ENABLED !== "1") {
+    return NextResponse.json({ ok: true, disabled: true, reason: "rashifal_paused" });
+  }
+
   const url = new URL(req.url);
   const limit = runLimit();
   const sendDate = istDateKey();
