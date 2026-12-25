@@ -417,6 +417,28 @@ export const exitFeedback = pgTable(
   (t) => [index("exit_feedback_created_idx").on(t.createdAt)],
 );
 
+/**
+ * First-party funnel events (form_submit, reading_view, paywall_*, offer_*).
+ * Written by /api/track beacons; read only by the owner to see where readers
+ * drop off. No third-party analytics anywhere on the site.
+ */
+export const funnelEvents = pgTable(
+  "funnel_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    event: varchar("event", { length: 40 }).notNull(),
+    readingId: uuid("reading_id").references(() => readings.id, { onDelete: "set null" }),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    path: varchar("path", { length: 200 }),
+    props: jsonb("props").notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("funnel_events_event_created_idx").on(t.event, t.createdAt),
+    index("funnel_events_reading_created_idx").on(t.readingId, t.createdAt),
+  ],
+);
+
 export const contactMessages = pgTable("contact_messages", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),

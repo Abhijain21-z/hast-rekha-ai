@@ -24,6 +24,7 @@ import {
   PAYMENT_DROP_WINDOW_MS,
   type PaymentDropStage,
 } from "@/lib/payment-drop-client";
+import { trackEvent } from "@/lib/track-client";
 import PaymentRecovery from "./free2/PaymentRecovery";
 
 type OfferStage = "save50";
@@ -116,6 +117,7 @@ export default function PaymentDropFlow({
         const now = Date.now();
         setNowTick(now);
         setEndsAt(now + PAYMENT_DROP_WINDOW_MS);
+        trackEvent("offer_shown", readingId, { price: offerPrice(SAVE50_CODE), coupon: SAVE50_CODE });
       }
       setStage(next);
     },
@@ -247,9 +249,10 @@ export default function PaymentDropFlow({
   }, [stage]);
 
   const dismissOffer = useCallback(() => {
+    trackEvent("offer_dismiss", readingId, { coupon: SAVE50_CODE });
     setStage(null);
     advanceFlow();
-  }, [advanceFlow]);
+  }, [advanceFlow, readingId]);
 
   useEffect(() => {
     if (stage !== "save50") return;
@@ -264,6 +267,7 @@ export default function PaymentDropFlow({
     if (!stage || stage === "review" || claiming) return;
     if (endsAt - Date.now() <= 0) return;
     const offer = OFFERS[stage];
+    trackEvent("offer_claim", readingId, { coupon: offer.coupon, price: offerPrice(offer.coupon) });
     setClaimError(null);
 
     const saved = readPendingOrder(readingId);

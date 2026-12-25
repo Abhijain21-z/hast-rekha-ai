@@ -28,6 +28,7 @@ import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type 
 import PaymentDropFlow from "./PaymentDropFlow";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
+import { trackEvent } from "@/lib/track-client";
 import { copyToClipboard } from "@/lib/clipboard";
 import {
   clearPendingUpi,
@@ -104,6 +105,11 @@ export default function ReadingResult({
     }, Math.max(3_000, remaining));
     return () => window.clearTimeout(id);
   }, [pro, reading.id, reading.createdAt]);
+
+  // Funnel: one reading_view per report page load.
+  useEffect(() => {
+    trackEvent("reading_view", reading.id, { premium: reading.premium, pattern: freePattern });
+  }, [reading.id, reading.premium, freePattern]);
 
   // Cashfree sends the buyer back to /reading/<id>?paid=1&download=1. Show a
   // success banner, start the PDF download as soon as the paid page renders,
