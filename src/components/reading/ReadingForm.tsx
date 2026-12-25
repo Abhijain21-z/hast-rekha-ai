@@ -16,6 +16,7 @@ import { useCitySearch } from "@/lib/use-city-search";
 import { tzLabel } from "@/lib/dto";
 import { FOCUS_OPTIONS, isFocusKey } from "@/lib/focus";
 import { parseTime12, to24Time } from "@/lib/clock";
+import { trackEvent } from "@/lib/track-client";
 
 interface Props { loggedIn: boolean }
 
@@ -182,6 +183,7 @@ export default function ReadingForm({ loggedIn }: Props) {
     }).then(async (res) => {
       if (!res.ok) throw new Error("request failed");
       const data = (await res.json()) as { id: string };
+      trackEvent("form_submit", data.id, { source: "reading_form" });
       return data.id;
     });
     runProgress(request);
@@ -509,6 +511,12 @@ export default function ReadingForm({ loggedIn }: Props) {
               </p>
             )}
 
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
+              {L({
+                en: "Your palm photo is used only to prepare your report — it is never sold or shared.",
+                hi: "आपकी हथेली की फ़ोटो सिर्फ़ आपकी रिपोर्ट बनाने के लिए है — यह कभी बेची या साझा नहीं होती।",
+              })}
+            </p>
             <Button type="submit" size="lg" loading={submitting} className={cn("mt-4 w-full")} icon={<Sparkles className="h-5 w-5" />}>
               {submitting ? t.form.calculating : t.form.submit}
             </Button>

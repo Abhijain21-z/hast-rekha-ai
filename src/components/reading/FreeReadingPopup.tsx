@@ -25,6 +25,7 @@ import { useCitySearch } from "@/lib/use-city-search";
 import { FOCUS_OPTIONS } from "@/lib/focus";
 import { FREE_POPUP_EVENT } from "@/lib/free-popup";
 import { parseTime12, to24Time } from "@/lib/clock";
+import { trackEvent } from "@/lib/track-client";
 
 const STEPS = ["name", "phone", "birth", "place", "about", "focus", "palm"] as const;
 type Step = (typeof STEPS)[number];
@@ -279,6 +280,7 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
       });
       if (!res.ok) throw new Error(`request failed: ${res.status}`);
       const data = (await res.json()) as { id: string };
+      trackEvent("form_submit", data.id, { source: "free_popup" });
       try {
         window.localStorage.setItem(DONE_KEY, "1");
         window.localStorage.setItem(SEEN_KEY, String(Date.now()));

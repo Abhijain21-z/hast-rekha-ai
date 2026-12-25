@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpenCheck, Check, Clock3, Crown, Download, Gift, HeartHandshake, Lock, MessageCircle, Printer, ShieldCheck, Smartphone, X } from "lucide-react";
+import { BookOpenCheck, Check, Clock3, Crown, Download, Gift, HeartHandshake, Lock, MessageCircle, Printer, ShieldCheck, X } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { Button, Input, Label, Modal, cn } from "@/components/ui";
@@ -13,9 +13,7 @@ import {
   GATEWAY_ENABLED,
   PAYU_ENABLED,
   PHONEPE_ENABLED,
-  PDF_PRICE_ANCHOR,
   UPI_DIRECT_ENABLED,
-  ULTRA_PRICE,
 } from "@/lib/flags";
 import { PLAN_PRICES, type PurchasableReportPlan } from "@/lib/plans";
 import {
@@ -42,6 +40,7 @@ import {
   emitPaywallDismissed,
   onPaywallForceClose,
 } from "@/lib/payment-drop-client";
+import { trackEvent } from "@/lib/track-client";
 import { PaymentHelpModal } from "./PaymentHelp";
 import SamplePdfLink from "./SamplePdfLink";
 
@@ -286,6 +285,7 @@ export function ProPaywallModal({
     return initial.apply && findCoupon(initial.code) ? initial.code : "";
   });
   const [couponError, setCouponError] = useState("");
+  const [couponOpen, setCouponOpen] = useState(() => !!couponInput || !!appliedCoupon);
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpIssue, setHelpIssue] = useState<"checkout_closed" | "not_unlocked">("checkout_closed");
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
@@ -301,9 +301,7 @@ export function ProPaywallModal({
         ? [...PREMIUM_PERKS, ...BOOK_PERKS, GRANTH_SPECIAL]
         : [...PREMIUM_PERKS, GUIDE_PERK, GRANTH_SPECIAL];
 
-  const anchor = alreadyPro ? null : plan === "pro" ? PDF_PRICE_ANCHOR : plan === "bundle" ? ULTRA_PRICE : null;
-  const saved = anchor ? anchor - price : 0;
-  const percentOff = anchor ? Math.round((1 - price / anchor) * 100) : 0;
+  // Price is shown plainly — no struck-through anchor or "% off" claims.
 
   const cmpRows: { label: Bi; free: boolean; pro: boolean; bundle: boolean }[] = [
     {
@@ -789,6 +787,12 @@ export function ProPaywallModal({
   function payNow() {
     setPhoneErr("");
     setErr("");
+    trackEvent("checkout_click", readingId, {
+      plan,
+      price,
+      method: UPI_DIRECT_ENABLED ? "upi_direct" : PHONEPE_ENABLED ? "phonepe" : PAYU_ENABLED ? "payu" : GATEWAY_ENABLED ? "cashfree" : "manual",
+      coupon: appliedCoupon || undefined,
+    });
     if (UPI_DIRECT_ENABLED) {
       void payWithUpi();
       return;
@@ -818,6 +822,7 @@ export function ProPaywallModal({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   function dismiss() {
+    trackEvent("paywall_dismiss", readingId, { plan, price });
     emitPaywallDismissed(readingId);
     onClose();
   }
@@ -827,6 +832,15 @@ export function ProPaywallModal({
       if (id === readingId) onCloseRef.current();
     });
   }, [open, readingId]);
+
+  // Funnel: count each paywall open once per open session.
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      trackEvent("paywall_open", readingId, { plan, price });
+    }
+    wasOpenRef.current = open;
+  }, [open, readingId, plan, price]);
 
   return (
     <>
@@ -844,7 +858,6 @@ export function ProPaywallModal({
             <div className="min-w-0">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="font-display text-2xl gold-text">₹{price}</span>
-                {anchor ? <span className="text-xs text-slate-400 line-through">₹{anchor}</span> : null}
                 {coupon ? (
                   <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">{coupon.code}</span>
                 ) : null}
@@ -941,14 +954,8 @@ export function ProPaywallModal({
           </p>
         )}
 
-        {/* Price block: paid plans keep a struck-through anchor. */}
+        {/* Price block: plain one-time price, no anchor/%-off claims. */}
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-gold-400/30 bg-gold-400/10 px-5 py-4">
-          {anchor && (
-            <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400">{t.pro.was}</p>
-              <p className="font-display text-2xl text-slate-400 line-through decoration-rose-400/80 decoration-2">₹{anchor}</p>
-            </div>
-          )}
           <div>
             <p className="font-display text-4xl gold-text">₹{price}</p>
             <p className="text-xs text-slate-400">
@@ -964,13 +971,10 @@ export function ProPaywallModal({
             </p>
           </div>
           <div className="ml-auto flex flex-col items-end gap-1">
-            {anchor ? (
-              <>
-                <span className="rounded-full bg-rose-500/20 px-3 py-1 text-xs font-semibold text-rose-200">
-                  {tpl(t.pro.offPct, { p: percentOff })}
-                </span>
-                <span className="text-xs text-emerald-300">{tpl(t.pro.saveAmt, { a: saved })}</span>
-              </>
+            {coupon ? (
+              <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-200">
+                {L({ en: `${coupon.code} applied`, hi: `${coupon.code} लागू` })}
+              </span>
             ) : (
               <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-200">
                 {alreadyPro
@@ -989,13 +993,22 @@ export function ProPaywallModal({
           </div>
         )}
 
-        {/* Coupon: default price stays the list price until a valid code is applied. */}
+        {/* Coupon: collapsed behind a link. The box opens when a code is
+            handed over (e.g. SAVE50 from the drop flow) or tapped. */}
+        {couponOpen || coupon ? (
         <div className="mt-4 rounded-2xl border border-gold-400/25 bg-gold-400/[0.06] px-4 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
             <label htmlFor="pro-coupon" className="text-xs font-semibold text-gold-200">
               {L({ en: "Have a coupon code?", hi: "कूपन कोड है?" })}
             </label>
-            <span className="text-[11px] text-slate-400">{L({ en: "optional", hi: "वैकल्पिक" })}</span>
+            <span className="text-[11px] text-slate-400">
+              {L({ en: "optional", hi: "वैकल्पिक" })}
+              {!coupon && (
+                <button type="button" onClick={() => setCouponOpen(false)} className="ml-2 underline underline-offset-2 hover:text-slate-200">
+                  {L({ en: "hide", hi: "छुपाएँ" })}
+                </button>
+              )}
+            </span>
           </div>
           <div className="mt-2 flex gap-2">
             <Input
@@ -1053,6 +1066,13 @@ export function ProPaywallModal({
             </p>
           )}
         </div>
+        ) : (
+          <div className="mt-4 text-center">
+            <button type="button" onClick={() => setCouponOpen(true)} className="text-xs font-medium text-gold-200 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-100">
+              {L({ en: "Have a coupon code? Tap to apply it", hi: "कूपन कोड है? यहाँ डालकर छूट पाएँ" })}
+            </button>
+          </div>
+        )}
 
         <div className="mt-5 border-t border-white/10 pt-5">
           {err && <p className="mb-3 text-center text-xs text-rose-300">{err}</p>}
@@ -1095,13 +1115,7 @@ export function ProPaywallModal({
                     </button>
                   )}
                 </div>
-              ) : (
-                <Button className="w-full" size="lg" loading={upiBusy} onClick={payWithUpi} icon={<Smartphone className="h-4 w-4" />}>
-                  {upiBusy
-                    ? L({ en: "Opening your UPI app…", hi: "आपका UPI ऐप खुल रहा है…" })
-                    : tpl(L({ en: "Pay ₹{p} via UPI", hi: "UPI से ₹{p} भुगतान करें" }), { p: price })}
-                </Button>
-              )}
+              ) : null}
 
               <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">
                 {L({
@@ -1174,9 +1188,7 @@ export function ProPaywallModal({
                   </span>
                 </label>
               </div>
-              <Button className="w-full" size="lg" loading={cfBusy} onClick={PHONEPE_ENABLED ? payWithPhonePe : PAYU_ENABLED ? payWithPayu : payWithCashfree} icon={<ShieldCheck className="h-4 w-4" />}>
-                {cfBusy ? t.pro.cfStarting : tpl(t.pro.cfPay, { p: price })}
-              </Button>
+              {/* The pinned footer button runs the same checkout (payNow). */}
               <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">{t.pro.cfNote}</p>
               <button
                 type="button"
