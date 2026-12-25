@@ -51,8 +51,15 @@ async function run(req: Request) {
 
   // Safety switch: the daily cron syncs the sheet immediately, but it will not
   // message real readers until the owner has tested the template and set
-  // OUTREACH_LIVE=true in Vercel. Manual admin sends are still possible.
-  const live = process.env.OUTREACH_LIVE === "true";
+  // OUTREACH_LIVE=true in Vercel. It also stays paused while the env template
+  // still points at the old pro_followup_v4 text: sends resume only once
+  // WHATSAPP_PRO_FOLLOWUP_TEMPLATE_NAME=pro_followup_v8 (approved), so the old
+  // format never goes out after billing is fixed. Manual admin sends are
+  // still possible.
+  const followupTemplate =
+    process.env.WHATSAPP_PRO_FOLLOWUP_TEMPLATE_NAME?.trim() || "pro_followup_v4";
+  const live =
+    process.env.OUTREACH_LIVE === "true" && followupTemplate === "pro_followup_v8";
   const whatsapp = !live && !dryRun
     ? {
         total: 0,
@@ -60,7 +67,7 @@ async function run(req: Request) {
         errors: 0,
         skipped: 0,
         dryRun,
-        error: "OUTREACH_LIVE is not true — WhatsApp send skipped",
+        error: "New follow-up template (pro_followup_v8) not active yet — WhatsApp send skipped",
       }
     : await sendFollowUps({ limit, dryRun }).catch((error) => ({
         total: 0,
