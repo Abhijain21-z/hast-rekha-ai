@@ -5,6 +5,7 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
 import { SITE_URL } from "@/lib/site";
+import { supportWhatsAppNumber } from "@/lib/support";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
 
@@ -79,6 +80,24 @@ export default function Free3Preview({
 }) {
   const { L } = useLang();
   const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null);
+  const faqs = [
+    {
+      q: "Payment के बाद Pro report नहीं मिली तो?",
+      a: "बिल्कुल निश्चिंत रहें। जैसे ही payment complete होगी, तुरंत PDF download हो जाएगी और साथ ही Pro report खुल जाएगी। अगर फिर भी कोई दिक्कत आए, तो हमारी team तुरंत आपकी मदद करेगी।",
+    },
+    {
+      q: "क्या ₹101 कीमत ज़्यादा तो नहीं है?",
+      a: "बिल्कुल नहीं। बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है। आप ख़ुद सोचिए — आपकी कुंडली report की कीमत क्या ₹101 भी नहीं हो सकती?",
+    },
+    {
+      q: "क्या ये report random या fake तो नहीं है?",
+      a: "बिल्कुल नहीं। ये report proper कुंडली और हस्तरेखा software से calculate की जाती है — हर व्यक्ति के लिए अलग, उसकी जन्म-कुंडली और हथेली के हिसाब से बनती है।",
+    },
+    {
+      q: "और कोई प्रश्न हो तो?",
+      a: "कोई भी सवाल हो, हमारी team से सीधे WhatsApp पर बात करें — हम आपकी मदद के लिए यहीं हैं।",
+    },
+  ];
 
   return (
     <section className="mt-10">
@@ -231,6 +250,29 @@ export default function Free3Preview({
               WhatsApp पर दोस्तों को भेजें
             </a>
           </div>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">अक्सर पूछे जाने वाले सवाल (FAQ)</h3>
+        <div className="mt-4 space-y-4">
+          {faqs.map((f) => (
+            <div key={f.q}>
+              <p className="text-sm font-bold text-gold-200">{f.q}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.a}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 border-t border-white/10 pt-4">
+          <a
+            href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe meri hastrekha report ke baare me ek sawal poochna hai.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/[0.08] px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/[0.16]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp पर सवाल पूछें
+          </a>
         </div>
       </div>
     </section>
