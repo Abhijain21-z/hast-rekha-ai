@@ -10,6 +10,7 @@ import blogsUs08 from "@/content/blogs-us-08.json";
 import blogsUs09 from "@/content/blogs-us-09.json";
 import blogsUs10 from "@/content/blogs-us-10.json";
 import blogsDaily from "@/content/blogs-daily.json";
+import blogsLove from "@/content/blogs-love.json";
 import blogsRashi2027 from "@/content/blogs-rashi-2027.json";
 import blogsSingle01 from "@/content/blogs-single-01.json";
 import blogsSingle02 from "@/content/blogs-single-02.json";
@@ -83,7 +84,9 @@ const US_SERIES: Blog[] = [
 ];
 
 export const BLOGS: Blog[] = [
+  ...(blogsDaily as Blog[]),
   ...(blogsRashi2027 as Blog[]),
+  ...(blogsLove as Blog[]),
   ...(blogsLong04 as Blog[]),
   ...(blogsLong05 as Blog[]),
   ...(blogsLong06 as Blog[]),
@@ -97,7 +100,6 @@ export const BLOGS: Blog[] = [
   ...(blogsLong03 as Blog[]),
   ...(blogsSingle01 as Blog[]),
   ...(blogsSingle02 as Blog[]),
-  ...(blogsDaily as Blog[]),
   ...US_SERIES,
   ...(blogsJson as Blog[]),
 ]
