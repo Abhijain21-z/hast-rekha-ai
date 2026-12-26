@@ -15,6 +15,7 @@ import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
 import { inferBhakti } from "./bhakti";
+import { dailyHoroscope, hashString, rashiAt } from "./content";
 
 /** One "special sign" / "kundli signal" line shown below the free preview. */
 export interface Free3Point {
@@ -39,6 +40,18 @@ export interface Free3Content {
   kundliFooter: string;
   /** Isht-dev tendency hint from name, birthplace and nakshatra. */
   bhakti: { title: string; body: string };
+  /** Headline life-area scores (wealth/career/love) as bars. */
+  scores: { label: string; value: number }[];
+  /** Today's lucky strip for the reader's Moon sign. */
+  lucky: { number: number; color: string; day: string };
+  /** Two-line daily rashifal for the reader's Moon sign. */
+  rashifalToday: string;
+  /** Strongest challenging yoga ("" when the chart has none). */
+  rukawatBadge: string;
+  /** One free mini remedy tied to the strongest obstacle. */
+  miniUpay: string;
+  /** Prefilled first line for the WhatsApp share button. */
+  shareHook: string;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -112,7 +125,21 @@ const BENEFIC_PRO = [
   "इस योग की सटीक दशा और पूरा फल Pro रिपोर्ट में है।",
 ];
 
-export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null): Free3Content {
+/** One free mini remedy per challenging yoga (the rest stays locked in Pro). */
+const YOGA_UPAY: Record<string, string> = {
+  "mangal-dosha": "मंगलवार को हनुमान चालीसा पढ़ें और लाल मसूर का दान करें — क्रोध की जल्दबाज़ी ठंडी पड़ेगी।",
+  "kaal-sarp": "शनिवार को सरसों के तेल का दीया जलाएँ और टला काम समय पर पूरा करें — रुका रास्ता आगे बढ़ेगा।",
+  kemadruma: "सोमवार को चंद्रमा को जल अर्पित करें और माँ से नियमित बात करें — मन का अकेलापन हल्का होगा।",
+  "guru-chandal": "गुरुवार को पीले वस्त्र पहनकर गुरुजनों को प्रणाम करें — जल्दबाज़ी के फ़ैसले थमेंगे।",
+  grahan: "पूर्णिमा को चंद्रमा को दुग्ध अर्पित करें और सोने से पहले चिंता लिखकर रखें — मन स्थिर होगा।",
+  shakat: "बुधवार को हरी मूंग का दान करें और दिन की योजना सुबह लिखें — उलझन घटेगी।",
+  "papa-kartari": "शनिवार को काले तिल का दान करें और काम एक-एक करके खत्म करें — दबाव हल्का होगा।",
+  pitra: "पितृपक्ष में पितरों का स्मरण करें और ज़रूरतमंद को भोजन कराएँ — मन का बोझ घटेगा।",
+};
+const GENERIC_UPAY =
+  "शुक्रवार को घी का दीया जलाएँ और एक टला काम बिना टाले पूरा करें — रुका रास्ता खुलेगा।";
+
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -312,6 +339,17 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   const finalKundli = varyPros(kundli, [...CHALLENGING_PRO, ...BENEFIC_PRO]);
   const bhakti = inferBhakti(fullName, placeName, advanced?.lagna?.nakshatra ?? null);
 
+  const rashiIdx =
+    typeof moonRashi === "number"
+      ? moonRashi
+      : typeof advanced?.lagna?.sign === "number"
+        ? advanced.lagna.sign
+        : hashString(fullName) % 12;
+  const daily = dailyHoroscope(rashiIdx);
+  const rashiInfo = rashiAt(rashiIdx);
+  const topChallenging = pick("challenging", 1)[0];
+  const topBenefic = pick("benefic", 1)[0];
+
   return {
     paragraphs,
     lockedHeading: "आपकी पूरी रिपोर्ट तैयार हो चुकी है, जिसमें ये बड़े राज़ छिपे हैं:",
@@ -325,5 +363,17 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     kundliHeading: "आपकी कुंडली के ये संकेत सबसे ज़रूरी हैं",
     kundliFooter: `${name} जी, ऊपर के योग इसी जन्म-कुंडली से बने हैं। इनका पूरा फल, सटीक दशा और इन्हें ठीक करने का तरीका Pro रिपोर्ट में दिया गया है।`,
     bhakti,
+    scores: [
+      { label: "धन", value: report.scores.wealth },
+      { label: "करियर", value: report.scores.career },
+      { label: "प्रेम", value: report.scores.love },
+    ],
+    lucky: { number: daily.luckyNumber, color: daily.luckyColor.hi, day: rashiInfo.lucky.day.hi },
+    rashifalToday: daily.message.hi,
+    rukawatBadge: topChallenging?.name.hi ?? "",
+    miniUpay: topChallenging ? (YOGA_UPAY[topChallenging.key] ?? GENERIC_UPAY) : GENERIC_UPAY,
+    shareHook: topBenefic
+      ? `${name} जी की कुंडली में ${topBenefic.name.hi} बना है — अपनी free prediction देखें:`
+      : `${name} जी की free हस्तरेखा prediction तैयार है — अपनी prediction देखें:`,
   };
 }

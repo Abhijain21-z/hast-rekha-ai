@@ -1,9 +1,10 @@
 "use client";
 
-import { Crown, Lock, Moon, Sparkles } from "lucide-react";
+import { Crown, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
+import { SITE_URL } from "@/lib/site";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
 
@@ -77,7 +78,7 @@ export default function Free3Preview({
   onUnlock: () => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName);
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null);
 
   return (
     <section className="mt-10">
@@ -94,6 +95,33 @@ export default function Free3Preview({
             {paragraph}
           </p>
         ))}
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी ताक़त के नंबर</h3>
+        <div className="mt-4 space-y-3">
+          {text.scores.map((s) => (
+            <div key={s.label}>
+              <div className="flex items-baseline justify-between text-xs">
+                <span className="font-semibold text-slate-200">{s.label}</span>
+                <span className="font-bold text-gold-200">{s.value}/100</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-white/10">
+                <div className="h-2 rounded-full bg-gradient-to-r from-gold-400 to-amber-300" style={{ width: `${s.value}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आज के लिए</h3>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-gold-200">Lucky Number: {text.lucky.number}</span>
+          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-slate-200">रंग: {text.lucky.color}</span>
+          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-slate-200">शुभ दिन: {text.lucky.day}</span>
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">{text.rashifalToday}</p>
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
@@ -115,6 +143,13 @@ export default function Free3Preview({
         icon={<Sparkles className="h-4 w-4 text-gold-200" />}
         onUnlock={onUnlock}
       />
+
+      <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-rose-400/25 bg-rose-500/[0.06] p-5">
+        {text.rukawatBadge && (
+          <p className="text-sm font-bold text-rose-200">सबसे बड़ी रुकावट: {text.rukawatBadge}</p>
+        )}
+        <p className="text-sm leading-relaxed text-slate-300">एक छोटा उपाय (free): {text.miniUpay}</p>
+      </div>
 
       <PointBlock
         heading={text.kundliHeading}
@@ -166,6 +201,15 @@ export default function Free3Preview({
                 hi: `प्रो रिपोर्ट अनलॉक करें – ₹${PDF_PRICE}`,
               })}
             </button>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`${text.shareHook} ${SITE_URL}/reading/${reading.id}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/[0.08] px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/[0.16]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp पर दोस्तों को भेजें
+            </a>
           </div>
         </div>
       </div>
