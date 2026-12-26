@@ -159,3 +159,54 @@ export function clearPaymentDropStage(readingId: string): void {
     // Ignore.
   }
 }
+
+const OFFER_PREFIX = "hr-payment-drop-offer:";
+const memoryOffers = new Map<string, number>();
+
+/**
+ * Persist the SAVE50 window end so the sticky buy bar can keep the ₹51
+ * price (with countdown) alive after the offer popup is dismissed.
+ */
+export function markSave50Offer(readingId: string, expiresAt: number): void {
+  memoryOffers.set(readingId, expiresAt);
+  const ls = storage();
+  if (!ls) return;
+  try {
+    ls.setItem(OFFER_PREFIX + readingId, String(expiresAt));
+  } catch {
+    // Private mode: the in-memory mirror still covers this visit.
+  }
+}
+
+/** Saved SAVE50 expiry for this reading, or null when absent/expired. */
+export function readSave50Offer(readingId: string): number | null {
+  const now = Date.now();
+  const mem = memoryOffers.get(readingId);
+  if (mem && mem > now) return mem;
+  const ls = storage();
+  if (!ls) return null;
+  try {
+    const raw = ls.getItem(OFFER_PREFIX + readingId);
+    const exp = raw ? Number(raw) : NaN;
+    if (Number.isFinite(exp) && exp > now) {
+      memoryOffers.set(readingId, exp);
+      return exp;
+    }
+    if (raw) ls.removeItem(OFFER_PREFIX + readingId);
+  } catch {
+    // Ignore storage errors; treat as no active offer.
+  }
+  return null;
+}
+
+/** Drop the persisted SAVE50 window (paid or unlocked). */
+export function clearSave50Offer(readingId: string): void {
+  memoryOffers.delete(readingId);
+  const ls = storage();
+  if (!ls) return;
+  try {
+    ls.removeItem(OFFER_PREFIX + readingId);
+  } catch {
+    // Ignore.
+  }
+}

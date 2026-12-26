@@ -16,8 +16,10 @@ import {
 } from "@/lib/pending-order-client";
 import {
   clearPaymentDropStage,
+  clearSave50Offer,
   emitPaywallForceClose,
   markPaymentDropStage,
+  markSave50Offer,
   nextPaymentDropStage,
   onPaywallDismissed,
   paymentDropStageShown,
@@ -102,7 +104,7 @@ export default function PaymentDropFlow({
   useEffect(() => {
     if (active) return;
     clearPendingOrder(undefined, readingId);
-    clearPaymentDropStage(readingId);
+    clearPaymentDropStage(readingId); clearSave50Offer(readingId);
   }, [active, readingId]);
 
   const showStage = useCallback(
@@ -117,6 +119,7 @@ export default function PaymentDropFlow({
         const now = Date.now();
         setNowTick(now);
         setEndsAt(now + PAYMENT_DROP_WINDOW_MS);
+        markSave50Offer(readingId, now + PAYMENT_DROP_WINDOW_MS);
         trackEvent("offer_shown", readingId, { price: offerPrice(SAVE50_CODE), coupon: SAVE50_CODE });
       }
       setStage(next);
@@ -164,7 +167,7 @@ export default function PaymentDropFlow({
         if (!aliveRef.current) return;
         if (status === "PAID") {
           clearPendingOrder(saved.orderId);
-          clearPaymentDropStage(readingId);
+          clearPaymentDropStage(readingId); clearSave50Offer(readingId);
           if (!unlockedRef.current) {
             unlockedRef.current = true;
             setStage(null);

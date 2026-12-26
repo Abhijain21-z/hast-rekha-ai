@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clearPaymentDropStage,
+  clearSave50Offer,
   markPaymentDropStage,
+  markSave50Offer,
   nextPaymentDropStage,
   paymentDropStageShown,
+  readSave50Offer,
 } from "../payment-drop-client";
 
 function fakeLocalStorage(): Storage {
@@ -73,5 +76,16 @@ describe("payment drop offer", () => {
     markPaymentDropStage(READING_ID, 3);
     clearPaymentDropStage(READING_ID);
     expect(paymentDropStageShown(READING_ID)).toBe(0);
+  });
+
+  it("keeps the SAVE50 window alive for the sticky bar until it expires", () => {
+    expect(readSave50Offer(READING_ID)).toBeNull();
+    markSave50Offer(READING_ID, Date.now() + 60_000);
+    expect(readSave50Offer(READING_ID)).toBeGreaterThan(Date.now());
+    vi.advanceTimersByTime(61_000);
+    expect(readSave50Offer(READING_ID)).toBeNull();
+    markSave50Offer(READING_ID, Date.now() + 60_000);
+    clearSave50Offer(READING_ID);
+    expect(readSave50Offer(READING_ID)).toBeNull();
   });
 });

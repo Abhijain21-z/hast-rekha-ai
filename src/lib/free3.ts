@@ -52,6 +52,8 @@ export interface Free3Content {
   miniUpay: string;
   /** Prefilled first line for the WhatsApp share button. */
   shareHook: string;
+  /** Peak-money golden phase label, e.g. "36–40 वर्ष". */
+  goldenPhase: string;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -375,5 +377,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     shareHook: topBenefic
       ? `${name} जी की कुंडली में ${topBenefic.name.hi} बना है — अपनी free prediction देखें:`
       : `${name} जी की free हस्तरेखा prediction तैयार है — अपनी prediction देखें:`,
+    goldenPhase: `${report.timing.peak1[0]}–${report.timing.peak1[1]} वर्ष`,
   };
 }
