@@ -31,7 +31,7 @@ export default function Free3Reading({
         <Free3Preview
           reading={reading}
           report={report}
-          onUnlock={() => onUnlock("pro")}
+          onUnlock={(plan, coupon) => onUnlock(plan, coupon)}
         />
       }
     />

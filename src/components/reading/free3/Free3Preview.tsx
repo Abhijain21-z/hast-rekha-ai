@@ -163,7 +163,7 @@ export default function Free3Preview({
 }: {
   reading: ReadingDTO;
   report: PalmReport;
-  onUnlock: () => void;
+  onUnlock: (plan?: "pro" | "bundle", coupon?: string) => void;
 }) {
   const { L } = useLang();
   const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes));
@@ -174,6 +174,32 @@ export default function Free3Preview({
     { key: "later", label: "बाद में सोचूँगा" },
     { key: "not_found", label: "मुझे वो मिला ही नहीं जो चाहिए था" },
   ];
+  const pollReplies: Record<string, { title: string; text: string; ctaLabel: string; coupon?: string; href?: string }> = {
+    got_it: {
+      title: "बहुत बढ़िया!",
+      text: "खुशी हुई कि free report से काम बन गया। अगर और गहराई चाहिए — 115 सवालों के विस्तृत उत्तर Pro में हैं, सिर्फ़ ₹101 में।",
+      ctaLabel: "Pro report देखें — ₹101",
+    },
+    price: {
+      title: "कीमत पर एक सच",
+      text: "बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है — आपकी पूरी कुंडली report यहाँ सिर्फ़ ₹101 में, और आपके लिए ₹51 में lock है।",
+      ctaLabel: "₹51 में Unlock करें",
+      coupon: "SAVE50",
+    },
+    later: {
+      title: "कोई बात नहीं",
+      text: "आपकी free report save है — कभी भी वापस आकर पढ़ सकते हैं। बस ध्यान रहे, ₹51 वाला ऑफ़र सिर्फ़ आज के लिए है।",
+      ctaLabel: "₹51 में Unlock करें",
+      coupon: "SAVE50",
+    },
+    not_found: {
+      title: "समझ गए",
+      text: "आपको जो चाहिए था वो शायद नीचे के 50 सवालों की list में होगा — हर सवाल का विस्तृत उत्तर Pro report में आपकी ही हथेली-कुंडली से बनता है।",
+      ctaLabel: "50 सवाल देखें",
+      href: "#top50",
+    },
+  };
+  const pollReply = pollDone ? pollReplies[pollDone] : null;
   const faqs = [
     {
       q: "Payment के बाद Pro report नहीं मिली तो?",
@@ -271,7 +297,7 @@ export default function Free3Preview({
         <p className="mt-3 text-[11px] text-slate-500">विस्तार और बाकी सभी प्रश्नों के उत्तर के लिए Pro plan लें — सिर्फ़ ₹101।</p>
       </div>
 
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+      <div id="top50" className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
         <p className="text-sm leading-relaxed text-slate-200">
           आप जिन प्रश्नों के उत्तर जानने के लिए यहाँ आए हैं, वो नीचे दिए गए 50 प्रश्नों में से हैं। इन सभी के उत्तर विस्तार से Pro report में मात्र ₹101 दक्षिणा राशि में आपको मिल जाएँगे।
         </p>
@@ -298,8 +324,27 @@ export default function Free3Preview({
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>
-        {pollDone ? (
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">धन्यवाद! आपकी राय note कर ली गई है।</p>
+        {pollDone && pollReply ? (
+          <div className="mt-2">
+            <p className="text-sm font-bold text-gold-200">{pollReply.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">{pollReply.text}</p>
+            {pollReply.href ? (
+              <a
+                href={pollReply.href}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/[0.08] px-5 py-2.5 text-sm font-semibold text-gold-100 transition hover:bg-gold-400/[0.16]"
+              >
+                {pollReply.ctaLabel}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onUnlock("pro", pollReply.coupon)}
+                className="btn-gold mt-3 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+              >
+                {pollReply.ctaLabel}
+              </button>
+            )}
+          </div>
         ) : (
           <>
             <p className="mt-1 text-sm leading-relaxed text-slate-300">आप free report में क्या ढूँढ रहे थे?</p>
@@ -389,7 +434,7 @@ export default function Free3Preview({
           <div className="mt-5 flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={onUnlock}
+              onClick={() => onUnlock()}
               className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:w-auto sm:text-base"
             >
               <Crown className="h-4 w-4" />
