@@ -16,6 +16,7 @@ const EVENTS = new Set([
   "offer_shown",
   "offer_dismiss",
   "offer_claim",
+  "exit_poll",
 ]);
 
 function sanitizeProps(input: unknown): Record<string, string | number | boolean | null> {

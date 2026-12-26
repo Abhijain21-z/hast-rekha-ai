@@ -1,11 +1,15 @@
 "use client";
 
+import { useState } from "react";
+
 import { Crown, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
 import { SITE_URL } from "@/lib/site";
 import { supportWhatsAppNumber } from "@/lib/support";
+import { parseFocus } from "@/lib/focus";
+import { trackEvent } from "@/lib/track-client";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
 
@@ -79,7 +83,14 @@ export default function Free3Preview({
   onUnlock: () => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null);
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes));
+  const [pollDone, setPollDone] = useState<string | null>(null);
+  const pollOptions = [
+    { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
+    { key: "price", label: "कीमत ज़्यादा लगी" },
+    { key: "later", label: "बाद में सोचूँगा" },
+    { key: "not_found", label: "मुझे वो मिला ही नहीं जो चाहिए था" },
+  ];
   const faqs = [
     {
       q: "Payment के बाद Pro report नहीं मिली तो?",
@@ -101,6 +112,12 @@ export default function Free3Preview({
 
   return (
     <section className="mt-10">
+      {text.focusAnswer && (
+        <div className="mx-auto mb-6 max-w-3xl rounded-3xl border border-gold-400/40 bg-gold-400/[0.08] p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">आपके सवाल का सीधा जवाब</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-100 sm:text-[15px]">{text.focusAnswer}</p>
+        </div>
+      )}
       <div className="mx-auto max-w-3xl">
         {text.paragraphs.map((paragraph, i) => (
           <p
@@ -253,6 +270,32 @@ export default function Free3Preview({
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>
+        {pollDone ? (
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">धन्यवाद! आपकी राय note कर ली गई है।</p>
+        ) : (
+          <>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">आप free report में क्या ढूँढ रहे थे?</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {pollOptions.map((o) => (
+                <button
+                  key={o.key}
+                  type="button"
+                  onClick={() => {
+                    setPollDone(o.key);
+                    trackEvent("exit_poll", reading.id, { reason: o.key });
+                  }}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-400/50 hover:text-gold-100"
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">

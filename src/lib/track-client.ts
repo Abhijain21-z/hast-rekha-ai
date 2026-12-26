@@ -15,7 +15,8 @@ export type FunnelEvent =
   | "checkout_click"
   | "offer_shown"
   | "offer_dismiss"
-  | "offer_claim";
+  | "offer_claim"
+  | "exit_poll";
 
 export function trackEvent(
   event: FunnelEvent,
