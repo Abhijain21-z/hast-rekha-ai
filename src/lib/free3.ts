@@ -14,6 +14,7 @@
 import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
+import { inferBhakti } from "./bhakti";
 
 /** One "special sign" / "kundli signal" line shown below the free preview. */
 export interface Free3Point {
@@ -36,6 +37,8 @@ export interface Free3Content {
   kundli: Free3Point[];
   kundliHeading: string;
   kundliFooter: string;
+  /** Isht-dev tendency hint from name, birthplace and nakshatra. */
+  bhakti: { title: string; body: string };
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -109,7 +112,7 @@ const BENEFIC_PRO = [
   "इस योग की सटीक दशा और पूरा फल Pro रिपोर्ट में है।",
 ];
 
-export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null): Free3Content {
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -307,6 +310,7 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
 
   const finalSigns = varyPros(signs, [...MARK_PRO, ...CAUTION_PRO]);
   const finalKundli = varyPros(kundli, [...CHALLENGING_PRO, ...BENEFIC_PRO]);
+  const bhakti = inferBhakti(fullName, placeName, advanced?.lagna?.nakshatra ?? null);
 
   return {
     paragraphs,
@@ -320,5 +324,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     kundli: finalKundli,
     kundliHeading: "आपकी कुंडली के ये संकेत सबसे ज़रूरी हैं",
     kundliFooter: `${name} जी, ऊपर के योग इसी जन्म-कुंडली से बने हैं। इनका पूरा फल, सटीक दशा और इन्हें ठीक करने का तरीका Pro रिपोर्ट में दिया गया है।`,
+    bhakti,
   };
 }
