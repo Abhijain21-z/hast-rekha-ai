@@ -15,6 +15,7 @@ import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
 import { inferBhakti } from "./bhakti";
+import { focusOption } from "./focus";
 import { dailyHoroscope, hashString, rashiAt } from "./content";
 
 /** One "special sign" / "kundli signal" line shown below the free preview. */
@@ -58,6 +59,8 @@ export interface Free3Content {
   dateTeaser: string;
   /** One-line marriage-timing teaser from the palm timing years. */
   partnerLine: string;
+  /** Direct answer for the concern the reader picked on the form ("" if none). */
+  focusAnswer: string;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -145,7 +148,7 @@ const YOGA_UPAY: Record<string, string> = {
 const GENERIC_UPAY =
   "शुक्रवार को घी का दीया जलाएँ और एक टला काम बिना टाले पूरा करें — रुका रास्ता खुलेगा।";
 
-export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null): Free3Content {
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null, focus?: string | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -368,6 +371,21 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
       : "आपकी कुंडली का अगला बड़ा दौर जल्द आने वाला है — उसका सही समय और पूरा फल Pro में विस्तार से है।";
   const [marriageFrom, marriageTo] = report.timing.marriage;
   const partnerLine = `विवाह का संकेत: ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है — साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
+  const fOpt = focusOption(focus);
+  let focusAnswer = "";
+  if (fOpt) {
+    const fScore = report.scores[fOpt.area];
+    const peakLabel = `${report.timing.peak1[0]}–${report.timing.peak1[1]} वर्ष`;
+    if (focus === "career") {
+      focusAnswer = `करियर पर सीधा संकेत: भाग्य रेखा ${line("fate")} है, करियर score ${fScore}/100 — सबसे मजबूत दौर ${peakLabel} में दिखता है। बाकी विस्तार Pro में है।`;
+    } else if (focus === "money") {
+      focusAnswer = `धन पर सीधा संकेत: धन त्रिभुज ${moneyTriangle} है, धन score ${fScore}/100 — सबसे बड़ी बढ़त ${peakLabel} में दिखती है। बाकी विस्तार Pro में है।`;
+    } else if (focus === "marriage" || focus === "love") {
+      focusAnswer = `प्रेम पर सीधा संकेत: हृदय रेखा ${line("heart")} है — ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है। साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
+    } else {
+      focusAnswer = `${fOpt.label.hi} पर सीधा संकेत: score ${fScore}/100 है — इस क्षेत्र का विस्तार, सही समय और उपाय Pro में विस्तार से है।`;
+    }
+  }
 
   return {
     paragraphs,
@@ -397,5 +415,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     goldenPhase: `${report.timing.peak1[0]}–${report.timing.peak1[1]} वर्ष`,
     dateTeaser,
     partnerLine,
+    focusAnswer,
   };
 }
