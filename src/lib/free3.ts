@@ -54,6 +54,10 @@ export interface Free3Content {
   shareHook: string;
   /** Peak-money golden phase label, e.g. "36–40 वर्ष". */
   goldenPhase: string;
+  /** Concrete dasha date teaser (current → next mahadasha). */
+  dateTeaser: string;
+  /** One-line marriage-timing teaser from the palm timing years. */
+  partnerLine: string;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -351,6 +355,19 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   const rashiInfo = rashiAt(rashiIdx);
   const topChallenging = pick("challenging", 1)[0];
   const topBenefic = pick("benefic", 1)[0];
+  const fmtD = (iso?: string) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "" : `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  };
+  const curMaha = advanced?.dasha?.current?.maha;
+  const nextMaha = advanced?.dasha?.upcoming?.[0];
+  const dateTeaser =
+    curMaha && nextMaha
+      ? `आपकी ${curMaha.lordName.hi} महादशा ${fmtD(curMaha.end)} तक चलेगी — इसके बाद ${nextMaha.lordName.hi} का दौर ${fmtD(nextMaha.start)} से शुरू होगा। दोनों दौरों का पूरा फल Pro में है।`
+      : "आपकी कुंडली का अगला बड़ा दौर जल्द आने वाला है — उसका सही समय और पूरा फल Pro में विस्तार से है।";
+  const [marriageFrom, marriageTo] = report.timing.marriage;
+  const partnerLine = `विवाह का संकेत: ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है — साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
 
   return {
     paragraphs,
@@ -378,5 +395,7 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
       ? `${name} जी की कुंडली में ${topBenefic.name.hi} बना है — अपनी free prediction देखें:`
       : `${name} जी की free हस्तरेखा prediction तैयार है — अपनी prediction देखें:`,
     goldenPhase: `${report.timing.peak1[0]}–${report.timing.peak1[1]} वर्ष`,
+    dateTeaser,
+    partnerLine,
   };
 }
