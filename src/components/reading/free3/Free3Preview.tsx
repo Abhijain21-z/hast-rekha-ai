@@ -271,6 +271,23 @@ export default function Free3Preview({
         <p className="mt-3 text-[11px] text-slate-500">विस्तार और बाकी सभी प्रश्नों के उत्तर के लिए Pro plan लें — सिर्फ़ ₹101।</p>
       </div>
 
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <p className="text-sm leading-relaxed text-slate-200">
+          आप जिन प्रश्नों के उत्तर जानने के लिए यहाँ आए हैं, वो नीचे दिए गए 50 प्रश्नों में से हैं। इन सभी के उत्तर विस्तार से Pro report में मात्र ₹101 दक्षिणा राशि में आपको मिल जाएँगे।
+        </p>
+        <h3 className="mt-4 font-display text-2xl leading-snug text-white sm:text-3xl">HastrekhaAI – Top 50 Palmistry Questions</h3>
+        {TOP50.map((cat) => (
+          <div key={cat.title} className="mt-4">
+            <p className="text-sm font-bold text-gold-200">{cat.title}</p>
+            <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-300" start={cat.start}>
+              {cat.qs.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+
       <PointBlock
         heading={text.signsHeading}
         points={text.signs}
@@ -322,7 +339,7 @@ export default function Free3Preview({
               <div className="h-2.5 w-4/5 rounded bg-white/15 blur-[3px]" />
               <div className="h-2.5 w-3/5 rounded bg-white/10 blur-[3px]" />
             </div>
-            <p className="mt-3 text-[11px] text-slate-500">Unlock करने पर यही पृष्ठ साफ़ दिखेगा — करीब 20 पृष्ठ, 12 जीवन-क्षेत्र, 5 साल का रोडमैप।</p>
+            <p className="mt-3 text-[11px] text-slate-500">Unlock करने पर यही पृष्ठ साफ़ दिखेगा — करीब 28 पृष्ठ, 12 जीवन-क्षेत्र, 5 साल का रोडमैप।</p>
           </div>
 
           <ul className="mt-5 space-y-4">
@@ -417,22 +434,7 @@ export default function Free3Preview({
         </div>
       </div>
 
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <p className="text-sm leading-relaxed text-slate-200">
-          आप जिन प्रश्नों के उत्तर जानने के लिए यहाँ आए हैं, वो नीचे दिए गए 50 प्रश्नों में से हैं। इन सभी के उत्तर विस्तार से Pro report में मात्र ₹101 दक्षिणा राशि में आपको मिल जाएँगे।
-        </p>
-        <h3 className="mt-4 font-display text-base leading-snug text-white sm:text-lg">HastrekhaAI – Top 50 Palmistry Questions</h3>
-        {TOP50.map((cat) => (
-          <div key={cat.title} className="mt-4">
-            <p className="text-sm font-bold text-gold-200">{cat.title}</p>
-            <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-300" start={cat.start}>
-              {cat.qs.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
+
     </section>
   );
 }

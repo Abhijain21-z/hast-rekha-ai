@@ -8,8 +8,8 @@ import { supportWhatsAppNumber } from "@/lib/support";
 
 /**
  * free2 sample section, placed directly under the free prediction.
- * Shows the real 17-page sample report as page images inside one fixed-height
- * scrollable box. Images are used instead of a PDF iframe because Chrome on
+ * Shows the real sample report as page images inside one fixed-height
+ * scrollable box (the complete Pro report now runs to about 28 pages). Images are used instead of a PDF iframe because Chrome on
  * Android and Safari on iOS do not render PDFs inline — they only offer a
  * download — and the built-in viewer can paint blank inside a dark theme.
  */
@@ -53,12 +53,12 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
             </p>
           </div>
 
-          {/* All 17 pages scroll inside one fixed-height box, rendered as images
+          {/* Sample pages scroll inside one fixed-height box, rendered as images
               so they display inline on every phone and desktop browser. */}
           <div className="mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-cosmic-950 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
             <div
               role="region"
-              aria-label={L({ en: "Sample Pro report — scroll all 17 pages", hi: "सैंपल Pro रिपोर्ट — सभी 17 पेज स्क्रॉल करें" })}
+              aria-label={L({ en: "Sample Pro report — scroll the sample pages", hi: "सैंपल Pro रिपोर्ट — सैंपल पेज स्क्रॉल करें" })}
               className="max-h-[440px] space-y-2 overflow-y-auto overscroll-contain rounded-xl sm:max-h-[560px]"
             >
               {SAMPLE_PAGES.map((src, index) => (
@@ -67,8 +67,8 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
                   key={src}
                   src={src}
                   alt={L({
-                    en: `Sample Pro report page ${index + 1} of 17`,
-                    hi: `सैंपल Pro रिपोर्ट पेज ${index + 1} / 17`,
+                    en: `Sample Pro report page ${index + 1}`,
+                    hi: `सैंपल Pro रिपोर्ट पेज ${index + 1}`,
                   })}
                   width={827}
                   height={1170}
@@ -81,8 +81,8 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
           </div>
           <p className="mt-2 text-center text-[11px] text-slate-500">
             {L({
-              en: "Scroll inside the box to see all 17 pages. Want the file itself?",
-              hi: "बॉक्स के अंदर स्क्रॉल करके सभी 17 पेज देखें। पूरी PDF फ़ाइल चाहिए?",
+              en: "Scroll inside the box to see the sample pages. Your complete report runs to about 28 pages — including answers to 115 questions. Want the file itself?",
+              hi: "बॉक्स के अंदर स्क्रॉल करके सैंपल पेज देखें। आपकी पूरी report करीब 28 पेज की होगी — 115 प्रश्नों के उत्तर सहित। पूरी PDF फ़ाइल चाहिए?",
             })}{" "}
             <Link
               href="/sample-amuk-report.pdf"
