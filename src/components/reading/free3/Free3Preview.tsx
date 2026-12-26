@@ -77,7 +77,7 @@ export default function Free3Preview({
   onUnlock: () => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null);
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName);
 
   return (
     <section className="mt-10">
@@ -94,6 +94,18 @@ export default function Free3Preview({
             {paragraph}
           </p>
         ))}
+      </div>
+
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
+            <Sparkles className="h-4 w-4 text-gold-200" />
+          </span>
+          <div>
+            <h3 className="font-display text-base leading-snug text-white sm:text-lg">{text.bhakti.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300 sm:text-[15px]">{text.bhakti.body}</p>
+          </div>
+        </div>
       </div>
 
       <PointBlock
