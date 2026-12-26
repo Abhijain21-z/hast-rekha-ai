@@ -26,6 +26,7 @@ import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import PaymentDropFlow from "./PaymentDropFlow";
+import { readSave50Offer } from "@/lib/payment-drop-client";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
 import { trackEvent } from "@/lib/track-client";
@@ -158,6 +159,26 @@ export default function ReadingResult({
     setPaywallPlan(null);
     setPaywallCoupon(null);
   };
+
+  // Persistent SAVE50 sticky offer: while the back-out window is alive, the
+  // bottom bar keeps the ₹51 price with a live countdown (even after the
+  // popup is dismissed), so the discount never has to be re-earned.
+  const [offerEndsAt, setOfferEndsAt] = useState<number | null>(null);
+  const [offerNow, setOfferNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (pro) return;
+    const sync = () => {
+      const exp = readSave50Offer(reading.id);
+      setOfferEndsAt((prev) => (prev === exp ? prev : exp));
+      if (exp) setOfferNow(Date.now());
+    };
+    sync();
+    const id = window.setInterval(sync, 1000);
+    return () => window.clearInterval(id);
+  }, [pro, reading.id]);
+  const offerRemainMs = offerEndsAt ? Math.max(0, offerEndsAt - offerNow) : 0;
+  const offerMm = String(Math.floor(offerRemainMs / 60000)).padStart(2, "0");
+  const offerSs = String(Math.floor((offerRemainMs % 60000) / 1000)).padStart(2, "0");
 
   // The browser's own Ctrl+P must not print an unpaid report either. The
   // beforeprint hook swaps the report for a paywall notice in the print output.
@@ -778,17 +799,25 @@ export default function ReadingResult({
                 {L({ en: "Your full report is locked", hi: "आपकी पूरी रिपोर्ट लॉक है" })}
               </p>
               <p className="font-display text-lg leading-tight text-white">
-                ₹{PDF_PRICE} <span className="text-xs font-normal text-slate-400">{L({ en: "one-time", hi: "एक बार" })}</span>
+                {offerEndsAt ? (
+                  <>
+                    ₹51 <span className="text-xs font-normal text-emerald-300">{offerMm}:{offerSs} बचा</span>
+                  </>
+                ) : (
+                  <>
+                    ₹{PDF_PRICE} <span className="text-xs font-normal text-slate-400">{L({ en: "one-time", hi: "एक बार" })}</span>
+                  </>
+                )}
               </p>
             </div>
             <button
               type="button"
-              onClick={() => openPaywall("pro")}
+              onClick={() => (offerEndsAt ? openPaywall("pro", "SAVE50") : openPaywall("pro"))}
               className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
             >
               <Crown className="h-4 w-4" />
-              <span className="hidden sm:inline">{L({ en: `Unlock full report — ₹${PDF_PRICE}`, hi: `पूरी रिपोर्ट अनलॉक करें — ₹${PDF_PRICE}` })}</span>
-              <span className="sm:hidden">{L({ en: `Unlock — ₹${PDF_PRICE}`, hi: `अनलॉक — ₹${PDF_PRICE}` })}</span>
+              <span className="hidden sm:inline">{offerEndsAt ? L({ en: `Unlock at ₹51 — ${offerMm}:${offerSs} left`, hi: `₹51 में अनलॉक करें — ${offerMm}:${offerSs} बचा` }) : L({ en: `Unlock full report — ₹${PDF_PRICE}`, hi: `पूरी रिपोर्ट अनलॉक करें — ₹${PDF_PRICE}` })}</span>
+              <span className="sm:hidden">{offerEndsAt ? L({ en: `Unlock ₹51 — ${offerMm}:${offerSs}`, hi: `₹51 अनलॉक — ${offerMm}:${offerSs}` }) : L({ en: `Unlock — ₹${PDF_PRICE}`, hi: `अनलॉक — ₹${PDF_PRICE}` })}</span>
             </button>
           </div>
         </div>
@@ -808,8 +837,8 @@ export default function ReadingResult({
         }}
       />
 
-      {/* Back-from-payment / paywall-dismissed ladder while the report is locked:
-          SAVE20 ₹80 (5 min) → SAVE50 ₹51 (5 min) → private review ask. */}
+      {/* Back-from-payment / paywall-dismissed offer while the report is
+          locked: SAVE50 ₹51 (5 min, sticky bar keeps it alive) → review ask. */}
       <PaymentDropFlow
         readingId={reading.id}
         fullName={reading.fullName}

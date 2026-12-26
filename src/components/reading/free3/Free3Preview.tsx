@@ -144,6 +144,12 @@ export default function Free3Preview({
         onUnlock={onUnlock}
       />
 
+      <div className="mx-auto mt-8 max-w-3xl text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-2 text-sm font-bold text-gold-200">
+          <Sparkles className="h-4 w-4" /> आपका सबसे मज़बूत दौर: {text.goldenPhase}
+        </span>
+      </div>
+
       <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-rose-400/25 bg-rose-500/[0.06] p-5">
         {text.rukawatBadge && (
           <p className="text-sm font-bold text-rose-200">सबसे बड़ी रुकावट: {text.rukawatBadge}</p>
@@ -169,6 +175,19 @@ export default function Free3Preview({
             <h2 className="font-display text-lg leading-snug text-white sm:text-xl">
               {text.lockedHeading}
             </h2>
+          </div>
+
+          <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-cosmic-950/70 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300/80">आपकी Pro report</p>
+            <p className="mt-1 font-display text-lg text-white">{reading.fullName.trim().split(/\s+/)[0]} जी की संपूर्ण वैदिक रिपोर्ट</p>
+            <p className="mt-0.5 text-[11px] text-slate-400">जन्म {reading.birthDate.split("-").reverse().join("/")} · {reading.placeName}</p>
+            <div className="mt-3 space-y-2" aria-hidden="true">
+              <div className="h-2.5 w-full rounded bg-white/15 blur-[3px]" />
+              <div className="h-2.5 w-11/12 rounded bg-white/10 blur-[3px]" />
+              <div className="h-2.5 w-4/5 rounded bg-white/15 blur-[3px]" />
+              <div className="h-2.5 w-3/5 rounded bg-white/10 blur-[3px]" />
+            </div>
+            <p className="mt-3 text-[11px] text-slate-500">Unlock करने पर यही पृष्ठ साफ़ दिखेगा — करीब 20 पृष्ठ, 12 जीवन-क्षेत्र, 5 साल का रोडमैप।</p>
           </div>
 
           <ul className="mt-5 space-y-4">
