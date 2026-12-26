@@ -24,6 +24,7 @@ import type { Bi } from "./i18n";
 import { buildPalmReport, AREAS, type PalmReport } from "./palm";
 import { buildPremiumReport, type PremiumReport } from "./premium";
 import { buildMantraReport, type MantraReport } from "./mantra";
+import { buildProQA } from "./pro-qa";
 import { nakshatraAt, rashiAt } from "./content";
 import { DIWALI_PUJA_PDF_URL } from "./diwali-pdf-url";
 import { BOOKS_LIBRARY_URL } from "./flags";
@@ -1099,6 +1100,24 @@ function addClosing(w: Writer, diwaliPdf: boolean) {
   }
 }
 
+function addProQA(w: Writer, report: PalmReport, reading: PdfReading) {
+  const qa = buildProQA(report, reading.result?.advanced ?? null);
+  w.newPage();
+  w.heading("आपके 115 प्रश्नों के विस्तृत उत्तर", "Pro Report · प्रश्नोत्तरी");
+  w.paragraph(
+    "ये उत्तर आपकी हथेली की रेखाओं, पर्वतों, चिह्नों और कुंडली के योगों व दशाओं के संकेतों से बने हैं। संकेत झुकाव बताते हैं — कोई निश्चित भविष्यवाणी या गारंटी नहीं; अंतिम निर्णय आपका अपना है।",
+    { gap: 12 },
+  );
+  for (const cat of qa) {
+    w.subheading(`${cat.title} (${cat.items[0]?.n}–${cat.items[cat.items.length - 1]?.n})`);
+    for (const item of cat.items) {
+      w.ensure(64);
+      w.paragraph(`${item.n}. ${item.q}`, { bold: true, color: NAVY, gap: 2 });
+      w.paragraph(item.a, { gap: 10 });
+    }
+  }
+}
+
 export async function generateReportPdf(reading: PdfReading): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -1129,6 +1148,7 @@ export async function generateReportPdf(reading: PdfReading): Promise<Uint8Array
 
   const w = new Writer(doc, fonts);
   addBasicDetails(w, reading, report);
+  addProQA(w, report, reading);
   addPast(w, report);
   addLifeGraph(w, report);
   addDetailedSections(w, report, reading);

@@ -15,6 +15,7 @@ import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
 import { inferBhakti } from "./bhakti";
+import { buildProQA } from "./pro-qa";
 import { focusOption } from "./focus";
 import { dailyHoroscope, hashString, rashiAt } from "./content";
 
@@ -61,6 +62,8 @@ export interface Free3Content {
   partnerLine: string;
   /** Direct answer for the concern the reader picked on the form ("" if none). */
   focusAnswer: string;
+  /** Three brief answers matched to the reader's chosen concern. */
+  focusQuestions: { q: string; a: string }[];
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -386,6 +389,22 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
       focusAnswer = `${fOpt.label.hi} पर सीधा संकेत: score ${fScore}/100 है — इस क्षेत्र का विस्तार, सही समय और उपाय Pro में विस्तार से है।`;
     }
   }
+  const qaAll = buildProQA(report, advanced);
+  const qaCatKey =
+    focus === "career" || focus === "fame"
+      ? "career"
+      : focus === "money"
+        ? "money"
+        : focus === "marriage" || focus === "love"
+          ? "marriage"
+          : focus === "family"
+            ? "family"
+            : "future";
+  const qaCat = qaAll.find((c) => c.key === qaCatKey) ?? qaAll[qaAll.length - 1];
+  const focusQuestions = (qaCat?.items.slice(0, 3) ?? []).map((it) => ({
+    q: it.q,
+    a: `${it.a.split("।")[0]}।`,
+  }));
 
   return {
     paragraphs,
@@ -416,5 +435,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     dateTeaser,
     partnerLine,
     focusAnswer,
+    focusQuestions,
   };
 }
