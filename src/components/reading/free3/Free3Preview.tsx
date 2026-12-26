@@ -182,15 +182,13 @@ export default function Free3Preview({
     },
     price: {
       title: "कीमत पर एक सच",
-      text: "बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है — आपकी पूरी कुंडली report यहाँ सिर्फ़ ₹101 में, और आपके लिए ₹51 में lock है।",
-      ctaLabel: "₹51 में Unlock करें",
-      coupon: "SAVE50",
+      text: "बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है — आपकी पूरी कुंडली report यहाँ सिर्फ़ ₹101 में।",
+      ctaLabel: "₹101 में Unlock करें",
     },
     later: {
       title: "कोई बात नहीं",
-      text: "आपकी free report save है — कभी भी वापस आकर पढ़ सकते हैं। बस ध्यान रहे, ₹51 वाला ऑफ़र सिर्फ़ आज के लिए है।",
-      ctaLabel: "₹51 में Unlock करें",
-      coupon: "SAVE50",
+      text: "आपकी free report save है — कभी भी वापस आकर पढ़ सकते हैं। जब मन करे, सिर्फ़ ₹101 में पूरी Pro report unlock कर लीजिएगा।",
+      ctaLabel: "₹101 में Unlock करें",
     },
     not_found: {
       title: "समझ गए",
