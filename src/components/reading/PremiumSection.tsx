@@ -12,6 +12,7 @@ import { buildPartnerReport, prefersDevanagari } from "@/lib/partner";
 import type { ReadingDTO } from "@/lib/dto";
 import { byLang } from "@/lib/i18n";
 import BookCard from "./BookCard";
+import ProQASection from "./ProQASection";
 import GuideCard from "./GuideCard";
 import { ProGateButton, ProPaywallModal, type ProPlan } from "./ProPaywall";
 
@@ -150,6 +151,8 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                   <p className="mt-2 text-sm leading-relaxed text-slate-100">{byLang<string>(report.gemNote, cl)}</p>
                 </div>
               </motion.div>
+
+              <ProQASection reading={reading} />
 
               {unmarried && partner && (
                 <motion.div {...reveal} className="mt-6 rounded-[2rem] border-2 border-mystic-400/45 bg-cosmic-950/75 bg-gradient-to-br from-mystic-600/20 via-cosmic-800/60 to-gold-400/10 p-6 backdrop-blur-md">
