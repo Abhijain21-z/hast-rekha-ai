@@ -142,6 +142,8 @@ export default function Free3Preview({
           <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-slate-200">शुभ दिन: {text.lucky.day}</span>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">{text.rashifalToday}</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-200"><span className="font-bold text-gold-200">शुभ समय:</span> {text.dateTeaser}</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-200">{text.partnerLine}</p>
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
