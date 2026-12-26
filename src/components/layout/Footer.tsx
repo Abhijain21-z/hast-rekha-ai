@@ -8,6 +8,7 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Textarea, Label, SectionHeading } from "@/components/ui";
 import { PALM_FOOTER_LINKS, PALM_UI } from "@/content/palm/ui";
 import ShreevaPromo from "@/components/promo/ShreevaPromo";
+import { KleemTicker, YantraStrip } from "./YantraDecor";
 
 function ContactForm() {
   const { t } = useLang();
@@ -60,6 +61,7 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-24 border-t border-white/8">
+      <KleemTicker />
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-20 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <div>
@@ -81,6 +83,8 @@ export default function Footer() {
           </motion.div>
         </div>
       </section>
+
+      <YantraStrip />
 
       <div className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-divider" />

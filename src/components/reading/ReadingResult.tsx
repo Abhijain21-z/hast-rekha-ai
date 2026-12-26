@@ -27,6 +27,7 @@ import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import PaymentDropFlow from "./PaymentDropFlow";
 import { readSave50Offer } from "@/lib/payment-drop-client";
+import { YantraStrip } from "@/components/layout/YantraDecor";
 import { ProReadMore, ProText } from "./ProTeaser";
 import { PDF_PRICE } from "@/lib/flags";
 import { trackEvent } from "@/lib/track-client";
@@ -459,6 +460,19 @@ export default function ReadingResult({
         )}
       </motion.div>
 
+      <div className="mb-2 mt-6 text-center">
+        <p className="font-display text-sm tracking-wide text-gold-300 sm:text-base">ॐ नमो भगवते वासुदेवाय</p>
+      </div>
+
+      {!pro && (
+        <div className="mx-auto mb-8 max-w-3xl rounded-3xl border border-gold-400/25 bg-gold-400/[0.06] p-5 text-center sm:p-6">
+          <p className="font-display text-lg text-white sm:text-xl">Namaste {reading.fullName.trim().split(/\s+/)[0]} ji — आपका स्वागत है 🙏</p>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
+            हृदय से धन्यवाद कि आप यहाँ आए और हमें सेवा का अवसर दिया। Thank you so much! आप बहुत सुंदर और नेक-दिल व्यक्ति हैं। हो सकता है आप इस वक्त कुछ परेशानियों में हों — पर दोस्त, चिंता मत कीजिए, सब ठीक हो जाएगा। चलिए, जानते हैं आपकी हस्तरेखा और कुंडली आपके बारे में क्या कहती है…
+          </p>
+        </div>
+      )}
+
       {!pro ? (
         <>
           <FreeReading
@@ -789,6 +803,8 @@ export default function ReadingResult({
         </>
       )}
       </div>
+
+      <YantraStrip />
 
       {/* Sticky conversion bar: only while the report is locked. */}
       {!pro && (
