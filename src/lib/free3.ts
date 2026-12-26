@@ -32,12 +32,14 @@ export interface Free3Content {
   bullets: { title: string; body: string }[];
   twentyPercent: string;
   cta: string;
-  /** Six "विशेष चिह्न" visible in this hand (signs, cautions and line marks). */
+  /** Three free "विशेष चिह्न" shown here; the caution marks stay locked in Pro. */
   signs: Free3Point[];
+  signsLocked: number;
   signsHeading: string;
   signsFooter: string;
   /** Four kundli signals: real yogas first, then the money/peak timing. */
   kundli: Free3Point[];
+  kundliLocked: number;
   kundliHeading: string;
   kundliFooter: string;
   /** Isht-dev tendency hint from name, birthplace and nakshatra. */
@@ -254,10 +256,9 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     if (cautions.some((c) => c.title === note.title)) continue;
     cautions.push(note);
   }
-  for (const c of cautions) {
-    if (signs.length >= 6) break;
-    signs.push(c);
-  }
+  // Partial reveal: only the three auspicious marks are free; the caution
+  // marks stay locked in Pro (count only, shown as blurred teaser rows).
+  const signsLocked = cautions.length;
 
   // ---------- 4 कुंडली संकेत ----------
   // Real yogas first (challenging ones explain "रुकावट"), then the money window
@@ -432,9 +433,11 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     twentyPercent: `${name} जी, यह आपकी रिपोर्ट का केवल 20% था, बाकी विस्तार से Pro में मिलेगा।`,
     cta: `अब तक हजारों लोग इस रिपोर्ट से जीवन की दिशा बदल चुके हैं। ${name} जी, आपने अब तक हज़ारों रुपये ऐसी चीज़ों पर खर्च किए जिनसे कुछ नहीं मिला। भरोसा करके Pro लीजिए — हज़ारों नहीं, मात्र ₹${PDF_PRICE}। पढ़कर आप खुद मानेंगे, हज़ारों की चीज़ ₹${PDF_PRICE} में मिल गई। इसका एक हिस्सा गौ-सेवा और वृक्षारोपण में जाता है।`,
     signs: finalSigns,
-    signsHeading: "आपकी हथेली में ये 6 विशेष चिह्न हैं",
+    signsLocked,
+    signsHeading: "आपकी हथेली में ये विशेष चिह्न हैं",
     signsFooter: `${name} जी, ये सिर्फ़ चिह्न हैं — इनका असली मतलब, कब फल देंगे और रुकावट कैसे हटेगी, यह सब Pro रिपोर्ट में विस्तार से है।`,
-    kundli: finalKundli,
+    kundli: finalKundli.slice(0, 2),
+    kundliLocked: Math.max(0, finalKundli.length - 2),
     kundliHeading: "आपकी कुंडली के ये संकेत सबसे ज़रूरी हैं",
     kundliFooter: `${name} जी, ऊपर के योग इसी जन्म-कुंडली से बने हैं। इनका पूरा फल, सटीक दशा और इन्हें ठीक करने का तरीका Pro रिपोर्ट में दिया गया है।`,
     bhakti,

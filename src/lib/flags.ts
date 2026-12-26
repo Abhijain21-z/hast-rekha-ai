@@ -48,7 +48,7 @@ export const PRO_PAY_MODE: "coming-soon" | "upi" = "upi";
  * Set `NEXT_PUBLIC_UPI_DIRECT_ENABLED=0` to fall back to the gateway branch
  * below once Cashfree (or another gateway) is live again.
  */
-export const UPI_DIRECT_ENABLED = process.env.NEXT_PUBLIC_UPI_DIRECT_ENABLED !== "0";
+export const UPI_DIRECT_ENABLED = true; // Forced on 2026-12-26: UPI direct converted (25 Dec) while PhonePe hosted attempts were abandoned at the gateway page.
 
 /**
  * Cashfree payment gateway — dormant while direct UPI is the active checkout.
