@@ -98,7 +98,7 @@ export default function Free3Preview({
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी ताक़त के नंबर</h3>
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">Your Palmistry Score</h3>
         <div className="mt-4 space-y-3">
           {text.scores.map((s) => (
             <div key={s.label}>
@@ -112,6 +112,7 @@ export default function Free3Preview({
             </div>
           ))}
         </div>
+        <p className="mt-3 text-[11px] leading-relaxed text-slate-500">बाकी scores — स्वास्थ्य, परिवार, यात्रा, आध्यात्म, यश — Pro report में unlock होंगे।</p>
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
