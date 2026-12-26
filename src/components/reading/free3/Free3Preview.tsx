@@ -296,6 +296,32 @@ export default function Free3Preview({
         onUnlock={onUnlock}
       />
 
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>
+        {pollDone ? (
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">धन्यवाद! आपकी राय note कर ली गई है।</p>
+        ) : (
+          <>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">आप free report में क्या ढूँढ रहे थे?</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {pollOptions.map((o) => (
+                <button
+                  key={o.key}
+                  type="button"
+                  onClick={() => {
+                    setPollDone(o.key);
+                    trackEvent("exit_poll", reading.id, { reason: o.key });
+                  }}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-400/50 hover:text-gold-100"
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
       <div className="mx-auto mt-8 max-w-3xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-2 text-sm font-bold text-gold-200">
           <Sparkles className="h-4 w-4" /> आपका सबसे मज़बूत दौर: {text.goldenPhase}
@@ -383,32 +409,6 @@ export default function Free3Preview({
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>
-        {pollDone ? (
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">धन्यवाद! आपकी राय note कर ली गई है।</p>
-        ) : (
-          <>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">आप free report में क्या ढूँढ रहे थे?</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {pollOptions.map((o) => (
-                <button
-                  key={o.key}
-                  type="button"
-                  onClick={() => {
-                    setPollDone(o.key);
-                    trackEvent("exit_poll", reading.id, { reason: o.key });
-                  }}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-400/50 hover:text-gold-100"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
       </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
