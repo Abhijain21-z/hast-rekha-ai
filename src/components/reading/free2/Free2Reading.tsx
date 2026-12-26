@@ -39,7 +39,7 @@ const reveal = {
  *   1. Past trust-check + a micro-commitment "yes"
  *   2. The reader's own main problem
  *   3. Six headline points
- *   4. A real sample of the Pro PDF (all 17 pages in one scroll box)
+ *   4. A real sample of the Pro PDF (sample pages in one scroll box; full report ~28 pages)
  *   5. Three personalized locked answers
  *   6. Remaining report titles — first four readable, the rest blurred
  *   7. The reader's own report — page 1 readable, the rest blurred
