@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { computeChart, type ChartInput } from "@/lib/astrology";
 import { buildPalmReport } from "@/lib/palm";
-import { buildProQA } from "@/lib/pro-qa";
+import { buildProQA, matchProQA } from "@/lib/pro-qa";
 
 const BIRTH: ChartInput = {
   date: "1990-05-15",
@@ -47,5 +47,12 @@ describe("pro question bank", () => {
     const a = build("Aarav Sharma")[0].items[0].a;
     const b = build("Zoya Khan")[0].items[0].a;
     expect(a).not.toBe(b);
+  });
+
+  it("matches a free-text question to the closest bank answer", () => {
+    const items = build("Aarav Sharma").flatMap((c) => c.items);
+    expect(matchProQA("meri shaadi kab hogi", items)?.n).toBe(2);
+    expect(matchProQA("business me safalta milegi kya", items)?.n).toBe(8);
+    expect(matchProQA("xyzqqq unknown", items)).toBeNull();
   });
 });

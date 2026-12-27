@@ -639,3 +639,80 @@ export function buildProQA(report: PalmReport, advanced?: AdvancedChart | null):
     { key: "family", title: "परिवार, संतान और व्यक्तिगत जीवन", items: family20 },
   ];
 }
+
+const MATCH_STOP = new Set([
+  "mera", "meri", "mujhe", "kya", "hai", "hoga", "hogi", "kab", "kaise",
+  "aur", "ki", "ke", "ko", "se", "mein", "hain", "chahiye", "batao",
+  "bataiye", "ji", "ka",
+]);
+
+/** Roman Hinglish queries aim at Devanagari bank text — expand the obvious ones. */
+const MATCH_SYNONYMS: Record<string, string[]> = {
+  shaadi: ["शादी"],
+  shadi: ["शादी"],
+  vivah: ["विवाह"],
+  शादी: ["विवाह"],
+  dhan: ["धन"],
+  paisa: ["धन"],
+  ameer: ["अमीर", "धन"],
+  crorepati: ["करोड़पति", "धन"],
+  naukri: ["नौकरी"],
+  job: ["नौकरी"],
+  business: ["बिज़नेस", "व्यापार"],
+  vyapar: ["व्यापार", "बिज़नेस"],
+  prem: ["प्रेम"],
+  pyar: ["प्रेम"],
+  love: ["प्रेम"],
+  gf: ["प्रेम"],
+  bf: ["प्रेम"],
+  rishta: ["रिश्ते", "विवाह"],
+  pati: ["पति", "जीवनसाथी"],
+  patni: ["पत्नी", "जीवनसाथी"],
+  videsh: ["विदेश"],
+  foreign: ["विदेश"],
+  yatra: ["यात्रा", "विदेश"],
+  sehat: ["स्वास्थ्य"],
+  health: ["स्वास्थ्य"],
+  bimar: ["स्वास्थ्य"],
+  baccha: ["संतान"],
+  bachcha: ["संतान"],
+  santan: ["संतान"],
+  ghar: ["घर"],
+  safalta: ["सफलता", "सफल"],
+  safal: ["सफल"],
+  career: ["करियर"],
+  bhagya: ["भाग्य"],
+  kismat: ["भाग्य"],
+  bhakti: ["भक्ति"],
+  bhagwan: ["भगवान", "देवता"],
+  devta: ["देवता"],
+  isht: ["इष्ट"],
+  shubh: ["शुभ"],
+  labh: ["लाभ"],
+};
+
+/**
+ * Best-matching question-bank item for a free-text user query, by simple
+ * keyword overlap over question + answer text. Returns null when nothing
+ * matches beyond stopwords.
+ */
+export function matchProQA(query: string, items: ProQAItem[]): ProQAItem | null {
+  const base = query
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length > 2 && !MATCH_STOP.has(w));
+  const words = [...new Set(base.flatMap((w) => [w, ...(MATCH_SYNONYMS[w] ?? [])]))];
+  if (!words.length) return null;
+  let best: ProQAItem | null = null;
+  let bestScore = 0;
+  for (const it of items) {
+    const hay = `${it.q} ${it.a}`.toLowerCase();
+    let s = 0;
+    for (const w of words) if (hay.includes(w)) s++;
+    if (s > bestScore) {
+      bestScore = s;
+      best = it;
+    }
+  }
+  return bestScore > 0 ? best : null;
+}
