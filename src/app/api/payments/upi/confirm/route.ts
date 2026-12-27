@@ -5,6 +5,7 @@ import { payments } from "@/db/schema";
 import { fulfillCashfreePayment } from "@/lib/payments";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { UPI_CONFIRM_AFTER_MS } from "@/lib/upi-server";
+import { UPI_DIRECT_ENABLED } from "@/lib/flags";
 import { isDirectUpiOrder, isUpiReportPlan } from "@/lib/upi";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,12 @@ export async function POST(req: Request) {
   const limit = rateLimit(`upi-confirm:${clientIp(req)}`, 30, 60_000);
   if (!limit.ok) {
     return NextResponse.json({ error: "Too many attempts. Please wait a minute." }, { status: 429 });
+  }
+
+  // Direct UPI is switched off (gateway is live): never mark a report paid on a
+  // timer alone. Without this gate an old intent could still unlock for free.
+  if (!UPI_DIRECT_ENABLED) {
+    return NextResponse.json({ error: "Direct UPI is closed" }, { status: 410 });
   }
 
   const body = (await req.json().catch(() => ({}))) as { paymentId?: unknown };
