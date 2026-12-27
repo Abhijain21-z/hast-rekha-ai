@@ -44,3 +44,19 @@ export function parseFocus(notes: string | null | undefined): FocusKey | null {
   const match = notes.match(/(?:^|\s)focus:([a-z]+)(?:\s|$)/);
   return match && isFocusKey(match[1]) ? match[1] : null;
 }
+
+/** The reader's own typed question, stored after `q:` in the notes column. */
+export function parseCustomQ(notes: string | null | undefined): string | null {
+  if (typeof notes !== "string") return null;
+  const match = notes.match(/(?:^|\s)q:([\s\S]+)$/);
+  const text = match?.[1]?.trim();
+  return text ? text.slice(0, 200) : null;
+}
+
+/** Append a custom question to a notes string built by encodeFocus. */
+export function withCustomQ(notes: string | null, custom?: string | null): string | null {
+  const q = (custom ?? "").trim().slice(0, 200);
+  const base = (notes ?? "").trim();
+  if (!q) return base || null;
+  return base ? `${base} q:${q}` : `q:${q}`;
+}

@@ -37,6 +37,7 @@ export default function ReadingForm({ loggedIn }: Props) {
     const fromUrl = params.get("focus");
     return isFocusKey(fromUrl) ? fromUrl : "";
   });
+  const [customQ, setCustomQ] = useState("");
   const [placeQuery, setPlaceQuery] = useState(params.get("place") ?? "");
   const [city, setCity] = useState<City | null>(() => {
     const lat = params.get("lat"), lng = params.get("lng");
@@ -171,7 +172,8 @@ export default function ReadingForm({ loggedIn }: Props) {
         palmHand: palm ? hand : null,
         gender,
         married: married === "yes",
-        focus: focus || null,
+        focus: isFocusKey(focus) ? focus : null,
+        customQuestion: customQ.trim() || null,
         whatsappPhone: countryCode + waDigits,
         // The form no longer shows separate WhatsApp checkboxes. The privacy
         // policy explains that submitting a number opts in to payment/report
@@ -425,7 +427,19 @@ export default function ReadingForm({ loggedIn }: Props) {
                   {L(option.label)}
                 </option>
               ))}
+              <option value="other" className="bg-cosmic-900 text-slate-100">
+                {L({ en: "Something else — write my own question", hi: "कुछ और — अपना सवाल लिखें" })}
+              </option>
             </select>
+            {focus === "other" && (
+              <Input
+                value={customQ}
+                onChange={(e) => setCustomQ(e.target.value)}
+                placeholder={L({ en: "Type your question, e.g. Will my business succeed?", hi: "अपना सवाल लिखें — जैसे, क्या मेरा बिज़नेस सफल होगा?" })}
+                className="mt-2"
+                maxLength={200}
+              />
+            )}
           </div>
 
           <div ref={boxRef} className="relative">

@@ -14,7 +14,7 @@ import { hashString, RASHIS } from "@/lib/content";
 import { toReadingSummary } from "@/lib/dto";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { upsertWhatsAppSubscriber } from "@/lib/whatsapp-subscribers";
-import { encodeFocus, isFocusKey } from "@/lib/focus";
+import { encodeFocus, isFocusKey, withCustomQ } from "@/lib/focus";
 import { membershipCanUnlockReport } from "@/lib/membership";
 import { syncFreeUsersToSheet } from "@/lib/google-sheets";
 import { findOrCreatePhoneUser } from "@/lib/phone-account";
@@ -52,6 +52,7 @@ interface Body {
   dailyRashifalOptIn?: boolean;
   marketingOptIn?: boolean;
   focus?: string | null;
+  customQuestion?: string | null;
   title?: string;
 }
 
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
     const dailyRashifalOptIn = body.dailyRashifalOptIn === true;
     const marketingOptIn = body.marketingOptIn !== false;
     const focus = isFocusKey(body.focus) ? body.focus : null;
+    const customQ = typeof body.customQuestion === "string" ? body.customQuestion.trim().slice(0, 200) : "";
 
     let result;
     try {
@@ -143,7 +145,7 @@ export async function POST(req: Request) {
         palmHand,
         gender,
         married,
-        notes: encodeFocus(focus),
+        notes: withCustomQ(encodeFocus(focus), customQ),
         whatsappPhone: normalizedPhone,
         marketingOptIn,
         premium: memberUnlock,

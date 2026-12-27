@@ -22,7 +22,7 @@ import DateInput from "@/components/ui/DateInput";
 import PalmUpload from "./PalmUpload";
 import type { City } from "@/lib/cities";
 import { useCitySearch } from "@/lib/use-city-search";
-import { FOCUS_OPTIONS } from "@/lib/focus";
+import { FOCUS_OPTIONS, isFocusKey } from "@/lib/focus";
 import { FREE_POPUP_EVENT } from "@/lib/free-popup";
 import { parseTime12, to24Time } from "@/lib/clock";
 import { trackEvent } from "@/lib/track-client";
@@ -84,6 +84,7 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
   const [gender, setGender] = useState<"" | "male" | "female" | "trans">("");
   const [married, setMarried] = useState<"" | "yes" | "no">("");
   const [focus, setFocus] = useState("");
+  const [customQ, setCustomQ] = useState("");
   const [palm, setPalm] = useState<string | null>(null);
   const [hand, setHand] = useState<"left" | "right">("right");
 
@@ -269,7 +270,8 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
           palmHand: palm ? hand : null,
           gender,
           married: married === "yes",
-          focus: focus || null,
+          focus: isFocusKey(focus) ? focus : null,
+          customQuestion: customQ.trim() || null,
           whatsappPhone: `+91${phone}`,
           // No separate WhatsApp checkbox: the privacy policy explains that
           // the number receives payment/report updates, the twice-weekly
@@ -758,7 +760,29 @@ export default function FreeReadingPopup({ loggedIn }: { loggedIn: boolean }) {
                               {L(option.label)}
                             </button>
                           ))}
+                          <button
+                            type="button"
+                            aria-pressed={focus === "other"}
+                            onClick={() => setFocus(focus === "other" ? "" : "other")}
+                            className={cn(
+                              "rounded-xl border px-3 py-2.5 text-left text-xs leading-snug transition",
+                              focus === "other"
+                                ? "border-gold-400/70 bg-gold-400/15 text-gold-100"
+                                : "border-white/20 bg-white/[0.06] text-slate-300 hover:border-gold-400/50 hover:text-white",
+                            )}
+                          >
+                            {L({ en: "Something else — write my own question", hi: "कुछ और — अपना सवाल लिखें" })}
+                          </button>
                         </div>
+                        {focus === "other" && (
+                          <Input
+                            value={customQ}
+                            onChange={(e) => setCustomQ(e.target.value)}
+                            placeholder={L({ en: "Type your question...", hi: "अपना सवाल लिखें..." })}
+                            className="mt-3"
+                            maxLength={200}
+                          />
+                        )}
                       </>
                     )}
 

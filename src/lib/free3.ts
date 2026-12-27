@@ -15,7 +15,7 @@ import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
 import { inferBhakti } from "./bhakti";
-import { buildProQA } from "./pro-qa";
+import { buildProQA, matchProQA } from "./pro-qa";
 import { focusOption } from "./focus";
 import { dailyHoroscope, hashString, rashiAt } from "./content";
 
@@ -66,6 +66,8 @@ export interface Free3Content {
   focusAnswer: string;
   /** Three brief answers matched to the reader's chosen concern. */
   focusQuestions: { q: string; a: string }[];
+  /** Brief answer to the reader's own typed question (null when none). */
+  customQA: { q: string; a: string } | null;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -153,7 +155,7 @@ const YOGA_UPAY: Record<string, string> = {
 const GENERIC_UPAY =
   "शुक्रवार को घी का दीया जलाएँ और एक टला काम बिना टाले पूरा करें — रुका रास्ता खुलेगा।";
 
-export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null, focus?: string | null): Free3Content {
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null, focus?: string | null, customQ?: string | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -425,6 +427,17 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     q: it.q,
     a: BRIEF_OVERRIDE[it.n] ?? `${it.a.split("।")[0]}।`,
   }));
+  const customText = (customQ ?? "").trim();
+  let customQA: { q: string; a: string } | null = null;
+  if (customText) {
+    const matched = matchProQA(customText, qaAll.flatMap((c) => c.items));
+    customQA = matched
+      ? { q: customText, a: `${matched.a.split("।")[0]}।` }
+      : {
+          q: customText,
+          a: "इस सवाल का पूरा जवाब आपकी कुंडली व हथेली के संकेतों को जोड़कर Pro report में विस्तार से मिलेगा — free में सिर्फ़ संकेत इतना है कि इस दिशा पर अभी ध्यान देना बनता है।",
+        };
+  }
 
   return {
     paragraphs,
@@ -458,5 +471,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     partnerLine,
     focusAnswer,
     focusQuestions,
+    customQA,
   };
 }

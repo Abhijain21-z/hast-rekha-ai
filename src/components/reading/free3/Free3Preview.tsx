@@ -8,7 +8,9 @@ import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
 import { SITE_URL } from "@/lib/site";
 import { supportWhatsAppNumber } from "@/lib/support";
-import { parseFocus } from "@/lib/focus";
+import { parseFocus, parseCustomQ } from "@/lib/focus";
+import { buildProQA, matchProQA } from "@/lib/pro-qa";
+import { Input } from "@/components/ui";
 import { trackEvent } from "@/lib/track-client";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
@@ -180,7 +182,7 @@ export default function Free3Preview({
   onUnlock: (plan?: "pro" | "bundle", coupon?: string) => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes));
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes));
   const [pollDone, setPollDone] = useState<string | null>(null);
   const pollOptions = [
     { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
@@ -188,6 +190,8 @@ export default function Free3Preview({
     { key: "later", label: "बाद में सोचूँगा" },
     { key: "not_found", label: "मुझे वो मिला ही नहीं जो चाहिए था" },
   ];
+  const [faqQuery, setFaqQuery] = useState("");
+  const [faqAnswer, setFaqAnswer] = useState<{ q: string; a: string } | null>(null);
   const pollReplies: Record<string, { title: string; text: string; ctaLabel: string; coupon?: string; href?: string }> = {
     got_it: {
       title: "बहुत बढ़िया!",
@@ -325,6 +329,15 @@ export default function Free3Preview({
           </div>
         ))}
       </div>
+
+      {text.customQA && (
+        <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">आपका अपना सवाल</p>
+          <p className="mt-1 text-sm font-bold text-white">{text.customQA.q}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-300">{text.customQA.a}</p>
+          <p className="mt-2 text-[11px] text-slate-500">पूरे विस्तार के लिए Pro plan — सिर्फ़ ₹101।</p>
+        </div>
+      )}
 
       <PointBlock
         heading={text.signsHeading}
@@ -480,6 +493,39 @@ export default function Free3Preview({
             </div>
           ))}
         </div>
+        <form
+          className="mt-5 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = faqQuery.trim();
+            if (!q) return;
+            const items = buildProQA(report, reading.result?.advanced ?? null).flatMap((c) => c.items);
+            const matched = matchProQA(q, items);
+            setFaqAnswer(
+              matched
+                ? { q, a: matched.a }
+                : { q, a: "आपके इस सवाल का पूरा जवाब आपकी कुंडली व हथेली के संकेतों को जोड़कर Pro report में मिलेगा। यहाँ संक्षेप में इतना ही संकेत मिलता है — बाकी विस्तार Pro में है।" },
+            );
+            trackEvent("faq_query", reading.id, { matched: matched ? String(matched.n) : "none", source: "faq" });
+          }}
+        >
+          <Input
+            value={faqQuery}
+            onChange={(e) => setFaqQuery(e.target.value)}
+            placeholder="अपना सवाल यहाँ लिखें — जैसे, मेरी शादी कब होगी?"
+            className="flex-1"
+            maxLength={200}
+          />
+          <button type="submit" className="btn-gold shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold">जवाब पाएँ</button>
+        </form>
+        {faqAnswer && (
+          <div className="mt-3 rounded-2xl border border-gold-400/25 bg-gold-400/[0.06] p-4">
+            <p className="text-sm font-bold text-gold-200">{faqAnswer.q}</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">{faqAnswer.a}</p>
+            <p className="mt-2 text-[11px] text-slate-500">और विस्तार के लिए Pro plan लें — सिर्फ़ ₹101।</p>
+          </div>
+        )}
+
         <div className="mt-5 border-t border-white/10 pt-4">
           <a
             href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe meri hastrekha report ke baare me ek sawal poochna hai.")}`}
