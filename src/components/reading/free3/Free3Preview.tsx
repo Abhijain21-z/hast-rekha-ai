@@ -304,7 +304,7 @@ export default function Free3Preview({
             <div className="mt-1 space-y-1">
               {cat.qs.map((q, qi) => (
                 <div key={q}>
-                  <p className="text-sm text-slate-300">{q}</p>
+                  <p className="text-sm text-slate-300">{cat.start + qi}. {q}</p>
                   <p className="text-[11px] text-slate-500">
                     {top50Open[q] ? "अनलॉक हुआ ✓ — इस सवाल का विस्तार Pro report में है।" : "अनलॉक करें से विस्तार — Pro report में है।"}
                   </p>
