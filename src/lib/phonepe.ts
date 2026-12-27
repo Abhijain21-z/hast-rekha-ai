@@ -153,6 +153,12 @@ export interface PhonePeCreateOrderInput {
   phone?: string;
   /** Seconds the checkout stays open (PhonePe allows 300–3600). */
   expireAfter?: number;
+  /**
+   * UPI-app-first ordering. When true the checkout offers UPI intent and UPI QR
+   * alongside cards and net-banking, so a mobile visitor can jump straight into
+   * GPay / PhonePe / Paytm instead of hunting for the option.
+   */
+  upiFirst?: boolean;
 }
 
 export interface PhonePeOrder {
@@ -199,6 +205,20 @@ export async function createPhonePeOrder(input: PhonePeCreateOrderInput): Promis
     paymentFlow: {
       type: "PG_CHECKOUT",
       merchantUrls: { redirectUrl: input.redirectUrl },
+      // UPI first: an Indian visitor on a phone pays in two taps. Cards and
+      // net-banking stay available so desktop buyers are not blocked.
+      ...(input.upiFirst
+        ? {
+            paymentModeConfig: {
+              enabledPaymentModes: [
+                { type: "UPI_INTENT" },
+                { type: "UPI_QR" },
+                { type: "NET_BANKING" },
+                { type: "CARD", cardTypes: ["DEBIT_CARD", "CREDIT_CARD"] },
+              ],
+            },
+          }
+        : {}),
     },
     ...(input.phone && /^[6-9]\d{9}$/.test(input.phone)
       ? { prefillUserLoginDetails: { phoneNumber: `+91${input.phone}` } }

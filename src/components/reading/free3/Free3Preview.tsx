@@ -184,6 +184,8 @@ export default function Free3Preview({
   const { L } = useLang();
   const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes));
   const [pollDone, setPollDone] = useState<string | null>(null);
+  const [top50Open, setTop50Open] = useState<Record<string, boolean>>({});
+  const [signsOpen, setSignsOpen] = useState(false);
   const pollOptions = [
     { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
     { key: "price", label: "कीमत ज़्यादा लगी" },
@@ -260,19 +262,9 @@ export default function Free3Preview({
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">Your Palmistry Score</h3>
-        <div className="mt-4 space-y-3">
-          {text.scores.map((s) => (
-            <div key={s.label}>
-              <div className="flex items-baseline justify-between text-xs">
-                <span className="font-semibold text-slate-200">{s.label}</span>
-                <span className="font-bold text-gold-200">{s.value}/100</span>
-              </div>
-              <div className="mt-1 h-2 rounded-full bg-white/10">
-                <div className="h-2 rounded-full bg-gradient-to-r from-gold-400 to-amber-300" style={{ width: `${s.value}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 text-sm font-bold text-gold-200">
+          {text.scores.map((s) => `${s.label} ${s.value}/100`).join(" · ")}
+        </p>
         <p className="mt-3 text-[11px] leading-relaxed text-slate-500">बाकी scores — स्वास्थ्य, परिवार, यात्रा, आध्यात्म, यश — Pro report में unlock होंगे।</p>
       </div>
 
@@ -288,20 +280,8 @@ export default function Free3Preview({
         <p className="mt-2 text-sm leading-relaxed text-slate-200">{text.partnerLine}</p>
       </div>
 
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
-            <Sparkles className="h-4 w-4 text-gold-200" />
-          </span>
-          <div>
-            <h3 className="font-display text-base leading-snug text-white sm:text-lg">{text.bhakti.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300 sm:text-[15px]">{text.bhakti.body}</p>
-          </div>
-        </div>
-      </div>
-
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपके 3 सवालों के छोटे उत्तर</h3>
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपके 3 सवालों के उत्तर में 2 सवालों का उत्तर दें</h3>
         <div className="mt-3 space-y-3">
           {text.focusQuestions.map((item) => (
             <div key={item.q}>
@@ -321,11 +301,25 @@ export default function Free3Preview({
         {TOP50.map((cat) => (
           <div key={cat.title} className="mt-4">
             <p className="text-sm font-bold text-gold-200">{cat.title}</p>
-            <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-300" start={cat.start}>
-              {cat.qs.map((q) => (
-                <li key={q}>{q}</li>
+            <div className="mt-1 space-y-1">
+              {cat.qs.map((q, qi) => (
+                <div key={q}>
+                  <p className="text-sm text-slate-300">{q}</p>
+                  <p className="text-[11px] text-slate-500">
+                    {top50Open[q] ? "अनलॉक हुआ ✓ — इस सवाल का विस्तार Pro report में है।" : "अनलॉक करें से विस्तार — Pro report में है।"}
+                  </p>
+                  {qi < cat.qs.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setTop50Open((s) => ({ ...s, [q]: !s[q] }))}
+                      className="mt-1 text-[11px] font-semibold text-gold-300 underline decoration-gold-400/40 underline-offset-4 transition hover:text-gold-100"
+                    >
+                      अनलॉक करें
+                    </button>
+                  ) : null}
+                </div>
               ))}
-            </ol>
+            </div>
           </div>
         ))}
       </div>
@@ -339,14 +333,56 @@ export default function Free3Preview({
         </div>
       )}
 
-      <PointBlock
-        heading={text.signsHeading}
-        points={text.signs}
-        footer={text.signsFooter}
-        lockedCount={text.signsLocked}
-        icon={<Sparkles className="h-4 w-4 text-gold-200" />}
-        onUnlock={onUnlock}
-      />
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
+            <Sparkles className="h-4 w-4 text-gold-200" />
+          </span>
+          <div>
+            <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी हथेली के विशेष चिन्ह</h3>
+            <button
+              type="button"
+              onClick={() => setSignsOpen((v) => !v)}
+              className="mt-1 text-[11px] font-semibold text-gold-300 underline decoration-gold-400/40 underline-offset-4 transition hover:text-gold-100"
+            >
+              {signsOpen ? "बंद करें" : "Details"}
+            </button>
+          </div>
+        </div>
+        {signsOpen ? (
+          <div className="mt-4 space-y-4">
+            {text.signs.map((point) => (
+              <div key={point.title}>
+                <p className="text-sm font-semibold text-gold-200">{point.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">{point.body}</p>
+                <p className="mt-1 text-[13px] font-medium text-slate-400">{point.pro}</p>
+              </div>
+            ))}
+            {text.signsLocked > 0 && (
+              <div className="space-y-2">
+                {Array.from({ length: text.signsLocked }).map((_, i) => (
+                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-3 py-2.5">
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-gold-300/70" />
+                    <div className="h-2.5 flex-1 rounded bg-white/10 blur-[2px]" />
+                    <span className="text-[11px] font-semibold text-slate-400">Pro में</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : null}
+        <div className="mt-5 border-t border-white/10 pt-4">
+          <p className="text-sm leading-relaxed text-slate-300">{text.signsFooter}</p>
+          <button
+            type="button"
+            onClick={() => onUnlock()}
+            className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200"
+          >
+            <Crown className="h-4 w-4" />
+            Pro रिपोर्ट खोलें — ₹{PDF_PRICE}
+          </button>
+        </div>
+      </div>
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>

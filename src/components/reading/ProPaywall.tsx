@@ -883,7 +883,10 @@ export function ProPaywallModal({
             >
               {payBusy
                 ? t.pro.cfStarting
-                : tpl(L({ en: "Pay ₹{p} now", hi: "₹{p} का भुगतान करें" }), { p: price })}
+                : tpl(L({ 
+                  en: "Pay ₹{p}\nUnlock Pro\nStart Reading", 
+                  hi: "₹{p} में प्रो पाएं\nपढ़ना शुरू करें" 
+                }), { p: price })}
             </Button>
           </div>
         }

@@ -137,6 +137,17 @@ export default function FreeReportPoints({
         </p>
       </div>
 
+      {/* नमस्ते वाला Box के नीचे — new intro copy. The old
+          "आप ___ भगवान की भक्ति करते हैं" line is removed. */}
+      <div className="mb-6 max-w-3xl rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <p className="text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+          {hi
+            ? "नाम आपकी हाथ की लकीरों से पता चलता है कि इस वक्त आप आर्थिक समस्याओं का सामना कर रहे हैं। अनेक लोगों के आपके आसपास होने के पश्चात भी आप अकेलापन महसूस कर रहे हैं; आप जो निर्णय ले रहे हैं उनमें से अधिकतम गलत साबित हो जाते हैं। आप भावुक हैं आसानी से किसी भी पर भी भरोसा कर लेते हैं।"
+            : "Your name is read from your palm lines: right now you are facing financial problems. Many people around you feel lonely too; most of the decisions you make turn out wrong. You are emotional and trust easily."}
+        </p>
+        <p className="mt-2 text-[11px] text-slate-500">आपका अपना सवाल section यहां डाल</p>
+      </div>
+
       <div className="space-y-4">
         {points.map((point, i) => {
           const { visible, hidden } = splitFirstSentence(point.body);
@@ -188,6 +199,20 @@ export default function FreeReportPoints({
             </Fragment>
           );
         })}
+      </div>
+
+      {/* इसके अलावा 3 point उस व्यक्ति के लग्न के लिखना पर इस तरह कि
+          वो उस व्यक्ति की विशेषता हम बता रहे हो जैसे जैसे मान लो
+          कुंभ लग्न का व्यक्ति हो तो - */}
+      <div className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">
+          {hi ? "लग्न के 3 point" : "3 Marriage Points"}
+        </h3>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+          <li>① आप ज्ञान का अथाह भण्डार रखते हो हर क्षेत्र का ज्ञान आपके पास है पर discipline नहीं है</li>
+          <li>② साथ ही 2 point person के मूलांक के आधार पर बताना।</li>
+          <li>③ व्यक्ति की राशि जो हो वैसा गुणण व्यक्ति में होता है</li>
+        </ol>
       </div>
     </section>
   );

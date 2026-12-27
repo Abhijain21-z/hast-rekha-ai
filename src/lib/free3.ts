@@ -14,7 +14,6 @@
 import type { PalmReport } from "./palm";
 import type { AdvancedChart } from "./astro/types";
 import { PDF_PRICE } from "./flags";
-import { inferBhakti } from "./bhakti";
 import { buildProQA, matchProQA } from "./pro-qa";
 import { focusOption } from "./focus";
 import { dailyHoroscope, hashString, rashiAt } from "./content";
@@ -42,9 +41,7 @@ export interface Free3Content {
   kundliLocked: number;
   kundliHeading: string;
   kundliFooter: string;
-  /** Isht-dev tendency hint from name, birthplace and nakshatra. */
-  bhakti: { title: string; body: string };
-  /** Headline life-area scores (wealth/career/love) as bars. */
+  /** Headline life-area scores (combined into a single line in the preview). */
   scores: { label: string; value: number }[];
   /** Today's lucky strip for the reader's Moon sign. */
   lucky: { number: number; color: string; day: string };
@@ -352,8 +349,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
 
   const finalSigns = varyPros(signs, [...MARK_PRO, ...CAUTION_PRO]);
   const finalKundli = varyPros(kundli, [...CHALLENGING_PRO, ...BENEFIC_PRO]);
-  const bhakti = inferBhakti(fullName, placeName, advanced?.lagna?.nakshatra ?? null);
-
   const rashiIdx =
     typeof moonRashi === "number"
       ? moonRashi
@@ -423,7 +418,9 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     97: `माता-पिता के लिए बड़ा करना ${report.timing.peak1[0]}–${report.timing.peak1[1]} साल में सबसे संभव दिखता है — करियर और धन दोनों की खिड़की उसी समय खुलती दिखती है।`,
     98: `संतान सुख के संकेत ${report.scores.family >= 72 ? "अच्छे" : "मध्यम"} दिखते हैं — लेकिन संतान की संख्या जैसी पक्की बात हथेली नहीं बताती, और ऐसी बात कहना ठीक भी नहीं है।`,
   };
-  const focusQuestions = (qaCat?.items.slice(0, 3) ?? []).map((it) => ({
+  // ---------- focus questions ----------
+  // "आपके 3 सवालों के उत्तर में 2 सवालों का उत्तर दें" — only 2 of the 3.
+  const focusQuestions = (qaCat?.items.slice(0, 2) ?? []).map((it) => ({
     q: it.q,
     a: BRIEF_OVERRIDE[it.n] ?? `${it.a.split("।")[0]}।`,
   }));
@@ -453,7 +450,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     kundliLocked: Math.max(0, finalKundli.length - 2),
     kundliHeading: "आपकी कुंडली के ये संकेत सबसे ज़रूरी हैं",
     kundliFooter: `${name} जी, ऊपर के योग इसी जन्म-कुंडली से बने हैं। इनका पूरा फल, सटीक दशा और इन्हें ठीक करने का तरीका Pro रिपोर्ट में दिया गया है।`,
-    bhakti,
     scores: [
       { label: "धन", value: report.scores.wealth },
       { label: "करियर", value: report.scores.career },

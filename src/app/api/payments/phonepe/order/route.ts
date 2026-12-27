@@ -123,6 +123,7 @@ export async function POST(req: Request) {
       amount,
       redirectUrl: returnUrl,
       phone,
+      upiFirst: true,
       metaInfo: {
         udf1: reading?.id ?? "",
         udf2: plan,

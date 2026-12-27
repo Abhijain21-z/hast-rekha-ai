@@ -34,7 +34,7 @@ const BANK: { keys: string[]; a: string }[] = [
   },
   {
     keys: ["isht", "bhagwan", "devta", "pooja", "bhakti", "mandir", "god"],
-    a: "आपकी भक्ति का झुकाव आपके नाम, जन्म-स्थान और जन्म-नक्षत्र के संकेतों से free report में बताया जाता है — 'आपकी भक्ति का संकेत' वाला card देखिए।",
+    a: "भक्ति संकेत आपकी हथेली के संकेतों से पता चलता है — free report में आपका हथेली-आधार संकेत दिखेगा।",
   },
   {
     keys: ["pro", "101", "price", "kimat", "keemat", "cost", "rate"],
