@@ -69,6 +69,17 @@ export interface Free3Content {
    *  (exam, memory + its cause, field, friendship, sports, early-love advice).
    *  Empty for adults. */
   childPoints: { title: string; body: string }[];
+  /** 15 of the 20 personal statements that best match this kundli/palm,
+   *  each prefixed with the reader's first name. */
+  matchedPoints: string[];
+  /** 10 locked "Pro mein kya milega" teaser points shown at the end of the
+   *  free report. The marriage teaser becomes a study-obstacle teaser for
+   *  readers under 18. */
+  teaserPoints: { title: string; body: string }[];
+  /** Four personal-trait statements: two from the lagna element, two from the
+   *  Moon-sign (rashi) element. Phrased as the reader's own traits — the copy
+   *  never names lagna/rashi as the source. */
+  personalPoints: string[];
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -82,6 +93,48 @@ const SIGN_SHORT: Record<string, string> = {
   triangle: "त्रिभुज चिह्न — बुद्धि और धन संचय का योग।",
   cross_jupiter: "गुरु पर्वत पर क्रॉस — जिम्मेदारी उठाने का स्वभाव।",
   temple: "मंदिर चिह्न — श्रद्धा, तीर्थ और सात्विक जीवन का योग।",
+};
+
+/** Lagna-element trait lines, worded as the reader's own nature (never
+ *  presented as a lagna reading). */
+const LAGNA_TRAITS: Record<string, string[]> = {
+  Fire: [
+    "आपमें पहल करने की आदत है — आप सबसे पहले कदम बढ़ाते हैं।",
+    "आपका आत्मविश्वास साफ़ दिखता है — आपकी राय सबसे अलग सुनाई देती है।",
+  ],
+  Earth: [
+    "आपमें ठहराव और धैर्य है — मुश्किल में भी आप घबराते नहीं।",
+    "आप बातों से ज़्यादा काम पर भरोसा करते हैं — कहकर करके दिखाते हैं।",
+  ],
+  Air: [
+    "आप लोगों से आसानी से जुड़ जाते हैं — आपकी बातचीत सबको सहज करती है।",
+    "आपको नया सीखना पसंद है — एक ही ढर्रा आपको बोर करता है।",
+  ],
+  Water: [
+    "आप सतह की बातों से संतुष्ट नहीं होते — वजह तक जाते हैं।",
+    "आपमें अपनों की देखभाल का भाव है — उनकी परेशानी आपको तुरंत महसूस होती है।",
+  ],
+};
+
+/** Moon-sign (rashi) element trait lines, worded as the reader's own nature
+ *  (never presented as a rashi reading). */
+const RASHI_TRAITS: Record<string, string[]> = {
+  Fire: [
+    "आपके अंदर चिंगारी जैसी ऊर्जा है — मन में ठन जाए तो पूरा करके मानते हैं।",
+    "आपकी उपस्थिति माहौल बदल देती है — लोग आपको तुरंत नोटिस करते हैं।",
+  ],
+  Earth: [
+    "आपकी स्थिरता आपकी ताक़त है — लोग आप पर भरोसा करते हैं।",
+    "आप धीरे-धीरे लेकिन पक्का काम करते हैं — जो शुरू करते हैं, टिकता है।",
+  ],
+  Air: [
+    "आपकी सोच तेज़ और लचीली है — बदलते हालात में जल्दी ढल जाते हैं।",
+    "आपमें गहरी जिज्ञासा है — आपकी बातचीत से रास्ते खुलते हैं।",
+  ],
+  Water: [
+    "आप बिना कहे मन पढ़ लेते हैं — भावनाएँ समझना आपकी ख़ूबी है।",
+    "आपको शांति पसंद है — अकेले बिताए पल आपकी ऊर्जा भर देते हैं।",
+  ],
 };
 
 /** Short meaning for each caution mark. */
@@ -472,6 +525,120 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
         },
       ]
     : [];
+  // ---------- 20 संकेतों में से कुंडली-हथेली से मेल खाते 15 ----------
+  // Sirf wahi 15 dikhte hain jin-ki rekha/parvat/score se matching sabse
+  // zyada banti hai; chhota deterministic jitter seed se aata hai taaki
+  // har haath par selection alag ho. Neeche pradarshan-kram bhi seed se
+  // shuffle hota hai — same number par hamesha ek hi point nahi dikhta.
+  const sLine = (key: string) => lineEntry(key)?.strength ?? 65;
+  const sMount = (key: string) => mountEntry(key)?.strength ?? 65;
+  const turnAge = report.timing.turning[0]?.age ?? 40;
+  const turnScore = Math.max(0, 100 - Math.abs(report.age - turnAge) * 4);
+  const heartBreaks = report.palmFeatures?.lines.heart?.breaks ?? 0;
+  const pool20: { text: string; score: number }[] = [
+    { text: "आप अक्सर चीज़ों को ज़रूरत से ज़्यादा सोचते (ओवरथिंक करते) हैं।", score: sMount("moon") * 0.45 + (100 - sLine("head")) * 0.35 + report.scores.spirituality * 0.2 },
+    { text: "आपको कई बार लगता है कि आप अपनी असली काबिलियत का सही इस्तेमाल अभी तक नहीं कर पाए हैं, और आपको लगता है कि आपको जिस जगह पर होना चाहिए, आप वहाँ नहीं हैं।", score: (100 - sMount("sun")) * 0.6 + (100 - report.scores.career) * 0.4 },
+    { text: "आप दूसरों को बहुत अच्छी सलाह देते हैं, लेकिन जब ख़ुद की बारी आती है तो कन्फ़्यूज़ हो जाते हैं।", score: (sMount("jupiter") + sLine("heart")) / 2 },
+    { text: "जिस इंसान को आपने सबसे ज़्यादा प्राथमिकता दी, अक्सर उसी ने आपको सबसे ज़्यादा इग्नोर या हर्ट किया है।", score: sLine("heart") * 0.7 + sMount("venus") * 0.3 },
+    { text: "आप बाहर से सबको सामान्य दिखाते हैं, पर अपनी परेशानियाँ अकेले झेलने की आदत है।", score: sMount("saturn") * 0.6 + (100 - sMount("moon")) * 0.4 },
+    { text: "आपको किसी को 'ना' कहने में दिक्कत होती है, जिस वजह से कई बार अपना ही नुक़सान कर बैठते हैं।", score: (sMount("venus") + sMount("jupiter")) / 2 },
+    { text: "पिछले 2–3 सालों में आपकी सोच में जो बड़ा बदलाव आया है, वह किसी एक घटना या इंसान की वजह से है।", score: turnScore * 0.8 + sLine("life") * 0.2 },
+    { text: "बड़ी मुश्किल और मेहनत के बाद पैसा आता है, लेकिन अचानक कोई न कोई अनचाहा ख़र्च सारी प्लानिंग बिगाड़ देता है।", score: (100 - sLine("money")) * 0.6 + (100 - report.scores.wealth) * 0.4 },
+    { text: "आपको कई बार पहले ही आभास हो जाता है कि कुछ ग़लत होने वाला है, और बाद में वही सच निकलता है।", score: sMount("moon") },
+    { text: "आप नए काम पूरे जोश से शुरू करते हैं, पर बीच में आते-आते रफ़्तार धीमी पड़ जाती है।", score: sMount("mars") * 0.6 + (100 - sMount("saturn")) * 0.4 },
+    { text: "आपको लगता है कि ज़्यादातर लोग आपको सिर्फ़ मतलब पड़ने पर या काम आने पर ही याद करते हैं।", score: sMount("saturn") * 0.5 + report.cautions.length * 12 + (100 - sMount("jupiter")) * 0.2 },
+    { text: "आप पुरानी बातों को भूलने की कोशिश करते हैं, लेकिन कोई छोटी-सी बात या चीज़ उन्हें तुरंत ताज़ा कर देती है।", score: sMount("moon") * 0.6 + Math.min(3, heartBreaks) * 18 + sLine("heart") * 0.2 },
+    { text: "आपको भीड़ से ज़्यादा अपना पर्सनल स्पेस और शांति पसंद है, पर ज़्यादा लंबा अकेलापन भी नहीं झेल पाते।", score: sMount("saturn") * 0.6 + sMount("moon") * 0.4 },
+    { text: "गुस्से में या तो आप बिल्कुल चुप हो जाते हैं, या ऐसी बात कह देते हैं जिसका बाद में पछतावा होता है।", score: sMount("mars") },
+    { text: "आपके मन में गहरा विश्वास है कि आपके करियर में एक बड़ा उछाल आना अभी बाक़ी है, बस सही मौक़े का इंतज़ार है।", score: (100 - sLine("fate")) * 0.5 + sMount("sun") * 0.5 },
+    { text: "आप बिना बोले समझ जाते हैं कि सामने वाला आपसे झूठ बोल रहा है या कुछ छुपा रहा है।", score: (sMount("mercury") + sMount("moon")) / 2 },
+    { text: "आप अपने परिवार या क़रीबी लोगों की टेंशन ख़ुद के ऊपर ले लेते हैं, चाहे वे आपसे बताएँ या न बताएँ।", score: report.scores.family * 0.6 + sMount("jupiter") * 0.4 },
+    { text: "आपका मूड आस-पास के माहौल और सामने वाले के व्यवहार से बहुत जल्दी प्रभावित होता है।", score: sMount("moon") * 0.7 + sLine("heart") * 0.3 },
+    { text: "आपने कुछ प्लान्स या सपने सिर्फ़ इसलिए टाल रखे हैं क्योंकि फ़ेल होने या लोगों के जज करने का डर रहा है।", score: sMount("saturn") * 0.6 + (100 - sMount("sun")) * 0.4 },
+    { text: "आजकल आपको महसूस हो रहा है कि जीवन थोड़ा रुका हुआ या धीमा चल रहा है और अब एक नई दिशा की ज़रूरत है।", score: turnScore * 0.7 + (100 - report.scores.career) * 0.3 },
+  ];
+  const matchedPoints = pool20
+    .map((p, i) => ({ ...p, i, score: p.score + ((Math.abs(report.seed) >> ((i * 3) % 24)) & 15) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 15)
+    .map((p) => `${name} जी, ${p.text}`);
+  // Sequence har user ke liye alag (seeded Fisher-Yates): ek hi user ko
+  // reload par wahi order milega, dusre user ko alag — taaki lage ki ye
+  // sirf usi ke liye chune gaye hain, sabko ek hi kram nahi bataya ja raha.
+  let shuffleState = Math.abs(report.seed) || 1;
+  const nextRand = () => {
+    shuffleState = (shuffleState * 1103515245 + 12345) & 0x7fffffff;
+    return shuffleState / 0x7fffffff;
+  };
+  for (let i = matchedPoints.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    const tmp = matchedPoints[i];
+    matchedPoints[i] = matchedPoints[j];
+    matchedPoints[j] = tmp;
+  }
+
+  // Lagna ke 2 + rashi (Moon sign) ke 2 sanket — seedha "आपकी ख़ासियत" banke,
+  // lagna/rashi ka naam liye bina, taaki pathak ko ye apna hi swabhav lage.
+  const lagnaIdx = typeof advanced?.lagna?.sign === "number" ? advanced.lagna.sign : rashiIdx;
+  const lagnaPool = LAGNA_TRAITS[rashiAt(lagnaIdx).element.en] ?? LAGNA_TRAITS.Water;
+  const rashiPool = RASHI_TRAITS[rashiAt(rashiIdx).element.en] ?? RASHI_TRAITS.Water;
+  const personalPoints = [...lagnaPool, ...rashiPool];
+
+  const teaserPoints: { title: string; body: string }[] = [
+    {
+      title: "आपकी सबसे बड़ी ग़लती जो अभी हो रही है",
+      body: `${name} जी, आपके हाथ में एक ऐसा संकेत है जो बताता है कि आप अपनी ही एक आदत या ग़लती की वजह से आगे बढ़ते-बढ़ते रुक जाते हैं। प्रो रिपोर्ट में देखें वह ग़लती क्या है और उसे तुरंत कैसे सुधारें।`,
+    },
+    {
+      title: "आने वाले 6 महीने का सबसे बड़ा मौक़ा",
+      body: "आपकी क़िस्मत में एक बड़ा ब्रेकथ्रू दिख रहा है—एक ऐसा मौक़ा जो शायद अगले 2–3 साल तक दोबारा न आए। सही महीना और तारीख़ जानने के लिए प्रो अनलॉक करें।",
+    },
+    {
+      title: "पैसा टिक क्यों नहीं रहा (असली वजह)",
+      body: "मेहनत के बाद भी पैसा हाथ में रुक नहीं पा रहा, इसका सीधा कनेक्शन आपकी एक ख़ास रेखा से है। प्रो प्लान में इसका सटीक कारण और 1 आसान उपाय बताया गया है।",
+    },
+    {
+      title: "कौन आपके लिए लकी है और कौन नुक़सानदेह",
+      body: isChild
+        ? "आपके आस-पास ऐसे लोग हैं जिनसे आपको फ़ायदा हो रहा है और कुछ ऐसे जो बिना बताए आपको पीछे खींच रहे हैं। किसके साथ मिलकर पढ़ना या दोस्ती आगे बढ़ानी चाहिए, यह पूरा विश्लेषण प्रो में है।"
+        : "आपके आस-पास ऐसे लोग हैं जिनसे आपको फ़ायदा हो रहा है और कुछ ऐसे जो बिना बताए आपको पीछे खींच रहे हैं। किसके साथ मिलकर काम या रिश्ता आगे बढ़ाना चाहिए, यह पूरा विश्लेषण प्रो में है।",
+    },
+    isChild
+      ? {
+          title: "पढ़ाई / field का सही रास्ता",
+          body: "आप जिस दिशा में अभी मेहनत कर रहे हैं, क्या वही आपके लिए असली तरक़्क़ी का रास्ता है या subject बदलने की ज़रूरत है? इसका साफ़ जवाब आपकी प्रो रिपोर्ट में खुलेगा।",
+        }
+      : {
+          title: "करियर / बिज़नेस का सही रास्ता",
+          body: "आप जिस दिशा में अभी मेहनत कर रहे हैं, क्या वही आपके लिए असली तरक़्क़ी का रास्ता है या आपको शिफ़्ट करने की ज़रूरत है? इसका साफ़ जवाब आपकी प्रो रिपोर्ट में खुलेगा।",
+        },
+    isChild
+      ? {
+          title: "पढ़ाई में रुकावट का असली कारण",
+          body: "कई बार मेहनत के बाद भी नंबर नहीं बढ़ते — इसका कारण आपकी एक आदत या ध्यान की दिशा से जुड़ा हो सकता है। प्रो रिपोर्ट में इसका सटीक कारण और 1 आसान सुधार बताया गया है।",
+        }
+      : {
+          title: "शादी और रिश्ते में चल रही उलझन का हल",
+          body: "अगर आपके रिश्ते में ग़लतफ़हमी, देरी या तनाव चल रहा है, तो उसका असर कब तक ख़त्म होगा और सही समय कब शुरू होगा—इसकी पूरी टाइमलाइन प्रो में है।",
+        },
+    {
+      title: "2027 की सबसे ख़ास चेतावनी",
+      body: "आने वाले साल में एक ऐसा दौर आएगा जब आपको बड़ा फ़ैसला, उधार या निवेश बिल्कुल नहीं करना है। उस ख़राब समय से बचने की तारीख़ें प्रो रिपोर्ट में दी गई हैं।",
+    },
+    {
+      title: "आपके हाथ का छुपा हुआ राजयोग / धन योग",
+      body: "आपकी हथेली में एक ऐसा योग बन रहा है जो आम लोगों में नहीं होता, पर अभी वह पूरी तरह सक्रिय नहीं हुआ है। इसे जगाने का सही तरीक़ा प्रो में मिलेगा।",
+    },
+    {
+      title: "दिल और दिमाग़ के बीच की लड़ाई",
+      body: "पिछले कुछ समय से आप एक बड़े फ़ैसले को लेकर अटके हुए हैं—हाँ करें या ना। आपकी रेखाओं के हिसाब से कौन-सा फ़ैसला आपको लंबी ख़ुशी देगा, यह प्रो में देखें।",
+    },
+    {
+      title: "आपकी सेहत और तनाव का सिग्नल",
+      body: "लगातार टेंशन और ओवरथिंकिंग का सीधा असर आपकी नींद और ऊर्जा पर पड़ रहा है। आने वाले वक़्त में किस चीज़ का ख़ास ध्यान रखना है, इसका पूरा चार्ट प्रो रिपोर्ट में शामिल है।",
+    },
+  ];
+
   const fOpt = focusOption(focus);
   let focusAnswer = "";
   if (fOpt) {
@@ -573,5 +740,8 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     focusQuestions,
     customQA,
     childPoints,
+    matchedPoints,
+    teaserPoints,
+    personalPoints,
   };
 }

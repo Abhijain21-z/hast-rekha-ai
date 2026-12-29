@@ -97,6 +97,8 @@ export default function Free2Reading({
         </>
       )}
 
+      {top ? null : (
+        <>
       {/* 4. Sample Pro PDF in one box, then the reader's own report page 1
           readable with the remaining pages blurred underneath. */}
       <ProSample onUnlock={() => unlock("pro")} />
@@ -209,6 +211,9 @@ export default function Free2Reading({
 
       {/* Sister site: the AI soulmate sketch. */}
       <ShreevaPromo variant="card" className="mt-10" />
+
+        </>
+      )}
 
       {/* Back-button exit popup: Pro paywall or a saved review. */}
       <ExitIntentModal

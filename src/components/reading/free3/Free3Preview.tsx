@@ -263,47 +263,103 @@ export default function Free3Preview({
 
   return (
     <section className="mt-10">
-      {text.focusAnswer && (
-        <div className="mx-auto mb-6 max-w-3xl rounded-3xl border border-gold-400/40 bg-gold-400/[0.08] p-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">आपके सवाल का सीधा जवाब</p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-100 sm:text-[15px]">{text.focusAnswer}</p>
-        </div>
-      )}
-      <div className="mx-auto max-w-3xl">
-        {text.paragraphs.map((paragraph, i) => (
-          <p
-            key={i}
-            className={
-              i === 0
-                ? "text-[15.5px] leading-[1.95] text-slate-200 sm:text-[16.5px]"
-                : "mt-5 text-[15.5px] leading-[1.95] text-slate-200 sm:text-[16.5px]"
-            }
-          >
-            {paragraph}
-          </p>
-        ))}
+
+      {/* 20 संकेतों में से कुंडली-हथेली से मेल खाते 15 */}
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gold-400/[0.06] p-5 sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी कुंडली व हथेली से मेल खाते 15 संकेत</h3>
+        <ol className="mt-4 space-y-3">
+          {text.matchedPoints.map((point, i) => (
+            <li key={point} className="flex gap-3">
+              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{i + 1}</span>
+              <div>
+                <p className="text-sm leading-relaxed text-slate-200">{point}</p>
+                <button
+                  type="button"
+                  onClick={() => onUnlock("pro")}
+                  className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+                >
+                  <Crown className="h-3 w-3" />
+                  अधिक विस्तार से जानने के लिए Pro plan लें
+                </button>
+              </div>
+            </li>
+          ))}
+          {text.personalPoints.map((point, i) => (
+            <li key={point} className="flex gap-3">
+              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{16 + i}</span>
+              <div>
+                <p className="text-sm leading-relaxed text-slate-200">{point}</p>
+                <button
+                  type="button"
+                  onClick={() => onUnlock("pro")}
+                  className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+                >
+                  <Crown className="h-3 w-3" />
+                  अधिक विस्तार से जानने के लिए Pro plan लें
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {palmFeatures && (palmFeatures.summary || detectedLines.length > 0) && (
-        <div className="mx-auto mt-6 max-w-3xl rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300">आपकी फोटो से पढ़ी गई हथेली</p>
-          {palmFeatures.summary ? (
-            <p className="mt-1 text-sm leading-relaxed text-slate-100 sm:text-[15px]">{palmFeatures.summary}</p>
-          ) : null}
-          {detectedLines.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {detectedLines.map((chip) => (
-                <span key={chip} className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-100">
-                  {chip}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
-            यह पाठ आपकी अपलोड की गई हथेली की फोटो में दिखने वाली रेखाओं पर आधारित है। हस्तरेखा एक पारंपरिक विद्या है — भविष्य की कोई गारंटी नहीं दी जाती।
-          </p>
+      {/* Pro में खुलने वाले 10 संकेत (locked teaser) */}
+      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
+            <Lock className="h-4 w-4 text-gold-200" />
+          </span>
+          <div>
+            <h3 className="font-display text-base leading-snug text-white sm:text-lg">Pro रिपोर्ट में खुलने वाले 10 बड़े संकेत</h3>
+            <p className="mt-0.5 text-[11px] text-slate-400">इनका पूरा विवरण, सटीक समय और उपाय Pro में लॉक है।</p>
+          </div>
         </div>
-      )}
+        <div className="mt-4 space-y-4">
+          {text.teaserPoints.map((point) => (
+            <div key={point.title} className="flex gap-3">
+              <Lock className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-300/70" />
+              <div>
+                <p className="text-sm font-bold text-gold-100">{point.title}</p>
+                <p className="mt-0.5 text-sm leading-relaxed text-slate-300">{point.body}</p>
+                <button
+                  type="button"
+                  onClick={() => onUnlock("pro")}
+                  className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+                >
+                  <Crown className="h-3 w-3" />
+                  अधिक विस्तार से जानने के लिए Pro plan लें
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 rounded-2xl border border-gold-400/25 bg-gold-400/[0.08] px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100">
+          यह सिर्फ़ झलक है — अपनी पूरी पर्सनल रिपोर्ट, सटीक महीने और असरदार उपाय अभी प्रो में अनलॉक करें।
+        </p>
+        <button
+          type="button"
+          onClick={() => onUnlock("pro")}
+          className="btn-gold mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-base font-bold sm:text-lg"
+        >
+          <Crown className="h-5 w-5" />
+          Pro plan खरीदें — ₹{PDF_PRICE}
+        </button>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 text-center sm:p-7">
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">Sample Pro Report देखें</h3>
+        <p className="mt-1 text-sm leading-relaxed text-slate-400">
+          पूरी Pro report कैसी होती है — पहले इसका sample देखिए, फिर अपनी रिपोर्ट unlock कीजिए।
+        </p>
+        <a
+          href="/sample-pro-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-gold mt-4 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold"
+        >
+          Sample Pro Report खोलें
+        </a>
+      </div>
 
       {isChild && text.childPoints.length > 0 && (
         <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-sky-400/25 bg-sky-400/[0.06] p-5 sm:p-7">
@@ -329,314 +385,6 @@ export default function Free3Preview({
           </p>
         </div>
       )}
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">Your Palmistry Score</h3>
-        <p className="mt-3 text-sm font-bold text-gold-200">
-          {text.scores.map((s) => `${s.label} ${s.value}/100`).join(" · ")}
-        </p>
-        <p className="mt-3 text-[11px] leading-relaxed text-slate-500">बाकी scores — स्वास्थ्य, परिवार, यात्रा, आध्यात्म, यश — Pro report में unlock होंगे।</p>
-      </div>
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आज के लिए</h3>
-        <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-gold-200">Lucky Number: {text.lucky.number}</span>
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-slate-200">रंग: {text.lucky.color}</span>
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-slate-200">शुभ दिन: {text.lucky.day}</span>
-        </div>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">{text.rashifalToday}</p>
-        <p className="mt-3 text-sm leading-relaxed text-slate-200"><span className="font-bold text-gold-200">शुभ समय:</span> {text.dateTeaser}</p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-200">{text.partnerLine}</p>
-      </div>
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपके 3 सवालों के उत्तर में 2 सवालों का उत्तर दें</h3>
-        <div className="mt-3 space-y-3">
-          {text.focusQuestions.map((item) => (
-            <div key={item.q}>
-              <p className="text-sm font-bold text-gold-200">{item.q}</p>
-              <p className="mt-0.5 text-sm leading-relaxed text-slate-300">{item.a}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-[11px] text-slate-500">विस्तार और बाकी सभी प्रश्नों के उत्तर के लिए Pro plan लें — सिर्फ़ ₹101।</p>
-      </div>
-
-      <div id="top50" className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <p className="text-sm leading-relaxed text-slate-200">
-          आप जिन प्रश्नों के उत्तर जानने के लिए यहाँ आए हैं, वो नीचे दिए गए 50 प्रश्नों में से हैं। इन सभी के उत्तर विस्तार से Pro report में मात्र ₹101 दक्षिणा राशि में आपको मिल जाएँगे।
-        </p>
-        <h3 className="mt-4 font-display text-2xl leading-snug text-white sm:text-3xl">HastrekhaAI – Top 50 Palmistry Questions</h3>
-        {TOP50.map((cat) => (
-          <div key={cat.title} className="mt-4">
-            <p className="text-sm font-bold text-gold-200">{cat.title}</p>
-            <div className="mt-1 space-y-1">
-              {cat.qs.map((q, qi) => (
-                <div key={q}>
-                  <p className="text-sm text-slate-300">{cat.start + qi}. {q}</p>
-                  <p className="text-[11px] text-slate-500">
-                    {top50Open[q] ? "अनलॉक हुआ ✓ — इस सवाल का विस्तार Pro report में है।" : "अनलॉक करें से विस्तार — Pro report में है।"}
-                  </p>
-                  {qi < cat.qs.length - 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => setTop50Open((s) => ({ ...s, [q]: !s[q] }))}
-                      className="mt-1 text-[11px] font-semibold text-gold-300 underline decoration-gold-400/40 underline-offset-4 transition hover:text-gold-100"
-                    >
-                      अनलॉक करें
-                    </button>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {text.customQA && (
-        <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/25 bg-cosmic-900/60 p-5 sm:p-7">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">आपका अपना सवाल</p>
-          <p className="mt-1 text-sm font-bold text-white">{text.customQA.q}</p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-300">{text.customQA.a}</p>
-          <p className="mt-2 text-[11px] text-slate-500">पूरे विस्तार के लिए Pro plan — सिर्फ़ ₹101।</p>
-        </div>
-      )}
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
-            <Sparkles className="h-4 w-4 text-gold-200" />
-          </span>
-          <div>
-            <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी हथेली के विशेष चिन्ह</h3>
-          </div>
-        </div>
-        <div className="mt-4 space-y-4">
-          {text.signs.map((point) => (
-            <div key={point.title}>
-              <p className="text-sm font-semibold text-gold-200">{point.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-300">{point.body}</p>
-              <p className="mt-1 text-[13px] font-medium text-slate-400">{point.pro}</p>
-            </div>
-          ))}
-          {text.signsLocked > 0 && (
-            <div className="space-y-2">
-              {Array.from({ length: text.signsLocked }).map((_, i) => (
-                <div key={i} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-3 py-2.5">
-                  <Lock className="h-3.5 w-3.5 shrink-0 text-gold-300/70" />
-                  <div className="h-2.5 flex-1 rounded bg-white/10 blur-[2px]" />
-                  <span className="text-[11px] font-semibold text-slate-400">Pro में</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <p className="text-sm leading-relaxed text-slate-300">{text.signsFooter}</p>
-          <button
-            type="button"
-            onClick={() => onUnlock()}
-            className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200"
-          >
-            <Crown className="h-4 w-4" />
-            Pro रिपोर्ट खोलें — ₹{PDF_PRICE}
-          </button>
-        </div>
-      </div>
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">एक मिनट — आपकी राय?</h3>
-        {pollDone && pollReply ? (
-          <div className="mt-2">
-            <p className="text-sm font-bold text-gold-200">{pollReply.title}</p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">{pollReply.text}</p>
-            {pollReply.href ? (
-              <a
-                href={pollReply.href}
-                className="mt-3 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gold-400/[0.08] px-5 py-2.5 text-sm font-semibold text-gold-100 transition hover:bg-gold-400/[0.16]"
-              >
-                {pollReply.ctaLabel}
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onUnlock("pro", pollReply.coupon)}
-                className="btn-gold mt-3 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
-              >
-                {pollReply.ctaLabel}
-              </button>
-            )}
-          </div>
-        ) : (
-          <>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">आप free report में क्या ढूँढ रहे थे?</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {pollOptions.map((o) => (
-                <button
-                  key={o.key}
-                  type="button"
-                  onClick={() => {
-                    setPollDone(o.key);
-                    trackEvent("exit_poll", reading.id, { reason: o.key });
-                  }}
-                  className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-400/50 hover:text-gold-100"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-
-      <div className="mx-auto mt-8 max-w-3xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-2 text-sm font-bold text-gold-200">
-          <Sparkles className="h-4 w-4" /> आपका सबसे मज़बूत दौर: {text.goldenPhase}
-        </span>
-      </div>
-
-      <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-rose-400/25 bg-rose-500/[0.06] p-5">
-        {text.rukawatBadge && (
-          <p className="text-sm font-bold text-rose-200">सबसे बड़ी रुकावट: {text.rukawatBadge}</p>
-        )}
-        <p className="text-sm leading-relaxed text-slate-300">एक छोटा उपाय (free): {text.miniUpay}</p>
-      </div>
-
-      <PointBlock
-        heading={text.kundliHeading}
-        points={text.kundli}
-        footer={text.kundliFooter}
-        lockedCount={text.kundliLocked}
-        icon={<Moon className="h-4 w-4 text-gold-200" />}
-        onUnlock={onUnlock}
-      />
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gradient-to-br from-gold-400/[0.08] via-cosmic-900/75 to-mystic-900/30 p-5 sm:p-7">
-        <div className="mandala-bg pointer-events-none absolute inset-0 opacity-20" />
-        <div className="relative">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-400/35 bg-gold-400/10">
-              <Lock className="h-4 w-4 text-gold-200" />
-            </span>
-            <h2 className="font-display text-lg leading-snug text-white sm:text-xl">
-              {text.lockedHeading}
-            </h2>
-          </div>
-
-          <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-cosmic-950/70 p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300/80">आपकी Pro report</p>
-            <p className="mt-1 font-display text-lg text-white">{reading.fullName.trim().split(/\s+/)[0]} जी की संपूर्ण वैदिक रिपोर्ट</p>
-            <p className="mt-0.5 text-[11px] text-slate-400">जन्म {reading.birthDate.split("-").reverse().join("/")} · {reading.placeName}</p>
-            <div className="mt-3 space-y-2" aria-hidden="true">
-              <div className="h-2.5 w-full rounded bg-white/15 blur-[3px]" />
-              <div className="h-2.5 w-11/12 rounded bg-white/10 blur-[3px]" />
-              <div className="h-2.5 w-4/5 rounded bg-white/15 blur-[3px]" />
-              <div className="h-2.5 w-3/5 rounded bg-white/10 blur-[3px]" />
-            </div>
-            <p className="mt-3 text-[11px] text-slate-500">Unlock करने पर यही पृष्ठ साफ़ दिखेगा — करीब 28 पृष्ठ, 12 जीवन-क्षेत्र, 5 साल का रोडमैप।</p>
-          </div>
-
-          <ul className="mt-5 space-y-4">
-            {text.bullets.map((bullet) => (
-              <li key={bullet.title} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-                <div className="text-sm leading-relaxed text-slate-200 sm:text-[15px]">
-                  <p className="font-semibold text-gold-200">{bullet.title}</p>
-                  <p className="mt-1 text-slate-300">{bullet.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-5 rounded-2xl border border-gold-400/25 bg-cosmic-950/55 px-4 py-3 text-sm font-medium leading-relaxed text-gold-100">
-            {text.twentyPercent}
-          </p>
-
-          <p className="mt-5 text-sm leading-relaxed text-slate-300">{text.cta}</p>
-
-          <div className="mt-5 flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onUnlock()}
-              className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold sm:w-auto sm:text-base"
-            >
-              <Crown className="h-4 w-4" />
-              {L({
-                en: `Unlock the complete Pro report — ₹${PDF_PRICE}`,
-                hi: `प्रो रिपोर्ट अनलॉक करें – ₹${PDF_PRICE}`,
-              })}
-            </button>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${text.shareHook} ${SITE_URL}/reading/${reading.id}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/[0.08] px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/[0.16]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp पर दोस्तों को भेजें
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">अक्सर पूछे जाने वाले सवाल (FAQ)</h3>
-        <div className="mt-4 space-y-4">
-          {faqs.map((f) => (
-            <div key={f.q}>
-              <p className="text-sm font-bold text-gold-200">{f.q}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.a}</p>
-            </div>
-          ))}
-        </div>
-        <form
-          className="mt-5 flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = faqQuery.trim();
-            if (!q) return;
-            const items = buildProQA(report, reading.result?.advanced ?? null).flatMap((c) => c.items);
-            const matched = matchProQA(q, items);
-            setFaqAnswer(
-              matched
-                ? { q, a: matched.a }
-                : { q, a: "आपके इस सवाल का पूरा जवाब आपकी कुंडली व हथेली के संकेतों को जोड़कर Pro report में मिलेगा। यहाँ संक्षेप में इतना ही संकेत मिलता है — बाकी विस्तार Pro में है।" },
-            );
-            trackEvent("faq_query", reading.id, { matched: matched ? String(matched.n) : "none", source: "faq" });
-          }}
-        >
-          <Input
-            value={faqQuery}
-            onChange={(e) => setFaqQuery(e.target.value)}
-            placeholder="अपना सवाल यहाँ लिखें — जैसे, मेरी शादी कब होगी?"
-            className="flex-1"
-            maxLength={200}
-          />
-          <button type="submit" className="btn-gold shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold">जवाब पाएँ</button>
-        </form>
-        {faqAnswer && (
-          <div className="mt-3 rounded-2xl border border-gold-400/25 bg-gold-400/[0.06] p-4">
-            <p className="text-sm font-bold text-gold-200">{faqAnswer.q}</p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">{faqAnswer.a}</p>
-            <p className="mt-2 text-[11px] text-slate-500">और विस्तार के लिए Pro plan लें — सिर्फ़ ₹101।</p>
-          </div>
-        )}
-
-        <div className="mt-5 border-t border-white/10 pt-4">
-          <a
-            href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe meri hastrekha report ke baare me ek sawal poochna hai.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/[0.08] px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/[0.16]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp पर सवाल पूछें
-          </a>
-        </div>
-      </div>
-
-
     </section>
   );
 }

@@ -128,8 +128,43 @@ describe("free3 preview", () => {
     expect(child.partnerLine).not.toContain("विवाह का संकेत");
     expect(child.partnerLine).toContain("ऊपर पढ़ाई");
 
+    // 20 statements -> exactly the 15 best matches, personalised with name.
+    expect(child.matchedPoints).toHaveLength(15);
+    expect(child.matchedPoints.every((t) => t.startsWith("Bal जी,"))).toBe(true);
+    expect(new Set(child.matchedPoints).size).toBe(15);
+    // 10 locked teasers; the marriage teaser becomes a study teaser for kids.
+    expect(child.teaserPoints).toHaveLength(10);
+    expect(child.teaserPoints.map((t) => t.title)).toContain("पढ़ाई में रुकावट का असली कारण");
+    expect(child.teaserPoints.map((t) => t.title)).not.toContain("शादी और रिश्ते में चल रही उलझन का हल");
+    expect(child.teaserPoints[0].body).toContain("Bal जी,");
+
     // Adults never get the child section.
     const { content: adult } = build("Aarav Sharma");
     expect(adult.childPoints).toEqual([]);
+    expect(adult.matchedPoints).toHaveLength(15);
+    expect(adult.matchedPoints.every((t) => t.startsWith("Aarav जी,"))).toBe(true);
+    expect(adult.teaserPoints).toHaveLength(10);
+    expect(adult.teaserPoints.map((t) => t.title)).toContain("शादी और रिश्ते में चल रही उलझन का हल");
+    // Lagna + rashi traits are phrased as the reader's own nature — the copy
+    // never names lagna/rashi as the source.
+    for (const pts of [child.personalPoints, adult.personalPoints]) {
+      expect(pts).toHaveLength(4);
+      expect(pts.every((t) => t.startsWith("आप"))).toBe(true);
+      expect(pts.some((t) => t.includes("लग्न") || t.includes("राशि"))).toBe(false);
+    }
+  });
+
+  it("shuffles the 15 matched points per reader: stable for one reader, different across readers", () => {
+    const first = build(NAMES[0]).content.matchedPoints;
+    // Same reader again -> identical sequence (reload-safe).
+    expect(build(NAMES[0]).content.matchedPoints).toEqual(first);
+    expect(first).toHaveLength(15);
+    expect(new Set(first).size).toBe(15);
+    // Different readers must not all see the exact same sequence.
+    const orders = NAMES.map((n) => build(n).content.matchedPoints.join("|"));
+    expect(new Set(orders).size).toBeGreaterThan(1);
+    // And the opening point is not always the same across readers.
+    const openers = NAMES.map((n) => build(n).content.matchedPoints[0]);
+    expect(new Set(openers).size).toBeGreaterThan(1);
   });
 });
