@@ -97,7 +97,12 @@ export default function Free2Reading({
         </>
       )}
 
-      {top ? null : (
+      {top ? (
+        <>
+          <ProSample onUnlock={() => unlock("pro")} />
+          <PersonalizedPreview reading={reading} report={report} onUnlock={() => unlock("pro")} />
+        </>
+      ) : (
         <>
       {/* 4. Sample Pro PDF in one box, then the reader's own report page 1
           readable with the remaining pages blurred underneath. */}
