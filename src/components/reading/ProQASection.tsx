@@ -18,6 +18,7 @@ export default function ProQASection({ reading }: { reading: ReadingDTO }) {
       birthDate: reading.birthDate,
       birthTime: reading.birthTime,
       palmSeed: reading.palmSeed,
+      palmFeatures: reading.palmFeatures,
       result: reading.result,
     });
     return buildProQA(report, reading.result?.advanced ?? null);

@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS readings (
   tz_offset real NOT NULL DEFAULT 5.5,
   result jsonb NOT NULL,
   palm_image text,            -- data URL, downscaled on the client
+  palm_features jsonb,        -- vision-detected palm features (src/lib/palm-features.ts)
   palm_hand varchar(10),
   whatsapp_phone text,        -- optional number captured for payment/report updates
   gender varchar(10),         -- "male" | "female" | "trans"

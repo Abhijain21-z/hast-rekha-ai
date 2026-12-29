@@ -45,6 +45,7 @@ export function buildSampleReading(): ReadingDTO {
     result,
     hasPalm: false,
     palmSeed: null,
+    palmFeatures: null,
     palmHand: null,
     gender: null,
     married: null,

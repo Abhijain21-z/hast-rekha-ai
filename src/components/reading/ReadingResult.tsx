@@ -67,8 +67,8 @@ export default function ReadingResult({
   // a purple emoji tile with a black border, which looked wrong in the PDF.
   const glyphText = (s: string) => `${s.replace(/\uFE0F/g, "")}\uFE0E`;
   const report = useMemo(
-    () => buildPalmReport({ fullName: reading.fullName, birthDate: reading.birthDate, birthTime: reading.birthTime, palmSeed: reading.palmSeed, result: r }),
-    [reading.fullName, reading.birthDate, reading.birthTime, reading.palmSeed, r],
+    () => buildPalmReport({ fullName: reading.fullName, birthDate: reading.birthDate, birthTime: reading.birthTime, palmSeed: reading.palmSeed, palmFeatures: reading.palmFeatures, result: r }),
+    [reading.fullName, reading.birthDate, reading.birthTime, reading.palmSeed, reading.palmFeatures, r],
   );
   const [copied, setCopied] = useState(false);
   const [tech, setTech] = useState(false);

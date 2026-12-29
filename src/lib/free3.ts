@@ -178,7 +178,11 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
 
   // The join of the Life and Head lines is read as one unit; a small seeded
   // variation keeps the wording honest for both common palm shapes.
-  const join = report.seed % 2 === 0 ? "एक साथ" : "थोड़ा अलग";
+  // Life/Head join: the detected palm feature wins when the photo was read,
+  // otherwise the seeded stream decides (unchanged for older readings).
+  const detectedJoin = report.palmFeatures?.joined;
+  const join =
+    detectedJoin === true ? "एक साथ" : detectedJoin === false ? "थोड़ा अलग" : report.seed % 2 === 0 ? "एक साथ" : "थोड़ा अलग";
   const moneyTriangle = line("money").includes("बंद") ? "बंद" : "थोड़ा खुला";
 
   const paragraphs = [
@@ -371,7 +375,12 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
       ? `आपकी ${curMaha.lordName.hi} महादशा ${fmtD(curMaha.end)} तक चलेगी — इसके बाद ${nextMaha.lordName.hi} का दौर ${fmtD(nextMaha.start)} से शुरू होगा। दोनों दौरों का पूरा फल Pro में है।`
       : "आपकी कुंडली का अगला बड़ा दौर जल्द आने वाला है — उसका सही समय और पूरा फल Pro में विस्तार से है।";
   const [marriageFrom, marriageTo] = report.timing.marriage;
-  const partnerLine = `विवाह का संकेत: ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है — साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
+  // Children's palms are not read for marriage timing — keep the free report
+  // age-appropriate instead of printing marriage ages for a child.
+  const isChild = report.age < 18;
+  const partnerLine = isChild
+    ? "यह बच्चे की हथेली है — इस उम्र में विवाह-रेखा से समय बताना ठीक नहीं माना जाता। पढ़ाई, रुचि और स्वभाव के संकेत Pro report में दिए गए हैं।"
+    : `विवाह का संकेत: ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है — साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
   const fOpt = focusOption(focus);
   let focusAnswer = "";
   if (fOpt) {
@@ -382,22 +391,26 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     } else if (focus === "money") {
       focusAnswer = `धन पर सीधा संकेत: धन त्रिभुज ${moneyTriangle} है, धन score ${fScore}/100 — सबसे बड़ी बढ़त ${peakLabel} में दिखती है। बाकी विस्तार Pro में है।`;
     } else if (focus === "marriage" || focus === "love") {
-      focusAnswer = `प्रेम पर सीधा संकेत: हृदय रेखा ${line("heart")} है — ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है। साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
+      focusAnswer = isChild
+        ? `स्वभाव और रुचि पर सीधा संकेत: हृदय रेखा ${line("heart")} है — इस उम्र में इसे पढ़ाई, दोस्ती और स्वभाव के संकेत के रूप में देखा जाता है। विस्तार Pro में है।`
+        : `प्रेम पर सीधा संकेत: हृदय रेखा ${line("heart")} है — ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है। साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
     } else {
       focusAnswer = `${fOpt.label.hi} पर सीधा संकेत: score ${fScore}/100 है — इस क्षेत्र का विस्तार, सही समय और उपाय Pro में विस्तार से है।`;
     }
   }
   const qaAll = buildProQA(report, advanced);
   const qaCatKey =
-    focus === "career" || focus === "fame"
-      ? "career"
-      : focus === "money"
-        ? "money"
-        : focus === "marriage" || focus === "love"
-          ? "marriage"
-          : focus === "family"
-            ? "family"
-            : "future";
+    isChild && (focus === "marriage" || focus === "love")
+      ? "future"
+      : focus === "career" || focus === "fame"
+        ? "career"
+        : focus === "money"
+          ? "money"
+          : focus === "marriage" || focus === "love"
+            ? "marriage"
+            : focus === "family"
+              ? "family"
+              : "future";
   const qaCat = qaAll.find((c) => c.key === qaCatKey) ?? qaAll[qaAll.length - 1];
   const rajaYoga = advanced?.yogas.find((y) => y.key === "raja");
   const starSign = report.signs.some((s) => s.key === "star");

@@ -7,8 +7,11 @@ import { hashString } from "@/lib/content";
 import { toReadingDTO } from "@/lib/dto";
 import { ensureAdvanced } from "@/lib/astro/hydrate";
 import { MANUAL_UPI_ENABLED, PRO_PAY_MODE } from "@/lib/flags";
+import { analyzePalmImage } from "@/lib/palm-vision";
 
 export const dynamic = "force-dynamic";
+// PATCH can re-run palm photo analysis when the photo is replaced.
+export const maxDuration = 60;
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -80,6 +83,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (body.palmImage !== undefined) {
     patch.palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 1_200_000 ? body.palmImage : null;
     patch.palmSeed = patch.palmImage ? hashString(patch.palmImage.slice(0, 4000) + patch.palmImage.length) : null;
+    patch.palmFeatures = patch.palmImage ? await analyzePalmImage(patch.palmImage) : null;
     if (!patch.palmImage) patch.palmHand = null;
   }
   if (body.palmHand === "left" || body.palmHand === "right") patch.palmHand = body.palmHand;

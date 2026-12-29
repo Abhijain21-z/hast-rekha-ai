@@ -15,6 +15,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import type { AstroResult } from "../lib/astrology";
+import type { PalmFeatures } from "../lib/palm-features";
 
 export const users = pgTable(
   "users",
@@ -69,6 +70,10 @@ export const readings = pgTable(
     /** Hash of the palm image captured at creation; lets the client rebuild the
      *  identical report without shipping the image in the reading payload. */
     palmSeed: bigint("palm_seed", { mode: "number" }),
+    /** Vision-detected palm features (see src/lib/palm-features.ts). Null for
+     *  older readings or when the analysis failed — the engine falls back to
+     *  the seeded stream. */
+    palmFeatures: jsonb("palm_features").$type<PalmFeatures | null>(),
     palmHand: varchar("palm_hand", { length: 10 }),
     /** Required for new readings; older rows may still be null. Never exposed in the public DTO. */
     whatsappPhone: text("whatsapp_phone"),

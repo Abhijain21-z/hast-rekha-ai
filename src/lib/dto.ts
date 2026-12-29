@@ -1,6 +1,7 @@
 import type { BirthProfile, Reading } from "@/db/schema";
 import type { AstroResult } from "./astrology";
 import type { Lang } from "./i18n";
+import type { PalmFeatures } from "./palm-features";
 
 export interface ReadingDTO {
   id: string;
@@ -21,6 +22,9 @@ export interface ReadingDTO {
   /** Hash of the palm image; drives the deterministic report exactly like the
    *  image bytes used to. Null when the reading has no palm image. */
   palmSeed: number | null;
+  /** Vision-detected palm features from the uploaded photo (null when absent
+   *  or analysis failed). Drives the palm engine when present. */
+  palmFeatures: PalmFeatures | null;
   palmHand: string | null;
   gender: string | null;
   married: boolean | null;
@@ -65,6 +69,7 @@ export const toReadingDTO = (r: ReadingSource): ReadingDTO => {
     ...rest,
     hasPalm: hasPalm ?? !!palmImage,
     palmSeed: r.palmSeed ?? null,
+    palmFeatures: r.palmFeatures ?? null,
     createdAt: r.createdAt.toISOString(),
     updatedAt: r.updatedAt.toISOString(),
   };

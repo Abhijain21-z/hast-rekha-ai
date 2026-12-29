@@ -1134,6 +1134,7 @@ export async function generateReportPdf(reading: PdfReading): Promise<Uint8Array
     birthDate: reading.birthDate,
     birthTime: reading.birthTime,
     palmImage: reading.palmImage,
+    palmFeatures: reading.palmFeatures,
     result: reading.result,
   });
   const premium = buildPremiumReport({

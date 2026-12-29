@@ -15,6 +15,24 @@ import { trackEvent } from "@/lib/track-client";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
 
+const LINE_LABELS: Record<string, string> = {
+  life: "जीवन रेखा",
+  head: "मस्तिष्क रेखा",
+  heart: "हृदय रेखा",
+  fate: "भाग्य रेखा",
+  sun: "सूर्य रेखा",
+  money: "धन रेखा",
+  mercury: "बुध रेखा",
+  marriage: "विवाह रेखा",
+  travel: "यात्रा रेखा",
+  health: "स्वास्थ्य रेखा",
+};
+const CLARITY_LABELS: Record<string, string> = {
+  clear: "साफ़",
+  moderate: "मध्यम",
+  faint: "हल्की",
+};
+
 const TOP50: { title: string; start: number; qs: string[] }[] = [
   {
     title: "1. Wealth, Money & Financial Success (1–10)",
@@ -185,7 +203,12 @@ export default function Free3Preview({
   const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes));
   const [pollDone, setPollDone] = useState<string | null>(null);
   const [top50Open, setTop50Open] = useState<Record<string, boolean>>({});
-  const [signsOpen, setSignsOpen] = useState(false);
+  const palmFeatures = report.palmFeatures;
+  const detectedLines = palmFeatures
+    ? Object.entries(palmFeatures.lines)
+        .filter(([, line]) => line && line.clarity !== "unknown")
+        .map(([key, line]) => `${LINE_LABELS[key] ?? key}: ${CLARITY_LABELS[line!.clarity] ?? line!.clarity}`)
+    : [];
   const pollOptions = [
     { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
     { key: "price", label: "कीमत ज़्यादा लगी" },
@@ -259,6 +282,27 @@ export default function Free3Preview({
           </p>
         ))}
       </div>
+
+      {palmFeatures && (palmFeatures.summary || detectedLines.length > 0) && (
+        <div className="mx-auto mt-6 max-w-3xl rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-300">आपकी फोटो से पढ़ी गई हथेली</p>
+          {palmFeatures.summary ? (
+            <p className="mt-1 text-sm leading-relaxed text-slate-100 sm:text-[15px]">{palmFeatures.summary}</p>
+          ) : null}
+          {detectedLines.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {detectedLines.map((chip) => (
+                <span key={chip} className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-100">
+                  {chip}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+            यह पाठ आपकी अपलोड की गई हथेली की फोटो में दिखने वाली रेखाओं पर आधारित है। हस्तरेखा एक पारंपरिक विद्या है — भविष्य की कोई गारंटी नहीं दी जाती।
+          </p>
+        </div>
+      )}
 
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">Your Palmistry Score</h3>
@@ -340,37 +384,28 @@ export default function Free3Preview({
           </span>
           <div>
             <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी हथेली के विशेष चिन्ह</h3>
-            <button
-              type="button"
-              onClick={() => setSignsOpen((v) => !v)}
-              className="mt-1 text-[11px] font-semibold text-gold-300 underline decoration-gold-400/40 underline-offset-4 transition hover:text-gold-100"
-            >
-              {signsOpen ? "बंद करें" : "Details"}
-            </button>
           </div>
         </div>
-        {signsOpen ? (
-          <div className="mt-4 space-y-4">
-            {text.signs.map((point) => (
-              <div key={point.title}>
-                <p className="text-sm font-semibold text-gold-200">{point.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{point.body}</p>
-                <p className="mt-1 text-[13px] font-medium text-slate-400">{point.pro}</p>
-              </div>
-            ))}
-            {text.signsLocked > 0 && (
-              <div className="space-y-2">
-                {Array.from({ length: text.signsLocked }).map((_, i) => (
-                  <div key={i} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-3 py-2.5">
-                    <Lock className="h-3.5 w-3.5 shrink-0 text-gold-300/70" />
-                    <div className="h-2.5 flex-1 rounded bg-white/10 blur-[2px]" />
-                    <span className="text-[11px] font-semibold text-slate-400">Pro में</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : null}
+        <div className="mt-4 space-y-4">
+          {text.signs.map((point) => (
+            <div key={point.title}>
+              <p className="text-sm font-semibold text-gold-200">{point.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">{point.body}</p>
+              <p className="mt-1 text-[13px] font-medium text-slate-400">{point.pro}</p>
+            </div>
+          ))}
+          {text.signsLocked > 0 && (
+            <div className="space-y-2">
+              {Array.from({ length: text.signsLocked }).map((_, i) => (
+                <div key={i} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-3 py-2.5">
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-gold-300/70" />
+                  <div className="h-2.5 flex-1 rounded bg-white/10 blur-[2px]" />
+                  <span className="text-[11px] font-semibold text-slate-400">Pro में</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
         <div className="mt-5 border-t border-white/10 pt-4">
           <p className="text-sm leading-relaxed text-slate-300">{text.signsFooter}</p>
           <button

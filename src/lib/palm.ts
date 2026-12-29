@@ -12,6 +12,14 @@ import pastJson from "@/content/past.json";
 import advancedJson from "@/content/palm-advanced.json";
 import type { AstroResult } from "./astrology";
 import type { Bi, Lang } from "./i18n";
+import {
+  hasPalmSignal,
+  type PalmFeatures,
+  type PalmLineFeature,
+  type PalmLineKey,
+  type PalmMountKey,
+  type PalmMountState,
+} from "./palm-features";
 import { hashString, nakshatraAt, rashiAt } from "./content";
 
 export type Area = "career" | "love" | "health" | "wealth" | "family" | "spirituality" | "travel" | "fame";
@@ -68,6 +76,8 @@ export interface PalmDetails {
 
 export interface PalmReport {
   seed: number;
+  /** Vision-detected palm features that steered this report (null = seeded fallback). */
+  palmFeatures: PalmFeatures | null;
   element: Element;
   age: number;
   birthYear: number;
@@ -167,6 +177,9 @@ export interface PalmInput {
   /** Persisted hash of the palm image (readings.palm_seed). When present it
    *  replaces hashing the image itself, so the payload can omit the image. */
   palmSeed?: number | null;
+  /** Vision-detected palm features (readings.palm_features). When present they
+   *  steer the interpretations; otherwise the seeded stream decides. */
+  palmFeatures?: PalmFeatures | null;
   result: AstroResult;
   now?: Date;
 }
@@ -195,6 +208,55 @@ export function buildPalmReport(input: PalmInput): PalmReport {
   // ---- scores -------------------------------------------------------------
   const scores = {} as Record<Area, number>;
   for (const a of AREAS) scores[a] = clamp(Math.round(BASE_SCORES[element][a] + (rng() - 0.5) * 14), 56, 97);
+
+  // ---- detected palm features (vision) ------------------------------------
+  // When the palm photo analysis produced usable features they steer the
+  // scores, line/mount variants, thumb/fingers and marks below. Without
+  // features the seeded stream stays in charge, so older readings are unchanged.
+  const features = hasPalmSignal(input.palmFeatures) ? input.palmFeatures : null;
+  const lineFeatureStrength = (f: PalmLineFeature | undefined, areaScore: number): number | null => {
+    if (!f || f.clarity === "unknown") return null;
+    const base = f.clarity === "clear" ? 88 : f.clarity === "moderate" ? 72 : 56;
+    const lengthAdj = f.length === "long" ? 5 : f.length === "short" ? -5 : 0;
+    const breaksAdj = -Math.min(3, Math.max(0, f.breaks)) * 5;
+    const forkAdj = f.fork ? 2 : 0;
+    return clamp(Math.round(0.72 * (base + lengthAdj + breaksAdj + forkAdj) + 0.28 * areaScore), 52, 98);
+  };
+  const mountFeatureStrength = (state: PalmMountState | undefined): number | null => {
+    if (!state || state === "unknown") return null;
+    return state === "full" ? 86 : state === "normal" ? 68 : 54;
+  };
+  if (features) {
+    const areaSignals: Record<Area, (number | null)[]> = {
+      career: [
+        lineFeatureStrength(features.lines.fate, scores.career),
+        lineFeatureStrength(features.lines.sun, scores.career),
+        mountFeatureStrength(features.mounts.saturn),
+      ],
+      love: [lineFeatureStrength(features.lines.heart, scores.love), mountFeatureStrength(features.mounts.venus)],
+      health: [lineFeatureStrength(features.lines.life, scores.health), mountFeatureStrength(features.mounts.mars)],
+      wealth: [
+        lineFeatureStrength(features.lines.money, scores.wealth),
+        lineFeatureStrength(features.lines.fate, scores.wealth),
+      ],
+      family: [mountFeatureStrength(features.mounts.jupiter), mountFeatureStrength(features.mounts.moon)],
+      spirituality: [
+        mountFeatureStrength(features.mounts.jupiter),
+        lineFeatureStrength(features.lines.head, scores.spirituality),
+      ],
+      travel: [
+        lineFeatureStrength(features.lines.travel, scores.travel),
+        mountFeatureStrength(features.mounts.mercury),
+      ],
+      fame: [lineFeatureStrength(features.lines.sun, scores.fame), mountFeatureStrength(features.mounts.sun)],
+    };
+    for (const a of AREAS) {
+      const detected = areaSignals[a].filter((v): v is number => v !== null);
+      if (!detected.length) continue;
+      const avg = detected.reduce((sum, v) => sum + v, 0) / detected.length;
+      scores[a] = clamp(Math.round(0.65 * avg + 0.35 * scores[a]), 56, 97);
+    }
+  }
 
   // ---- timing -------------------------------------------------------------
   const idx = Math.floor(rng() * 3);
@@ -248,11 +310,15 @@ export function buildPalmReport(input: PalmInput): PalmReport {
 
   // ---- palm anatomy -------------------------------------------------------
   const lines = ANATOMY.lines.map((def) => {
-    const strength = clamp(Math.round(0.55 * scores[def.area] + 45 * rng()), 52, 98);
+    const detected = features
+      ? lineFeatureStrength(features.lines[def.key as PalmLineKey], scores[def.area])
+      : null;
+    const strength = detected ?? clamp(Math.round(0.55 * scores[def.area] + 45 * rng()), 52, 98);
     return { def, variant: def.variants[strength >= 72 ? 0 : 1], strength };
   });
   const mounts = ANATOMY.mounts.map((def) => {
-    const strength = clamp(Math.round(0.5 * scores[def.area] + 50 * rng()), 50, 98);
+    const detected = features ? mountFeatureStrength(features.mounts[def.key as PalmMountKey]) : null;
+    const strength = detected ?? clamp(Math.round(0.5 * scores[def.area] + 50 * rng()), 50, 98);
     return { def, variant: def.variants[strength >= 70 ? 0 : 1], strength };
   });
 
@@ -285,14 +351,43 @@ export function buildPalmReport(input: PalmInput): PalmReport {
     })),
   };
 
-  const fingers = ANATOMY.fingers[element === "Air" || element === "Water" ? (rng() < 0.7 ? 0 : 1) : rng() < 0.6 ? 2 : 1];
+  // Keep the seeded draws for stream order, then let detected features win.
+  const seededFingers =
+    ANATOMY.fingers[element === "Air" || element === "Water" ? (rng() < 0.7 ? 0 : 1) : rng() < 0.6 ? 2 : 1];
   const knuckles = ANATOMY.knuckles[rng() < 0.55 ? 0 : 1];
-  const thumb = ANATOMY.thumb[scores.career >= 82 ? 0 : rng() < 0.5 ? 1 : 2];
+  const seededThumb = ANATOMY.thumb[scores.career >= 82 ? 0 : rng() < 0.5 ? 1 : 2];
+  const fingers =
+    features && features.fingers !== "unknown"
+      ? ANATOMY.fingers[features.fingers === "long" ? 0 : features.fingers === "short" ? 2 : 1]
+      : seededFingers;
+  const thumb =
+    features && features.thumb !== "unknown"
+      ? ANATOMY.thumb[features.thumb === "long" ? 0 : features.thumb === "flexible" ? 2 : 1]
+      : seededThumb;
 
   const shuffled = seededShuffle([...SIGNS.positive], rng);
-  const signs = shuffled.slice(0, 3);
+  let signs = shuffled.slice(0, 3);
   if (!signs.some((s) => s.key === "square")) signs[2] = SIGNS.positive.find((s) => s.key === "square")!;
-  const cautions = seededShuffle([...SIGNS.caution], rng).slice(0, rng() < 0.5 ? 1 : 2);
+  let cautions = seededShuffle([...SIGNS.caution], rng).slice(0, rng() < 0.5 ? 1 : 2);
+  if (features && features.signs.length) {
+    const detectedSigns = features.signs
+      .map((key) => SIGNS.positive.find((s) => s.key === key))
+      .filter((s): s is (typeof SIGNS.positive)[number] => Boolean(s));
+    if (detectedSigns.length) {
+      const merged = [...detectedSigns];
+      for (const s of shuffled) {
+        if (merged.length >= 3) break;
+        if (!merged.some((m) => m.key === s.key)) merged.push(s);
+      }
+      signs = merged.slice(0, 3);
+    }
+  }
+  if (features && features.cautions.length) {
+    const detectedCautions = features.cautions
+      .map((key) => SIGNS.caution.find((s) => s.key === key))
+      .filter((s): s is (typeof SIGNS.caution)[number] => Boolean(s));
+    if (detectedCautions.length) cautions = detectedCautions.slice(0, 3);
+  }
 
   // ---- sections -----------------------------------------------------------
   const sections = SECTIONS.sections.map((def) => {
@@ -339,7 +434,7 @@ export function buildPalmReport(input: PalmInput): PalmReport {
   });
 
   return {
-    seed, element, age, birthYear, lifePath, shape, lines, mounts, details, fingers, knuckles, thumb, signs, cautions, scores,
+    seed, palmFeatures: features, element, age, birthYear, lifePath, shape, lines, mounts, details, fingers, knuckles, thumb, signs, cautions, scores,
     timing: { moneyStart, peak1, peak2, marriage, travelAges, luckyAges, turning },
     vars, sections, suggestions, past, graph, decades,
   };
