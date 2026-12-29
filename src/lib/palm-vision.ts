@@ -1,8 +1,11 @@
 /**
- * Palm photo analysis via Gemini vision.
+ * Palm photo analysis via a vision model.
  *
- * Sends the downscaled palm data-URL to Gemini with a strict "visible features
- * only" prompt and returns sanitized PalmFeatures (see ./palm-features.ts).
+ * Sends the downscaled palm data-URL with a strict "visible features only"
+ * prompt and returns sanitized PalmFeatures (see ./palm-features.ts).
+ * Gemini is used when GEMINI_API_KEY is configured; otherwise the
+ * OpenAI-compatible endpoint already used by the AI chat (Groq) is tried with
+ * a vision-capable model (PALM_VISION_MODEL, default qwen/qwen3.8-27b).
  * Never throws: any outage, missing key, timeout or malformed reply returns
  * null, and the report engine falls back to its deterministic seeded stream.
  *
@@ -61,20 +64,30 @@ Rules:
 - cautions may contain ONLY keys from: island, chain, break, grille, cross_mars — and only when clearly visible.
 - Output JSON only. No markdown, no code fences, no extra text.`;
 
-/**
- * Analyze a palm photo (data URL). Returns sanitized features, or null when
- * Gemini is not configured / disabled / unable to read the image.
- */
-export async function analyzePalmImage(imageDataUrl: string): Promise<PalmFeatures | null> {
-  if (process.env.PALM_VISION_ENABLED === "0") return null;
+/** Parse a model reply into sanitized features, tolerating code fences/prose. */
+function parseFeatures(text: string, engine: string): PalmFeatures | null {
+  const cleaned = text.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start < 0 || end <= start) return null;
+    try {
+      parsed = JSON.parse(cleaned.slice(start, end + 1));
+    } catch {
+      return null;
+    }
+  }
+  const features = sanitizePalmFeatures(parsed);
+  if (!features) return null;
+  return { ...features, engine, analyzedAt: new Date().toISOString() };
+}
+
+async function analyzeWithGemini(mimeType: string, data: string): Promise<PalmFeatures | null> {
   const config = getGeminiConfig();
   if (!config.configured) return null;
-
-  const match = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(imageDataUrl.trim());
-  if (!match) return null;
-  const mimeType = match[1].toLowerCase();
-  const data = match[2];
-  if (data.length < 100) return null;
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.1,
@@ -87,65 +100,118 @@ export async function analyzePalmImage(imageDataUrl: string): Promise<PalmFeatur
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-        config.model,
-      )}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": config.apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [
-            {
-              role: "user",
-              parts: [{ text: USER_PROMPT }, { inlineData: { mimeType, data } }],
-            },
-          ],
-          generationConfig,
-        }),
-        signal: AbortSignal.timeout(15_000),
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      config.model,
+    )}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": config.apiKey,
       },
-    );
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: USER_PROMPT }, { inlineData: { mimeType, data } }],
+          },
+        ],
+        generationConfig,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    },
+  );
 
-    const json = (await res.json().catch(() => null)) as
-      | { error?: { message?: string }; promptFeedback?: { blockReason?: string } }
-      | null;
+  const json = (await res.json().catch(() => null)) as
+    | { error?: { message?: string }; promptFeedback?: { blockReason?: string } }
+    | null;
 
-    if (!res.ok) {
-      console.error("[palm-vision] gemini failed:", res.status, json?.error?.message ?? "");
-      return null;
-    }
+  if (!res.ok || !json) {
+    console.error("[palm-vision] gemini failed:", res.status, json?.error?.message ?? "");
+    return null;
+  }
 
-    const text = extractGeminiText(json);
-    if (!text) return null;
+  const text = extractGeminiText(json);
+  return text ? parseFeatures(text, "gemini") : null;
+}
 
-    const cleaned = text.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(cleaned);
-    } catch {
-      const start = cleaned.indexOf("{");
-      const end = cleaned.lastIndexOf("}");
-      if (start < 0 || end <= start) return null;
-      try {
-        parsed = JSON.parse(cleaned.slice(start, end + 1));
-      } catch {
-        return null;
-      }
-    }
+interface ChatVisionConfig {
+  apiKey: string;
+  baseUrl: string;
+  model: string;
+  configured: boolean;
+}
 
-    const features = sanitizePalmFeatures(parsed);
-    if (!features) return null;
-    return {
-      ...features,
-      engine: "gemini",
-      analyzedAt: new Date().toISOString(),
-    };
+function getChatVisionConfig(): ChatVisionConfig {
+  const apiKey = process.env.AI_CHAT_API_KEY?.trim() || "";
+  const rawBase = process.env.AI_CHAT_BASE_URL?.trim() || "https://api.openai.com/v1";
+  const model = process.env.PALM_VISION_MODEL?.trim() || "qwen/qwen3.8-27b";
+  return { apiKey, baseUrl: rawBase.replace(/\/+$/, ""), model, configured: Boolean(apiKey) };
+}
+
+/**
+ * Fallback: OpenAI-compatible chat endpoint (Groq in production) with a
+ * vision-capable model. The default text model on that endpoint may not
+ * accept images, hence the dedicated PALM_VISION_MODEL.
+ */
+async function analyzeWithChatVision(imageDataUrl: string): Promise<PalmFeatures | null> {
+  const config = getChatVisionConfig();
+  if (!config.configured) return null;
+
+  const res = await fetch(`${config.baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: config.model,
+      temperature: 0.1,
+      max_tokens: 900,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        {
+          role: "user",
+          content: [
+            { type: "text", text: USER_PROMPT },
+            { type: "image_url", image_url: { url: imageDataUrl } },
+          ],
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+
+  const json = (await res.json().catch(() => null)) as
+    | { error?: { message?: string }; choices?: { message?: { content?: string } }[] }
+    | null;
+
+  if (!res.ok || !json) {
+    console.error("[palm-vision] chat vision failed:", res.status, json?.error?.message ?? "");
+    return null;
+  }
+
+  const text = json.choices?.[0]?.message?.content ?? "";
+  return text ? parseFeatures(text, "groq-qwen") : null;
+}
+
+/**
+ * Analyze a palm photo (data URL). Returns sanitized features, or null when
+ * no vision provider is configured / enabled / able to read the image.
+ */
+export async function analyzePalmImage(imageDataUrl: string): Promise<PalmFeatures | null> {
+  if (process.env.PALM_VISION_ENABLED === "0") return null;
+
+  const match = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(imageDataUrl.trim());
+  if (!match) return null;
+  const mimeType = match[1].toLowerCase();
+  const data = match[2];
+  if (data.length < 100) return null;
+
+  try {
+    return (await analyzeWithGemini(mimeType, data)) ?? (await analyzeWithChatVision(imageDataUrl.trim()));
   } catch (error) {
     console.error("[palm-vision] analyze failed:", error instanceof Error ? error.message : error);
     return null;

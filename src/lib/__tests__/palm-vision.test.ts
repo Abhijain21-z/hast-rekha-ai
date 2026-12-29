@@ -104,4 +104,55 @@ describe("palm vision analysis", () => {
     expect(await analyzePalmImage("data:image/jpeg;base64,abc")).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("falls back to the Groq vision model when Gemini is not configured", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "");
+    vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "");
+    vi.stubEnv("PALM_VISION_ENABLED", "");
+    vi.stubEnv("PALM_VISION_MODEL", "");
+    vi.stubEnv("AI_CHAT_API_KEY", "groq-key");
+    vi.stubEnv("AI_CHAT_BASE_URL", "https://api.groq.com/openai/v1");
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      expect(url).toBe("https://api.groq.com/openai/v1/chat/completions");
+      const body = JSON.parse(String(init?.body));
+      expect(body.model).toBe("qwen/qwen3.8-27b");
+      expect(body.messages[1].content[1].image_url.url).toMatch(/^data:image\/jpeg;base64,/);
+      return new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content:
+                  "```json\n" +
+                  JSON.stringify({
+                    hand: "left",
+                    joined: true,
+                    lines: { heart: { clarity: "clear", length: "long", breaks: 0, fork: false } },
+                    mounts: { venus: "full" },
+                    signs: ["star"],
+                    cautions: [],
+                    quality: "good",
+                    confidence: 0.75,
+                    summary: "हृदय रेखा स्पष्ट है",
+                  }) +
+                  "\n```",
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const features = await analyzePalmImage(IMAGE);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(features).not.toBeNull();
+    expect(features!.engine).toBe("groq-qwen");
+    expect(features!.hand).toBe("left");
+    expect(features!.joined).toBe(true);
+    expect(features!.lines.heart?.clarity).toBe("clear");
+    expect(features!.mounts.venus).toBe("full");
+    expect(features!.signs).toEqual(["star"]);
+  });
 });
