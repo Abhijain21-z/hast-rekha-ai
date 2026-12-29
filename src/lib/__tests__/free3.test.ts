@@ -93,4 +93,43 @@ describe("free3 preview", () => {
     expect(p3).toContain("शुक्र पर्वत");
     expect(p3).toContain("शनि पर्वत");
   });
+
+  it("shows the child study section (exam, memory cause, field, friendship, sports, early-love advice) only under 18", () => {
+    const childReport = buildPalmReport({
+      fullName: "Bal Sharma",
+      birthDate: "2016-05-15",
+      birthTime: BIRTH.time,
+      result: computeChart({ ...BIRTH, date: "2016-05-15" }),
+      now: new Date("2026-01-01T00:00:00.000Z"),
+    });
+    expect(childReport.age).toBeLessThan(18);
+    const child = buildFree3("Bal Sharma", childReport);
+
+    const titles = child.childPoints.map((p) => p.title);
+    expect(titles).toContain("स्कूल एग्ज़ाम और पढ़ाई की तैयारी");
+    expect(titles).toContain("याद रखने की शक्ति — और इसका कारण");
+    expect(titles).toContain("ध्यान (Concentration) कैसे बढ़ाएँ");
+    expect(titles).toContain("किस field में पढ़ाई ठीक रहेगी");
+    expect(titles).toContain("दोस्ती और क्लास का स्वभाव");
+    expect(titles).toContain("खेल-कूद और ऊर्जा");
+    expect(titles.some((t) => t.includes("प्यार-मोहब्बत से दूरी"))).toBe(true);
+
+    const byTitle = Object.fromEntries(child.childPoints.map((p) => [p.title, p.body]));
+    // Memory point must name a cause, not just a verdict.
+    expect(byTitle["याद रखने की शक्ति — और इसका कारण"]).toContain("कारण");
+    // Field point must name concrete directions.
+    expect(byTitle["किस field में पढ़ाई ठीक रहेगी"]).toContain("सबसे मेल खाती दिशा");
+    expect(byTitle["किस field में पढ़ाई ठीक रहेगी"]).toContain("दूसरी अच्छी दिशा");
+    // Early-love advice must redirect time toward study, without shaming.
+    const lovePoint = child.childPoints.find((p) => p.title.includes("प्यार-मोहब्बत"))!;
+    expect(lovePoint.body).toContain("पढ़ाई का समय");
+    expect(lovePoint.body).toContain("सबके साथ बराबर");
+    // No marriage-age content anywhere in the child-facing lines.
+    expect(child.partnerLine).not.toContain("विवाह का संकेत");
+    expect(child.partnerLine).toContain("ऊपर पढ़ाई");
+
+    // Adults never get the child section.
+    const { content: adult } = build("Aarav Sharma");
+    expect(adult.childPoints).toEqual([]);
+  });
 });

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Crown, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
+import { Crown, GraduationCap, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
@@ -209,6 +209,7 @@ export default function Free3Preview({
         .filter(([, line]) => line && line.clarity !== "unknown")
         .map(([key, line]) => `${LINE_LABELS[key] ?? key}: ${CLARITY_LABELS[line!.clarity] ?? line!.clarity}`)
     : [];
+  const isChild = report.age < 18;
   const pollOptions = [
     { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
     { key: "price", label: "कीमत ज़्यादा लगी" },
@@ -300,6 +301,31 @@ export default function Free3Preview({
           ) : null}
           <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
             यह पाठ आपकी अपलोड की गई हथेली की फोटो में दिखने वाली रेखाओं पर आधारित है। हस्तरेखा एक पारंपरिक विद्या है — भविष्य की कोई गारंटी नहीं दी जाती।
+          </p>
+        </div>
+      )}
+
+      {isChild && text.childPoints.length > 0 && (
+        <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-sky-400/25 bg-sky-400/[0.06] p-5 sm:p-7">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sky-400/30 bg-sky-400/10">
+              <GraduationCap className="h-4 w-4 text-sky-200" />
+            </span>
+            <div>
+              <h3 className="font-display text-base leading-snug text-white sm:text-lg">बच्चों के लिए ख़ास: पढ़ाई, दोस्ती और दिशा</h3>
+              <p className="text-[11px] text-slate-400">स्कूल एग्ज़ाम · याददाश्त और उसका कारण · किस field में पढ़ाई · खेल-कूद</p>
+            </div>
+          </div>
+          <div className="mt-4 space-y-4">
+            {text.childPoints.map((point) => (
+              <div key={point.title}>
+                <p className="text-sm font-semibold text-sky-200">{point.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">{point.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-slate-400">
+            ये संकेत पारंपरिक हस्तरेखा विद्या के रुझान हैं — असली सफलता मेहनत, सही आदतों और शिक्षकों-माता-पिता की सलाह से मिलती है।
           </p>
         </div>
       )}

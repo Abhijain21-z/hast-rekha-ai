@@ -65,6 +65,10 @@ export interface Free3Content {
   focusQuestions: { q: string; a: string }[];
   /** Brief answer to the reader's own typed question (null when none). */
   customQA: { q: string; a: string } | null;
+  /** Age-appropriate study/friendship guidance for readers under 18
+   *  (exam, memory + its cause, field, friendship, sports, early-love advice).
+   *  Empty for adults. */
+  childPoints: { title: string; body: string }[];
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -379,8 +383,95 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   // age-appropriate instead of printing marriage ages for a child.
   const isChild = report.age < 18;
   const partnerLine = isChild
-    ? "यह बच्चे की हथेली है — इस उम्र में विवाह-रेखा से समय बताना ठीक नहीं माना जाता। पढ़ाई, रुचि और स्वभाव के संकेत Pro report में दिए गए हैं।"
+    ? "यह बच्चे की हथेली है — इस उम्र में विवाह-रेखा से समय बताना ठीक नहीं माना जाता। ऊपर पढ़ाई, दोस्ती, खेल और field की दिशा के संकेत दिए हैं — वही इस उम्र के लिए ज़रूरी हैं।"
     : `विवाह का संकेत: ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है — साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
+
+  // ---------- बच्चों के लिए ख़ास section (पढ़ाई, दोस्ती, खेल) ----------
+  // Sirf 18 saal se kam umr ke liye. Har baat isi haath ki rekha/parvat ki
+  // strength (aur photo se detected features) se banti hai, taaki do bachcho
+  // ki report ek jaisi na lage. Vivah/prem ki koi baat nahi — sirf sahi disha.
+  const lineEntry = (key: string) => report.lines.find((l) => l.def.key === key);
+  const mountEntry = (key: string) => report.mounts.find((m) => m.def.key === key);
+  const headEntry = lineEntry("head");
+  const heartEntry = lineEntry("heart");
+  const lifeEntry = lineEntry("life");
+  const headFeature = report.palmFeatures?.lines.head;
+  const headBreaks = headFeature?.breaks ?? 0;
+  const headClear = headFeature
+    ? headFeature.clarity === "clear" || headFeature.clarity === "moderate"
+    : (headEntry?.strength ?? 0) >= 72;
+  const memoryStrong = headClear && headBreaks < 2;
+  const heartStrong = (heartEntry?.strength ?? 0) >= 72;
+  const marsEntry = mountEntry("mars");
+  const sportsStrong = (lifeEntry?.strength ?? 0) >= 70 && (marsEntry?.strength ?? 0) >= 65;
+
+  const fieldCands: { score: number; field: string; reason: string }[] = [
+    { score: headEntry?.strength ?? 0, field: "विज्ञान / गणित वाली पढ़ाई (Science–Maths)", reason: "मस्तिष्क रेखा तर्क, हिसाब और विश्लेषण दिखाती है" },
+    { score: mountEntry("mercury")?.strength ?? 0, field: "वाणिज्य व भाषा-संवाद (Commerce, Accounts, बोलने के काम)", reason: "बुध पर्वत व्यापार-बुद्धि और वाणी का बल देता है" },
+    { score: mountEntry("jupiter")?.strength ?? 0, field: "शिक्षा, प्रशासन व नेतृत्व वाली दिशा", reason: "गुरु पर्वत सिखाने और आगे रहने का स्वभाव देता है" },
+    { score: mountEntry("sun")?.strength ?? 0, field: "मीडिया, मंच (stage) और लोगों के सामने वाले काम", reason: "सूर्य पर्वत आत्मविश्वास और पहचान दिखाता है" },
+    { score: mountEntry("moon")?.strength ?? 0, field: "कला, डिज़ाइन और लेखन", reason: "चंद्र पर्वत कल्पना-शक्ति और रचनात्मकता देता है" },
+    { score: mountEntry("venus")?.strength ?? 0, field: "संगीत, नृत्य व अन्य कलाएँ", reason: "शुक्र पर्वत कला-प्रेम और सुर-ताल की समझ देता है" },
+  ];
+  if (sportsStrong) {
+    fieldCands.push({
+      score: Math.min(lifeEntry?.strength ?? 0, marsEntry?.strength ?? 0),
+      field: "खेल-कूद व शारीरिक एक्टिविटी वाली दिशा (Sports)",
+      reason: "मंगल पर्वत और जीवन रेखा दोनों ऊर्जा व साहस दिखाते हैं",
+    });
+  }
+  const topFields = [...fieldCands].sort((a, b) => b.score - a.score).slice(0, 2);
+  const fieldBody =
+    `सबसे मेल खाती दिशा: ${topFields[0].field} — ${topFields[0].reason}। ` +
+    `दूसरी अच्छी दिशा: ${topFields[1].field} — ${topFields[1].reason}। ` +
+    "रेखा सिर्फ़ रुझान बताती है; आख़िरी फ़ैसला बच्चे की रुचि देखकर माता-पिता व शिक्षक के साथ लें — मेहनत किसी भी field में सफल बनाती है।";
+
+  const examBody =
+    (thumb === "लंबा व दृढ़"
+      ? "अंगूठा लंबा व दृढ़ है — इसलिए रोज़ थोड़ा-थोड़ा पढ़ने की आदत आपमें आसानी से बैठती है, और एग्ज़ाम में घबराहट कम होती है। "
+      : thumb === "लचीला"
+        ? "अंगूठा लचीला है — आप जल्दी समझते हैं, पर आदत पक्की करने के लिए पढ़ाई को कहानी/खेल से जोड़ना सबसे काम करेगा। "
+        : "अंगूठा संतुलित है — समझ और आदत दोनों ठीक-ठाक बनते हैं, बस रोज़ की छोटी आदत ही आपकी सबसे बड़ी ताक़त बनेगी। ") +
+    "एग्ज़ाम की तैयारी रात-रात जागकर न करें — रोज़ थोड़ा revision और हफ़्ते में एक छोटा mock test सबसे काम करता है। ग़लतियों की एक अलग copy रखें और हर test के बाद वही दोहराएँ; वही copy एग्ज़ाम से पहले सबसे काम आती है।";
+
+  const childPoints: { title: string; body: string }[] = isChild
+    ? [
+        { title: "स्कूल एग्ज़ाम और पढ़ाई की तैयारी", body: examBody },
+        {
+          title: "याद रखने की शक्ति — और इसका कारण",
+          body: memoryStrong
+            ? `मस्तिष्क रेखा ${line("head")} है — इसलिए एक बार समझी बात आपकी याद में देर तक टिकती है। कारण: ध्यान एक जगह टिकता है और बात क्रम से दिमाग़ में बैठ जाती है। फिर भी नया topic लिखकर और बोलकर दोहराएँ, तो अंक और पक्के होंगे।`
+            : `मस्तिष्क रेखा ${line("head")} है — इसलिए बातें जल्दी भूल जाती हैं। इसके आमतौर पर दो ही कारण होते हैं: पढ़ते समय ध्यान बँटा रहना, और एक दिन पढ़कर कई दिन का gap छोड़ देना। यह कमज़ोरी नहीं है — उपाय सरल है: एक ही topic को अलग-अलग दिन 2–3 बार दोहराएँ, आख़िर में स्वयं लिखकर देखें, और सोने से ठीक पहले की छोटी revision सबसे देर तक याद रहती है।`,
+        },
+        {
+          title: "ध्यान (Concentration) कैसे बढ़ाएँ",
+          body:
+            (headClear
+              ? "आपका मन गहराई में उतर सकता है — बस शुरुआत के कुछ मिनट मन भटकता है, फिर टिक जाता है। "
+              : "आपका मन जल्दी इधर-उधर जाता है — यह इस उम्र में आम है और आदत से ठीक होता है। ") +
+            "25 मिनट एक ही काम, फिर 5 मिनट का break — इस तरीक़े से पढ़ाई शुरू करें; पढ़ाई के समय मोबाइल दूसरे कमरे में रखें; एक समय में एक ही किताब खोलें; और रात को 8–9 घंटे सोएँ — नींद कम होगी तो अगले दिन ध्यान अपने-आप बँटेगा। सुबह की ताज़ी revision सबसे अच्छी बैठती है।",
+        },
+        { title: "किस field में पढ़ाई ठीक रहेगी", body: fieldBody },
+        {
+          title: "दोस्ती और क्लास का स्वभाव",
+          body: heartStrong
+            ? "हृदय रेखा गहरी है — आप वफ़ादार दोस्त बनते हैं और दोस्ती में पूरा दिल लगाते हैं। group में साथ पढ़ने से आपको फ़ायदा भी होता है, बस एक नियम याद रखें: दोस्तों के साथ खेलने का समय तय, पढ़ाई का समय अलग — दोनों का संतुलन ही आपकी ताक़त है।"
+            : "हृदय रेखा शांत है — आप अकेले बैठकर पढ़ना ज़्यादा पसंद करते हैं और दोस्त कम, पर चुनिंदा रखते हैं। यह बिल्कुल ठीक है; बस पढ़ाई में अटकें तो teacher से सवाल पूछने में संकोच न करें — सवाल करना कमज़ोरी नहीं, समझदारी है।",
+        },
+        {
+          title: "खेल-कूद और ऊर्जा",
+          body: sportsStrong
+            ? "जीवन रेखा और मंगल पर्वत दोनों मज़बूत दिखते हैं — शरीर में ऊर्जा और दौड़-भाग की ताक़त अच्छी है। क्रिकेट, फ़ुटबॉल, दौड़ या कराटे जैसे खेल आपके स्वभाव के अनुकूल रहेंगे; खेल से मन भी खुलता है और पढ़ाई में ध्यान टिकता है।"
+            : "शरीर में ऊर्जा मध्यम दिखती है — रोज़ 30–45 मिनट हल्की exercise, टहलना या yoga आपकी ताक़त बनाएगा। थकान जल्दी लगे तो खेल को बोझ न बनाएँ; पहले पसंद का खेल चुनिए, वही रोज़ की आदत बनेगा।",
+        },
+        {
+          title: "कम उम्र में प्यार-मोहब्बत से दूरी — ज़रूरी सलाह",
+          body: heartStrong
+            ? "आपकी हृदय रेखा गहरी है — इस उम्र में किसी की ओर जल्दी खिंचाव हो सकता है, और वही खिंचाव पढ़ाई का समय खा जाता है। इसलिए एक साफ़ नियम रखिए: दोस्ती सबके साथ बराबर, ख़ास लगाव अभी नहीं। फ़ोन पर लंबी बातचीत और छिपकर मिलना-जुलना एग्ज़ाम वाले साल में सबसे बड़ा नुकसान करता है। दिल की ऊर्जा किताब, खेल और अपनी पसंद (hobby) में लगाइए — बड़ी उम्र में सही साथी चुनने की समझ अपने-आप आ जाएगी।"
+            : "इस उम्र में किसी की ओर खिंचाव होना स्वाभाविक है, लेकिन वही खिंचाव पढ़ाई का समय खा जाता है। इसलिए एक साफ़ नियम रखिए: दोस्ती सबके साथ बराबर, ख़ास लगाव अभी नहीं। फ़ोन पर लंबी बातचीत और छिपकर मिलना-जुलना एग्ज़ाम वाले साल में सबसे बड़ा नुकसान करता है। मन लगाना है तो किताब, खेल और अपनी पसंद (hobby) में लगाइए — बड़ी उम्र में सही साथी चुनने की समझ अपने-आप आ जाएगी।",
+        },
+      ]
+    : [];
   const fOpt = focusOption(focus);
   let focusAnswer = "";
   if (fOpt) {
@@ -392,7 +483,7 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
       focusAnswer = `धन पर सीधा संकेत: धन त्रिभुज ${moneyTriangle} है, धन score ${fScore}/100 — सबसे बड़ी बढ़त ${peakLabel} में दिखती है। बाकी विस्तार Pro में है।`;
     } else if (focus === "marriage" || focus === "love") {
       focusAnswer = isChild
-        ? `स्वभाव और रुचि पर सीधा संकेत: हृदय रेखा ${line("heart")} है — इस उम्र में इसे पढ़ाई, दोस्ती और स्वभाव के संकेत के रूप में देखा जाता है। विस्तार Pro में है।`
+        ? `स्वभाव और रुचि पर सीधा संकेत: हृदय रेखा ${line("heart")} है — इस उम्र में इसे पढ़ाई, दोस्ती और स्वभाव के संकेत के रूप में देखा जाता है। नीचे दिए गए बच्चों वाले section में पढ़ाई-दोस्ती की पूरी बात है।`
         : `प्रेम पर सीधा संकेत: हृदय रेखा ${line("heart")} है — ${marriageFrom}–${marriageTo} वर्ष के बीच गंभीर रिश्ते का दौर दिखता है। साथी का स्वभाव और सही समय Pro में विस्तार से है।`;
     } else {
       focusAnswer = `${fOpt.label.hi} पर सीधा संकेत: score ${fScore}/100 है — इस क्षेत्र का विस्तार, सही समय और उपाय Pro में विस्तार से है।`;
@@ -481,5 +572,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     focusAnswer,
     focusQuestions,
     customQA,
+    childPoints,
   };
 }
