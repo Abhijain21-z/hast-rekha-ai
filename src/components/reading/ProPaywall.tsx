@@ -28,6 +28,7 @@ import {
 } from "@/lib/coupons";
 import type { Bi } from "@/lib/i18n";
 import { resolveReportPattern } from "@/lib/report-pattern";
+import { supportWhatsAppNumber } from "@/lib/support";
 import { getCashfree } from "@/lib/cashfree-client";
 import { submitPayuCheckout } from "@/lib/payu-client";
 import {
@@ -1026,6 +1027,32 @@ export function ProPaywallModal({
               <Gift className="h-4 w-4" />
               {L({ en: "Apply ₹51 offer", hi: "₹51 ऑफ़र लगाएं" })}
             </button>
+          </div>
+        )}
+
+        {!alreadyPro && (
+          <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left">
+            <p className="flex items-start gap-2 text-xs leading-relaxed text-slate-300">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+              <span>
+                {L({
+                  en: "The PDF downloads on this page right after payment. If it does not reach you, message us on WhatsApp — we will send your report.",
+                  hi: "भुगतान के तुरंत बाद PDF इसी पेज पर डाउनलोड होगी। अगर PDF न मिले तो WhatsApp पर संपर्क करें — हम रिपोर्ट भेज देंगे।",
+                })}
+              </span>
+            </p>
+            <p className="mt-1.5 pl-6 text-[11px] leading-relaxed text-slate-400">
+              ★★★★★ “{L({ en: "Paid and the PDF downloaded instantly — thanks", hi: "पेमेंट किया और PDF तुरंत डाउनलोड हो गई, धन्यवाद" })}” — Yuvraj, Pro user
+            </p>
+            <a
+              href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe apni Pro report kharidne me madad chahiye.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1.5 inline-flex items-center gap-1.5 pl-6 text-[11px] font-semibold text-emerald-300 underline decoration-emerald-400/40 underline-offset-4"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              {L({ en: "Ask on WhatsApp before paying", hi: "भुगतान से पहले WhatsApp पर पूछें" })}
+            </a>
           </div>
         )}
 
