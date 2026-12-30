@@ -264,9 +264,9 @@ export default function Free3Preview({
   return (
     <section className="mt-10">
 
-      {/* 20 संकेतों में से कुंडली-हथेली से मेल खाते 15 */}
+      {/* सभी 20 संकेत (हर user के लिए अलग क्रम में) */}
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gold-400/[0.06] p-5 sm:p-7">
-        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी कुंडली व हथेली से मेल खाते 15 संकेत</h3>
+        <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी कुंडली व हथेली से मेल खाते संकेत</h3>
         <ol className="mt-4 space-y-3">
           {text.matchedPoints.map((point, i) => (
             <li key={point} className="flex gap-3">
@@ -276,7 +276,7 @@ export default function Free3Preview({
           ))}
           {text.personalPoints.map((point, i) => (
             <li key={point} className="flex gap-3">
-              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{16 + i}</span>
+              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{21 + i}</span>
               <div>
                 <p className="text-sm leading-relaxed text-slate-200">{point}</p>
                 <button

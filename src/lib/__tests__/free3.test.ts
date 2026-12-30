@@ -129,9 +129,9 @@ describe("free3 preview", () => {
     expect(child.partnerLine).toContain("ऊपर पढ़ाई");
 
     // 20 statements -> exactly the 15 best matches, personalised with name.
-    expect(child.matchedPoints).toHaveLength(15);
+    expect(child.matchedPoints).toHaveLength(20);
     expect(child.matchedPoints.every((t) => t.startsWith("Bal जी,"))).toBe(true);
-    expect(new Set(child.matchedPoints).size).toBe(15);
+    expect(new Set(child.matchedPoints).size).toBe(20);
     // 10 locked teasers; the marriage teaser becomes a study teaser for kids.
     expect(child.teaserPoints).toHaveLength(10);
     expect(child.teaserPoints.map((t) => t.title)).toContain("पढ़ाई में रुकावट का असली कारण");
@@ -141,7 +141,7 @@ describe("free3 preview", () => {
     // Adults never get the child section.
     const { content: adult } = build("Aarav Sharma");
     expect(adult.childPoints).toEqual([]);
-    expect(adult.matchedPoints).toHaveLength(15);
+    expect(adult.matchedPoints).toHaveLength(20);
     expect(adult.matchedPoints.every((t) => t.startsWith("Aarav जी,"))).toBe(true);
     expect(adult.teaserPoints).toHaveLength(10);
     expect(adult.teaserPoints.map((t) => t.title)).toContain("शादी और रिश्ते में चल रही उलझन का हल");
@@ -158,8 +158,8 @@ describe("free3 preview", () => {
     const first = build(NAMES[0]).content.matchedPoints;
     // Same reader again -> identical sequence (reload-safe).
     expect(build(NAMES[0]).content.matchedPoints).toEqual(first);
-    expect(first).toHaveLength(15);
-    expect(new Set(first).size).toBe(15);
+    expect(first).toHaveLength(20);
+    expect(new Set(first).size).toBe(20);
     // Different readers must not all see the exact same sequence.
     const orders = NAMES.map((n) => build(n).content.matchedPoints.join("|"));
     expect(new Set(orders).size).toBeGreaterThan(1);

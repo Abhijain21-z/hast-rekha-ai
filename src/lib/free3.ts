@@ -525,11 +525,12 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
         },
       ]
     : [];
-  // ---------- 20 संकेतों में से कुंडली-हथेली से मेल खाते 15 ----------
-  // Sirf wahi 15 dikhte hain jin-ki rekha/parvat/score se matching sabse
-  // zyada banti hai; chhota deterministic jitter seed se aata hai taaki
-  // har haath par selection alag ho. Neeche pradarshan-kram bhi seed se
-  // shuffle hota hai — same number par hamesha ek hi point nahi dikhta.
+  // ---------- सभी 20 संकेत (हर user के लिए अलग क्रम) ----------
+  // Har point ka rekha/parvat/score se matching-score banta hai, lekin ab
+  // saare 20 dikhte hain — score sirf shuffle ka seed hota hai taaki
+  // zyada-matching waale aam taur par upar aayein, jabki kram har user ke
+  // liye seeded shuffle se alag hota hai: same number par hamesha ek hi
+  // point nahi dikhta, aur ek hi user ko reload par wahi order milega.
   const sLine = (key: string) => lineEntry(key)?.strength ?? 65;
   const sMount = (key: string) => mountEntry(key)?.strength ?? 65;
   const turnAge = report.timing.turning[0]?.age ?? 40;
@@ -560,7 +561,6 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   const matchedPoints = pool20
     .map((p, i) => ({ ...p, i, score: p.score + ((Math.abs(report.seed) >> ((i * 3) % 24)) & 15) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 15)
     .map((p) => `${name} जी, ${p.text}`);
   // Sequence har user ke liye alag (seeded Fisher-Yates): ek hi user ko
   // reload par wahi order milega, dusre user ko alag — taaki lage ki ye
