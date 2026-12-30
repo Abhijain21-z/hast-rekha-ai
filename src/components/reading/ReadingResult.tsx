@@ -26,6 +26,7 @@ import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import PaymentDropFlow from "./PaymentDropFlow";
+import SocialProofToast from "./SocialProofToast";
 import { readSave50Offer } from "@/lib/payment-drop-client";
 import { YantraStrip } from "@/components/layout/YantraDecor";
 import { ProReadMore, ProText } from "./ProTeaser";
@@ -805,6 +806,8 @@ export default function ReadingResult({
       </div>
 
       <YantraStrip />
+
+      {!pro && <SocialProofToast />}
 
       {/* Sticky conversion bar: only while the report is locked. Hidden on the
           free3 layout, whose page ends at its own purchase/sample blocks. */}

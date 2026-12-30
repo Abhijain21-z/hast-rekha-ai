@@ -1041,6 +1041,9 @@ export function ProPaywallModal({
                 })}
               </span>
             </p>
+            <p className="mt-1.5 pl-6 text-[11px] leading-relaxed text-slate-400">
+              ★★★★★ “{L({ en: "Paid and the PDF downloaded instantly — thanks", hi: "पेमेंट किया और PDF तुरंत डाउनलोड हो गई, धन्यवाद" })}” — Yuvraj, Pro user
+            </p>
             <a
               href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe apni Pro report kharidne me madad chahiye.")}`}
               target="_blank"
