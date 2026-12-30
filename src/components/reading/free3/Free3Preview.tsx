@@ -334,6 +334,9 @@ export default function Free3Preview({
           <Crown className="h-5 w-5" />
           Pro plan खरीदें — ₹{PDF_PRICE}
         </button>
+        <p className="mt-3 text-center text-sm leading-relaxed text-gold-100/90">
+          ✓ बेफ़िक्र होकर लें — आपकी रिपोर्ट आपकी कुंडली और हथेली से ही बनेगी, भुगतान के तुरंत बाद PDF सामने होगी; और एक सही फ़ैसला एक गलत फ़ैसले से बचाकर ₹{PDF_PRICE} से कहीं ज़्यादा बचा सकता है।
+        </p>
       </div>
 
       <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 text-center sm:p-7">
