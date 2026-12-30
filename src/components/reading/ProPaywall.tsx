@@ -22,6 +22,7 @@ import {
   savedCoupon,
   COUPON_STORAGE_KEY,
   SAVE20_CODE,
+  SAVE50_CODE,
   SAVE20_ENDS_KEY,
   SAVE20_WINDOW_MS,
 } from "@/lib/coupons";
@@ -567,6 +568,20 @@ export function ProPaywallModal({
     if (CASHFREE_ENABLED) prefetchOrder(plan, phone.replace(/\D/g, ""), waOptIn, code);
   }
 
+  /** One-tap ₹51 strip inside the paywall: applies SAVE50 so this same modal
+   *  charges the offer price — a single decision, no second popup needed. */
+  function applySave50Strip() {
+    const cpn = findCoupon(SAVE50_CODE);
+    if (!cpn) return;
+    setCouponInput(SAVE50_CODE);
+    setCouponError("");
+    setAppliedCoupon(SAVE50_CODE);
+    rememberCoupon(SAVE50_CODE);
+    setCouponOpen(true);
+    trackEvent("offer_claim", readingId, { coupon: SAVE50_CODE, price: couponPrice(listPrice, cpn), source: "paywall_strip" });
+    if (CASHFREE_ENABLED) prefetchOrder(plan, phone.replace(/\D/g, ""), waOptIn, SAVE50_CODE);
+  }
+
   /**
    * Kick off order creation as soon as a valid 10-digit number is typed. The
    * click handler below awaits the same promise, so most visitors skip the
@@ -989,6 +1004,30 @@ export function ProPaywallModal({
             )}
           </div>
         </div>
+
+        {!alreadyPro && plan === "pro" && !coupon && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-400/[0.08] px-4 py-3">
+            <p className="text-sm leading-relaxed text-emerald-50">
+              <span className="font-semibold">
+                {L({ en: "Today's special offer:", hi: "आज का ख़ास ऑफ़र:" })}
+              </span>{" "}
+              <span className="text-slate-400 line-through">₹{listPrice}</span>{" "}
+              <b className="text-emerald-300">₹{couponPrice(listPrice, findCoupon(SAVE50_CODE)!)} </b>
+              {L({
+                en: "— tap apply and pay at the offer price, right here.",
+                hi: "— लगाएं और यहीं ऑफ़र कीमत पर भुगतान करें।",
+              })}
+            </p>
+            <button
+              type="button"
+              onClick={applySave50Strip}
+              className="btn-gold ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold"
+            >
+              <Gift className="h-4 w-4" />
+              {L({ en: "Apply ₹51 offer", hi: "₹51 ऑफ़र लगाएं" })}
+            </button>
+          </div>
+        )}
 
         {!alreadyPro && (
           <div className="mt-3 flex justify-center">

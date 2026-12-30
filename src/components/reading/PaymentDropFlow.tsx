@@ -85,6 +85,7 @@ export default function PaymentDropFlow({
   const activeRef = useRef(active);
   const onUnlockedRef = useRef(onUnlocked);
   const onOpenPaywallRef = useRef(onOpenPaywall);
+  const offerTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     activeRef.current = active;
@@ -96,6 +97,7 @@ export default function PaymentDropFlow({
     aliveRef.current = true;
     return () => {
       aliveRef.current = false;
+      if (offerTimerRef.current) window.clearTimeout(offerTimerRef.current);
     };
   }, []);
 
@@ -127,16 +129,38 @@ export default function PaymentDropFlow({
     [readingId],
   );
 
-  const advanceFlow = useCallback(() => {
-    if (!activeRef.current || unlockedRef.current) return;
-    const next = nextPaymentDropStage(paymentDropStageShown(readingId));
-    if (!next) {
-      setStage(null);
-      return;
-    }
-    markPaymentDropStage(readingId, next);
-    showStage(next === 3 ? "review" : "save50");
-  }, [readingId, showStage]);
+  const advanceFlow = useCallback(
+    (delaySave50Ms = 0) => {
+      if (!activeRef.current || unlockedRef.current) return;
+      const next = nextPaymentDropStage(paymentDropStageShown(readingId));
+      if (!next) {
+        setStage(null);
+        return;
+      }
+      markPaymentDropStage(readingId, next);
+      const target = next === 3 ? "review" : "save50";
+      // A paywall closed in haste gets a beat before the offer popup appears:
+      // shown instantly, most readers tap it away unread within a second.
+      // If the paywall was reopened during the pause, wait one more beat
+      // instead of force-closing the modal they just opened.
+      if (target === "save50" && delaySave50Ms > 0) {
+        if (offerTimerRef.current) window.clearTimeout(offerTimerRef.current);
+        const tryShow = () => {
+          offerTimerRef.current = null;
+          if (!aliveRef.current || !activeRef.current || unlockedRef.current) return;
+          if (document.querySelector('[aria-modal="true"]')) {
+            offerTimerRef.current = window.setTimeout(tryShow, delaySave50Ms);
+            return;
+          }
+          showStage("save50");
+        };
+        offerTimerRef.current = window.setTimeout(tryShow, delaySave50Ms);
+        return;
+      }
+      showStage(target);
+    },
+    [readingId, showStage],
+  );
 
   const check = useCallback(
     async (fromReturnRedirect = false) => {
@@ -238,7 +262,7 @@ export default function PaymentDropFlow({
     () =>
       onPaywallDismissed((id) => {
         if (id !== readingId || !activeRef.current || unlockedRef.current) return;
-        advanceFlow();
+        advanceFlow(10_000);
       }),
     [readingId, advanceFlow],
   );
