@@ -50,7 +50,7 @@ export default function SocialProofToast() {
       .then((r) => r.json())
       .then((j) => {
         if (!alive || !Array.isArray(j?.items)) return;
-        const arr = (j.items as ProofItem[]).filter((it) => it?.name && Number(it.amount) >= 51);
+        const arr = (j.items as ProofItem[]).filter((it) => it?.name && Number(it.amount) >= 100 && Number(it.amount) <= 102);
         for (let i = arr.length - 1; i > 0; i--) {
           const k = Math.floor(Math.random() * (i + 1));
           const tmp = arr[i];

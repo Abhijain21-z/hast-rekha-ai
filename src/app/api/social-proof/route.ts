@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, gte } from "drizzle-orm";
+import { and, desc, eq, gte, lte } from "drizzle-orm";
 import { db } from "@/db";
 import { payments, readings } from "@/db/schema";
 
@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 /**
  * Real recent Pro purchases for the social-proof toast on free reports.
  * Privacy-safe: first name + city only — never phone, full name or order ids.
- * Test readings (name contains "test") and sub-₹51 test orders are excluded.
+ * Only full-price (₹101) purchases are shown; ₹51 back-out buys stay out.
+ * Test readings (name contains "test") are excluded.
  */
 export async function GET() {
   try {
@@ -21,7 +22,7 @@ export async function GET() {
       })
       .from(payments)
       .innerJoin(readings, eq(payments.readingId, readings.id))
-      .where(and(eq(payments.status, "paid"), gte(payments.amount, 51)))
+      .where(and(eq(payments.status, "paid"), gte(payments.amount, 100), lte(payments.amount, 102)))
       .orderBy(desc(payments.createdAt))
       .limit(60);
 
@@ -33,7 +34,7 @@ export async function GET() {
         amount: Math.round(row.amount),
         at: row.at.toISOString(),
       }))
-      .filter((item) => item.name && item.amount >= 51)
+      .filter((item) => item.name && item.amount >= 100 && item.amount <= 102)
       .slice(0, 20);
 
     return NextResponse.json({ items });
