@@ -63,8 +63,21 @@ try {
   }
   console.log("[migrate] schema is up to date.");
 } catch (error) {
-  console.error(`[migrate] failed: ${error instanceof Error ? error.message : String(error)}`);
-  process.exitCode = 1;
+  const message = error instanceof Error ? error.message : String(error);
+  // Quota exhaustion (e.g. Neon transfer/CU limit hit at month-end) must not
+  // block deploys: the previous build keeps serving, and the schema files are
+  // idempotent — the same sync succeeds on the next deploy once the quota
+  // resets (or the account is topped up). Any other SQL failure still stops
+  // the deploy so code never ships ahead of its schema.
+  const QUOTA_RE = /exceeded the quota|quota.*(exceed|limit)|too many connections|remaining connection slots|402\b/i;
+  if (QUOTA_RE.test(message)) {
+    console.warn(`[migrate] skipped (quota): ${message}`);
+    console.warn("[migrate] schema sync will retry on the next deploy once quota resets.");
+    process.exitCode = 0;
+  } else {
+    console.error(`[migrate] failed: ${message}`);
+    process.exitCode = 1;
+  }
 } finally {
   await client.end().catch(() => {});
 }
