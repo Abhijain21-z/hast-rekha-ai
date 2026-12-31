@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Crown, GraduationCap, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
+import { Crown, GraduationCap, Hand, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { PDF_PRICE } from "@/lib/flags";
@@ -268,15 +268,37 @@ export default function Free3Preview({
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gold-400/[0.06] p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी कुंडली व हथेली से मेल खाते संकेत</h3>
         <ol className="mt-4 space-y-3">
-          {text.matchedPoints.map((point, i) => (
+          {text.matchedPoints.slice(0, 10).map((point, i) => (
             <li key={point} className="flex gap-3">
               <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{i + 1}</span>
               <p className="text-sm leading-relaxed text-slate-200">{point}</p>
             </li>
           ))}
+          <li className="flex gap-3">
+            <span className="mt-0.5 shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">11</span>
+            <div>
+              <p className="text-sm leading-relaxed text-slate-200">
+                आपके हाथों में कुछ विशेष रेखाएँ हैं जो सामान्य लोगों से अधिक अलग हैं — जिसका संक्षिप्त में बताना संभव नहीं है। इसे जानने के लिए आपकी Pro report लेना आवश्यक है।
+              </p>
+              <button
+                type="button"
+                onClick={() => onUnlock("pro")}
+                className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+              >
+                <Crown className="h-3 w-3" />
+                अधिक विस्तार से जानने के लिए Pro plan लें
+              </button>
+            </div>
+          </li>
+          {text.matchedPoints.slice(10).map((point, i) => (
+            <li key={point} className="flex gap-3">
+              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{12 + i}</span>
+              <p className="text-sm leading-relaxed text-slate-200">{point}</p>
+            </li>
+          ))}
           {text.personalPoints.map((point, i) => (
             <li key={point} className="flex gap-3">
-              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{21 + i}</span>
+              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{22 + i}</span>
               <div>
                 <p className="text-sm leading-relaxed text-slate-200">{point}</p>
                 <button
@@ -290,6 +312,22 @@ export default function Free3Preview({
               </div>
             </li>
           ))}
+          <li className="flex gap-3">
+            <span className="mt-0.5 shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">✦</span>
+            <div>
+              <p className="text-sm leading-relaxed text-slate-200">
+                क्या आप जानना चाहते हैं कि कैसा रहेगा आपका 2027? क्या कहती हैं आपके हाथों की रेखाएँ आपके आने वाले साल के बारे में — जानने के लिए Pro plan लें।
+              </p>
+              <button
+                type="button"
+                onClick={() => onUnlock("pro")}
+                className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+              >
+                <Crown className="h-3 w-3" />
+                अधिक विस्तार से जानने के लिए Pro plan लें
+              </button>
+            </div>
+          </li>
         </ol>
       </div>
 
@@ -337,6 +375,20 @@ export default function Free3Preview({
         <p className="mt-3 text-center text-sm leading-relaxed text-gold-100/90">
           ✓ बेफ़िक्र होकर लें — आपकी रिपोर्ट आपकी कुंडली और हथेली से ही बनेगी, भुगतान के तुरंत बाद PDF सामने होगी; और एक सही फ़ैसला एक गलत फ़ैसले से बचाकर ₹{PDF_PRICE} से कहीं ज़्यादा बचा सकता है।
         </p>
+        <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3 text-center">
+          <p className="text-sm leading-relaxed text-slate-200">
+            Pro plan के लिए पेमेंट करते ही तुरंत आपकी PDF डाउनलोड हो जाएगी, साथ ही Pro report खुल जाएगी। यदि किसी भी प्रकार की समस्या आती है तो आप हमारे WhatsApp पर संपर्क कर सकते हैं — हमारी टीम तुरंत आपकी समस्या हल करेगी।
+          </p>
+          <a
+            href={`https://wa.me/${supportWhatsAppNumber()}?text=${encodeURIComponent("Namaste, mujhe meri Pro report kharidne me madad chahiye.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/[0.08] px-5 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-400/[0.16]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp पर संपर्क करें
+          </a>
+        </div>
       </div>
 
       <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 text-center sm:p-7">
