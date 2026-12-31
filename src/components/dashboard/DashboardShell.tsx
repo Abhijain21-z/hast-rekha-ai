@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LayoutDashboard, BookOpen, PlusCircle, Users, Settings, LogOut, Menu, X, Sparkles, Home } from "lucide-react";
+import { LayoutDashboard, BookOpen, PlusCircle, Users, Settings, LogOut, Menu, X, Sparkles, Home, Crown } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { LangToggle } from "@/components/layout/Navbar";
 import { Avatar, cn } from "@/components/ui";
@@ -22,6 +22,7 @@ export default function DashboardShell({ user, children }: { user: ShellUser; ch
     { href: "/dashboard/readings", label: t.dash.readings, icon: BookOpen },
     { href: "/reading", label: t.dash.newReading, icon: PlusCircle },
     { href: "/dashboard/profiles", label: t.dash.profiles, icon: Users },
+    { href: "/pro-planils", label: t.nav.proPlan, icon: Crown },
     { href: "/dashboard/settings", label: t.dash.settings, icon: Settings },
   ];
 

@@ -24,7 +24,7 @@ import {
 import { useLang } from "@/components/providers/LanguageProvider";
 import { PDF_PRICE } from "@/lib/flags";
 
-const ITEMS = [
+export const PRO_INCLUDES = [
   {
     icon: UserRound,
     title: { en: "Personality & Nature", hi: "व्यक्तित्व एवं स्वभाव" },
@@ -154,6 +154,14 @@ const ITEMS = [
     },
   },
   {
+    icon: Sparkles,
+    title: { en: "Real Palm-Photo Vision Analysis", hi: "इसकी असली हथेली फ़ोटो का Vision विश्लेषण" },
+    text: {
+      en: "Pro unlocks a vision read of your own uploaded palm photo — line clarity, length, breaks, mounts and marks detected from the actual photo, not a template.",
+      hi: "Pro unlock होते ही आपकी अपलोड की गई हथेली फ़ोटो पर Vision विश्लेषण चलता है — रेखाओं की स्पष्टता, लंबाई, टूट और चिन्ह फ़ोटो में दिखने के आधार पर पढ़े जाते हैं, टेम्पलेट से नहीं।",
+    },
+  },
+  {
     icon: FileText,
     title: { en: "Instant PRO PDF Download", hi: "तुरंत डाउनलोड होने वाली PRO PDF" },
     text: {
@@ -196,7 +204,7 @@ export default function ProIncludes() {
         </div>
 
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          {ITEMS.map((item, i) => (
+          {PRO_INCLUDES.map((item, i) => (
             <motion.div
               key={item.title.en}
               initial={{ opacity: 0, y: 14 }}

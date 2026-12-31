@@ -186,6 +186,7 @@ export default function Navbar({ user }: { user: NavUser }) {
     { href: home ? "#features" : "/#features", label: t.nav.features },
     { href: home ? "#how-it-works" : "/#how-it-works", label: t.nav.how },
     { href: "/pricing", label: t.nav.pricing },
+    { href: "/pro-planils", label: t.nav.proPlan },
     { href: "/pro-users", label: t.nav.proUsers },
     { href: "/reviews", label: t.nav.reviews },
   ];
