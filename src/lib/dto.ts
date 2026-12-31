@@ -22,8 +22,9 @@ export interface ReadingDTO {
   /** Hash of the palm image; drives the deterministic report exactly like the
    *  image bytes used to. Null when the reading has no palm image. */
   palmSeed: number | null;
-  /** Vision-detected palm features from the uploaded photo (null when absent
-   *  or analysis failed). Drives the palm engine when present. */
+  /** Vision-detected palm features from the uploaded photo. PRO-ONLY: always
+   *  null on a free (locked) reading, so the free preview can neither be
+   *  steered by nor leak the paid palm analysis. */
   palmFeatures: PalmFeatures | null;
   palmHand: string | null;
   gender: string | null;
@@ -64,12 +65,14 @@ type ReadingSource = Omit<Reading, "palmImage"> & { palmImage?: string | null; h
 export const toReadingDTO = (r: ReadingSource): ReadingDTO => {
   // Contact details are private server-side data; never ship them in a public
   // reading payload. The palm image is served separately from a cached route.
-  const { whatsappPhone: _whatsappPhone, palmImage, hasPalm, ...rest } = r;
+  const { whatsappPhone: _whatsappPhone, palmImage, hasPalm, palmFeatures, ...rest } = r;
   return {
     ...rest,
     hasPalm: hasPalm ?? !!palmImage,
     palmSeed: r.palmSeed ?? null,
-    palmFeatures: r.palmFeatures ?? null,
+    // Vision analysis is a Pro benefit: free reports get null here even if a
+    // stored value exists, so the free preview stays on the seeded stream.
+    palmFeatures: r.premium ? (palmFeatures ?? null) : null,
     createdAt: r.createdAt.toISOString(),
     updatedAt: r.updatedAt.toISOString(),
   };

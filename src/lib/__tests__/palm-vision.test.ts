@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { analyzePalmImage } from "@/lib/palm-vision";
+import { analyzePalmImage, analyzePalmImageForReading } from "@/lib/palm-vision";
 
 const IMAGE = "data:image/jpeg;base64," + "A".repeat(200);
 
@@ -154,5 +154,38 @@ describe("palm vision analysis", () => {
     expect(features!.lines.heart?.clarity).toBe("clear");
     expect(features!.mounts.venus).toBe("full");
     expect(features!.signs).toEqual(["star"]);
+  });
+
+  it("never calls the vision API for free readings (Pro-only gate)", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.stubEnv("PALM_VISION_ENABLED", "");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await analyzePalmImageForReading(IMAGE, false)).toBeNull();
+    expect(await analyzePalmImageForReading(null, true)).toBeNull();
+    expect(await analyzePalmImageForReading(undefined, false)).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("runs the analysis for Pro readings through the gate", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.stubEnv("PALM_VISION_ENABLED", "");
+    vi.stubEnv("GEMINI_MODEL", "gemini-2.5-flash");
+    const fetchMock = vi.fn(async () =>
+      geminiReply({
+        hand: "right",
+        lines: { heart: { clarity: "clear", length: "long", breaks: 0, fork: false } },
+        mounts: {},
+        signs: [],
+        cautions: [],
+        quality: "good",
+        confidence: 0.7,
+        summary: "हृदय रेखा स्पष्ट है",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const features = await analyzePalmImageForReading(IMAGE, true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(features?.lines.heart?.clarity).toBe("clear");
   });
 });

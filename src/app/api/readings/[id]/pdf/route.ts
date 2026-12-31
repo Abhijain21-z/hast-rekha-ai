@@ -5,6 +5,7 @@ import { readings } from "@/db/schema";
 import { toReadingDTO } from "@/lib/dto";
 import { ensureAdvanced } from "@/lib/astro/hydrate";
 import { generateReportPdf } from "@/lib/report-pdf";
+import { analyzePalmImageForReading } from "@/lib/palm-vision";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -35,6 +36,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   }
 
   try {
+    // Pro-only vision: if this paid reading has no stored analysis yet (e.g.
+    // paid before the Pro-gate, or the unlock-time call failed), run it now
+    // so the PDF uses the real palm features. Best-effort, never blocks.
+    if (!row.palmFeatures && row.palmImage) {
+      const features = await analyzePalmImageForReading(row.palmImage, true);
+      if (features) {
+        await db.update(readings).set({ palmFeatures: features }).where(eq(readings.id, id));
+        row.palmFeatures = features;
+      }
+    }
     const reading = { ...toReadingDTO({ ...row, result: ensureAdvanced(row) }), palmImage: row.palmImage };
     const pdfBytes = await generateReportPdf(reading);
     const safeName = row.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "report";

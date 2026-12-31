@@ -10,6 +10,10 @@
  * null, and the report engine falls back to its deterministic seeded stream.
  *
  * Set PALM_VISION_ENABLED=0 to switch the analysis off without a deploy.
+ *
+ * Vision is a PRO benefit: free readings must never trigger a (paid) vision
+ * call. Callers gate with analyzePalmImageForReading(image, isPro) — free
+ * readings store null and the report engine uses its seeded stream instead.
  */
 import { extractGeminiText, getGeminiConfig } from "./gemini";
 import { sanitizePalmFeatures, type PalmFeatures } from "./palm-features";
@@ -216,4 +220,16 @@ export async function analyzePalmImage(imageDataUrl: string): Promise<PalmFeatur
     console.error("[palm-vision] analyze failed:", error instanceof Error ? error.message : error);
     return null;
   }
+}
+
+/**
+ * Pro gate: run vision analysis only for readings that are (or are becoming)
+ * Pro. Free readings return null without any paid API call.
+ */
+export async function analyzePalmImageForReading(
+  imageDataUrl: string | null | undefined,
+  isPro: boolean,
+): Promise<PalmFeatures | null> {
+  if (!isPro || !imageDataUrl) return null;
+  return analyzePalmImage(imageDataUrl);
 }

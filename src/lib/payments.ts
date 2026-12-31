@@ -16,6 +16,7 @@ import { syncFreeUsersToSheet, syncProUsersToSheet } from "./google-sheets";
 import { DIWALI_ENTITLEMENT_CUTOFF } from "./flags";
 import { includesBook, includesDiwaliPdf, includesProReport, type PaidPlan } from "./plans";
 import { sendProReportWhatsApp } from "./whatsapp-report";
+import { analyzePalmImageForReading } from "./palm-vision";
 import { tokenLedger } from "@/db/schema";
 
 /**
@@ -123,6 +124,25 @@ export async function fulfillCashfreePayment(
         .set(updates)
         .where(eq(readings.id, payment.readingId))
         .returning();
+    }
+  }
+
+  // Vision palm analysis is a Pro benefit: run it once, at the moment a
+  // verified payment unlocks Pro (free readings never trigger a vision call).
+  // Best-effort — a vision outage must never roll back the unlock.
+  if (reading && proUnlockedNow && !reading.palmFeatures && reading.palmImage) {
+    try {
+      const features = await analyzePalmImageForReading(reading.palmImage, true);
+      if (features) {
+        const [updated] = await db
+          .update(readings)
+          .set({ palmFeatures: features })
+          .where(eq(readings.id, reading.id))
+          .returning();
+        if (updated) reading = updated;
+      }
+    } catch (error) {
+      console.error("[palm-vision] post-unlock analysis failed (report stays seeded):", error instanceof Error ? error.message : error);
     }
   }
 

@@ -15,24 +15,6 @@ import { trackEvent } from "@/lib/track-client";
 import { buildFree3, type Free3Point } from "@/lib/free3";
 import type { PalmReport } from "@/lib/palm";
 
-const LINE_LABELS: Record<string, string> = {
-  life: "जीवन रेखा",
-  head: "मस्तिष्क रेखा",
-  heart: "हृदय रेखा",
-  fate: "भाग्य रेखा",
-  sun: "सूर्य रेखा",
-  money: "धन रेखा",
-  mercury: "बुध रेखा",
-  marriage: "विवाह रेखा",
-  travel: "यात्रा रेखा",
-  health: "स्वास्थ्य रेखा",
-};
-const CLARITY_LABELS: Record<string, string> = {
-  clear: "साफ़",
-  moderate: "मध्यम",
-  faint: "हल्की",
-};
-
 const TOP50: { title: string; start: number; qs: string[] }[] = [
   {
     title: "1. Wealth, Money & Financial Success (1–10)",
@@ -203,12 +185,6 @@ export default function Free3Preview({
   const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes));
   const [pollDone, setPollDone] = useState<string | null>(null);
   const [top50Open, setTop50Open] = useState<Record<string, boolean>>({});
-  const palmFeatures = report.palmFeatures;
-  const detectedLines = palmFeatures
-    ? Object.entries(palmFeatures.lines)
-        .filter(([, line]) => line && line.clarity !== "unknown")
-        .map(([key, line]) => `${LINE_LABELS[key] ?? key}: ${CLARITY_LABELS[line!.clarity] ?? line!.clarity}`)
-    : [];
   const isChild = report.age < 18;
   const pollOptions = [
     { key: "got_it", label: "जो चाहिए था मिल गया ✓" },
@@ -278,7 +254,8 @@ export default function Free3Preview({
             <span className="mt-0.5 shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">11</span>
             <div>
               <p className="text-sm leading-relaxed text-slate-200">
-                आपके हाथों में कुछ विशेष रेखाएँ हैं जो सामान्य लोगों से अधिक अलग हैं — जिसका संक्षिप्त में बताना संभव नहीं है। इसे जानने के लिए आपकी Pro report लेना आवश्यक है।
+                {(reading.fullName.trim().split(/\s+/)[0] || "मित्र")} जी, आपके हाथों में कुछ विशेष रेखाएँ एवं चिन्ह हैं —{" "}
+                {[...report.signs.map((s) => s.name.hi), ...report.cautions.map((c) => c.name.hi)].join(", ")} — जो सामान्य लोगों से अधिक अलग हैं, जिसका संक्षिप्त में बताना संभव नहीं है। इसे जानने के लिए आपकी Pro report लेना आवश्यक है।
               </p>
               <button
                 type="button"

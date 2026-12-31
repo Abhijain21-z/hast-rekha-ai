@@ -18,7 +18,7 @@ import { encodeFocus, isFocusKey, withCustomQ } from "@/lib/focus";
 import { membershipCanUnlockReport } from "@/lib/membership";
 import { syncFreeUsersToSheet } from "@/lib/google-sheets";
 import { findOrCreatePhoneUser } from "@/lib/phone-account";
-import { analyzePalmImage } from "@/lib/palm-vision";
+import { analyzePalmImageForReading } from "@/lib/palm-vision";
 
 export const dynamic = "force-dynamic";
 // Palm photo analysis (Gemini vision) runs inside POST before the reading is
@@ -86,9 +86,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid place" }, { status: 400 });
     const palmImage = typeof body.palmImage === "string" && body.palmImage.startsWith("data:image/") && body.palmImage.length < 1_200_000 ? body.palmImage : null;
     if (!palmImage) return NextResponse.json({ error: "Palm photo is required" }, { status: 400 });
-    // Real palm analysis: Gemini reads only the visible features of the uploaded
-    // hand. Never blocks reading creation — null falls back to the seeded stream.
-    const palmFeatures = await analyzePalmImage(palmImage);
+    // Vision palm analysis is a Pro benefit: at creation the reader is free
+    // (membership unlock is only known after the account lookup below), so
+    // no paid vision call runs here — features stay null for free readings.
+    // A membership-unlocked reading is analysed after the membership check.
     const palmHand = body.palmHand === "left" || body.palmHand === "right" ? body.palmHand : null;
     const gender = body.gender === "male" || body.gender === "female" || body.gender === "trans" ? body.gender : null;
     if (!gender) return NextResponse.json({ error: "Gender is required" }, { status: 400 });
@@ -132,6 +133,10 @@ export async function POST(req: Request) {
     }
 
     const memberUnlock = user ? await membershipCanUnlockReport(user.id).catch(() => false) : false;
+
+    // Membership-unlocked readings are Pro from birth, so they get the vision
+    // analysis now; everyone else stays free (null) until a verified payment.
+    const palmFeatures = await analyzePalmImageForReading(palmImage, memberUnlock);
 
     const [row] = await db
       .insert(readings)
