@@ -416,8 +416,8 @@
       "hi": "हम भुगतान की पुष्टि अपने पेमेंट प्रोवाइडर से करते हैं और पात्र होने पर उसे उसी भुगतान विधि में वापस करते हैं।"
      },
      {
-      "en": "UPI payments reach our UPI ID directly. Card, net-banking and wallet payments (when offered) are handled by our payment gateway. Either way, an approved refund goes back to the same method you paid from — never to a different account.",
-      "hi": "UPI भुगतान सीधे हमारे UPI ID पर आते हैं। कार्ड, नेट-बैंकिंग और वॉलेट भुगतान (जब उपलब्ध हों) हमारे पेमेंट गेटवे से होते हैं। दोनों ही स्थितियों में स्वीकृत रिफंड उसी विधि में वापस जाता है जिससे भुगतान किया गया था — किसी दूसरे खाते में नहीं।"
+      "en": "Payments are taken through the secure PhonePe payment gateway (UPI, card and net-banking where offered). An approved refund goes back to the same method you paid from — never to a different account.",
+      "hi": "भुगतान PhonePe पेमेंट गेटवे के सुरक्षित checkout से होता है (UPI, कार्ड और नेट-बैंकिंग, जहाँ उपलब्ध हों)। स्वीकृत रिफंड उसी विधि में वापस जाता है जिससे भुगतान किया गया था — किसी दूसरे खाते में नहीं।"
      }
     ]
    },

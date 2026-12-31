@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Download, ExternalLink, FileText } from "lucide-react";
 
@@ -59,6 +60,30 @@ export default function SampleProPdfPage() {
         </div>
       </div>
 
+      {/* Mobile-first preview: the first sample pages as images, so the proof
+          is readable on phones that refuse to render a PDF in an iframe. */}
+      <section aria-label="सैंपल रिपोर्ट के पहले पेज" className="mt-8">
+        <h2 className="text-center font-display text-xl text-white">पहले 3 पेज — यहीं पढ़ें</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-xs leading-relaxed text-slate-400">
+          फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं। नीचे के पेज ₹101 प्रो रिपोर्ट के हैं, जिसमें सभी 12 जीवन-क्षेत्र होते हैं।
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <figure key={n} className="overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl">
+              <Image
+                src={`/images/sample-report/page-0${n}.webp`}
+                alt={`सैंपल वैदिक रिपोर्ट — पेज ${n}`}
+                width={794}
+                height={1123}
+                sizes="(max-width:640px) 100vw, 33vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="bg-cosmic-900 px-3 py-2 text-center text-[11px] text-slate-300">पेज {n}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-cosmic-900 shadow-2xl">
         <iframe
           src={`${PDF}#view=FitH`}
@@ -104,8 +129,8 @@ export default function SampleProPdfPage() {
             वही स्पष्ट भाषा, वही PDF डाउनलोड।
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            पूरी रिपोर्ट एक बार के ₹101 में मिलती है — UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान के बाद
-            वही पेज लगभग 10 सेकंड में अनलॉक हो जाता है।
+            पूरी रिपोर्ट एक बार के ₹101 में मिलती है — PhonePe पेमेंट गेटवे के सुरक्षित checkout से
+            UPI (GPay, PhonePe, Paytm या BHIM) भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है।
           </p>
           <Link
             href="/reading"

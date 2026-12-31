@@ -113,6 +113,30 @@ body {
 .gold-border { border: 1px solid rgba(245, 194, 66, 0.35); }
 .gold-glow { box-shadow: 0 0 40px -10px rgba(245, 194, 66, 0.45); }
 
+/* Scroll performance on phones: backdrop-blur over the animated starfield
+   is the most expensive paint on the page, so mobile gets a lighter blur
+   and a more opaque card background to keep the same look. */
+@media (max-width: 768px) {
+  .glass {
+    background: linear-gradient(160deg, rgba(31, 18, 64, 0.72), rgba(11, 6, 24, 0.78));
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .glass-strong {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .gold-glow { box-shadow: 0 0 24px -12px rgba(245, 194, 66, 0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle, .animate-float, .animate-shimmer, .animate-pulse-glow,
+  .animate-spin-slow, .animate-spin-slower, .cta-glow, .cta-hand {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
 /* Panditji menu item: a slow gold blink that stays readable and never
    distracts from the report. Motion is disabled for reduced-motion users. */
 @keyframes pandit-blink {

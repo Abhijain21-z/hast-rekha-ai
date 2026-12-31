@@ -50,7 +50,7 @@ function offerPrice(couponCode: string): number {
  *   - SAVE50 — Pro at ₹51, 5-minute timer ("Pay Now")
  *   - then a private review/feedback ask
  *
- * The ₹51 popup cannot be dismissed for the first 15 seconds (✕, backdrop,
+ * The ₹51 popup cannot be dismissed for the first 8 seconds (✕, backdrop,
  * Escape and hardware Back are all held; the claim button stays live), so a
  * reflex tap cannot wave it away unread.
  *
@@ -150,7 +150,7 @@ export default function PaymentDropFlow({
       // If the paywall was reopened during the pause, wait one more beat
       // instead of force-closing the modal they just opened.
       // (Back-out path passes delaySave50Ms=0 now: popup shows immediately
-      // and its own 15s close-hold provides the reading time.)
+      // and its own 8s close-hold provides the reading time.)
       if (target === "save50" && delaySave50Ms > 0) {
         if (offerTimerRef.current) window.clearTimeout(offerTimerRef.current);
         const tryShow = () => {
@@ -267,7 +267,7 @@ export default function PaymentDropFlow({
   // Any paywall modal dismissed without paying continues the ladder. Paid
   // paths call the caller's onClose directly and never emit this event.
   // The ₹51 popup appears immediately on the back-out (no delay); the
-  // 15-second close-hold inside the popup does the reading time instead.
+  // 8-second close-hold inside the popup does the reading time instead.
   useEffect(
     () =>
       onPaywallDismissed((id) => {
@@ -285,20 +285,20 @@ export default function PaymentDropFlow({
     return () => window.clearInterval(id);
   }, [stage]);
 
-  // The ₹51 popup cannot be waved away in the first 15 seconds: the ✕ and
+  // The ₹51 popup cannot be waved away in the first 8 seconds: the ✕ and
   // "नहीं, धन्यवाद" buttons unlock only once the hold ends, and a hardware
   // Back press is swallowed (history pushed over the popup) instead of
   // leaving the page unread. The claim button stays available throughout.
   const offerShownAtRef = useRef(0);
   const [closeUnlocked, setCloseUnlocked] = useState(false);
-  const [closeLeft, setCloseLeft] = useState(15);
+  const [closeLeft, setCloseLeft] = useState(8);
   useEffect(() => {
     if (stage !== "save50") return;
     offerShownAtRef.current = Date.now();
     setCloseUnlocked(false);
-    setCloseLeft(15);
+    setCloseLeft(8);
     const id = window.setInterval(() => {
-      const left = Math.ceil((offerShownAtRef.current + 15_000 - Date.now()) / 1000);
+      const left = Math.ceil((offerShownAtRef.current + 8_000 - Date.now()) / 1000);
       setCloseLeft(Math.max(0, left));
       if (left <= 0) {
         setCloseUnlocked(true);
@@ -312,7 +312,7 @@ export default function PaymentDropFlow({
     if (stage !== "save50") return;
     window.history.pushState(null, "", window.location.href);
     const onPop = () => {
-      if (Date.now() - offerShownAtRef.current < 15_000) {
+      if (Date.now() - offerShownAtRef.current < 8_000) {
         // Swallow the Back press: stay on the offer and keep the guard up.
         window.history.pushState(null, "", window.location.href);
       } else {

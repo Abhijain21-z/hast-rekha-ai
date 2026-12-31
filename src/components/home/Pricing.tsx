@@ -52,7 +52,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
               <Sparkles className="h-4 w-4" /> {t.pricing.chooseFree}
             </Link>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-              {L({ en: "No card, no login needed to start.", hi: "शुरू करने के लिए कार्ड या लॉगिन ज़रूरी नहीं।" })}
+              {L({ en: "Start with your WhatsApp number and palm photo. 2 life areas free.", hi: "WhatsApp नंबर और हथेली की फ़ोटो से शुरुआत करें। 2 जीवन-क्षेत्र फ्री।" })}
             </p>
           </motion.div>
 
@@ -76,6 +76,16 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
               <Crown className="h-4 w-4" /> {t.pricing.choosePrem}
             </Link>
             <p className="relative mt-3 text-center text-[11px] leading-relaxed text-slate-300">{t.pricing.payNote}</p>
+            <p className="relative mt-2 text-center text-[11px] leading-relaxed text-slate-400">
+              {L({ en: "Money deducted but report not unlocked? Refund as per policy. ", hi: "पैसे कटे पर रिपोर्ट अनलॉक नहीं हुई? नीति अनुसार रिफंड। " })}
+              <Link href="/refund-policy" className="text-gold-300 underline-offset-2 hover:underline">
+                {L({ en: "Refund policy", hi: "रिफंड नीति" })}
+              </Link>
+              {" · "}
+              <Link href="/sample-pro-pdf" className="text-gold-300 underline-offset-2 hover:underline">
+                {L({ en: "See sample report", hi: "सैंपल रिपोर्ट देखें" })}
+              </Link>
+            </p>
           </motion.div>
 
           {/* ₹201 bundle — hidden until the 47 Upay e-book is actually ready. */}

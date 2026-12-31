@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   // more than half on supporting browsers (WebP remains the fallback).
   images: {
     formats: ["image/avif", "image/webp"],
+    // Cap generated widths: nothing on the site displays wider than ~1200px,
+    // so 2048/3840 variants only cost download, decode and scroll repaint.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
   },
   // The report PDF is generated in Node routes (payment webhook/verify and the
   // download endpoint). Vercel's file tracing must include the embedded

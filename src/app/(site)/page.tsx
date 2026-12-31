@@ -29,7 +29,7 @@ import { byLang, type Lang } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "हस्तरेखा AI — Palmistry, Hath Ki Rekha & Kundli Vishleshan",
   description:
-    "हस्तरेखा पामिस्ट्री और कुंडली का फ्री विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 12 जीवन-क्षेत्र, हिंदी व English में।",
+    "हस्तरेखा पामिस्ट्री और कुंडली का विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 2 जीवन-क्षेत्र फ्री; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में, हिंदी व English में।",
   keywords: [
     "hastrekha palmistry",
     "hast rekha palmistry",
@@ -77,8 +77,8 @@ export default function HomePage() {
           eyebrow={{ en: "Your palm, explained", hi: "आपकी हथेली, विस्तार से" }}
           title={{ en: "These lines are on your hand too", hi: "यही रेखाएँ आपके हाथ पर भी हैं" }}
           sub={{
-            en: "Reading takes about 60 seconds. Enter your birth details once and see all 12 life areas free.",
-            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। एक बार जन्म विवरण भरें और 12 जीवन-क्षेत्र मुफ़्त देखें।",
+            en: "Reading takes about 60 seconds. Free: 2 life areas (nature + basic health). All 12 life areas are in the ₹101 Pro report.",
+            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। फ्री में 2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य) मिलते हैं; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।",
           }}
         />
         <RishisSection />
@@ -86,10 +86,10 @@ export default function HomePage() {
         <StartCta
           compact
           eyebrow={{ en: "Step 1 of 1", hi: "बस एक कदम" }}
-          title={{ en: "Start free — no card, no login", hi: "मुफ़्त शुरू करें — कार्ड या लॉगिन नहीं" }}
+          title={{ en: "Start free — 2 life areas free", hi: "मुफ़्त शुरू करें — 2 जीवन-क्षेत्र फ्री" }}
           sub={{
-            en: "Name, date of birth and a photo of your palm. That is all the free reading needs.",
-            hi: "नाम, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए बस इतना ही चाहिए।",
+            en: "Name, WhatsApp number, date of birth and a photo of your palm — that is what the free reading needs. All 12 life areas are in the ₹101 Pro report.",
+            hi: "नाम, WhatsApp नंबर, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए इतना चाहिए। सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।",
           }}
           note={{ en: "No payment for the free report", hi: "मुफ़्त रिपोर्ट के लिए कोई भुगतान नहीं" }}
         />
@@ -160,8 +160,8 @@ export default function HomePage() {
           eyebrow={{ en: "Palmistry + Kundli", hi: "हस्तरेखा + कुंडली" }}
           title={{ en: "Read your full report in one go", hi: "अपनी पूरी रिपोर्ट एक बार में पढ़ें" }}
           sub={{
-            en: "Free 12 life-area reading first; the complete Vedic PDF is optional at ₹101.",
-            hi: "पहले 12 जीवन-क्षेत्र की मुफ़्त रीडिंग; पूरी वैदिक PDF ₹101 में वैकल्पिक।",
+            en: "2 life areas free first; all 12 life areas and the complete Vedic PDF are in the ₹101 Pro report.",
+            hi: "पहले 2 जीवन-क्षेत्र मुफ़्त; सभी 12 जीवन-क्षेत्र और पूरी वैदिक PDF ₹101 प्रो रिपोर्ट में हैं।",
           }}
         />
 
@@ -172,12 +172,12 @@ export default function HomePage() {
         <About />
         {/* Background video — muted loop, low opacity, smooth scroll */}
         <section className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-cosmic-900/60 via-[#1a1030]/70 to-mystic-800/40 my-12 mx-4 sm:mx-6 lg:mx-8 p-6 sm:p-12 shadow-2xl shadow-black/20">
-          <video autoPlay loop muted playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover opacity-[0.12] pointer-events-none select-none z-0" aria-hidden="true">
+          <video loop muted playsInline preload="none" className="absolute inset-0 w-full h-full object-cover opacity-[0.12] pointer-events-none select-none z-0" aria-hidden="true">
             <source src="/assets/krsn.mp4" type="video/mp4" />
           </video>
           <div className="relative z-10 text-center">
             <h2 className="font-display text-2xl sm:text-3xl text-white">हस्तरेखा — अपने भविष्य को जानें</h2>
-            <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और अपनी कुंडली, 12 जीवन-क्षेत्र और भविष्य की भविष्यवाणी देखें।</p>
+            <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और कुंडली के साथ 2 जीवन-क्षेत्र मुफ़्त देखें; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।</p>
             <Link
               href="/reading"
               data-cta-guide

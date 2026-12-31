@@ -5,9 +5,9 @@ import type { Bi } from "@/lib/i18n";
  *
  * Kept next to the other pricing UI so the visible FAQ block, the FAQPage
  * structured data and any future edit all read from one list. Answers state the
- * current reality plainly: the core reading is free, paid report plans open the
- * reader's UPI app directly (no gateway while Cashfree is unavailable), the
- * membership is a 30-day pass, and nothing is a guarantee.
+ * current reality plainly: the core reading is free, paid plans check out
+ * through the PhonePe payment gateway (UPI apps included), the membership
+ * is a 30-day pass, and nothing is a guarantee.
  */
 
 export interface PricingFaqItem {
@@ -42,8 +42,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "क्या पेड रिपोर्ट अभी ख़रीदी जा सकती है?",
     },
     a: {
-      en: "Yes — the ₹101 Pro report can be bought right now with UPI. Open any report and tap the Pro button: your UPI app opens with the exact amount (GPay, PhonePe, Paytm or BHIM). Pro is ₹101 (with the complete Pro PDF and the Dhandayak book). The ₹201 47 Upay e-book bundle is paused until that e-book is ready, so it is not sold right now. The report unlocks on the same page within about 2 minutes. The ₹1,000 membership needs a payment gateway and will return when one is available.",
-      hi: "हाँ — ₹101 की प्रो रिपोर्ट अभी UPI से खरीदी जा सकती है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ आपका UPI ऐप खुलेगा (GPay, PhonePe, Paytm या BHIM)। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, इसलिए अभी नहीं बिकता। रिपोर्ट उसी पेज पर लगभग 2 मिनट में अनलॉक हो जाती है। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
+      en: "Yes — the ₹101 Pro report can be bought right now. Open any report and tap the Pro button: a secure PhonePe payment gateway checkout opens with the exact amount, and you can pay by UPI (GPay, PhonePe, Paytm or BHIM). Pro is ₹101 (with the complete Pro PDF and the Dhandayak book). The ₹201 47 Upay e-book bundle is paused until that e-book is ready, so it is not sold right now. Once the payment is verified, the report unlocks on the same page. The ₹1,000 membership can also be bought through the same PhonePe gateway after signing in.",
+      hi: "हाँ — ₹101 की प्रो रिपोर्ट अभी खरीदी जा सकती है। कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ PhonePe पेमेंट गेटवे का सुरक्षित checkout खुलेगा, जहाँ आप UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान कर सकते हैं। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए, इसलिए अभी नहीं बिकता। भुगतान verify होते ही रिपोर्ट उसी पेज पर अनलॉक हो जाती है। ₹1,000 की मेंबरशिप भी साइन इन करके उसी PhonePe गेटवे से ली जा सकती है।",
     },
   },
   {
@@ -62,8 +62,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       hi: "भुगतान के बाद रिपोर्ट unlock कैसे होती है?",
     },
     a: {
-      en: "Tap the Pro button and your UPI app opens with the amount already filled. Complete the payment there; when you return to the report page, it unlocks automatically within about 2 minutes. No UTR, screenshot or separate app is needed. The report keeps its own private page, so you can reopen it later with the same link.",
-      hi: "प्रो बटन दबाएँ और राशि भरी हुई आपके UPI ऐप में खुल जाएगी। वहाँ भुगतान पूरा करें; रिपोर्ट पेज पर लौटने पर लगभग 2 मिनट में रिपोर्ट अपने आप अनलॉक हो जाती है। UTR, स्क्रीनशॉट या अलग ऐप की ज़रूरत नहीं। रिपोर्ट का अपना निजी पेज रहता है, जिसे आप बाद में उसी लिंक से फिर खोल सकते हैं।",
+      en: "Tap the Pro button and the secure PhonePe gateway checkout opens with the amount already filled. Complete the payment there; when you return to the report page, it unlocks automatically once the payment is verified. No UTR, screenshot or separate app is needed. The report keeps its own private page, so you can reopen it later with the same link.",
+      hi: "प्रो बटन दबाएँ और राशि भरी हुई PhonePe गेटवे का सुरक्षित checkout खुलेगा। वहाँ भुगतान पूरा करें; रिपोर्ट पेज पर लौटने पर भुगतान verify होते ही रिपोर्ट अपने आप अनलॉक हो जाती है। UTR, स्क्रीनशॉट या अलग ऐप की ज़रूरत नहीं। रिपोर्ट का अपना निजी पेज रहता है, जिसे आप बाद में उसी लिंक से फिर खोल सकते हैं।",
     },
   },
   {

@@ -30,8 +30,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Do I need to register or log in?", hi: "क्या रजिस्टर या लॉगिन करना ज़रूरी है?" },
     a: {
-      en: "No. You get the complete reading instantly without any account. An account is only useful if you want to save your reports and open them again later.",
-      hi: "नहीं। बिना किसी अकाउंट के आपको तुरंत पूरी रीडिंग मिल जाती है। अकाउंट सिर्फ़ इसलिए है कि आप अपनी रिपोर्ट सहेजकर बाद में दोबारा खोल सकें।",
+      en: "An account is not needed to start, but the form does ask for your WhatsApp number and a palm photo. The free reading covers 2 life areas; all 12 life areas are in the ₹101 Pro report. An account is useful if you want to save your reports and open them again later.",
+      hi: "शुरू करने के लिए अकाउंट ज़रूरी नहीं है, लेकिन फॉर्म में WhatsApp नंबर और हथेली की फ़ोटो माँगी जाती है। फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं। अकाउंट रिपोर्ट सहेजकर बाद में दोबारा खोलने के लिए उपयोगी है।",
     },
   },
   {
@@ -44,8 +44,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Do I have to upload a photo of my hand?", hi: "क्या हाथ की फ़ोटो डालना ज़रूरी है?" },
     a: {
-      en: "No — but it makes the palm section much stronger. Birth details already give you the full free reading and the Pro report. When you add a palm photo, the hand-line part becomes personal: Life, Head, Heart and Fate lines, the money triangle, marriage lines and the raj-yoga signs on your own hand.",
-      hi: "नहीं — लेकिन इससे हस्तरेखा वाला हिस्सा कहीं ज़्यादा मज़बूत होता है। जन्म विवरण से ही पूरी फ्री रीडिंग और प्रो रिपोर्ट मिल जाती है। हथेली की फ़ोटो जोड़ने पर रेखा-पाठ व्यक्तिगत हो जाता है: जीवन, मस्तिष्क, हृदय और भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ और आपकी ही हथेली के राज योग चिह्न।",
+      en: "Yes — the form asks for a palm photo, because the hand-line part is read from your own hand: Life, Head, Heart and Fate lines, the money triangle, marriage lines and the raj-yoga signs. A clear photo of your main hand gives the best result.",
+      hi: "हाँ — फॉर्म में हथेली की फ़ोटो माँगी जाती है, क्योंकि रेखा-पाठ आपके अपने हाथ से पढ़ा जाता है: जीवन, मस्तिष्क, हृदय और भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ और राज योग चिह्न। प्रमुख हाथ की साफ़ फ़ोटो से सबसे अच्छा परिणाम मिलता है।",
     },
   },
   {
@@ -72,8 +72,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Is my palm photo or birth data safe?", hi: "क्या मेरी हथेली की फ़ोटो या जन्म विवरण सुरक्षित है?" },
     a: {
-      en: "Your photo is first shrunk on your own phone, then used only to build your reading — never sold or shown to anyone else. Your birth details are used only for your kundli, and you can save a report without the photo at all.",
-      hi: "आपकी फ़ोटो पहले आपके ही फ़ोन में छोटी की जाती है, फिर सिर्फ़ आपकी रीडिंग बनाने के लिए उपयोग होती है — किसी को बेची या दिखाई नहीं जाती। जन्म विवरण सिर्फ़ आपकी कुंडली के लिए लगता है, और आप फ़ोटो के बिना भी रिपोर्ट सेव कर सकते हैं।",
+      en: "Your photo is first shrunk on your own phone, then used only to build your reading — never sold or shown to anyone else. Your birth details are used only for your kundli.",
+      hi: "आपकी फ़ोटो पहले आपके ही फ़ोन में छोटी की जाती है, फिर सिर्फ़ आपकी रीडिंग बनाने के लिए उपयोग होती है — किसी को बेची या दिखाई नहीं जाती। जन्म विवरण सिर्फ़ आपकी कुंडली के लिए लगता है।",
     },
   },
   {
@@ -100,8 +100,8 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "How do I pay for the premium report?", hi: "प्रीमियम रिपोर्ट का भुगतान कैसे करें?" },
     a: {
-      en: "Open any report and tap the Pro button: your UPI app opens with the exact amount filled in (GPay, PhonePe, Paytm or BHIM), and the report unlocks on the same page within about 2 minutes. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership needs a payment gateway and will return when one is available.",
-      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि भरी हुई आपके UPI ऐप में खुल जाएगी (GPay, PhonePe, Paytm या BHIM), और रिपोर्ट उसी पेज पर लगभग 2 मिनट में अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप के लिए पेमेंट गेटवे चाहिए; जब उपलब्ध होगा तब वापस आएगी।",
+      en: "Open any report and tap the Pro button: a secure PhonePe payment gateway checkout opens with the exact amount filled in, and you can pay by UPI (GPay, PhonePe, Paytm or BHIM). Once the payment is verified, the report unlocks on the same page. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership can also be bought through the same PhonePe gateway after signing in.",
+      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ PhonePe पेमेंट गेटवे का सुरक्षित checkout खुलेगा, जहाँ आप UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान कर सकते हैं। भुगतान verify होते ही रिपोर्ट उसी पेज पर अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप भी साइन इन करके उसी PhonePe गेटवे से ली जा सकती है।",
     },
   },
   {

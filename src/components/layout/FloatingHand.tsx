@@ -34,17 +34,17 @@ export default function FloatingHand() {
     <motion.div
       aria-hidden
       style={{ top, left, rotate, scale, opacity, x: "-50%" }}
-      className="blend-screen pointer-events-none fixed z-[5] w-[92px] sm:w-[150px] md:w-[200px]"
+      className="blend-screen pointer-events-none fixed z-[5] w-[80px] sm:w-[120px] md:w-[160px]"
     >
       {/* soft white + gold aura behind the hand */}
-      <div className="absolute inset-[8%] rounded-full bg-white/25 blur-3xl" />
-      <div className="absolute inset-[18%] rounded-full bg-gold-400/30 blur-2xl" />
+      <div className="absolute inset-[8%] rounded-full bg-white/25 blur-xl" />
+      <div className="absolute inset-[18%] rounded-full bg-gold-400/30 blur-lg" />
       <Image
         src="/images/palm-planets.png"
         alt=""
         width={1131}
         height={1414}
-        sizes="(max-width: 640px) 92px, (max-width: 768px) 150px, 200px"
+        sizes="(max-width: 640px) 80px, (max-width: 768px) 120px, 160px"
         className="relative h-auto w-full"
       />
     </motion.div>

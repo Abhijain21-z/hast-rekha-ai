@@ -42,7 +42,6 @@ export default function ZodiacScene() {
                 fill
                 sizes="(max-width: 768px) 92vw, 520px"
                 className="object-cover"
-                priority
               />
             </div>
           </motion.div>

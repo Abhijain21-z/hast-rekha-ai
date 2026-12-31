@@ -34,8 +34,8 @@ export default function Hero() {
       <div className="mandala-bg pointer-events-none absolute inset-0 opacity-70" />
       <div className="mx-auto grid min-h-[calc(100vh-106px)] max-w-7xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-2 lg:gap-6 lg:px-8 lg:pt-0">
         <motion.div style={{ y: yScene, scale: scaleScene }} className="relative order-1 px-4 pt-4 sm:px-8 lg:order-2 lg:px-2">
-          <div className="absolute inset-[12%] rounded-full bg-mystic-600/30 blur-[90px]" />
-          <div className="absolute inset-[30%] rounded-full bg-gold-400/15 blur-[60px]" />
+          <div className="absolute inset-[12%] rounded-full bg-mystic-600/30 blur-[48px]" />
+          <div className="absolute inset-[30%] rounded-full bg-gold-400/15 blur-[36px]" />
           <Navagraha />
         </motion.div>
 

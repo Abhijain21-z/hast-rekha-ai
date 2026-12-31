@@ -38,7 +38,7 @@ export function Constellation({ name, className, delay = 0 }: { name: string; cl
         {c.stars.map(([x, y, s], i) => (
           <g key={i}>
             <circle cx={x} cy={y} r={s * 1.8} fill="rgba(245,194,66,0.12)" />
-            <motion.circle cx={x} cy={y} r={s} fill="#fff4cf" animate={{ opacity: [0.5, 1, 0.5], r: [s, s * 1.25, s] }} transition={{ duration: 2.5 + (i % 3), repeat: Infinity, delay: i * 0.3 }} />
+            <motion.circle cx={x} cy={y} r={s} fill="#fff4cf" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2.5 + (i % 3), repeat: Infinity, delay: i * 0.3 }} />
           </g>
         ))}
         <text x="50" y="112" textAnchor="middle" fontSize="6" fill="rgba(249,220,140,0.65)" fontFamily="Noto Sans Devanagari, Poppins, sans-serif">

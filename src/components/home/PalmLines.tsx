@@ -30,7 +30,6 @@ export default function PalmLines() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            animate={{ y: [0, -10, 0] }}
             className="relative mx-auto w-full max-w-[340px]"
           >
             <div className="absolute -inset-4 rounded-[2.6rem] bg-gold-400/15 blur-3xl" />

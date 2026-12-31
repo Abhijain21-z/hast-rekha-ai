@@ -8,7 +8,6 @@ import { ToastProvider } from "@/components/providers/ToastProvider";
 import StarField from "@/components/layout/StarField";
 import AmbientMusic from "@/components/layout/AmbientMusic";
 import FloatingHand from "@/components/layout/FloatingHand";
-import AdSenseLoader from "@/components/layout/AdSenseLoader";
 import { LANGS } from "@/lib/lang-overrides";
 import { SITE_URL } from "@/lib/site";
 import { CASHFREE_ENABLED } from "@/lib/flags";
@@ -110,10 +109,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={lang} data-lang={lang} data-theme={theme} data-scroll-behavior="smooth" dir={lang === "ur" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
-        {/* Google AdSense — site verification + ads. Loaded on idle so the
-            ad script never competes with the first paint or the reader's
-            interaction; the verification meta tag above works without it. */}
-        <meta name="google-adsense-account" content="ca-pub-1067207431102415" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {CASHFREE_ENABLED && (
@@ -132,9 +127,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-screen antialiased">
-        {/* Google AdSense loads after first paint via AdSenseLoader; the
-            verification meta tag stays in <head>. */}
-        <AdSenseLoader />
         <LanguageProvider initial={lang}>
           <ToastProvider>
             <StarField />
