@@ -26,6 +26,7 @@ import RashifalPanel from "@/components/rashifal/RashifalPanel";
 import RashifalTrinity from "@/components/rashifal/RashifalTrinity";
 import { PdfDividerButton, ProGateButton, ProPaywallModal, downloadReport, type ProPlan } from "./ProPaywall";
 import PaymentDropFlow from "./PaymentDropFlow";
+import ExitIntentModal from "./ExitIntent";
 import SocialProofToast from "./SocialProofToast";
 import { readSave50Offer } from "@/lib/payment-drop-client";
 import { YantraStrip } from "@/components/layout/YantraDecor";
@@ -856,6 +857,16 @@ export default function ReadingResult({
           unlockPro();
         }}
       />
+
+      {/* Free readers who try to leave without buying get one last chance to
+          convert or tell us why not (feedback saved privately). */}
+      {!reading.premium && (
+        <ExitIntentModal
+          readingId={reading.id}
+          fullName={reading.fullName}
+          onUnlock={() => openPaywall("pro")}
+        />
+      )}
 
       {/* Back-from-payment / paywall-dismissed offer while the report is
           locked: SAVE50 ₹51 (5 min, sticky bar keeps it alive) → review ask. */}

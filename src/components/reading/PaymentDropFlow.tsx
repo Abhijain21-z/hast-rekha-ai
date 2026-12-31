@@ -5,14 +5,14 @@ import { createPortal } from "react-dom";
 import { Clock3, Gift, Loader2, X } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
-import { PDF_PRICE, PHONEPE_ENABLED } from "@/lib/flags";
+import { PDF_PRICE } from "@/lib/flags";
 import { SAVE50_CODE, couponPrice, findCoupon } from "@/lib/coupons";
+import { savePendingUpi } from "@/lib/upi-direct-client";
 import { resolveReportPattern } from "@/lib/report-pattern";
 import {
   clearPendingOrder,
   markPendingOrderNoticeShown,
   readPendingOrder,
-  savePendingOrder,
 } from "@/lib/pending-order-client";
 import {
   clearPaymentDropStage,
@@ -50,11 +50,15 @@ function offerPrice(couponCode: string): number {
  *   - SAVE50 — Pro at ₹51, 5-minute timer ("Pay Now")
  *   - then a private review/feedback ask
  *
+ * The ₹51 popup cannot be dismissed for the first 15 seconds (✕, backdrop,
+ * Escape and hardware Back are all held; the claim button stays live), so a
+ * reflex tap cannot wave it away unread.
+ *
  * The pending-order status check is authoritative: a PAID order unlocks the
  * report immediately, while failed/pending/unknown orders advance the ladder
- * once per saved order. `Pay Now` creates a fresh PhonePe order at the
- * discounted price (server re-validated); when PhonePe or a saved number is
- * unavailable it hands over to the paywall with the coupon pre-applied.
+ * once per saved order. Claim creates a fresh direct-UPI order at the
+ * discounted price (server re-validated) and hands the browser straight to
+ * the reader's UPI app (upi:// intent) so they can enter their PIN there.
  */
 export default function PaymentDropFlow({
   readingId,
@@ -86,6 +90,7 @@ export default function PaymentDropFlow({
   const onUnlockedRef = useRef(onUnlocked);
   const onOpenPaywallRef = useRef(onOpenPaywall);
   const offerTimerRef = useRef<number | null>(null);
+  const upiTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     activeRef.current = active;
@@ -98,6 +103,7 @@ export default function PaymentDropFlow({
     return () => {
       aliveRef.current = false;
       if (offerTimerRef.current) window.clearTimeout(offerTimerRef.current);
+      if (upiTimerRef.current) window.clearTimeout(upiTimerRef.current);
     };
   }, []);
 
@@ -275,6 +281,46 @@ export default function PaymentDropFlow({
     return () => window.clearInterval(id);
   }, [stage]);
 
+  // The ₹51 popup cannot be waved away in the first 15 seconds: the ✕ and
+  // "नहीं, धन्यवाद" buttons unlock only once the hold ends, and a hardware
+  // Back press is swallowed (history pushed over the popup) instead of
+  // leaving the page unread. The claim button stays available throughout.
+  const offerShownAtRef = useRef(0);
+  const [closeUnlocked, setCloseUnlocked] = useState(false);
+  const [closeLeft, setCloseLeft] = useState(15);
+  useEffect(() => {
+    if (stage !== "save50") return;
+    offerShownAtRef.current = Date.now();
+    setCloseUnlocked(false);
+    setCloseLeft(15);
+    const id = window.setInterval(() => {
+      const left = Math.ceil((offerShownAtRef.current + 15_000 - Date.now()) / 1000);
+      setCloseLeft(Math.max(0, left));
+      if (left <= 0) {
+        setCloseUnlocked(true);
+        window.clearInterval(id);
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [stage]);
+
+  useEffect(() => {
+    if (stage !== "save50") return;
+    window.history.pushState(null, "", window.location.href);
+    const onPop = () => {
+      if (Date.now() - offerShownAtRef.current < 15_000) {
+        // Swallow the Back press: stay on the offer and keep the guard up.
+        window.history.pushState(null, "", window.location.href);
+      } else {
+        trackEvent("offer_dismiss", readingId, { coupon: SAVE50_CODE });
+        setStage(null);
+        advanceFlow();
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [stage, advanceFlow, readingId]);
+
   const dismissOffer = useCallback(() => {
     trackEvent("offer_dismiss", readingId, { coupon: SAVE50_CODE });
     setStage(null);
@@ -284,11 +330,11 @@ export default function PaymentDropFlow({
   useEffect(() => {
     if (stage !== "save50") return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismissOffer();
+      if (event.key === "Escape" && closeUnlocked) dismissOffer();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [stage, dismissOffer]);
+  }, [stage, dismissOffer, closeUnlocked]);
 
   const claimOffer = useCallback(async () => {
     if (!stage || stage === "review" || claiming) return;
@@ -297,45 +343,30 @@ export default function PaymentDropFlow({
     trackEvent("offer_claim", readingId, { coupon: offer.coupon, price: offerPrice(offer.coupon) });
     setClaimError(null);
 
-    const saved = readPendingOrder(readingId);
-    let phoneDigits = (saved?.phone ?? "").replace(/\D/g, "");
-    if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
-      try {
-        phoneDigits = (window.localStorage.getItem("hr-whatsapp") ?? "").replace(/\D/g, "");
-      } catch {
-        phoneDigits = "";
-      }
-    }
-
-    // Without PhonePe or a usable phone, hand over to the paywall with the
-    // stage coupon pre-applied so the discounted price is still honoured.
-    if (!PHONEPE_ENABLED || !/^[6-9]\d{9}$/.test(phoneDigits)) {
-      setStage(null);
-      onOpenPaywallRef.current(offer.coupon);
-      return;
-    }
-
+    // Claim = open the reader's own UPI app straight at the ₹51 intent.
+    // The server creates the direct-UPI order and returns a finished
+    // upi://pay link; the browser hands off immediately so the reader can
+    // enter their PIN in GPay/PhonePe/Paytm without any extra screen.
     setClaiming(true);
     try {
-      const res = await fetch("/api/payments/phonepe/order", {
+      const res = await fetch("/api/payments/upi/intent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           readingId,
           plan: "pro",
-          phone: phoneDigits,
-          whatsappOptIn: false,
           pattern: resolveReportPattern(new URLSearchParams(window.location.search).get("pattern")),
           coupon: offer.coupon,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
-        redirectUrl?: string;
-        orderId?: string;
-        amount?: number;
+        ok?: boolean;
+        paymentId?: string;
+        intent?: string;
+        confirmAfterMs?: number;
         error?: string;
       };
-      if (!res.ok || !data.redirectUrl || !data.orderId) {
+      if (!res.ok || !data.ok || !data.paymentId || !data.intent) {
         setClaimError(
           data.error ||
             L({
@@ -346,21 +377,18 @@ export default function PaymentDropFlow({
         setClaiming(false);
         return;
       }
-      // Remember the discounted order so another Back press / return continues
-      // the same status-check / ladder flow instead of losing the reader.
-      savePendingOrder({
-        orderId: data.orderId,
+      const pending = {
+        paymentId: data.paymentId,
         readingId,
         plan: "pro",
-        amount: data.amount ?? offerPrice(offer.coupon),
-        phone: phoneDigits,
-      });
-      try {
-        window.sessionStorage.setItem("hr_order_reading", readingId);
-      } catch {
-        // Ignore storage errors.
-      }
-      window.location.assign(data.redirectUrl);
+        startedAt: Date.now(),
+        confirmAfterMs: data.confirmAfterMs ?? 120_000,
+      };
+      savePendingUpi(pending);
+      // The reading page's recovery hook finishes the confirmation when the
+      // reader returns (and on reloads), so no local timer is needed here.
+      void pending;
+      window.location.href = data.intent;
     } catch {
       setClaimError(
         L({
@@ -388,7 +416,9 @@ export default function PaymentDropFlow({
     return createPortal(
       <div
         className="fixed inset-0 z-[125] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6"
-        onClick={dismissOffer}
+        onClick={() => {
+          if (closeUnlocked) dismissOffer();
+        }}
         role="presentation"
       >
         <div
@@ -405,10 +435,22 @@ export default function PaymentDropFlow({
             <button
               type="button"
               onClick={dismissOffer}
-              className="rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white"
-              aria-label={L({ en: "Close", hi: "बंद करें" })}
+              disabled={!closeUnlocked}
+              className="rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+              aria-label={
+                closeUnlocked
+                  ? L({ en: "Close", hi: "बंद करें" })
+                  : L({ en: "Close unlocks in a few seconds", hi: "बंद करना कुछ सेकंड में खुलेगा" })
+              }
+              title={closeUnlocked ? undefined : L({ en: "Close unlocks shortly", hi: "बंद करना कुछ देर में खुलेगा" })}
             >
-              <X className="h-5 w-5" />
+              {closeUnlocked ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <span className="flex h-5 w-5 items-center justify-center font-mono text-[11px] font-bold tabular-nums">
+                  {closeLeft}
+                </span>
+              )}
             </button>
           </div>
 
@@ -507,9 +549,12 @@ export default function PaymentDropFlow({
           <button
             type="button"
             onClick={dismissOffer}
-            className="mt-3 w-full rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 transition hover:border-white/30 hover:text-white"
+            disabled={!closeUnlocked}
+            className="mt-3 w-full rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 transition hover:border-white/30 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {L({ en: "No thanks", hi: "नहीं, धन्यवाद" })}
+            {closeUnlocked
+              ? L({ en: "No thanks", hi: "नहीं, धन्यवाद" })
+              : L({ en: `Please wait ${closeLeft}s…`, hi: `कृपया ${closeLeft} सेकंड रुकें…` })}
           </button>
         </div>
       </div>,

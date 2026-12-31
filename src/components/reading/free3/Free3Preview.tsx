@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 
-import { Crown, GraduationCap, Hand, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
+import { Crown, GraduationCap, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
-import { PDF_PRICE } from "@/lib/flags";
 import { SITE_URL } from "@/lib/site";
 import { supportWhatsAppNumber } from "@/lib/support";
 import { parseFocus, parseCustomQ } from "@/lib/focus";
@@ -160,7 +159,7 @@ function PointBlock({
           className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200"
         >
           <Crown className="h-4 w-4" />
-          Pro रिपोर्ट खोलें — ₹{PDF_PRICE}
+          Pro रिपोर्ट खोलें
         </button>
       </div>
     </div>
@@ -197,18 +196,18 @@ export default function Free3Preview({
   const pollReplies: Record<string, { title: string; text: string; ctaLabel: string; coupon?: string; href?: string }> = {
     got_it: {
       title: "बहुत बढ़िया!",
-      text: "खुशी हुई कि free report से काम बन गया। अगर और गहराई चाहिए — 115 सवालों के विस्तृत उत्तर Pro में हैं, सिर्फ़ ₹101 में।",
-      ctaLabel: "Pro report देखें — ₹101",
+      text: "खुशी हुई कि free report से काम बन गया। अगर और गहराई चाहिए — 115 सवालों के विस्तृत उत्तर Pro में हैं।",
+      ctaLabel: "Pro report देखें",
     },
     price: {
       title: "कीमत पर एक सच",
-      text: "बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है — आपकी पूरी कुंडली report यहाँ सिर्फ़ ₹101 में।",
-      ctaLabel: "₹101 में Unlock करें",
+      text: "बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है — आपकी पूरी कुंडली report यहाँ बहुत कम में मिल जाती है।",
+      ctaLabel: "Unlock करें",
     },
     later: {
       title: "कोई बात नहीं",
-      text: "आपकी free report save है — कभी भी वापस आकर पढ़ सकते हैं। जब मन करे, सिर्फ़ ₹101 में पूरी Pro report unlock कर लीजिएगा।",
-      ctaLabel: "₹101 में Unlock करें",
+      text: "आपकी free report save है — कभी भी वापस आकर पढ़ सकते हैं। जब मन करे, पूरी Pro report unlock कर लीजिएगा।",
+      ctaLabel: "Unlock करें",
     },
     not_found: {
       title: "समझ गए",
@@ -224,8 +223,8 @@ export default function Free3Preview({
       a: "बिल्कुल निश्चिंत रहें। जैसे ही payment complete होगी, तुरंत PDF download हो जाएगी और साथ ही Pro report खुल जाएगी। अगर फिर भी कोई दिक्कत आए, तो हमारी team तुरंत आपकी मदद करेगी।",
     },
     {
-      q: "क्या ₹101 कीमत ज़्यादा तो नहीं है?",
-      a: "बिल्कुल नहीं। बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है। आप ख़ुद सोचिए — आपकी कुंडली report की कीमत क्या ₹101 भी नहीं हो सकती?",
+      q: "क्या Pro plan की कीमत ज़्यादा तो नहीं है?",
+      a: "बिल्कुल नहीं। बाकी apps और ज्योतिषियों की आम दक्षिणा ₹501 से शुरू होती है। पूरी कुंडली report की कीमत उसके मुकाबले बहुत कम रखी गई है।",
     },
     {
       q: "क्या ये report random या fake तो नहीं है?",
@@ -347,10 +346,10 @@ export default function Free3Preview({
           className="btn-gold mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-base font-bold sm:text-lg"
         >
           <Crown className="h-5 w-5" />
-          Pro plan खरीदें — ₹{PDF_PRICE}
+          Pro plan खरीदें
         </button>
         <p className="mt-3 text-center text-sm leading-relaxed text-gold-100/90">
-          ✓ बेफ़िक्र होकर लें — आपकी रिपोर्ट आपकी कुंडली और हथेली से ही बनेगी, भुगतान के तुरंत बाद PDF सामने होगी; और एक सही फ़ैसला एक गलत फ़ैसले से बचाकर ₹{PDF_PRICE} से कहीं ज़्यादा बचा सकता है।
+          ✓ बेफ़िक्र होकर लें — आपकी रिपोर्ट आपकी कुंडली और हथेली से ही बनेगी, भुगतान के तुरंत बाद PDF सामने होगी; और एक सही फ़ैसला एक गलत फ़ैसले से बचाकर बहुत कुछ बचा सकता है।
         </p>
         <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3 text-center">
           <p className="text-sm leading-relaxed text-slate-200">

@@ -20,7 +20,7 @@ const RATING_LABEL: Record<number, { en: string; hi: string }> = {
  *
  * A free reader who presses the browser Back button after reading the preview
  * gets one last chance to convert:
- *   1. "Yes, I want it — ₹101" -> opens the paywall; a saved phone starts the
+ *   1. "Yes, I want it" -> opens the paywall; a saved phone starts the
  *      PhonePe checkout immediately.
  *   2. "Give feedback"         -> star rating + free text, saved to
  *      /admin/feedback via /api/exit-feedback.
@@ -180,8 +180,8 @@ export default function ExitIntentModal({
           <div className="grid gap-3">
             <Button size="lg" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
               {L({
-                en: "Accept the challenge — Complete Vedic Report for ₹101",
-                hi: "चैलेंज एक्सेप्ट करें — पूरी वैदिक रिपोर्ट ₹101 में",
+                en: "Accept the challenge — Complete Vedic Report",
+                hi: "चैलेंज एक्सेप्ट करें — पूरी वैदिक रिपोर्ट",
               })}
             </Button>
             <button
@@ -295,7 +295,7 @@ export default function ExitIntentModal({
             </p>
           </div>
           <Button size="lg" className="w-full" onClick={openPaywall} icon={<Crown className="h-5 w-5" />}>
-            {L({ en: "Now show me the Complete Vedic Report — ₹101", hi: "अब पूरी वैदिक रिपोर्ट दिखाइए — ₹101" })}
+            {L({ en: "Now show me the Complete Vedic Report", hi: "अब पूरी वैदिक रिपोर्ट दिखाइए" })}
           </Button>
         </div>
       )}

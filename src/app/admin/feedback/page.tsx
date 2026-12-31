@@ -80,6 +80,37 @@ export default async function AdminFeedbackPage({
     failed = true;
   }
 
+  // Daily digest for the owner: last-24h IST count, reason buckets, average
+  // rating, and the newest comments. Computed here so the page itself is the
+  // daily report — no extra storage needed.
+  const istStartOfToday = (() => {
+    const now = new Date();
+    const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+    ist.setHours(0, 0, 0, 0);
+    return new Date(ist.getTime() - (ist.getTimezoneOffset() - now.getTimezoneOffset()) * 60_000);
+  })();
+  const last24h = rows.filter((r) => r.createdAt && r.createdAt >= new Date(Date.now() - 24 * 3_600_000));
+  const todayIst = rows.filter((r) => r.createdAt && r.createdAt >= istStartOfToday);
+  const reasonCount = (key: string) => last24h.filter((r) => r.reason === key).length;
+  const REASON_LABEL: Record<string, string> = {
+    price: "कीमत ज़्यादा लगी",
+    trust: "भरोसा नहीं हुआ",
+    payment: "पेमेंट में समस्या",
+    more_info: "और जानकारी चाहिए",
+    other: "अन्य",
+  };
+  const reasons24h = ["price", "trust", "payment", "more_info", "other"]
+    .map((k) => ({ key: k, label: REASON_LABEL[k], n: reasonCount(k) }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  const rated24h = last24h.filter((r) => r.rating > 0);
+  const avg24h = rated24h.length
+    ? (rated24h.reduce((sum, r) => sum + r.rating, 0) / rated24h.length).toFixed(1)
+    : "—";
+  const recentComments24h = last24h
+    .filter((r) => (r.text && r.text.trim()) || (r.problem && r.problem.trim()))
+    .slice(0, 5);
+
   const rated = rows.filter((r) => r.rating > 0);
   const average = rated.length
     ? (rated.reduce((sum, r) => sum + r.rating, 0) / rated.length).toFixed(1)
@@ -127,7 +158,7 @@ export default async function AdminFeedbackPage({
           { label: "Total reviews", value: rows.length },
           { label: "Average rating", value: average },
           { label: "1–2 star", value: low },
-          { label: "Today", value: today },
+          { label: "Today (IST)", value: todayIst.length },
         ].map((s) => (
           <div key={s.label} className="glass rounded-2xl px-4 py-3">
             <p className="text-[11px] uppercase tracking-wider text-slate-500">{s.label}</p>
@@ -135,6 +166,63 @@ export default async function AdminFeedbackPage({
           </div>
         ))}
       </div>
+
+      <section className="glass-strong mt-6 rounded-3xl p-5">
+        <h2 className="font-display text-lg text-white">आज का फीडबैक सारांश (पिछले 24 घंटे)</h2>
+        <p className="mt-1 text-xs text-slate-400">
+          Auto-refresh: यह पेज हर बार ताज़ा आँकड़े दिखाता है — खुलते ही आज का सारांश तैयार है।
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500">कुल फीडबैक (24h)</p>
+            <p className="mt-1 font-display text-2xl text-white">{last24h.length}</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500">औसत रेटिंग (24h)</p>
+            <p className="mt-1 font-display text-2xl text-white">{avg24h} ★</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-[11px] uppercase tracking-wider text-slate-500">आज (IST)</p>
+            <p className="mt-1 font-display text-2xl text-white">{todayIst.length}</p>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">कारणों का बँटवारा (24h)</p>
+          {reasons24h.length === 0 ? (
+            <p className="mt-2 text-sm text-slate-400">पिछले 24 घंटों में कोई कारण-चुना फीडबैक नहीं आया।</p>
+          ) : (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {reasons24h.map((x) => (
+                <span
+                  key={x.key}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-xs font-medium text-gold-100"
+                >
+                  {x.label} · {x.n}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {recentComments24h.length > 0 && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">नवीनतम टिप्पणियाँ (24h)</p>
+            <ul className="mt-2 space-y-2">
+              {recentComments24h.map((r) => (
+                <li key={r.id} className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-slate-200">
+                  <span className="font-medium text-white">{r.name?.trim() || "Anonymous"}</span>
+                  {r.rating > 0 ? <span className="text-gold-300"> · {r.rating}★</span> : null}
+                  {r.reason ? <span className="text-slate-400"> · {REASON_LABEL[r.reason] ?? r.reason}</span> : null}
+                  <span className="block text-slate-300">
+                    {(r.problem?.trim() || r.text?.trim() || "").slice(0, 240)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
 
       {failed && (
         <p className="mt-6 rounded-2xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">

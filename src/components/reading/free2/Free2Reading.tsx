@@ -190,16 +190,16 @@ export default function Free2Reading({
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold ring-2 ring-gold-200/70 shadow-[0_0_32px_rgba(245,194,66,0.35)] transition hover:brightness-110"
             >
               <Lock className="h-4 w-4" />
-              {L({ en: `Unlock your complete Vedic kundli report — ₹${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट अनलॉक करें – ₹${PDF_PRICE}` })}
+              {L({ en: "Unlock your complete Vedic kundli report", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट अनलॉक करें" })}
             </button>
           </div>
 
-          {/* Moral licensing: the ₹101 feels like a safe, good act. */}
-          <p className="mx-auto mt-4 flex max-w-xl items-start justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3 text-xs font-medium leading-relaxed text-emerald-100">
+          {/* The price itself is only revealed inside the paywall. */}
+          <p className="mx-auto mt-4 flex max-w-xl items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3 text-xs font-medium leading-relaxed text-emerald-100">
             <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
             {L({
-              en: `₹${PDF_PRICE} shagun fee (one time, no auto-pay) • 20% of it goes to gau-seva and tree planting • PDF downloads instantly`,
-              hi: `₹${PDF_PRICE} शगुन शुल्क (एक बार, कोई ऑटो-पे नहीं) • इसका 20% गौसेवा व पौधारोपण में जाता है • तुरंत PDF डाउनलोड`,
+              en: "One-time payment (no auto-pay) • part of it goes to gau-seva and tree planting • PDF downloads instantly",
+              hi: "एक बार का भुगतान (कोई ऑटो-पे नहीं) • इसका एक हिस्सा गौसेवा व पौधारोपण में जाता है • तुरंत PDF डाउनलोड",
             })}
           </p>
 
