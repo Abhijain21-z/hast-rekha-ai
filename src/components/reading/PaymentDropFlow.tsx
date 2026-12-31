@@ -149,6 +149,8 @@ export default function PaymentDropFlow({
       // shown instantly, most readers tap it away unread within a second.
       // If the paywall was reopened during the pause, wait one more beat
       // instead of force-closing the modal they just opened.
+      // (Back-out path passes delaySave50Ms=0 now: popup shows immediately
+      // and its own 15s close-hold provides the reading time.)
       if (target === "save50" && delaySave50Ms > 0) {
         if (offerTimerRef.current) window.clearTimeout(offerTimerRef.current);
         const tryShow = () => {
@@ -264,11 +266,13 @@ export default function PaymentDropFlow({
 
   // Any paywall modal dismissed without paying continues the ladder. Paid
   // paths call the caller's onClose directly and never emit this event.
+  // The ₹51 popup appears immediately on the back-out (no delay); the
+  // 15-second close-hold inside the popup does the reading time instead.
   useEffect(
     () =>
       onPaywallDismissed((id) => {
         if (id !== readingId || !activeRef.current || unlockedRef.current) return;
-        advanceFlow(10_000);
+        advanceFlow();
       }),
     [readingId, advanceFlow],
   );
