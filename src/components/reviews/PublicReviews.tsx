@@ -105,7 +105,7 @@ export default function PublicReviews({ initial }: { initial: ReviewRow[] }) {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex gap-1">
                           {Array.from({ length: 5 }).map((_, s) => (
-                            <Star key={s} className={cn("h-4 w-4", s < r.rating ? "fill-gold-400 text-gold-400" : "text-slate-600")} />
+                            <Star key={s} className={cn("h-4 w-4", s < Math.round(Number(r.rating) || 0) ? "fill-gold-400 text-gold-400" : "text-slate-600")} />
                           ))}
                         </div>
                         {r.createdAt && (

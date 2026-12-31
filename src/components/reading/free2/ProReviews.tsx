@@ -98,7 +98,7 @@ export default function ProReviews() {
 
   const shown = useMemo(() => {
     if (!reviews) return [];
-    const merged: Review[] = reviews.filter((r) => r.rating === 5);
+    const merged: Review[] = reviews.filter((r) => r.rating >= 4);
     for (const story of shuffled(curated)) {
       if (merged.length >= 6) break;
       if (merged.some((r) => r.name === story.name)) continue;
@@ -164,7 +164,7 @@ export default function ProReviews() {
                       key={i}
                       className={cn(
                         "h-3.5 w-3.5",
-                        i < review.rating ? "fill-gold-400 text-gold-400" : "text-slate-600",
+                        i < Math.round(review.rating) ? "fill-gold-400 text-gold-400" : "text-slate-600",
                       )}
                     />
                   ))}
