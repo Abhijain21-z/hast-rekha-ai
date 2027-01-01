@@ -9,6 +9,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { resolveReportPattern } from "@/lib/report-pattern";
 import { directUpiIntent, UPI_CONFIRM_AFTER_MS } from "@/lib/upi-server";
 import { UPI_ORDER_PREFIX, isUpiReportPlan } from "@/lib/upi";
+import { PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -67,7 +68,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The book is already unlocked" }, { status: 409 });
   }
 
-  const amount = couponPrice(PLAN_PRICES[plan], coupon);
+  // During the new-year sale the Pro price is already the sale price
+  // (flags.PDF_PRICE_SALE till 7 Jan 2027 IST): discount coupons must not
+  // push the charge below it. CODE99 stays exempt for owner testing.
+  const amount =
+    plan === "pro" && isProSaleActive() && coupon && coupon.code !== "CODE99"
+      ? PDF_PRICE_SALE
+      : couponPrice(PLAN_PRICES[plan], coupon);
   const orderId = `${UPI_ORDER_PREFIX}${plan}_${randomUUID().replace(/-/g, "").slice(0, 20)}`;
   const phone = (reading.whatsappPhone ?? "").replace(/\D/g, "").slice(-10);
   const intent = directUpiIntent({

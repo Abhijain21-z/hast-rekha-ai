@@ -6,7 +6,7 @@ import { BookOpen, CalendarDays, Check, Crown, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { SectionHeading, Badge, cn } from "@/components/ui";
 import { PREMIUM_PERKS } from "@/lib/premium";
-import { BUNDLE_ENABLED, BUNDLE_PRICE, MEMBERSHIP_PRICE, PDF_PRICE } from "@/lib/flags";
+import { BUNDLE_ENABLED, BUNDLE_PRICE, MEMBERSHIP_PRICE, PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import SevaPledge from "@/components/offers/SevaPledge";
 
 export default function Pricing({ heading = true }: { heading?: boolean }) {
@@ -62,8 +62,23 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
             <Badge className="absolute right-4 top-4 px-3 py-1 text-[10px]"><Crown className="h-3 w-3" /> {t.pricing.popular}</Badge>
             <div className="relative flex items-center justify-between">
               <p className="font-display text-xl text-gold-200">{t.pricing.prem}</p>
-              <p><span className="gold-text font-display text-3xl font-bold leading-none">₹{PDF_PRICE}</span> <span className="text-xs text-slate-300">{t.pricing.premSub}</span></p>
+              <p>
+                {isProSaleActive() ? (
+                  <>
+                    <span className="mr-1.5 align-middle font-display text-lg leading-none text-slate-400 line-through decoration-rose-400/80 decoration-2">₹{PDF_PRICE_REGULAR}</span>
+                    <span className="gold-text font-display text-3xl font-bold leading-none">₹{PDF_PRICE_SALE}</span>
+                  </>
+                ) : (
+                  <span className="gold-text font-display text-3xl font-bold leading-none">₹{PDF_PRICE}</span>
+                )}{" "}
+                <span className="text-xs text-slate-300">{t.pricing.premSub}</span>
+              </p>
             </div>
+            {isProSaleActive() && (
+              <p className="relative mt-2 rounded-xl border border-emerald-400/35 bg-emerald-400/[0.08] px-3 py-1.5 text-center text-[11px] font-semibold text-emerald-100">
+                {L({ en: "New Year offer — ₹51 till 7 January", hi: "नए साल का ऑफ़र — ७ जनवरी तक ₹51" })}
+              </p>
+            )}
             <ul className="relative mt-5 flex-1 space-y-3">
               {t.pricing.premList.map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm text-gold-50">
@@ -187,7 +202,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-500 text-center">
-            फ्री = निःशुल्क | ₹{PDF_PRICE} = प्रो (पूरी प्रो PDF सहित)
+            फ्री = निःशुल्क | ₹{isProSaleActive() ? PDF_PRICE_SALE : PDF_PRICE} = प्रो (पूरी प्रो PDF सहित)
             {BUNDLE_ENABLED ? ` | ₹${BUNDLE_PRICE} = प्रो + पूरी प्रो PDF + 47 उपाय e-book` : ""}
           </p>
         </div>

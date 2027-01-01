@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown, MessageCircle, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
+import { PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import Navagraha from "./Navagraha";
 
 export default function Hero() {
@@ -59,6 +60,28 @@ export default function Hero() {
           <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
             {t.hero.sub}
           </motion.p>
+
+          {isProSaleActive() && (
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="mt-4 max-w-xl rounded-2xl border border-emerald-400/35 bg-emerald-400/[0.08] px-4 py-3 text-sm leading-relaxed text-emerald-50"
+            >
+              <span className="font-semibold">
+                {L({
+                  en: "2027 Varshik Report — your full year, month by month.",
+                  hi: "२०२७ वार्षिक रिपोर्ट — आपका पूरा साल, महीना-दर-महीना।",
+                })}
+              </span>{" "}
+              {L({
+                en: `2 life areas free; full report at ₹${PDF_PRICE_SALE} in the New Year offer — `,
+                hi: `२ जीवन-क्षेत्र फ्री; पूरी रिपोर्ट नए साल ऑफ़र में ₹${PDF_PRICE_SALE} — `,
+              })}
+              <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>{" "}
+              {L({ en: "(till 7 January)", hi: "(७ जनवरी तक)" })}
+            </motion.p>
+          )}
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/reading" data-cta-guide className="btn-gold cta-glow inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base">

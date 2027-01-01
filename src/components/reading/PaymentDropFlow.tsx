@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Clock3, Gift, Loader2, X } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { cn } from "@/components/ui";
-import { PDF_PRICE } from "@/lib/flags";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import { SAVE50_CODE, couponPrice, findCoupon } from "@/lib/coupons";
 import { savePendingUpi } from "@/lib/upi-direct-client";
 import { resolveReportPattern } from "@/lib/report-pattern";
@@ -40,6 +40,14 @@ function offerPrice(couponCode: string): number {
   const coupon = findCoupon(couponCode);
   return coupon ? couponPrice(PDF_PRICE, coupon) : PDF_PRICE;
 }
+
+/**
+ * During the new-year sale (till 7 Jan 2027 IST) the Pro price itself is
+ * already ₹51, so the ₹51 back-out popup would be meaningless (same price,
+ * double discount confusion). The whole drop ladder stays off then; the
+ * paywall's own sale strip carries the offer instead.
+ */
+const SALE_ACTIVE = isProSaleActive();
 
 /**
  * Back-from-payment drop flow for an unpaid report.
@@ -137,6 +145,7 @@ export default function PaymentDropFlow({
 
   const advanceFlow = useCallback(
     (delaySave50Ms = 0) => {
+      if (SALE_ACTIVE) return;
       if (!activeRef.current || unlockedRef.current) return;
       const next = nextPaymentDropStage(paymentDropStageShown(readingId));
       if (!next) {
@@ -472,7 +481,7 @@ export default function PaymentDropFlow({
           <div className="mt-4 rounded-2xl border border-gold-400/35 bg-gold-400/[0.08] px-4 py-4">
             <p className="flex items-baseline justify-center gap-2.5">
               <span className="font-display text-xl text-slate-400 line-through decoration-rose-400/80 decoration-2">
-                ₹{PDF_PRICE}
+                ₹{PDF_PRICE_REGULAR}
               </span>
               <span className="font-display text-4xl gold-text">₹{price}</span>
               <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
@@ -482,7 +491,7 @@ export default function PaymentDropFlow({
             <p className="mt-2 text-sm font-medium leading-relaxed text-gold-50">
               {L({
                 en: "50% off — now not ₹101, just ₹51 for the Pro report",
-                hi: "50% छूट — अब ₹101 नहीं, मात्र ₹51 में Pro रिपोर्ट",
+                hi: `50% छूट — अब ₹${PDF_PRICE_REGULAR} नहीं, मात्र ₹${PDF_PRICE_SALE} में Pro रिपोर्ट`,
               })}
             </p>
             <p className="mt-1.5 text-[11px] text-slate-400">
@@ -546,7 +555,7 @@ export default function PaymentDropFlow({
               }}
               className="mt-3 w-full rounded-full border border-gold-400/40 bg-gold-400/[0.06] px-5 py-2.5 text-sm font-medium text-gold-100 transition hover:border-gold-400/70 hover:bg-gold-400/10"
             >
-              {L({ en: "Pay regular price — ₹101", hi: "सामान्य कीमत पर भुगतान करें — ₹101" })}
+              {L({ en: `Pay regular price — ₹${PDF_PRICE_REGULAR}`, hi: `सामान्य कीमत पर भुगतान करें — ₹${PDF_PRICE_REGULAR}` })}
             </button>
           )}
 

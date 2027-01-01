@@ -14,6 +14,9 @@ import {
   PAYU_ENABLED,
   PHONEPE_ENABLED,
   UPI_DIRECT_ENABLED,
+  PDF_PRICE_REGULAR,
+  PDF_PRICE_SALE,
+  isProSaleActive,
 } from "@/lib/flags";
 import { PLAN_PRICES, type PurchasableReportPlan } from "@/lib/plans";
 import {
@@ -295,7 +298,13 @@ export function ProPaywallModal({
 
   const listPrice = PLAN_PRICES[plan];
   const coupon = findCoupon(appliedCoupon);
-  const price = coupon ? couponPrice(listPrice, coupon) : listPrice;
+  // New-year sale (till 7 Jan 2027 IST): the payable Pro price IS the sale
+  // price. Discount coupons never push below it (CODE99 test code exempt);
+  // after the sale, coupons work as before. Server routes mirror this floor.
+  const saleActive = plan === "pro" && isProSaleActive();
+  const rawPrice = coupon ? couponPrice(listPrice, coupon) : listPrice;
+  const price =
+    saleActive && coupon?.code !== "CODE99" ? PDF_PRICE_SALE : rawPrice;
   const perks =
     plan === "bundle"
       ? [...PREMIUM_PERKS, ...BOOK_PERKS, BUNDLE_PERK, GUIDE_PERK, GRANTH_SPECIAL]
@@ -1006,7 +1015,7 @@ export function ProPaywallModal({
           </div>
         </div>
 
-        {!alreadyPro && plan === "pro" && !coupon && (
+        {!alreadyPro && plan === "pro" && !coupon && !saleActive && (
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-400/[0.08] px-4 py-3">
             <p className="text-sm leading-relaxed text-emerald-50">
               <span className="font-semibold">
@@ -1027,6 +1036,22 @@ export function ProPaywallModal({
               <Gift className="h-4 w-4" />
               {L({ en: "Apply ₹51 offer", hi: "₹51 ऑफ़र लगाएं" })}
             </button>
+          </div>
+        )}
+
+        {saleActive && !alreadyPro && (
+          <div className="mt-4 rounded-2xl border border-emerald-400/35 bg-emerald-400/[0.08] px-4 py-3 text-center">
+            <p className="text-sm leading-relaxed text-emerald-50">
+              <span className="font-semibold">
+                {L({ en: "New Year offer:", hi: "नए साल का ऑफ़र:" })}
+              </span>{" "}
+              <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>{" "}
+              <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b>{" "}
+              {L({
+                en: "— till 7 January. The price you pay is the price shown here.",
+                hi: "— ७ जनवरी तक। जो कीमत यहाँ दिख रही है, वही चुकानी होगी।",
+              })}
+            </p>
           </div>
         )}
 

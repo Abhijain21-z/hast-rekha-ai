@@ -19,8 +19,38 @@ export const PDF_PRICE_ANCHOR = 901;
  */
 export const PRO_GUIDE_ANCHOR = 500;
 
-/** Fixed one-time price of the complete Pro report, in INR. */
-export const PDF_PRICE = 101;
+/**
+ * Fixed one-time price of the complete Pro report, in INR.
+ *
+ * Single source of truth for the Pro price: checkout amounts, paywall,
+ * homepage, pricing and every display read from here, so the shown price
+ * and the charged price can never drift apart.
+ *
+ * NEW-YEAR PRICE TEST (owner instruction, 2027 campaign): till 7 Jan 2027
+ * (IST, inclusive) the Pro report sells at the sale price instead of the
+ * regular price. After that instant the regular price applies automatically
+ * — no code change needed. Membership/bundle/ultra prices are untouched.
+ */
+export const PDF_PRICE_REGULAR = 101;
+export const PDF_PRICE_SALE = 51;
+/** Sale ends 7 Jan 2027, end of day IST (18:30 UTC). */
+export const PDF_PRICE_SALE_ENDS_AT = new Date("2027-01-07T18:30:00.000Z");
+
+/** True while the new-year sale price is active (before the IST deadline). */
+export function isProSaleActive(now: Date = new Date()): boolean {
+  return now.getTime() <= PDF_PRICE_SALE_ENDS_AT.getTime();
+}
+
+/** The Pro report price payable right now — regular outside the sale window. */
+export function proPriceNow(now: Date = new Date()): number {
+  return isProSaleActive(now) ? PDF_PRICE_SALE : PDF_PRICE_REGULAR;
+}
+
+/**
+ * Current Pro price. Same value everywhere the site shows or charges Pro,
+ * so display and checkout always agree.
+ */
+export const PDF_PRICE = proPriceNow();
 
 /**
  * How the ₹101 Pro gate collects payment.

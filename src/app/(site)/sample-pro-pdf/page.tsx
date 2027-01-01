@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Download, ExternalLink, FileText } from "lucide-react";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 export const metadata: Metadata = {
   title: "सैंपल वैदिक रिपोर्ट | Hast Rekha AI",
@@ -65,7 +66,7 @@ export default function SampleProPdfPage() {
       <section aria-label="सैंपल रिपोर्ट के पहले पेज" className="mt-8">
         <h2 className="text-center font-display text-xl text-white">पहले 3 पेज — यहीं पढ़ें</h2>
         <p className="mx-auto mt-2 max-w-2xl text-center text-xs leading-relaxed text-slate-400">
-          फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं। नीचे के पेज ₹101 प्रो रिपोर्ट के हैं, जिसमें सभी 12 जीवन-क्षेत्र होते हैं।
+          फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं। नीचे के पेज प्रो रिपोर्ट के हैं, जिसमें सभी 12 जीवन-क्षेत्र होते हैं।
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {[1, 2, 3].map((n) => (
@@ -129,7 +130,11 @@ export default function SampleProPdfPage() {
             वही स्पष्ट भाषा, वही PDF डाउनलोड।
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            पूरी रिपोर्ट एक बार के ₹101 में मिलती है — PhonePe पेमेंट गेटवे के सुरक्षित checkout से
+            {isProSaleActive() ? (
+              <>पूरी रिपोर्ट नए साल ऑफ़र में सिर्फ़ <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> में मिलती है (७ जनवरी तक) — PhonePe पेमेंट गेटवे के सुरक्षित checkout से</>
+            ) : (
+              <>पूरी रिपोर्ट एक बार के ₹{PDF_PRICE} में मिलती है — PhonePe पेमेंट गेटवे के सुरक्षित checkout से</>
+            )}
             UPI (GPay, PhonePe, Paytm या BHIM) भुगतान की पुष्टि होते ही रिपोर्ट अनलॉक हो जाती है।
           </p>
           <Link

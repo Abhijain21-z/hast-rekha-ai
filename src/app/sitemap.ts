@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
 const STATIC_UPDATED = new Date("2026-10-24T00:00:00+05:30");
+const Y2027_UPDATED = new Date("2027-01-01T00:00:00+05:30");
 // Policies shipped later than the last sitewide static update.
 const DATA_PROTECTION_UPDATED = new Date("2026-12-05T00:00:00+05:30");
 // New knowledge hubs shipped after the last sitewide static update.
@@ -51,6 +52,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.82,
   }));
+  // New-year 2027 yearly horoscope: index + one page per sign.
+  const y2027Index = {
+    url: `${BASE}/rashifal-2027`,
+    lastModified: Y2027_UPDATED,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  };
+  const y2027Pages = RASHIS.map((r) => ({
+    url: `${BASE}/rashifal-2027/${r.key}`,
+    lastModified: Y2027_UPDATED,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
   // Daily per-sign rashifal. The content changes every day, so the sitemap
   // advertises a fresh lastModified and a daily crawl hint.
   const rashifalPages = RASHIS.map((r) => ({
@@ -59,5 +73,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "daily" as const,
     priority: 0.85,
   }));
-  return [...staticPages, ...rashifalPages, ...rashiPages, ...palmPages, ...blogPages];
+  return [...staticPages, ...rashifalPages, ...rashiPages, ...palmPages, ...blogPages, y2027Index, ...y2027Pages];
 }

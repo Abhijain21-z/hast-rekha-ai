@@ -20,6 +20,7 @@ import ConstellationBackdrop from "@/components/layout/Constellations";
 import { SITE_URL } from "@/lib/site";
 import { BLOGS, blogImage } from "@/lib/blogs";
 import { byLang, type Lang } from "@/lib/i18n";
+import { PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 /**
  * The home page carries the primary keywords in its own title/description
@@ -69,6 +70,19 @@ export default function HomePage() {
     <div className="relative">
       <ConstellationBackdrop />
       <div className="relative">
+        {/* New-year campaign strip — self-hides after 7 Jan 2027 (IST). */}
+        {isProSaleActive() && (
+          <div className="border-b border-emerald-400/30 bg-emerald-500/[0.07]">
+            <p className="mx-auto max-w-7xl px-4 py-2.5 text-center text-sm font-medium leading-relaxed text-emerald-100 sm:px-6 lg:px-8">
+              ✨ २०२७ वार्षिक रिपोर्ट — आपका पूरा साल, महीना-दर-महीना। २ जीवन-क्षेत्र फ्री, पूरी रिपोर्ट नए साल ऑफ़र में{" "}
+              <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> (७ जनवरी तक) ·{" "}
+              <span className="text-emerald-200/70">2027 Varshik Report — your full year, month by month. 2 areas free, full report at ₹{PDF_PRICE_SALE} till 7 January.</span>{" "}
+              <Link href="/reading" className="font-semibold text-gold-200 underline underline-offset-2 hover:text-gold-100">
+                अपना २०२७ जानें
+              </Link>
+            </p>
+          </div>
+        )}
         <Hero />
         <PanditjiPromo />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="section-divider mt-6" /></div>

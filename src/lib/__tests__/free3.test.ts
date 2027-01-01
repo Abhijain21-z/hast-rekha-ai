@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { computeChart, type ChartInput } from "@/lib/astrology";
 import { buildPalmReport } from "@/lib/palm";
 import { buildFree3 } from "@/lib/free3";
+import { PDF_PRICE } from "@/lib/flags";
 
 const BIRTH: ChartInput = {
   date: "1990-05-15",
@@ -70,9 +71,9 @@ describe("free3 preview", () => {
     expect(content.twentyPercent).toContain("Pro में मिलेगा");
     expect(content.cta).toContain("हजारों लोग");
     expect(content.cta).toContain("आपने अब तक हज़ारों रुपये");
-    expect(content.cta).toContain("हज़ारों नहीं, मात्र ₹101");
+    expect(content.cta).toContain(`हज़ारों नहीं, मात्र ₹${PDF_PRICE}`);
     expect(content.cta).toContain("पढ़कर आप खुद मानेंगे");
-    expect(content.cta).toContain("₹101");
+    expect(content.cta).toContain(`₹${PDF_PRICE}`);
     expect(content.cta).toContain("गौ-सेवा और वृक्षारोपण");
   });
 

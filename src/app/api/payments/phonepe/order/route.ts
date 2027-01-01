@@ -7,12 +7,8 @@ import { PLAN_PRICES, isPaidPlan, type PaidPlan } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { resolveReportPattern } from "@/lib/report-pattern";
-import {
-  createPhonePeOrder,
-  newPhonePeOrderId,
-  phonepeConfigured,
-  phonepeMode,
-} from "@/lib/phonepe";
+import { createPhonePeOrder, newPhonePeOrderId, phonepeConfigured, phonepeMode } from "@/lib/phonepe";
+import { PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -105,7 +101,13 @@ export async function POST(req: Request) {
   }
 
   const user = await getCurrentUser().catch(() => null);
-  const amount = couponPrice(PLAN_PRICES[plan], coupon);
+  // During the new-year sale the Pro price is already the sale price
+  // (flags.PDF_PRICE_SALE till 7 Jan 2027 IST): discount coupons must not
+  // push the charge below it. CODE99 stays exempt for owner testing.
+  const amount =
+    plan === "pro" && isProSaleActive() && coupon && coupon.code !== "CODE99"
+      ? PDF_PRICE_SALE
+      : couponPrice(PLAN_PRICES[plan], coupon);
   const orderId = newPhonePeOrderId(plan);
 
   const requestOrigin = new URL(req.url).origin;
