@@ -26,12 +26,13 @@ export const PRO_GUIDE_ANCHOR = 500;
  * homepage, pricing and every display read from here, so the shown price
  * and the charged price can never drift apart.
  *
- * NEW-YEAR PRICE TEST (owner instruction, 2027 campaign): till 7 Jan 2027
- * (IST, inclusive) the Pro report sells at the sale price instead of the
- * regular price. After that instant the regular price applies automatically
- * — no code change needed. Membership/bundle/ultra prices are untouched.
+ * NEW-YEAR PRICE TEST (owner's final decision, 2027 campaign): till
+ * 7 Jan 2027 (IST, end of day inclusive) the Pro report sells at ₹51;
+ * from 8 Jan 2027 the actual price becomes ₹201 everywhere — display,
+ * struck-through anchor and checkout amount all follow automatically,
+ * no code change needed. Membership/bundle/ultra prices are untouched.
  */
-export const PDF_PRICE_REGULAR = 101;
+export const PDF_PRICE_REGULAR = 201;
 export const PDF_PRICE_SALE = 51;
 /** Sale ends 7 Jan 2027, end of day IST (18:30 UTC). */
 export const PDF_PRICE_SALE_ENDS_AT = new Date("2027-01-07T18:30:00.000Z");

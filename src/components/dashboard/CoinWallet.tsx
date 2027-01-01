@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PDF_PRICE } from "@/lib/flags";
 import { ArrowRight, Coins, MessageCircle, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Card, cn } from "@/components/ui";
@@ -52,7 +53,7 @@ export default function CoinWallet({ balance, ledger }: { balance: number; ledge
               <b className="text-gold-200">
                 {messages} {L({ en: messages === 1 ? "message" : "messages", hi: "मैसेज" })}
               </b>
-              . {L({ en: "Coins are never accepted for the ₹101 Pro report.", hi: "₹101 की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।" })}
+              . {L({ en: `Coins are never accepted for the ₹${PDF_PRICE} Pro report.`, hi: "₹101 की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।" })}
             </p>
           </div>
           <Link

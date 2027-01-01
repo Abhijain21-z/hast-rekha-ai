@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CalendarDays, Check, Clock3, Crown, Bookmark, Loader2, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Button, Input, Label } from "@/components/ui";
-import { CASHFREE_ENABLED, CASHFREE_MODE, GATEWAY_ENABLED, MEMBERSHIP_PRICE, PAYU_ENABLED, PHONEPE_ENABLED } from "@/lib/flags";
+import { CASHFREE_ENABLED, CASHFREE_MODE, GATEWAY_ENABLED, MEMBERSHIP_PRICE, PAYU_ENABLED, PHONEPE_ENABLED, PDF_PRICE } from "@/lib/flags";
 import { MEMBERSHIP_PROFILE_LIMIT, MEMBERSHIP_REPORT_LIMIT } from "@/lib/plans";
 import { getCashfree } from "@/lib/cashfree-client";
 import { submitPayuCheckout } from "@/lib/payu-client";
@@ -326,7 +326,7 @@ export default function MembershipPage({
                   {L({
                     en: GATEWAY_ENABLED
                       ? "Secure checkout. The pass is added after payment is confirmed; buying again extends it from the current expiry."
-                      : "Checkout is paused while the payment gateway is unavailable. The ₹101 Pro report can still be bought with UPI from any report.",
+                      : "Checkout is paused while the payment gateway is unavailable. The Pro report can still be bought with UPI from any report.",
                     hi: GATEWAY_ENABLED
                       ? "सुरक्षित चेकआउट। भुगतान की पुष्टि के बाद पास जुड़ता है; दोबारा खरीदने पर मौजूदा समाप्ति से आगे बढ़ता है।"
                       : "पेमेंट गेटवे उपलब्ध न होने तक चेकआउट बंद है। ₹101 की प्रो रिपोर्ट अभी किसी भी रिपोर्ट से UPI द्वारा खरीदी जा सकती है।",

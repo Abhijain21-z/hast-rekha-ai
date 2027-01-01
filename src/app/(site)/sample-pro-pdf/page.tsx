@@ -131,7 +131,7 @@ export default function SampleProPdfPage() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
             {isProSaleActive() ? (
-              <>पूरी रिपोर्ट नए साल ऑफ़र में सिर्फ़ <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> में मिलती है (७ जनवरी तक) — PhonePe पेमेंट गेटवे के सुरक्षित checkout से</>
+              <>पूरी रिपोर्ट नए साल ऑफ़र में सिर्फ़ <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> में मिलती है (७ जनवरी तक — ८ जनवरी से ₹{PDF_PRICE_REGULAR}) — PhonePe पेमेंट गेटवे के सुरक्षित checkout से</>
             ) : (
               <>पूरी रिपोर्ट एक बार के ₹{PDF_PRICE} में मिलती है — PhonePe पेमेंट गेटवे के सुरक्षित checkout से</>
             )}

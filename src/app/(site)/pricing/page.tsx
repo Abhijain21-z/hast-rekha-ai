@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import { cookies } from "next/headers";
 import PricingPage from "@/components/pricing/PricingPage";
 import PricingFaq from "@/components/pricing/PricingFaq";
@@ -22,11 +23,11 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
   const canonical = en ? `${url}?lang=en` : url;
 
   const title = en
-    ? "Hast Rekha Price — Free Reading, ₹101 Pro & Membership | Hastrekha AI"
-    : "हस्त रेखा Price — फ्री रीडिंग, ₹101 प्रो और मेंबरशिप | Hastrekha AI";
+    ? `Hast Rekha Price — Free Reading, ₹${PDF_PRICE} Pro & Membership | Hastrekha AI`
+    : `हस्त रेखा Price — फ्री रीडिंग, ₹${PDF_PRICE} प्रो और मेंबरशिप | Hastrekha AI`;
   const description = en
-    ? "Free palm reading, no login. Pro is ₹101 one time with the Pro PDF and Dhandayak book; family membership is ₹1,000 for 30 days."
-    : "मूल हस्तरेखा रीडिंग फ्री, बिना लॉगिन। प्रो ₹101 (प्रो PDF और धनदायक पुस्तक सहित), पारिवारिक मेंबरशिप ₹1,000 में 30 दिन।";
+    ? `Free palm reading, no login. Pro is ₹${PDF_PRICE} one time with the Pro PDF and Dhandayak book; family membership is ₹1,000 for 30 days.`
+    : `मूल हस्तरेखा रीडिंग फ्री, बिना लॉगिन। प्रो ₹${PDF_PRICE} (प्रो PDF और धनदायक पुस्तक सहित), पारिवारिक मेंबरशिप ₹1,000 में 30 दिन।`;
 
   return {
     title,
@@ -36,7 +37,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
       "hast rekha price",
       "palm reading price india",
       "free palm reading",
-      "₹101 report",
+      `₹${PDF_PRICE} report`,
       "hastrekha ai pricing",
       "palmistry report price",
     ],
@@ -55,7 +56,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Pricing
       title,
       description,
       locale: en ? "en_IN" : "hi_IN",
-      images: [{ url: OG_IMAGE, alt: "Hastrekha AI pricing — free reading, ₹101 Pro and membership" }],
+      images: [{ url: OG_IMAGE, alt: `Hastrekha AI pricing — free reading, ₹${PDF_PRICE} Pro and membership` }],
     },
     twitter: {
       card: "summary_large_image",

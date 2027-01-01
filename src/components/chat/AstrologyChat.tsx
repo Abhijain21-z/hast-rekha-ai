@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PDF_PRICE } from "@/lib/flags";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Coins, Crown, Loader2, Lock, MessageCircle, Send, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -106,16 +107,16 @@ const UI = {
   walletCta: { en: "Open coin wallet", hi: "कॉइन वॉलेट खोलें" },
   registerCta: { en: "Create account · +20 coins", hi: "अकाउंट बनाएँ · +20 कॉइन" },
   proUnlockCta: {
-    en: "Unlock Pro + 200 chat tokens — ₹101",
-    hi: "₹101 में प्रो + 200 चैट टोकन अनलॉक करें",
+    en: `Unlock Pro + 200 chat tokens — ₹\${PDF_PRICE}`,
+    hi: `₹\${PDF_PRICE} में प्रो + 200 चैट टोकन अनलॉक करें`,
   },
   secondQuestionTitle: {
     en: "You have used your 2 free questions",
     hi: "आपके 2 मुफ़्त सवाल पूरे हो गए",
   },
   secondQuestionSub: {
-    en: "Panditji's next answers — with your full kundli, palm and main problem attached — are part of the ₹101 Pro report. It also adds 200 AI chat tokens (20 messages).",
-    hi: "पंडितजी के आगे के जवाब — आपकी पूरी कुंडली, हथेली और मुख्य समस्या के साथ — ₹101 की प्रो रिपोर्ट में हैं। इसमें 200 AI चैट टोकन (20 मैसेज) भी मिलते हैं।",
+    en: `Panditji's next answers — with your full kundli, palm and main problem attached — are part of the ₹\${PDF_PRICE} Pro report. It also adds 200 AI chat tokens (20 messages).`,
+    hi: `पंडितजी के आगे के जवाब — आपकी पूरी कुंडली, हथेली और मुख्य समस्या के साथ — ₹\${PDF_PRICE} की प्रो रिपोर्ट में हैं। इसमें 200 AI चैट टोकन (20 मैसेज) भी मिलते हैं।`,
   },
   supportCta: { en: "Chat with our team", hi: "हमारी टीम से बात करें" },
   proCta: { en: "See your complete Vedic kundli report", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट देखें" },
@@ -425,8 +426,8 @@ export default function AstrologyChat({
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {L({
-                en: "The ₹101 Pro report attaches your full kundli, palm and main problem — and adds 200 AI chat tokens (20 messages).",
-                hi: "₹101 की प्रो रिपोर्ट में आपकी पूरी कुंडली, हथेली और मुख्य समस्या जुड़ती है — साथ में 200 AI चैट टोकन (20 मैसेज)।",
+                en: `The ₹\${PDF_PRICE} Pro report attaches your full kundli, palm and main problem — and adds 200 AI chat tokens (20 messages).`,
+                hi: `₹\${PDF_PRICE} की प्रो रिपोर्ट में आपकी पूरी कुंडली, हथेली और मुख्य समस्या जुड़ती है — साथ में 200 AI चैट टोकन (20 मैसेज)।`,
               })}
             </p>
             <Link

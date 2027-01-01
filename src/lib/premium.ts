@@ -7,7 +7,7 @@ import type { Bi, Lang } from "./i18n";
 import type { PalmReport } from "./palm";
 import { hashString, rashiAt } from "./content";
 import type { AstroResult } from "./astrology";
-import { PDF_PRICE } from "./flags";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "./flags";
 
 interface YearBlock { theme: Bi; events: Bi; mistakes: Bi; upay: Bi; stotra: Bi }
 interface PremiumContent {
@@ -45,7 +45,7 @@ const DASHA_THEME: Record<string, Bi> = {
   ketu: { en: "detachment, research and inner work", hi: "वैराग्य, शोध और आंतरिक साधना" },
 };
 
-/** Single source of truth for the ₹101 price — defined in `flags.ts`. */
+/** Single source of truth for the ₹{PDF_PRICE} price — defined in `flags.ts`. */
 export const PREMIUM_PRICE = PDF_PRICE;
 
 /** Copy shown on the Ultra Pro book card. */

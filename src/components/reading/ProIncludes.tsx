@@ -22,7 +22,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
-import { PDF_PRICE } from "@/lib/flags";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 export const PRO_INCLUDES = [
   {
@@ -173,7 +173,7 @@ export const PRO_INCLUDES = [
 
 /**
  * The point-wise list of everything the PRO report contains, shown just before
- * the final CTA so the reader can see the full value before paying ₹101.
+ * the final CTA so the reader can see the full value before paying ₹{PDF_PRICE}.
  */
 export default function ProIncludes() {
   const { L } = useLang();

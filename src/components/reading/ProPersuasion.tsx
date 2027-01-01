@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Crown, Flame } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
-import { PDF_PRICE, PDF_PRICE_ANCHOR } from "@/lib/flags";
+import { PDF_PRICE, PDF_PRICE_ANCHOR, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 /**
- * The closing argument before the final CTA. It frames ₹101 as a decision, not
+ * The closing argument before the final CTA. It frames ₹{PDF_PRICE} as a decision, not
  * an expense: one right choice today can return knowledge worth thousands.
  * The challenge button opens the same paywall as the CTA buttons below.
  */
@@ -36,8 +36,8 @@ export default function ProPersuasion({ onUnlock }: { onUnlock?: () => void }) {
 
         <p className="mx-auto mt-3 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
           {L({
-            en: "One right decision today and just ₹101 spent today can tell you knowledge worth thousands of rupees.",
-            hi: "आपका आज एक सही निर्णय और आज खर्च किए गए मात्र ₹101 आपको हज़ारों रुपये का बहुमूल्य ज्ञान बता सकते हैं।",
+            en: "One right decision today and just ₹{PDF_PRICE} spent today can tell you knowledge worth thousands of rupees.",
+            hi: "आपका आज एक सही निर्णय और आज खर्च किए गए मात्र ₹{PDF_PRICE} आपको हज़ारों रुपये का बहुमूल्य ज्ञान बता सकते हैं।",
           })}
         </p>
 

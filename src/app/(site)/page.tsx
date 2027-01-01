@@ -20,7 +20,7 @@ import ConstellationBackdrop from "@/components/layout/Constellations";
 import { SITE_URL } from "@/lib/site";
 import { BLOGS, blogImage } from "@/lib/blogs";
 import { byLang, type Lang } from "@/lib/i18n";
-import { PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 /**
  * The home page carries the primary keywords in its own title/description
@@ -30,7 +30,7 @@ import { PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags"
 export const metadata: Metadata = {
   title: "हस्तरेखा AI — Palmistry, Hath Ki Rekha & Kundli Vishleshan",
   description:
-    "हस्तरेखा पामिस्ट्री और कुंडली का विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 2 जीवन-क्षेत्र फ्री; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में, हिंदी व English में।",
+    "हस्तरेखा पामिस्ट्री और कुंडली का विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 2 जीवन-क्षेत्र फ्री; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में, हिंदी व English में।",
   keywords: [
     "hastrekha palmistry",
     "hast rekha palmistry",
@@ -75,8 +75,8 @@ export default function HomePage() {
           <div className="border-b border-emerald-400/30 bg-emerald-500/[0.07]">
             <p className="mx-auto max-w-7xl px-4 py-2.5 text-center text-sm font-medium leading-relaxed text-emerald-100 sm:px-6 lg:px-8">
               ✨ २०२७ वार्षिक रिपोर्ट — आपका पूरा साल, महीना-दर-महीना। २ जीवन-क्षेत्र फ्री, पूरी रिपोर्ट नए साल ऑफ़र में{" "}
-              <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> (७ जनवरी तक) ·{" "}
-              <span className="text-emerald-200/70">2027 Varshik Report — your full year, month by month. 2 areas free, full report at ₹{PDF_PRICE_SALE} till 7 January.</span>{" "}
+              <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span> <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b> (७ जनवरी तक — ८ जनवरी से कीमत ₹{PDF_PRICE_REGULAR}) ·{" "}
+              <span className="text-emerald-200/70">2027 Varshik Report — your full year, month by month. 2 areas free, full report at ₹{PDF_PRICE_SALE} till 7 January — ₹{PDF_PRICE_REGULAR} from 8 January.</span>{" "}
               <Link href="/reading" className="font-semibold text-gold-200 underline underline-offset-2 hover:text-gold-100">
                 अपना २०२७ जानें
               </Link>
@@ -91,8 +91,8 @@ export default function HomePage() {
           eyebrow={{ en: "Your palm, explained", hi: "आपकी हथेली, विस्तार से" }}
           title={{ en: "These lines are on your hand too", hi: "यही रेखाएँ आपके हाथ पर भी हैं" }}
           sub={{
-            en: "Reading takes about 60 seconds. Free: 2 life areas (nature + basic health). All 12 life areas are in the ₹101 Pro report.",
-            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। फ्री में 2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य) मिलते हैं; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।",
+            en: "Reading takes about 60 seconds. Free: 2 life areas (nature + basic health). All 12 life areas are in the ₹{PDF_PRICE} Pro report.",
+            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। फ्री में 2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य) मिलते हैं; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
           }}
         />
         <RishisSection />
@@ -102,8 +102,8 @@ export default function HomePage() {
           eyebrow={{ en: "Step 1 of 1", hi: "बस एक कदम" }}
           title={{ en: "Start free — 2 life areas free", hi: "मुफ़्त शुरू करें — 2 जीवन-क्षेत्र फ्री" }}
           sub={{
-            en: "Name, WhatsApp number, date of birth and a photo of your palm — that is what the free reading needs. All 12 life areas are in the ₹101 Pro report.",
-            hi: "नाम, WhatsApp नंबर, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए इतना चाहिए। सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।",
+            en: "Name, WhatsApp number, date of birth and a photo of your palm — that is what the free reading needs. All 12 life areas are in the ₹{PDF_PRICE} Pro report.",
+            hi: "नाम, WhatsApp नंबर, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए इतना चाहिए। सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
           }}
           note={{ en: "No payment for the free report", hi: "मुफ़्त रिपोर्ट के लिए कोई भुगतान नहीं" }}
         />
@@ -174,8 +174,8 @@ export default function HomePage() {
           eyebrow={{ en: "Palmistry + Kundli", hi: "हस्तरेखा + कुंडली" }}
           title={{ en: "Read your full report in one go", hi: "अपनी पूरी रिपोर्ट एक बार में पढ़ें" }}
           sub={{
-            en: "2 life areas free first; all 12 life areas and the complete Vedic PDF are in the ₹101 Pro report.",
-            hi: "पहले 2 जीवन-क्षेत्र मुफ़्त; सभी 12 जीवन-क्षेत्र और पूरी वैदिक PDF ₹101 प्रो रिपोर्ट में हैं।",
+            en: "2 life areas free first; all 12 life areas and the complete Vedic PDF are in the ₹{PDF_PRICE} Pro report.",
+            hi: "पहले 2 जीवन-क्षेत्र मुफ़्त; सभी 12 जीवन-क्षेत्र और पूरी वैदिक PDF ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
           }}
         />
 
@@ -191,7 +191,7 @@ export default function HomePage() {
           </video>
           <div className="relative z-10 text-center">
             <h2 className="font-display text-2xl sm:text-3xl text-white">हस्तरेखा — अपने भविष्य को जानें</h2>
-            <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और कुंडली के साथ 2 जीवन-क्षेत्र मुफ़्त देखें; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं।</p>
+            <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">अपनी हथेली का फोटो अपलोड करें और कुंडली के साथ 2 जीवन-क्षेत्र मुफ़्त देखें; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।</p>
             <Link
               href="/reading"
               data-cta-guide

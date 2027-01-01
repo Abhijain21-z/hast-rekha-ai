@@ -72,8 +72,8 @@ export default async function ContactPage() {
             {
               q: { en: "Which payment methods work right now?", hi: "अभी कौन-से पेमेंट तरीके चलते हैं?" },
               a: {
-                en: "UPI only — GPay, PhonePe, Paytm or BHIM. The ₹101 Pro report opens your UPI app with the exact amount. Card and net-banking checkout are not live yet, so the site does not advertise them.",
-                hi: "सिर्फ़ UPI — GPay, PhonePe, Paytm या BHIM। ₹101 की प्रो रिपोर्ट सही राशि के साथ आपका UPI ऐप खोलती है। कार्ड और नेट-बैंकिंग चेकआउट अभी लाइव नहीं है, इसलिए साइट उनका दावा नहीं करती।",
+                en: "UPI only — GPay, PhonePe, Paytm or BHIM. The Pro report opens your UPI app with the exact amount. Card and net-banking checkout are not live yet, so the site does not advertise them.",
+                hi: "सिर्फ़ UPI — GPay, PhonePe, Paytm या BHIM। प्रो रिपोर्ट सही राशि के साथ आपका UPI ऐप खोलती है। कार्ड और नेट-बैंकिंग चेकआउट अभी लाइव नहीं है, इसलिए साइट उनका दावा नहीं करती।",
               },
             },
             {

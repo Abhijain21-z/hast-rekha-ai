@@ -190,7 +190,7 @@ export default function Pricing({ heading = true }: { heading?: boolean }) {
                     फ्री {row.free ? '✓' : '✗'}
                   </span>
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.pro ? 'bg-gold-400/20 text-gold-200' : 'bg-rose-500/20 text-rose-300'}`}>
-                    ₹101 {row.pro ? '✓' : '✗'}
+                    ₹{PDF_PRICE} {row.pro ? '✓' : '✗'}
                   </span>
                   {BUNDLE_ENABLED && (
                     <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${row.bundle ? 'bg-mystic-400/20 text-mystic-200' : 'bg-rose-500/20 text-rose-300'}`}>

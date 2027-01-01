@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { PDF_PRICE } from "@/lib/flags";
 import { motion } from "framer-motion";
 import { HeartHandshake, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -24,7 +25,7 @@ export default function PricingPage() {
         <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300/90">{t.pricing.sub}</p>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
           {L({
-            en: "One clear price: ₹101 for the complete Pro report, including the full Pro PDF and the Dhandayak book. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
+            en: `One clear price: ₹${PDF_PRICE} for the complete Pro report, including the full Pro PDF and the Dhandayak book. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.`,
             hi: "एक स्पष्ट कीमत: पूरी प्रो रिपोर्ट ₹101 — पूरी प्रो PDF और धनदायक पुस्तक सहित। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
           })}
         </p>

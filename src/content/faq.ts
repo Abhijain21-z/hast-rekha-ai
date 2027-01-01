@@ -1,4 +1,5 @@
 import type { Bi } from "@/lib/i18n";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 
 /**
  * Home-page FAQ.
@@ -23,15 +24,15 @@ export const FAQS: FaqItem[] = [
   {
     q: { en: "Is it free?", hi: "क्या यह निःशुल्क है?" },
     a: {
-      en: "Yes — your first reading is free. You will see your exact Rashi, Nakshatra, Lagna and Panchang, a past-accuracy check, two full life-area readings (nature + basic health), your Life and Head lines, and previews of your main problem, partner report and 5-year roadmap. The complete report — all 12 life areas, the exact turning point of your main problem, the full partner report, the 5-year roadmap, personal upay and a printable PDF — is ₹101 one time, with 200 AI chat tokens included.",
-      hi: "हाँ — आपकी पहली रीडिंग फ्री है। आप देखेंगे अपनी सटीक राशि, नक्षत्र, लग्न और पंचांग, अतीत की सटीकता जाँच, दो पूरे जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य), जीवन और मस्तिष्क रेखा, और मुख्य समस्या, जीवनसाथी रिपोर्ट व 5-वर्षीय रोडमैप की झलक। पूरी रिपोर्ट — सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक मोड़, पूरी जीवनसाथी रिपोर्ट, 5-वर्षीय रोडमैप, व्यक्तिगत उपाय और प्रिंट करने योग्य PDF — एक बार ₹101 में, साथ में 200 AI चैट टोकन।",
+      en: "Yes — your first reading is free. You will see your exact Rashi, Nakshatra, Lagna and Panchang, a past-accuracy check, two full life-area readings (nature + basic health), your Life and Head lines, and previews of your main problem, partner report and 5-year roadmap. The complete report — all 12 life areas, the exact turning point of your main problem, the full partner report, the 5-year roadmap, personal upay and a printable PDF — is ₹{PDF_PRICE} one time, with 200 AI chat tokens included.",
+      hi: "हाँ — आपकी पहली रीडिंग फ्री है। आप देखेंगे अपनी सटीक राशि, नक्षत्र, लग्न और पंचांग, अतीत की सटीकता जाँच, दो पूरे जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य), जीवन और मस्तिष्क रेखा, और मुख्य समस्या, जीवनसाथी रिपोर्ट व 5-वर्षीय रोडमैप की झलक। पूरी रिपोर्ट — सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक मोड़, पूरी जीवनसाथी रिपोर्ट, 5-वर्षीय रोडमैप, व्यक्तिगत उपाय और प्रिंट करने योग्य PDF — एक बार ₹{PDF_PRICE} में, साथ में 200 AI चैट टोकन।",
     },
   },
   {
     q: { en: "Do I need to register or log in?", hi: "क्या रजिस्टर या लॉगिन करना ज़रूरी है?" },
     a: {
-      en: "An account is not needed to start, but the form does ask for your WhatsApp number and a palm photo. The free reading covers 2 life areas; all 12 life areas are in the ₹101 Pro report. An account is useful if you want to save your reports and open them again later.",
-      hi: "शुरू करने के लिए अकाउंट ज़रूरी नहीं है, लेकिन फॉर्म में WhatsApp नंबर और हथेली की फ़ोटो माँगी जाती है। फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं; सभी 12 जीवन-क्षेत्र ₹101 प्रो रिपोर्ट में हैं। अकाउंट रिपोर्ट सहेजकर बाद में दोबारा खोलने के लिए उपयोगी है।",
+      en: "An account is not needed to start, but the form does ask for your WhatsApp number and a palm photo. The free reading covers 2 life areas; all 12 life areas are in the ₹{PDF_PRICE} Pro report. An account is useful if you want to save your reports and open them again later.",
+      hi: "शुरू करने के लिए अकाउंट ज़रूरी नहीं है, लेकिन फॉर्म में WhatsApp नंबर और हथेली की फ़ोटो माँगी जाती है। फ्री रीडिंग में 2 जीवन-क्षेत्र मिलते हैं; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं। अकाउंट रिपोर्ट सहेजकर बाद में दोबारा खोलने के लिए उपयोगी है।",
     },
   },
   {
@@ -84,31 +85,31 @@ export const FAQS: FaqItem[] = [
     },
   },
   {
-    q: { en: "What is in the ₹101 premium report?", hi: "₹101 प्रीमियम रिपोर्ट में क्या मिलता है?" },
+    q: { en: "What is in the ₹{PDF_PRICE} premium report?", hi: "₹{PDF_PRICE} प्रीमियम रिपोर्ट में क्या मिलता है?" },
     a: {
       en: "A year-by-year 5-year roadmap: what is likely to happen, the mistakes to avoid, a simple remedy and a mantra for each year, the right field of work, gemstone method — plus the full PDF. If you are unmarried, it also predicts your future life partner: name syllable, nature, looks, money, business or job, direction and how the meeting happens.",
       hi: "साल-दर-साल 5-वर्षीय रोडमैप: क्या होने की संभावना है, किन गलतियों से बचें, हर साल के लिए सरल उपाय और मंत्र, सही कार्य-क्षेत्र, रत्न विधि — और पूरी PDF। अगर आप अविवाहित हैं तो इसमें होने वाले जीवनसाथी की भविष्यवाणी भी मिलती है: नाम-अक्षर, स्वभाव, रूप, धन, बिज़नेस या जॉब, दिशा और मुलाक़ात कैसे होगी।",
     },
   },
   {
-    q: { en: "Why should I take the ₹101 Pro report?", hi: "₹101 की प्रो रिपोर्ट क्यों लें?" },
+    q: { en: "Why should I take the ₹{PDF_PRICE} Pro report?", hi: "₹{PDF_PRICE} की प्रो रिपोर्ट क्यों लें?" },
     a: {
-      en: "Because the free reading is the proof, not the full answer. Pro opens all 12 life areas, the exact timing and reason behind your main problem, the full partner report, the five-year roadmap with the mistakes to avoid and upay for every year, the complete palm reading (fate line, money triangle, marriage lines, raj-yoga signs) and a printable PDF — plus 200 AI chat tokens. It is a one-time ₹101, not a subscription.",
-      hi: "क्योंकि फ्री रीडिंग सबूत है, पूरा जवाब नहीं। प्रो में खुलते हैं सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक समय और कारण, पूरी जीवनसाथी रिपोर्ट, हर साल की गलतियों और उपायों के साथ पाँच वर्ष का रोडमैप, संपूर्ण हस्तरेखा पाठ (भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ, राज योग चिह्न) और प्रिंट करने योग्य PDF — साथ में 200 AI चैट टोकन। यह एक बार का ₹101 है, कोई सब्सक्रिप्शन नहीं।",
+      en: "Because the free reading is the proof, not the full answer. Pro opens all 12 life areas, the exact timing and reason behind your main problem, the full partner report, the five-year roadmap with the mistakes to avoid and upay for every year, the complete palm reading (fate line, money triangle, marriage lines, raj-yoga signs) and a printable PDF — plus 200 AI chat tokens. It is a one-time ₹{PDF_PRICE}, not a subscription.",
+      hi: "क्योंकि फ्री रीडिंग सबूत है, पूरा जवाब नहीं। प्रो में खुलते हैं सभी 12 जीवन-क्षेत्र, आपकी मुख्य समस्या का सटीक समय और कारण, पूरी जीवनसाथी रिपोर्ट, हर साल की गलतियों और उपायों के साथ पाँच वर्ष का रोडमैप, संपूर्ण हस्तरेखा पाठ (भाग्य रेखा, धन त्रिकोण, विवाह रेखाएँ, राज योग चिह्न) और प्रिंट करने योग्य PDF — साथ में 200 AI चैट टोकन। यह एक बार का ₹{PDF_PRICE} है, कोई सब्सक्रिप्शन नहीं।",
     },
   },
   {
     q: { en: "How do I pay for the premium report?", hi: "प्रीमियम रिपोर्ट का भुगतान कैसे करें?" },
     a: {
-      en: "Open any report and tap the Pro button: a secure PhonePe payment gateway checkout opens with the exact amount filled in, and you can pay by UPI (GPay, PhonePe, Paytm or BHIM). Once the payment is verified, the report unlocks on the same page. Pro is ₹101 (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership can also be bought through the same PhonePe gateway after signing in.",
-      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ PhonePe पेमेंट गेटवे का सुरक्षित checkout खुलेगा, जहाँ आप UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान कर सकते हैं। भुगतान verify होते ही रिपोर्ट उसी पेज पर अनलॉक हो जाती है। प्रो ₹101 है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप भी साइन इन करके उसी PhonePe गेटवे से ली जा सकती है।",
+      en: "Open any report and tap the Pro button: a secure PhonePe payment gateway checkout opens with the exact amount filled in, and you can pay by UPI (GPay, PhonePe, Paytm or BHIM). Once the payment is verified, the report unlocks on the same page. Pro is ₹{PDF_PRICE} (complete Pro PDF and Dhandayak book included). The ₹201 47 Upay e-book bundle is paused until that e-book is ready. The ₹1,000 membership can also be bought through the same PhonePe gateway after signing in.",
+      hi: "कोई भी रिपोर्ट खोलकर प्रो बटन दबाएँ: सही राशि के साथ PhonePe पेमेंट गेटवे का सुरक्षित checkout खुलेगा, जहाँ आप UPI (GPay, PhonePe, Paytm या BHIM) से भुगतान कर सकते हैं। भुगतान verify होते ही रिपोर्ट उसी पेज पर अनलॉक हो जाती है। प्रो ₹{PDF_PRICE} है (पूरी प्रो PDF और धनदायक पुस्तक सहित)। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए। ₹1,000 की मेंबरशिप भी साइन इन करके उसी PhonePe गेटवे से ली जा सकती है।",
     },
   },
   {
     q: { en: "What is the ₹351 Ultra Pro plan?", hi: "₹351 का अल्ट्रा प्रो प्लान क्या है?" },
     a: {
-      en: "Ultra Pro is the original ₹351 book plan, kept only for existing buyers — it is not offered to new visitors. The ₹101 Pro report already includes the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book, the complete Pro PDF and the 900+ text OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
-      hi: "अल्ट्रा प्रो मूल ₹351 वाला पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹101 की प्रो रिपोर्ट में 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक, पूरी प्रो PDF और 900+ ग्रंथों वाली ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
+      en: "Ultra Pro is the original ₹351 book plan, kept only for existing buyers — it is not offered to new visitors. The ₹{PDF_PRICE} Pro report already includes the 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' book, the complete Pro PDF and the 900+ text OmniRush Granth library special offer. The ₹201 47 Upay e-book bundle is paused until that e-book is ready.",
+      hi: "अल्ट्रा प्रो मूल ₹351 वाला पुस्तक प्लान है, जो सिर्फ़ मौजूदा खरीदारों के लिए रखा गया है — नए विज़िटर को यह नहीं दिखाया जाता। ₹{PDF_PRICE} की प्रो रिपोर्ट में 'धनदायक तांत्रिक प्रयोग — गुप्त खजाना' पुस्तक, पूरी प्रो PDF और 900+ ग्रंथों वाली ओमनीरश ग्रंथालय का विशेष ऑफ़र पहले से शामिल है। ₹201 का 47 उपाय e-book बंडल तब तक बंद है जब तक वह e-book तैयार न हो जाए।",
     },
   },
   {

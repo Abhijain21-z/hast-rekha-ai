@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, MessageCircle, ShieldCheck } from "lucide-react";
+import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { Bi } from "@/lib/i18n";
 import { supportWhatsAppNumber } from "@/lib/support";
@@ -22,8 +23,8 @@ const FAQS: { q: Bi; a: Bi }[] = [
       hi: "फ्री प्लान में क्या नहीं मिलेगा?",
     },
     a: {
-      en: "The free plan does not include the complete report PDF, the full analysis of all 12 life areas, the 5-year roadmap, the future life-partner report, personal upay or the download/print option. Those open only after the one-time ₹101 payment.",
-      hi: "फ्री प्लान में पूरी रिपोर्ट PDF, सभी 12 जीवन-क्षेत्रों का विस्तृत विश्लेषण, 5-वर्षीय रोडमैप, होने वाले जीवनसाथी की रिपोर्ट, व्यक्तिगत उपाय और डाउनलोड/प्रिंट की सुविधा नहीं मिलती। ये सब एक बार के ₹101 भुगतान के बाद ही खुलते हैं।",
+      en: "The free plan does not include the complete report PDF, the full analysis of all 12 life areas, the 5-year roadmap, the future life-partner report, personal upay or the download/print option. Those open only after the one-time ₹{PDF_PRICE} payment.",
+      hi: "फ्री प्लान में पूरी रिपोर्ट PDF, सभी 12 जीवन-क्षेत्रों का विस्तृत विश्लेषण, 5-वर्षीय रोडमैप, होने वाले जीवनसाथी की रिपोर्ट, व्यक्तिगत उपाय और डाउनलोड/प्रिंट की सुविधा नहीं मिलती। ये सब एक बार के ₹{PDF_PRICE} भुगतान के बाद ही खुलते हैं।",
     },
   },
   {
@@ -82,8 +83,8 @@ const FAQS: { q: Bi; a: Bi }[] = [
       hi: "क्या पेमेंट सुरक्षित है?",
     },
     a: {
-      en: "Yes. The payment opens on PhonePe's secure checkout (UPI, card or net-banking). Your card or UPI credentials are never stored on our site. It is a one-time ₹101 payment — there is no auto-pay or recurring charge.",
-      hi: "हाँ। पेमेंट PhonePe के सुरक्षित चेकआउट (UPI, कार्ड या नेट-बैंकिंग) पर खुलता है। आपके कार्ड या UPI की जानकारी हमारी साइट पर कभी सेव नहीं होती। यह एक बार का ₹101 भुगतान है — कोई ऑटो-पे या बार-बार कटने वाला चार्ज नहीं।",
+      en: "Yes. The payment opens on PhonePe's secure checkout (UPI, card or net-banking). Your card or UPI credentials are never stored on our site. It is a one-time ₹{PDF_PRICE} payment — there is no auto-pay or recurring charge.",
+      hi: "हाँ। पेमेंट PhonePe के सुरक्षित चेकआउट (UPI, कार्ड या नेट-बैंकिंग) पर खुलता है। आपके कार्ड या UPI की जानकारी हमारी साइट पर कभी सेव नहीं होती। यह एक बार का ₹{PDF_PRICE} भुगतान है — कोई ऑटो-पे या बार-बार कटने वाला चार्ज नहीं।",
     },
   },
 ];

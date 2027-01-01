@@ -7,6 +7,7 @@ import { PLAN_PRICES, isPaidPlan, type PaidPlan } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { resolveReportPattern } from "@/lib/report-pattern";
+import { PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import {
   buildPayuForm,
   newPayuOrderId,
@@ -115,7 +116,10 @@ export async function POST(req: Request) {
   }
 
   const user = await getCurrentUser().catch(() => null);
-  const amount = couponPrice(PLAN_PRICES[plan], coupon);
+  const amount =
+    plan === "pro" && isProSaleActive() && coupon && coupon.code !== "CODE99"
+      ? PDF_PRICE_SALE
+      : couponPrice(PLAN_PRICES[plan], coupon);
   const orderId = newPayuOrderId(plan);
 
   const requestOrigin = new URL(req.url).origin;

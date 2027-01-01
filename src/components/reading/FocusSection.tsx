@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PDF_PRICE } from "@/lib/flags";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Crown, Sparkles, Target } from "lucide-react";
@@ -142,7 +143,7 @@ export default function FocusSection({
                         className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                       >
                         <Crown className="h-4 w-4" />
-                        {L({ en: "Unlock this turning point — ₹101", hi: "इस मोड़ को अनलॉक करें — ₹101" })}
+                        {L({ en: `Unlock this turning point — ₹\${PDF_PRICE}`, hi: `इस मोड़ को अनलॉक करें — ₹\${PDF_PRICE}` })}
                       </button>
                       <button
                         type="button"

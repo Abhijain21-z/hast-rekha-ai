@@ -8,7 +8,7 @@ import { cashfreeConfigured, createCashfreeOrder } from "@/lib/cashfree";
 import { PLAN_PRICES, isPaidPlan, type PaidPlan } from "@/lib/plans";
 import { couponPrice, findCoupon } from "@/lib/coupons";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { UPI_DIRECT_ENABLED } from "@/lib/flags";
+import { UPI_DIRECT_ENABLED, PDF_PRICE_SALE, isProSaleActive } from "@/lib/flags";
 import { resolveReportPattern } from "@/lib/report-pattern";
 
 export const dynamic = "force-dynamic";
@@ -117,7 +117,10 @@ export async function POST(req: Request) {
   }
 
   const listPrice = PLAN_PRICES[plan];
-  const amount = couponPrice(listPrice, coupon);
+  const amount =
+    plan === "pro" && isProSaleActive() && coupon && coupon.code !== "CODE99"
+      ? PDF_PRICE_SALE
+      : couponPrice(listPrice, coupon);
   const orderId = `hr_${plan}_${randomUUID().replace(/-/g, "").slice(0, 20)}`;
 
   const requestOrigin = new URL(req.url).origin;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PDF_PRICE } from "@/lib/flags";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -95,7 +96,7 @@ export default function MicroCommitment({ onUnlock }: { onUnlock: () => void }) 
                     className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold sm:w-auto"
                   >
                     <Sparkles className="h-4 w-4" />
-                    {L({ en: "Unlock my Pro report — ₹101", hi: "अपनी Pro रिपोर्ट अनलॉक करें — ₹101" })}
+                    {L({ en: `Unlock my Pro report — ₹\${PDF_PRICE}`, hi: `अपनी Pro रिपोर्ट अनलॉक करें — ₹\${PDF_PRICE}` })}
                   </button>
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
                     <Lock className="h-3 w-3 text-gold-300" />

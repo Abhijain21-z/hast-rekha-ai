@@ -283,7 +283,7 @@ export function ProPaywallModal({
   // Coupon support: the end-of-reading popup passes SAVE20 in, a `?coupon=`
   // link can pre-fill the box, and the last applied code is remembered.
   // `couponInput` is the draft; only a code the reader applied changes the
-  // price, so the default stays ₹101 until SAVE20 (or another code) is used.
+  // price, so the default stays ₹{PDF_PRICE} until SAVE20 (or another code) is used.
   const [couponInput, setCouponInput] = useState(() => initialCoupon(couponCode).code);
   const [appliedCoupon, setAppliedCoupon] = useState(() => {
     const initial = initialCoupon(couponCode);
@@ -935,7 +935,7 @@ export function ProPaywallModal({
           </p>
         )}
 
-        {/* Plan switch — the ₹101 Pro report, plus the add-on for an already-Pro report. */}
+        {/* Plan switch — the ₹{PDF_PRICE} Pro report, plus the add-on for an already-Pro report. */}
         <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-gold-300">{t.pro.planTitle}</p>
         <div className={cn("mt-2 grid gap-3", planOptions.length === 1 ? "sm:grid-cols-1" : planOptions.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
           {planOptions.map((key) => {
@@ -1048,8 +1048,8 @@ export function ProPaywallModal({
               <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>{" "}
               <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b>{" "}
               {L({
-                en: "— till 7 January. The price you pay is the price shown here.",
-                hi: "— ७ जनवरी तक। जो कीमत यहाँ दिख रही है, वही चुकानी होगी।",
+                en: "— till 7 January, from 8 January the price becomes ₹{PDF_PRICE_REGULAR}. The price you pay is the price shown here.",
+                hi: "— ७ जनवरी तक, ८ जनवरी से कीमत ₹{PDF_PRICE_REGULAR} हो जाएगी। जो कीमत यहाँ दिख रही है, वही चुकानी होगी।",
               })}
             </p>
           </div>
@@ -1392,7 +1392,7 @@ export function ProPaywallModal({
 }
 
 /**
- * A button that is either a paid report action (once unlocked) or the ₹101 gate.
+ * A button that is either a paid report action (once unlocked) or the ₹{PDF_PRICE} gate.
  * Nothing prints for free: the label advertises the download, the lock does the gating.
  */
 export function ProGateButton({

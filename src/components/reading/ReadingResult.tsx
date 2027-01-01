@@ -510,7 +510,7 @@ export default function ReadingResult({
                 onClick={() => openPaywall("pro")}
                 className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
               >
-                {L({ en: "Get your complete Vedic kundli report – ₹101", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹101" })}
+                {L({ en: `Get your complete Vedic kundli report – ₹\${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹\${PDF_PRICE}` })}
               </button>
             </motion.div>
           ))}

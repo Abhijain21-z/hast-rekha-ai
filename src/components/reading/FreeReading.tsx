@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { PDF_PRICE } from "@/lib/flags";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Crown } from "lucide-react";
@@ -141,8 +142,8 @@ export default function FreeReading({
           </p>
           <p className="mx-auto mt-4 max-w-3xl rounded-2xl border border-gold-400/40 bg-cosmic-950/50 px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100 sm:text-base">
             {L({
-              en: "Wait! You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹101 and saying don't do it — but this is your challenge, so accept it. One who keeps postponing never moves ahead in life.",
-              hi: "रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹101 खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।",
+              en: `Wait! You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹\${PDF_PRICE} and saying don't do it — but this is your challenge, so accept it. One who keeps postponing never moves ahead in life.`,
+              hi: `रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹\${PDF_PRICE} खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।`,
             })}
           </p>
           <div className="mx-auto mt-6 flex max-w-2xl justify-center">
@@ -152,7 +153,7 @@ export default function FreeReading({
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
             >
               <Crown className="h-4 w-4" />
-              {L({ en: "Get your complete Vedic kundli report – ₹101", hi: "अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹101" })}
+              {L({ en: `Get your complete Vedic kundli report – ₹\${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹\${PDF_PRICE}` })}
             </button>
           </div>
           <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-slate-400">

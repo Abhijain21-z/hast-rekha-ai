@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PDF_PRICE } from "@/lib/flags";
 import { motion } from "framer-motion";
 import { UserRound, Heart, Gem, Coins, Briefcase, Activity, Plane, Users, Sparkles, Landmark, Flame, Crown, type LucideIcon } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -134,7 +135,7 @@ export default function DetailedSections({
                                   className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                                 >
                                   <Crown className="h-4 w-4" />
-                                  {L({ en: "Yes, show my complete Vedic kundli report — ₹101", hi: "हाँ, मेरी पूरी वैदिक कुंडली रिपोर्ट दिखाएँ — ₹101" })}
+                                  {L({ en: `Yes, show my complete Vedic kundli report — ₹\${PDF_PRICE}`, hi: `हाँ, मेरी पूरी वैदिक कुंडली रिपोर्ट दिखाएँ — ₹\${PDF_PRICE}` })}
                                 </button>
                                 <button
                                   type="button"
