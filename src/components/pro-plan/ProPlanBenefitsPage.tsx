@@ -86,8 +86,8 @@ const FLOW = [
     textEn: "See the signals glimpse first — you will know what the full report looks like.",
   },
   {
-    hi: "₹{PDF_PRICE} भुगतान करें",
-    en: "Pay ₹{PDF_PRICE}",
+    hi: `₹${PDF_PRICE} भुगतान करें`,
+    en: `Pay ₹${PDF_PRICE}`,
     textHi: "UPI (GPay, PhonePe, Paytm, BHIM) से एक बार का भुगतान — कोई ऑटो-पे नहीं।",
     textEn: "One-time UPI payment (GPay, PhonePe, Paytm, BHIM) — no auto-pay.",
   },
@@ -127,21 +127,21 @@ export default function ProPlanBenefitsPage() {
     <div className="relative">
       <section className="mx-auto max-w-4xl px-4 pt-16 text-center sm:px-6 lg:px-8">
         <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold-400/90">
-          <Crown className="h-4 w-4" /> {L({ en: "Pro Plan · ₹{PDF_PRICE} one-time", hi: "Pro plan · ₹{PDF_PRICE} एक बार" })}
+          <Crown className="h-4 w-4" /> {L({ en: `Pro Plan · ₹${PDF_PRICE} one-time`, hi: `Pro plan · ₹${PDF_PRICE} एक बार` })}
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">
           {L({ en: "What you get in the Pro plan", hi: "Pro plan में क्या मिलेगा" })}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300/90">
           {L({
-            en: "One payment of ₹{PDF_PRICE} unlocks your complete Vedic kundli report — made from your own birth details and palm photo. The PDF downloads on this page the moment payment succeeds, and your Pro report opens right there.",
-            hi: "₹{PDF_PRICE} के एक बार के भुगतान से आपकी पूरी वैदिक कुंडली रिपोर्ट खुल जाती है — आपके अपने जन्म विवरण और हथेली फ़ोटो से बनी हुई। भुगतान सफल होते ही PDF इसी पेज पर डाउनलोड होगी और Pro रिपोर्ट वहीं खुल जाएगी।",
+            en: `One payment of ₹${PDF_PRICE} unlocks your complete Vedic kundli report — made from your own birth details and palm photo. The PDF downloads on this page the moment payment succeeds, and your Pro report opens right there.`,
+            hi: `₹${PDF_PRICE} के एक बार के भुगतान से आपकी पूरी वैदिक कुंडली रिपोर्ट खुल जाती है — आपके अपने जन्म विवरण और हथेली फ़ोटो से बनी हुई। भुगतान सफल होते ही PDF इसी पेज पर डाउनलोड होगी और Pro रिपोर्ट वहीं खुल जाएगी।`,
           })}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link href="/reading" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
             <Sparkles className="h-4 w-4" />
-            {L({ en: "Get my Pro report — ₹{PDF_PRICE}", hi: "मेरी Pro रिपोर्ट लें — ₹{PDF_PRICE}" })}
+            {L({ en: `Get my Pro report — ₹${PDF_PRICE}`, hi: `मेरी Pro रिपोर्ट लें — ₹${PDF_PRICE}` })}
           </Link>
           <Link
             href="/sample-pro-pdf"
@@ -286,8 +286,8 @@ export default function ProPlanBenefitsPage() {
           <div className="relative">
             <h2 className="mx-auto max-w-xl font-display text-2xl leading-snug text-white sm:text-3xl">
               {L({
-                en: "Your complete report is ready — unlock it for ₹{PDF_PRICE}",
-                hi: "आपकी पूरी रिपोर्ट तैयार है — ₹{PDF_PRICE} में अनलॉक करें",
+                en: `Your complete report is ready — unlock it for ₹${PDF_PRICE}`,
+                hi: `आपकी पूरी रिपोर्ट तैयार है — ₹${PDF_PRICE} में अनलॉक करें`,
               })}
             </h2>
             <p className="mx-auto mt-3 flex max-w-xl items-start justify-center gap-2 text-sm leading-relaxed text-slate-200">

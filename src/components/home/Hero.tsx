@@ -79,7 +79,7 @@ export default function Hero() {
                 hi: `२ जीवन-क्षेत्र फ्री; पूरी रिपोर्ट नए साल ऑफ़र में ₹${PDF_PRICE_SALE} — `,
               })}
               <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>{" "}
-              {L({ en: "(till 7 January — ₹{PDF_PRICE_REGULAR} from 8 January)", hi: "(७ जनवरी तक — ८ जनवरी से ₹{PDF_PRICE_REGULAR})" })}
+              {L({ en: `(till 7 January — ₹${PDF_PRICE_REGULAR} from 8 January)`, hi: `(७ जनवरी तक — ८ जनवरी से ₹${PDF_PRICE_REGULAR})` })}
             </motion.p>
           )}
 

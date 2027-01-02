@@ -176,8 +176,8 @@ export default function NaturePurposeBlock({
 
           <p className="mt-6 text-center text-xs italic text-gold-300/80">
             {L({
-              en: `This is your free preview. The complete Pro report unlocks all 12 life areas, the 5-year roadmap and your personal upay — for ₹\${PDF_PRICE}.`,
-              hi: `यह आपका मुफ़्त पूर्वावलोकन। संपूर्ण प्रो रिपोर्ट सभी 12 जीवन-क्षेत्र, 5-वर्षीय रोडमैप और आपके व्यक्तिगत उपाय अनलॉक करती है — ₹\${PDF_PRICE} में।`,
+              en: `This is your free preview. The complete Pro report unlocks all 12 life areas, the 5-year roadmap and your personal upay — for ₹${PDF_PRICE}.`,
+              hi: `यह आपका मुफ़्त पूर्वावलोकन। संपूर्ण प्रो रिपोर्ट सभी 12 जीवन-क्षेत्र, 5-वर्षीय रोडमैप और आपके व्यक्तिगत उपाय अनलॉक करती है — ₹${PDF_PRICE} में।`,
             })}
           </p>
         </div>

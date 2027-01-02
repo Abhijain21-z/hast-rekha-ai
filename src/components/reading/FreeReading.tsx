@@ -40,9 +40,9 @@ const reveal = {
  *   2. The reader's own main problem (two visible lines + blurred rest)
  *   3. Six headline points, each closed by a bold Pro line
  *   4. The remaining report titles, with the real text blurred out
- *   5. A closing value argument (₹901 → ₹101) before the offer
+ *   5. A closing value argument (₹901 → ₹{PDF_PRICE}) before the offer
  *   6. A point-wise list of everything the Pro report includes
- *   7. One final CTA with the two buttons: sample Pro PDF + ₹101 Pro plan
+ *   7. One final CTA with the two buttons: sample Pro PDF + ₹{PDF_PRICE} Pro plan
  *   8. A direct link to the sister site's soulmate sketch
  */
 export default function FreeReading({
@@ -115,13 +115,13 @@ export default function FreeReading({
       <ProSample onUnlock={() => unlock("pro")} />
       <PersonalizedPreview reading={reading} report={report} onUnlock={() => unlock("pro")} />
 
-      {/* 6. The closing argument: one right decision, ₹901 → ₹101 anchor. */}
+      {/* 6. The closing argument: one right decision, ₹901 → ₹{PDF_PRICE} anchor. */}
       <ProPersuasion onUnlock={() => unlock("pro")} />
 
       {/* 7. Point-wise list of everything included in the complete report. */}
       <ProIncludes />
 
-      {/* 8. The final CTA: ₹101 complete-report button highlighted. */}
+      {/* 8. The final CTA: ₹{PDF_PRICE} complete-report button highlighted. */}
       <motion.section
         {...reveal}
         className="relative mt-10 overflow-hidden rounded-3xl border-2 border-gold-400/50 bg-gradient-to-br from-gold-400/20 via-cosmic-800/75 to-mystic-700/25 p-6 text-center sm:p-8 gold-glow"
@@ -142,8 +142,8 @@ export default function FreeReading({
           </p>
           <p className="mx-auto mt-4 max-w-3xl rounded-2xl border border-gold-400/40 bg-cosmic-950/50 px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100 sm:text-base">
             {L({
-              en: `Wait! You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹\${PDF_PRICE} and saying don't do it — but this is your challenge, so accept it. One who keeps postponing never moves ahead in life.`,
-              hi: `रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹\${PDF_PRICE} खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।`,
+              en: `Wait! You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹${PDF_PRICE} and saying don't do it — but this is your challenge, so accept it. One who keeps postponing never moves ahead in life.`,
+              hi: `रुकिए! आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹${PDF_PRICE} खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।`,
             })}
           </p>
           <div className="mx-auto mt-6 flex max-w-2xl justify-center">
@@ -153,7 +153,7 @@ export default function FreeReading({
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
             >
               <Crown className="h-4 w-4" />
-              {L({ en: `Get your complete Vedic kundli report – ₹\${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹\${PDF_PRICE}` })}
+              {L({ en: `Get your complete Vedic kundli report – ₹${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹${PDF_PRICE}` })}
             </button>
           </div>
           <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-slate-400">

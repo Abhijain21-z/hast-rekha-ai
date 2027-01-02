@@ -23,7 +23,7 @@ const REASON_LABEL: Record<string, { en: string; hi: string }> = {
 
 /**
  * The reader's coin wallet: live balance, how chat billing works, and the
- * last few ledger entries. Coins are only for AI chat — never for the ₹101
+ * last few ledger entries. Coins are only for AI chat — never for the ₹{PDF_PRICE}
  * report, which is always paid in real money.
  */
 export default function CoinWallet({ balance, ledger }: { balance: number; ledger: LedgerRow[] }) {
@@ -53,7 +53,7 @@ export default function CoinWallet({ balance, ledger }: { balance: number; ledge
               <b className="text-gold-200">
                 {messages} {L({ en: messages === 1 ? "message" : "messages", hi: "मैसेज" })}
               </b>
-              . {L({ en: `Coins are never accepted for the ₹${PDF_PRICE} Pro report.`, hi: "₹101 की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।" })}
+              . {L({ en: `Coins are never accepted for the ₹${PDF_PRICE} Pro report.`, hi: `₹${PDF_PRICE} की प्रो रिपोर्ट के लिए कॉइन नहीं लिए जाते।` })}
             </p>
           </div>
           <Link

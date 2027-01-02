@@ -30,7 +30,7 @@ import { PDF_PRICE, PDF_PRICE_REGULAR, PDF_PRICE_SALE, isProSaleActive } from "@
 export const metadata: Metadata = {
   title: "हस्तरेखा AI — Palmistry, Hath Ki Rekha & Kundli Vishleshan",
   description:
-    "हस्तरेखा पामिस्ट्री और कुंडली का विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 2 जीवन-क्षेत्र फ्री; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में, हिंदी व English में।",
+    `हस्तरेखा पामिस्ट्री और कुंडली का विश्लेषण — हाथ की रेखा (hath ki rekha) का मतलब, राशि, नक्षत्र और 2 जीवन-क्षेत्र फ्री; सभी 12 जीवन-क्षेत्र ₹${PDF_PRICE} प्रो रिपोर्ट में, हिंदी व English में।`,
   keywords: [
     "hastrekha palmistry",
     "hast rekha palmistry",
@@ -91,8 +91,8 @@ export default function HomePage() {
           eyebrow={{ en: "Your palm, explained", hi: "आपकी हथेली, विस्तार से" }}
           title={{ en: "These lines are on your hand too", hi: "यही रेखाएँ आपके हाथ पर भी हैं" }}
           sub={{
-            en: "Reading takes about 60 seconds. Free: 2 life areas (nature + basic health). All 12 life areas are in the ₹{PDF_PRICE} Pro report.",
-            hi: "रीडिंग में लगभग 60 सेकंड लगते हैं। फ्री में 2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य) मिलते हैं; सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
+            en: `Reading takes about 60 seconds. Free: 2 life areas (nature + basic health). All 12 life areas are in the ₹${PDF_PRICE} Pro report.`,
+            hi: `रीडिंग में लगभग 60 सेकंड लगते हैं। फ्री में 2 जीवन-क्षेत्र (स्वभाव + बेसिक स्वास्थ्य) मिलते हैं; सभी 12 जीवन-क्षेत्र ₹${PDF_PRICE} प्रो रिपोर्ट में हैं।`,
           }}
         />
         <RishisSection />
@@ -102,8 +102,8 @@ export default function HomePage() {
           eyebrow={{ en: "Step 1 of 1", hi: "बस एक कदम" }}
           title={{ en: "Start free — 2 life areas free", hi: "मुफ़्त शुरू करें — 2 जीवन-क्षेत्र फ्री" }}
           sub={{
-            en: "Name, WhatsApp number, date of birth and a photo of your palm — that is what the free reading needs. All 12 life areas are in the ₹{PDF_PRICE} Pro report.",
-            hi: "नाम, WhatsApp नंबर, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए इतना चाहिए। सभी 12 जीवन-क्षेत्र ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
+            en: `Name, WhatsApp number, date of birth and a photo of your palm — that is what the free reading needs. All 12 life areas are in the ₹${PDF_PRICE} Pro report.`,
+            hi: `नाम, WhatsApp नंबर, जन्म तिथि और हथेली की फोटो — मुफ़्त रीडिंग के लिए इतना चाहिए। सभी 12 जीवन-क्षेत्र ₹${PDF_PRICE} प्रो रिपोर्ट में हैं।`,
           }}
           note={{ en: "No payment for the free report", hi: "मुफ़्त रिपोर्ट के लिए कोई भुगतान नहीं" }}
         />
@@ -174,8 +174,8 @@ export default function HomePage() {
           eyebrow={{ en: "Palmistry + Kundli", hi: "हस्तरेखा + कुंडली" }}
           title={{ en: "Read your full report in one go", hi: "अपनी पूरी रिपोर्ट एक बार में पढ़ें" }}
           sub={{
-            en: "2 life areas free first; all 12 life areas and the complete Vedic PDF are in the ₹{PDF_PRICE} Pro report.",
-            hi: "पहले 2 जीवन-क्षेत्र मुफ़्त; सभी 12 जीवन-क्षेत्र और पूरी वैदिक PDF ₹{PDF_PRICE} प्रो रिपोर्ट में हैं।",
+            en: `2 life areas free first; all 12 life areas and the complete Vedic PDF are in the ₹${PDF_PRICE} Pro report.`,
+            hi: `पहले 2 जीवन-क्षेत्र मुफ़्त; सभी 12 जीवन-क्षेत्र और पूरी वैदिक PDF ₹${PDF_PRICE} प्रो रिपोर्ट में हैं।`,
           }}
         />
 

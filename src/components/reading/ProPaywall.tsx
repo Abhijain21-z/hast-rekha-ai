@@ -1048,8 +1048,8 @@ export function ProPaywallModal({
               <span className="text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>{" "}
               <b className="text-emerald-300">₹{PDF_PRICE_SALE}</b>{" "}
               {L({
-                en: "— till 7 January, from 8 January the price becomes ₹{PDF_PRICE_REGULAR}. The price you pay is the price shown here.",
-                hi: "— ७ जनवरी तक, ८ जनवरी से कीमत ₹{PDF_PRICE_REGULAR} हो जाएगी। जो कीमत यहाँ दिख रही है, वही चुकानी होगी।",
+                en: `— till 7 January, from 8 January the price becomes ₹${PDF_PRICE_REGULAR}. The price you pay is the price shown here.`,
+                hi: `— ७ जनवरी तक, ८ जनवरी से कीमत ₹${PDF_PRICE_REGULAR} हो जाएगी। जो कीमत यहाँ दिख रही है, वही चुकानी होगी।`,
               })}
             </p>
           </div>

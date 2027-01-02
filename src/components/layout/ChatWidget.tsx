@@ -39,7 +39,7 @@ const BANK: { keys: string[]; a: string }[] = [
   },
   {
     keys: ["pro", "101", "price", "kimat", "keemat", "cost", "rate"],
-    a: `पूरी Pro report — 115 सवालों के विस्तृत उत्तर सहित — सिर्फ़ ₹\${PDF_PRICE} में है। एक बार का भुगतान, कोई subscription नहीं।`,
+    a: `पूरी Pro report — 115 सवालों के विस्तृत उत्तर सहित — सिर्फ़ ₹${PDF_PRICE} में है। एक बार का भुगतान, कोई subscription नहीं।`,
   },
   {
     keys: ["payment", "pay", "pdf", "download", "report nahi mili"],

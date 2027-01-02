@@ -91,7 +91,7 @@ export default function ReadingResult({
       document.body.classList.remove("hast-print");
     };
   }, [reading.premium]);
-  // ₹101 "Pro" unlock: gates the PDF download/print buttons and the 5-year roadmap.
+  // ₹{PDF_PRICE} "Pro" unlock: gates the PDF download/print buttons and the 5-year roadmap.
   // The server prop is the source of truth; the local flag only bridges the gap
   // between a verified payment and the refreshed server render.
   const [unlockedLocally, setUnlockedLocally] = useState(false);
@@ -510,7 +510,7 @@ export default function ReadingResult({
                 onClick={() => openPaywall("pro")}
                 className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
               >
-                {L({ en: `Get your complete Vedic kundli report – ₹\${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹\${PDF_PRICE}` })}
+                {L({ en: `Get your complete Vedic kundli report – ₹${PDF_PRICE}`, hi: `अपनी पूरी वैदिक कुंडली रिपोर्ट लें – ₹${PDF_PRICE}` })}
               </button>
             </motion.div>
           ))}

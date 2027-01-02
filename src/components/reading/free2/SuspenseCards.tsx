@@ -125,7 +125,7 @@ export default function SuspenseCards({
           onClick={onUnlock}
           className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
         >
-          {L({ en: "Open all three — ₹{PDF_PRICE}", hi: "तीनों जवाब खोलें — ₹{PDF_PRICE}" })}
+          {L({ en: `Open all three — ₹${PDF_PRICE}`, hi: `तीनों जवाब खोलें — ₹${PDF_PRICE}` })}
           <ArrowRight className="h-4 w-4" />
         </button>
         <p className="mt-2 text-[11px] text-slate-500">

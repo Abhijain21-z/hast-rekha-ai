@@ -190,7 +190,7 @@ export default function Free2Reading({
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold ring-2 ring-gold-200/70 shadow-[0_0_32px_rgba(245,194,66,0.35)] transition hover:brightness-110"
             >
               <Lock className="h-4 w-4" />
-              {L({ en: "₹{PDF_PRICE} · Unlock with PhonePe secure payment", hi: "₹{PDF_PRICE} · PhonePe सुरक्षित भुगतान से अनलॉक करें" })}
+              {L({ en: `₹${PDF_PRICE} · Unlock with PhonePe secure payment`, hi: `₹${PDF_PRICE} · PhonePe सुरक्षित भुगतान से अनलॉक करें` })}
             </button>
           </div>
 

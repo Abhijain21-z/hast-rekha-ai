@@ -217,8 +217,8 @@ export default function PremiumSection({ reading, unlocked, onUnlocked }: { read
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-200">
                     {L({
-                      en: "Your Pro report is complete. The ₹201 bundle also includes the Dhandayak Achuk Tantrik 47 Upay — a special tantra e-book — added to this report after payment.",
-                      hi: "आपकी प्रो रिपोर्ट पूरी है। ₹201 बंडल में प्रो की हर चीज़ के साथ धनदायक आचुंक तांत्रिक 47 उपाय — एक विशेष तंत्र e-book — भी शामिल है, भुगतान के बाद इसी रिपोर्ट में जुड़ जाएगा।",
+                      en: "Your Pro report is complete. The bundle also includes the Dhandayak Achuk Tantrik 47 Upay — a special tantra e-book — added to this report after payment.",
+                      hi: "आपकी प्रो रिपोर्ट पूरी है। बंडल में प्रो की हर चीज़ के साथ धनदायक आचुंक तांत्रिक 47 उपाय — एक विशेष तंत्र e-book — भी शामिल है, भुगतान के बाद इसी रिपोर्ट में जुड़ जाएगा।",
                     })}
                   </p>
                   <button

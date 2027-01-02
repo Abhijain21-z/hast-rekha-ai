@@ -74,7 +74,7 @@ const SAMPLE_COPY = {
     en: "Sample only. Your real Pro report uses your own chart, name and palm — the years, timings and remedies will be personal to you.",
     hi: "केवल सैंपल। आपकी असली प्रो रिपोर्ट आपकी कुंडली, नाम और हस्तरेखा से बनेगी — वर्ष, समय और उपाय आपके अपने होंगे।",
   },
-  cta: { en: `Get my Complete Vedic Report — ₹\${PDF_PRICE}`, hi: `मेरी पूरी वैदिक रिपोर्ट लें — ₹\${PDF_PRICE}` },
+  cta: { en: `Get my Complete Vedic Report — ₹${PDF_PRICE}`, hi: `मेरी पूरी वैदिक रिपोर्ट लें — ₹${PDF_PRICE}` },
   bonus: { en: "Complete Vedic Report PDF included with Pro", hi: "प्रो के साथ पूरी वैदिक रिपोर्ट PDF शामिल" },
 } as const;
 

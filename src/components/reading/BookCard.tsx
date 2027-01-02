@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { BookOpen, Download, ExternalLink, Library, Loader2 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { BOOK_COPY } from "@/lib/premium";
-import { BUNDLE_ENABLED, BUNDLE_PRICE } from "@/lib/flags";
+import { BUNDLE_ENABLED, BUNDLE_PRICE, PDF_PRICE } from "@/lib/flags";
 
 /**
- * Books unlocked by a paid Pro / bundle / Ultra Pro report (₹101 and up).
+ * Books unlocked by a paid Pro / bundle / Ultra Pro report (₹{PDF_PRICE} and up).
  *
  * Every book-entitled reading gets the Dhandayak (Gupt Khazana) PDF and the
  * OmniRush Granth library — 900+ rare tantra-mantra texts, read-only online,
@@ -87,8 +87,8 @@ export default function BookCard({ readingId, onAddBundle }: { readingId: string
             <p className="font-semibold text-mystic-100">{L({ en: "Dhandayak Achuk Tantrik 47 Upay", hi: "धनदायक आचुंक तांत्रिक 47 उपाय" })}</p>
             <p className="mt-1 text-xs text-slate-300">
               {L({
-                en: "A special tantra e-book, coming soon with the ₹201 Pro + 47 Upay bundle.",
-                hi: "एक विशेष तंत्र e-book — प्रो + 47 उपाय (₹201) बंडल में जल्द ही शामिल होगी।",
+                en: `A special tantra e-book, coming soon with the Pro + 47 Upay bundle.`,
+                hi: `एक विशेष तंत्र e-book — प्रो + 47 उपाय बंडल में जल्द ही शामिल होगी।`,
               })}
             </p>
           </div>

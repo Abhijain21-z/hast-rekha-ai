@@ -42,14 +42,14 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
             </p>
             <h2 className="mx-auto mt-2 max-w-2xl font-display text-2xl leading-snug text-white sm:text-3xl">
               {L({
-                en: "This is how your complete Vedic kundli will look — for just ₹{PDF_PRICE}",
-                hi: "ऐसी दिखेगी आपकी पूरी वैदिक कुंडली – सिर्फ ₹{PDF_PRICE} में",
+                en: `This is how your complete Vedic kundli will look — for just ₹${PDF_PRICE}`,
+                hi: `ऐसी दिखेगी आपकी पूरी वैदिक कुंडली – सिर्फ ₹${PDF_PRICE} में`,
               })}
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
               {L({
-                en: "Want to see what your complete Vedic kundli will look like? Below is a real sample of our Pro Vedic report. If you like it, you can order the same for yourself. Your Pro kundli is also ready — you are just one step away. Pay ₹{PDF_PRICE} and get the PDF instantly.",
-                hi: "आप देखना चाहते हैं कि आपकी पूरी वैदिक कुंडली कैसी दिखेगी? नीचे हमारी Pro वैदिक कुंडली की एक सैंपल PDF दिखाई गई है। पसंद आए तो आप अपने लिए भी ऐसी ही कुंडली ऑर्डर कर सकते हैं। आपकी Pro वैदिक कुंडली भी तैयार है, बस आप एक स्टेप दूर हैं। मात्र ₹{PDF_PRICE} का भुगतान करें और PDF तुरंत पाएँ।",
+                en: `Want to see what your complete Vedic kundli will look like? Below is a real sample of our Pro Vedic report. If you like it, you can order the same for yourself. Your Pro kundli is also ready — you are just one step away. Pay ₹${PDF_PRICE} and get the PDF instantly.`,
+                hi: `आप देखना चाहते हैं कि आपकी पूरी वैदिक कुंडली कैसी दिखेगी? नीचे हमारी Pro वैदिक कुंडली की एक सैंपल PDF दिखाई गई है। पसंद आए तो आप अपने लिए भी ऐसी ही कुंडली ऑर्डर कर सकते हैं। आपकी Pro वैदिक कुंडली भी तैयार है, बस आप एक स्टेप दूर हैं। मात्र ₹${PDF_PRICE} का भुगतान करें और PDF तुरंत पाएँ।`,
               })}
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function ProSample({ onUnlock }: { onUnlock: () => void }) {
               onClick={onUnlock}
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
             >
-              {L({ en: "Get my Pro kundli — ₹{PDF_PRICE}", hi: "₹{PDF_PRICE} में Pro कुंडली पाएँ" })}
+              {L({ en: `Get my Pro kundli — ₹${PDF_PRICE}`, hi: `₹${PDF_PRICE} में Pro कुंडली पाएँ` })}
               <ArrowRight className="h-4 w-4" />
             </button>
             <a

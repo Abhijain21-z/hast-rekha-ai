@@ -135,7 +135,7 @@ export default function DetailedSections({
                                   className="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
                                 >
                                   <Crown className="h-4 w-4" />
-                                  {L({ en: `Yes, show my complete Vedic kundli report — ₹\${PDF_PRICE}`, hi: `हाँ, मेरी पूरी वैदिक कुंडली रिपोर्ट दिखाएँ — ₹\${PDF_PRICE}` })}
+                                  {L({ en: `Yes, show my complete Vedic kundli report — ₹${PDF_PRICE}`, hi: `हाँ, मेरी पूरी वैदिक कुंडली रिपोर्ट दिखाएँ — ₹${PDF_PRICE}` })}
                                 </button>
                                 <button
                                   type="button"

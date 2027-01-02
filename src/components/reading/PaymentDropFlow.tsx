@@ -490,7 +490,7 @@ export default function PaymentDropFlow({
             </p>
             <p className="mt-2 text-sm font-medium leading-relaxed text-gold-50">
               {L({
-                en: "50% off — now not ₹{PDF_PRICE}, just ₹51 for the Pro report",
+                en: `50% off — now not ₹${PDF_PRICE_REGULAR}, just ₹${PDF_PRICE_SALE} for the Pro report`,
                 hi: `50% छूट — अब ₹${PDF_PRICE_REGULAR} नहीं, मात्र ₹${PDF_PRICE_SALE} में Pro रिपोर्ट`,
               })}
             </p>

@@ -129,7 +129,7 @@ export default function GiftOffer({
 
             {expired ? (
               <p className="mt-6 text-slate-500 text-center">
-                {L({ en: `This offer has expired. The Pro report is available at ₹${PDF_PRICE}.`, hi: "यह ऑफ़र समाप्त हो गया है। प्रो रिपोर्ट ₹101 में उपलब्ध है।" })}
+                {L({ en: `This offer has expired. The Pro report is available at ₹${PDF_PRICE}.`, hi: `यह ऑफ़र समाप्त हो गया है। प्रो रिपोर्ट ₹${PDF_PRICE} में उपलब्ध है।` })}
               </p>
             ) : (
               <p className="mt-6 text-slate-400 text-center">

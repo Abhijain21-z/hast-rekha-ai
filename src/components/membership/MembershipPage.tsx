@@ -329,7 +329,7 @@ export default function MembershipPage({
                       : "Checkout is paused while the payment gateway is unavailable. The Pro report can still be bought with UPI from any report.",
                     hi: GATEWAY_ENABLED
                       ? "सुरक्षित चेकआउट। भुगतान की पुष्टि के बाद पास जुड़ता है; दोबारा खरीदने पर मौजूदा समाप्ति से आगे बढ़ता है।"
-                      : "पेमेंट गेटवे उपलब्ध न होने तक चेकआउट बंद है। ₹101 की प्रो रिपोर्ट अभी किसी भी रिपोर्ट से UPI द्वारा खरीदी जा सकती है।",
+                      : `पेमेंट गेटवे उपलब्ध न होने तक चेकआउट बंद है। ₹${PDF_PRICE} की प्रो रिपोर्ट अभी किसी भी रिपोर्ट से UPI द्वारा खरीदी जा सकती है।`,
                   })}
                 </p>
               </div>

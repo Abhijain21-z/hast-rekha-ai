@@ -36,8 +36,8 @@ export default function ProPersuasion({ onUnlock }: { onUnlock?: () => void }) {
 
         <p className="mx-auto mt-3 max-w-3xl text-center text-sm leading-relaxed text-slate-200 sm:text-[15px]">
           {L({
-            en: "One right decision today and just ₹{PDF_PRICE} spent today can tell you knowledge worth thousands of rupees.",
-            hi: "आपका आज एक सही निर्णय और आज खर्च किए गए मात्र ₹{PDF_PRICE} आपको हज़ारों रुपये का बहुमूल्य ज्ञान बता सकते हैं।",
+            en: `One right decision today and just ₹${PDF_PRICE} spent today can tell you knowledge worth thousands of rupees.`,
+            hi: `आपका आज एक सही निर्णय और आज खर्च किए गए मात्र ₹${PDF_PRICE} आपको हज़ारों रुपये का बहुमूल्य ज्ञान बता सकते हैं।`,
           })}
         </p>
 

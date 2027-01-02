@@ -167,14 +167,14 @@ export default function ExitIntentModal({
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {L({
-                en: `You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹\${PDF_PRICE} and saying don't do it — but this is your challenge, so accept it. Don't postpone — if not now, then never.`,
-                hi: `आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹\${PDF_PRICE} खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। टालिए नहीं — अभी नहीं तो कभी नहीं।`,
+                en: `You have read only half the information in the free plan — and half information can be dangerous, you know that. Right now your mind is stopping you from spending this ₹${PDF_PRICE} and saying don't do it — but this is your challenge, so accept it. Don't postpone — if not now, then never.`,
+                hi: `आपने सिर्फ फ्री प्लान में आधी जानकारी पढ़ी है — और आधी जानकारी खतरनाक होती है, आप भी जानते हैं। अभी आपका दिमाग ये ₹${PDF_PRICE} खर्च करने से रोक रहा है और कह रहा है कि मत कर — पर यही आपका चैलेंज है, तो चैलेंज एक्सेप्ट करें। टालिए नहीं — अभी नहीं तो कभी नहीं।`,
               })}
             </p>
             <p className="mt-3 rounded-2xl border border-gold-400/40 bg-gold-400/[0.08] px-4 py-3 text-sm font-semibold leading-relaxed text-gold-100">
               {L({
-                en: `Try it once and you too will say — ₹\${PDF_PRICE} is nothing, this is worth ₹1001. Remember, one who keeps postponing never moves ahead in life.`,
-                hi: `एक बार विश्वास करके देखिए, आप भी कहेंगे — ₹\${PDF_PRICE} नहीं, इसका मूल्य तो ₹1001 होना चाहिए था। ध्यान रखिए, जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।`,
+                en: `Try it once and you too will say — ₹${PDF_PRICE} is nothing, this is worth ₹1001. Remember, one who keeps postponing never moves ahead in life.`,
+                hi: `एक बार विश्वास करके देखिए, आप भी कहेंगे — ₹${PDF_PRICE} नहीं, इसका मूल्य तो ₹1001 होना चाहिए था। ध्यान रखिए, जो टालता है वह जिंदगी में कभी आगे नहीं बढ़ता।`,
               })}
             </p>
           </div>
