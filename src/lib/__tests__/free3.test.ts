@@ -26,7 +26,7 @@ function build(name: string) {
     result: computeChart(BIRTH),
     now: new Date("2026-01-01T00:00:00.000Z"),
   });
-  return { report, content: buildFree3(name, report) };
+  return { report, content: buildFree3(name, report, null, null, null, null, null, BIRTH.date) };
 }
 
 describe("free3 preview", () => {
@@ -144,6 +144,11 @@ describe("free3 preview", () => {
     expect(adult.childPoints).toEqual([]);
     expect(adult.matchedPoints).toHaveLength(10);
     expect(adult.matchedPoints.every((t) => t.startsWith("Aarav जी,"))).toBe(true);
+    // Numerology: the free मूलांक point is a real 1–9 number + one trait line.
+    // BIRTH.date is 1990-05-15 → day 15 → 1+5 = 6 (शुक्र).
+    expect(adult.mulank).toBe(6);
+    expect(adult.mulankLine).toContain("मूलांक 6");
+    expect(adult.mulankLine).toContain("शुक्र");
     expect(adult.teaserPoints).toHaveLength(10);
     expect(adult.teaserPoints.map((t) => t.title)).toContain("शादी और रिश्ते में चल रही उलझन का हल");
     // Lagna + rashi traits are phrased as the reader's own nature — the copy

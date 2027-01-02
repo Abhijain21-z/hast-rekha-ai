@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 
-import { Crown, GraduationCap, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
+import { ChevronDown, Crown, GraduationCap, Lock, MessageCircle, Moon, Sparkles } from "lucide-react";
+import { PDF_PRICE } from "@/lib/flags";
 import { useLang } from "@/components/providers/LanguageProvider";
 import type { ReadingDTO } from "@/lib/dto";
 import { SITE_URL } from "@/lib/site";
@@ -97,6 +98,25 @@ const TOP50: { title: string; start: number; qs: string[] }[] = [
   },
 ];
 
+/** Pro में क्या-क्या मिलेगा — dropdown सूची। हर पॉइंट वही है जो Pro report/PDF
+ *  सच में देता है (115 प्रश्न उत्तर, मूलांक-भाग्यांक, वैदिक रिपोर्ट, वर्ष-विश्लेषण,
+ *  रेखा व चिन्ह विश्लेषण, किताबें, AI टोकन)। विवाह/संतान "संकेत" भाषा में —
+ *  कोई निश्चित तारीख़ या संख्या का वादा नहीं। */
+const PRO_LIST: string[] = [
+  "आपके सभी 115 संभावित प्रश्नों के विस्तृत उत्तर — शादी के संकेत, व्यापार, धन, नौकरी, पद-प्रतिष्ठा, विदेश अवसर और घर-संपत्ति समेत हर विषय पर।",
+  "मूलांक व भाग्यांक का पूरा विश्लेषण — आपका स्वभाव, ताकत-कमज़ोरी, शुभ अंक, शुभ रंग और शुभ दिन।",
+  "वैदिक कुंडली की विस्तृत रिपोर्ट — लग्न, राशि, ग्रह-स्थिति और सभी 12 जीवन-क्षेत्रों की पूरी भविष्यवाणी।",
+  "आने वाले 3 साल कैसे रहेंगे — विस्तार में वर्ष-दर-वर्ष विश्लेषण, साथ में 5 साल का पूरा रोडमैप।",
+  "हाथ की हर रेखा का बारीक़ विश्लेषण — जीवन रेखा, हृदय रेखा, मस्तिष्क रेखा, भाग्य रेखा और धन रेखा विस्तार से।",
+  "हाथ के चिन्हों का अर्थ व प्रभाव — क्रॉस, रक्षक वर्ग (स्क्वायर), त्रिशूल, मत्स्य (मछली) चिह्न, तारा, कमल चिह्न आदि।",
+  "कठिन समय कब-कब आएगा — पहले से सावधानी, बचाव के आसान उपाय और सही समय पर सही निर्णय।",
+  "संतान योग के पारंपरिक संकेत — क्या संकेत मिलते हैं और अनुकूल समय कब दिखता है।",
+  "विवाह के संकेत व संभावित समय-सीमा — जीवनसाथी का स्वभाव और रिश्ते का रुझान।",
+  "आपके विशेष मंत्र, शुभ अंक, शुभ रंग, आसान उपाय, शुभ दिन और शुभ वर्ष — सब आपके मूलांक-कुंडली के अनुसार।",
+  "साथ में 2 पुस्तकें FREE — हस्तरेखा पूर्ण गाइड + धनदायक, और ओमनीरश ग्रंथालय के 900+ दुर्लभ ग्रंथ।",
+  "200 AI पंडितजी चैट टोकन — रिपोर्ट पढ़कर मन में जो आए, सीधे पूछिए। PDF तुरंत download/print।",
+];
+
 /** Renders one numbered list of "sign / yoga" points with a Pro line each. */
 function PointBlock({
   heading,
@@ -181,8 +201,9 @@ export default function Free3Preview({
   onUnlock: (plan?: "pro" | "bundle", coupon?: string) => void;
 }) {
   const { L } = useLang();
-  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes));
+  const text = buildFree3(reading.fullName, report, reading.result?.advanced ?? null, reading.placeName, reading.result?.moonRashi ?? null, parseFocus(reading.notes), parseCustomQ(reading.notes), reading.birthDate);
   const [pollDone, setPollDone] = useState<string | null>(null);
+  const [proListOpen, setProListOpen] = useState(false);
   const [top50Open, setTop50Open] = useState<Record<string, boolean>>({});
   const isChild = report.age < 18;
   const pollOptions = [
@@ -263,6 +284,23 @@ export default function Free3Preview({
               >
                 <Crown className="h-3 w-3" />
                 अधिक विस्तार से जानने के लिए Pro plan लें
+              </button>
+            </div>
+          </li>
+          {/* मूलांक पॉइंट (Free में 1 पंक्ति, विस्तार Pro में) — badge में मूलांक अंक */}
+          <li className="flex gap-3">
+            <span className="mt-0.5 shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">{text.mulank}</span>
+            <div>
+              <p className="text-sm leading-relaxed text-slate-200">
+                {(reading.fullName.trim().split(/\s+/)[0] || "मित्र")} जी, अंक-ज्योतिष के अनुसार {text.mulankLine} मूलांक व भाग्यांक का पूरा विश्लेषण — आपकी ताकत, कमज़ोरी, शुभ अंक, रंग और दिन — जानने के लिए Pro plan लें।
+              </p>
+              <button
+                type="button"
+                onClick={() => onUnlock("pro")}
+                className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
+              >
+                <Crown className="h-3 w-3" />
+                मूलांक का विस्तार जानने के लिए Pro plan लें
               </button>
             </div>
           </li>
@@ -348,6 +386,51 @@ export default function Free3Preview({
             WhatsApp पर संपर्क करें
           </a>
         </div>
+      </div>
+
+      {/* Pro सूची dropdown: बंद होने पर सिर्फ़ एक button-line (जगह नहीं खाता),
+          क्लिक पर list खुलती है, दोबारा क्लिक पर बंद — city चुनने वाली list जैसा। */}
+      <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-gold-400/30 bg-gold-400/[0.06] p-5 sm:p-7">
+        <button
+          type="button"
+          onClick={() => setProListOpen((v) => !v)}
+          aria-expanded={proListOpen}
+          className="flex w-full items-center gap-3 text-left"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10">
+            <Crown className="h-4 w-4 text-gold-200" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-base leading-snug text-white sm:text-lg">Pro रिपोर्ट में क्या-क्या मिलेगा?</span>
+            <span className="mt-0.5 block text-[11px] text-slate-400">
+              {proListOpen ? "सूची खुली है — बंद करने के लिए फिर दबाएँ" : "दबाएँ और पूरी सूची देखें"}
+            </span>
+          </span>
+          <ChevronDown className={`h-5 w-5 shrink-0 text-gold-300 transition-transform duration-300 ${proListOpen ? "rotate-180" : ""}`} />
+        </button>
+        {proListOpen && (
+          <div className="mt-4 border-t border-white/10 pt-4">
+            <ol className="space-y-3">
+              {PRO_LIST.map((item, i) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{i + 1}</span>
+                  <p className="text-sm leading-relaxed text-slate-200">{item}</p>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              onClick={() => onUnlock("pro")}
+              className="btn-gold mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-bold"
+            >
+              <Crown className="h-5 w-5" />
+              ₹{PDF_PRICE} में Pro Unlock करें
+            </button>
+            <p className="mt-2 text-center text-[11px] leading-relaxed text-slate-400">
+              भुगतान के तुरंत बाद PDF इसी पेज पर मिलेगी; समस्या हो तो WhatsApp सहायता उपलब्ध है।
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-white/10 bg-cosmic-900/60 p-5 text-center sm:p-7">

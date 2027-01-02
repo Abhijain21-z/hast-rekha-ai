@@ -81,6 +81,11 @@ export interface Free3Content {
   /** Four personal-trait statements (lagna 2 + rashi 2). PRO-only now:
    *  kept in the payload for the Pro report, no longer rendered free. */
   personalPoints: string[];
+  /** Numerology root number (मूलांक) from the birth day, 1–9. */
+  mulank: number;
+  /** One free मूलांक point: "आपका मूलांक N (ग्रह) है — <एक पंक्ति स्वभाव>".
+   *  The full मूलांक/भाग्यांक analysis stays in Pro. */
+  mulankLine: string;
 }
 
 /** Short, printable meaning for each palm sign (kept out of the long JSON text). */
@@ -210,7 +215,31 @@ const YOGA_UPAY: Record<string, string> = {
 const GENERIC_UPAY =
   "शुक्रवार को घी का दीया जलाएँ और एक टला काम बिना टाले पूरा करें — रुका रास्ता खुलेगा।";
 
-export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null, focus?: string | null, customQ?: string | null): Free3Content {
+/** मूलांक (जन्म-तिथि के दिन का अंक) के स्वामी ग्रह और एक-पंक्ति स्वभाव —
+ *  free में सिर्फ़ यही एक पंक्ति दिखती है, पूरा विश्लेषण Pro में है। */
+const MULANK_LORD_HI: Record<number, string> = {
+  1: "सूर्य", 2: "चंद्र", 3: "बृहस्पति", 4: "राहु", 5: "बुध",
+  6: "शुक्र", 7: "केतु", 8: "शनि", 9: "मंगल",
+};
+const MULANK_TRAIT_HI: Record<number, string> = {
+  1: "आप स्वतंत्र स्वभाव के हैं — अपना रास्ता खुद बनाना और आगे रहना आपको पसंद है।",
+  2: "आप भावुक और शांत स्वभाव के हैं — दूसरों की बात और feeling जल्दी समझ जाते हैं।",
+  3: "आप बुद्धिमान और रचनात्मक हैं — बातचीत और सलाह देने में आपकी पकड़ अच्छी है।",
+  4: "आप मेहनती और व्यवहारिक हैं — मेहनत से धीरे-धीरे अपनी मज़बूत जगह बनाते हैं।",
+  5: "आप तेज़ दिमाग़ वाले और बदलाव पसंद करने वाले हैं — नया सीखना और घूमना आपको अच्छा लगता है।",
+  6: "आप कलाप्रिय और प्रेमी स्वभाव के हैं — घर-परिवार, सुंदरता और आराम से लगाव रहता है।",
+  7: "आप गहराई से सोचने वाले हैं — अकेले में शांति और अपने विचारों में गहराई मिलती है।",
+  8: "आप धैर्यवान और अनुशासन पसंद करने वाले हैं — मेहनत का फल धीरे लेकिन पक्का मिलता है।",
+  9: "आप energetic और मददगार स्वभाव के हैं — मुश्किल समय में दूसरों के आगे खड़े हो जाते हैं।",
+};
+function mulankFromBirthDate(birthDate: string): number {
+  const day = Number(birthDate.slice(8, 10)) || 1;
+  let value = day;
+  while (value > 9) value = String(value).split("").reduce((s, d) => s + Number(d), 0);
+  return value || 1;
+}
+
+export function buildFree3(fullName: string, report: PalmReport, advanced?: AdvancedChart | null, placeName?: string | null, moonRashi?: number | null, focus?: string | null, customQ?: string | null, birthDate?: string | null): Free3Content {
   const name = fullName.trim().split(/\s+/)[0] || "मित्र";
 
   const line = (key: string) => {
@@ -587,6 +616,10 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   const rashiPool = RASHI_TRAITS[rashiAt(rashiIdx).element.en] ?? RASHI_TRAITS.Water;
   const personalPoints = [...lagnaPool, ...rashiPool];
 
+  // मूलांक: advanced chart से (वही अंक जो Pro PDF में जाता है), वरना जन्म-तिथि के दिन से।
+  const mulank = advanced?.numerology?.mulank ?? mulankFromBirthDate(birthDate ?? "");
+  const mulankLine = `आपका मूलांक ${mulank} (${MULANK_LORD_HI[mulank] ?? "सूर्य"}) है — ${MULANK_TRAIT_HI[mulank] ?? MULANK_TRAIT_HI[1]}`;
+
   const teaserPoints: { title: string; body: string }[] = [
     {
       title: "आपकी सबसे बड़ी ग़लती जो अभी हो रही है",
@@ -746,5 +779,7 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
     matchedPoints,
     teaserPoints,
     personalPoints,
+    mulank,
+    mulankLine,
   };
 }
