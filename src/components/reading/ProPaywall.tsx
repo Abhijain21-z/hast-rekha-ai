@@ -280,6 +280,9 @@ export function ProPaywallModal({
   });
   const [waOptIn, setWaOptIn] = useState(false);
   const [phoneErr, setPhoneErr] = useState("");
+  // A prefilled valid number shows as a one-line confirmation (tap बदलें to
+  // edit) instead of an input the reader must re-check digit by digit.
+  const [phoneEditing, setPhoneEditing] = useState(false);
   // Coupon support: the end-of-reading popup passes SAVE20 in, a `?coupon=`
   // link can pre-fill the box, and the last applied code is remembered.
   // `couponInput` is the draft; only a code the reader applied changes the
@@ -305,6 +308,8 @@ export function ProPaywallModal({
   const rawPrice = coupon ? couponPrice(listPrice, coupon) : listPrice;
   const price =
     saleActive && coupon?.code !== "CODE99" ? PDF_PRICE_SALE : rawPrice;
+  const phoneDigitsNow = phone.replace(/\D/g, "");
+  const phoneValid = /^[6-9]\d{9}$/.test(phoneDigitsNow);
   const perks =
     plan === "bundle"
       ? [...PREMIUM_PERKS, ...BOOK_PERKS, BUNDLE_PERK, GUIDE_PERK, GRANTH_SPECIAL]
@@ -812,18 +817,23 @@ export function ProPaywallModal({
   function payNow() {
     setPhoneErr("");
     setErr("");
-    trackEvent("checkout_click", readingId, {
-      plan,
-      price,
-      method: UPI_DIRECT_ENABLED ? "upi_direct" : PHONEPE_ENABLED ? "phonepe" : PAYU_ENABLED ? "payu" : GATEWAY_ENABLED ? "cashfree" : "manual",
-      coupon: appliedCoupon || undefined,
-    });
+    const trackCheckout = () =>
+      trackEvent("checkout_click", readingId, {
+        plan,
+        price,
+        method: UPI_DIRECT_ENABLED ? "upi_direct" : PHONEPE_ENABLED ? "phonepe" : PAYU_ENABLED ? "payu" : GATEWAY_ENABLED ? "cashfree" : "manual",
+        coupon: appliedCoupon || undefined,
+      });
     if (UPI_DIRECT_ENABLED) {
+      trackCheckout();
       void payWithUpi();
       return;
     }
     const phoneDigits = phone.replace(/\D/g, "");
     if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+      // Not a checkout yet — the reader still has to type the number. Counting
+      // this as checkout_click inflated "checkout but not paid" badly.
+      setPhoneEditing(true);
       setPhoneErr(
         L({
           en: "Enter your 10-digit WhatsApp number above, then tap pay.",
@@ -835,6 +845,7 @@ export function ProPaywallModal({
       window.setTimeout(() => input?.focus(), 350);
       return;
     }
+    trackCheckout();
     if (PHONEPE_ENABLED) void payWithPhonePe();
     else if (PAYU_ENABLED) void payWithPayu();
     else void payWithCashfree();
@@ -883,6 +894,9 @@ export function ProPaywallModal({
             <div className="min-w-0">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="font-display text-2xl gold-text">₹{price}</span>
+                {saleActive && !alreadyPro && !coupon ? (
+                  <span className="text-sm text-slate-400 line-through">₹{PDF_PRICE_REGULAR}</span>
+                ) : null}
                 {coupon ? (
                   <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">{coupon.code}</span>
                 ) : null}
@@ -924,6 +938,65 @@ export function ProPaywallModal({
               })
             : t.pro.sub}
         </p>
+
+        {/* WhatsApp number FIRST (gateway flow only): prefilled from the
+            reading form it collapses to a one-line confirmation; empty it is
+            the first input, not buried below plan/perk blocks. */}
+        {!UPI_DIRECT_ENABLED && GATEWAY_ENABLED && (
+          phoneValid && !phoneEditing ? (
+            <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.07] px-4 py-3">
+              <MessageCircle className="h-4 w-4 shrink-0 text-emerald-300" />
+              <p className="text-sm leading-relaxed text-slate-200">
+                {L({
+                  en: `WhatsApp ${phoneDigitsNow.slice(0, 2)}••••${phoneDigitsNow.slice(6)} — PDF help & report updates will reach this number.`,
+                  hi: `WhatsApp नंबर ${phoneDigitsNow.slice(0, 2)}••••${phoneDigitsNow.slice(6)} — PDF सहायता और रिपोर्ट अपडेट इसी पर मिलेगा।`,
+                })}
+              </p>
+              <button
+                type="button"
+                onClick={() => setPhoneEditing(true)}
+                className="ml-auto shrink-0 text-xs font-semibold text-emerald-300 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-200"
+              >
+                {L({ en: "Change", hi: "बदलें" })}
+              </button>
+            </div>
+          ) : (
+            <div className="mt-4">
+              <Label htmlFor="cf-phone">{t.pro.cfPhoneLabel}</Label>
+              <Input
+                id="cf-phone"
+                value={phone}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+                  setPhone(digits);
+                  setPhoneErr("");
+                  if (digits.length === 10) {
+                    window.localStorage.setItem("hr-whatsapp", digits);
+                    prefetchOrder(plan, digits, waOptIn);
+                    setPhoneEditing(false);
+                  }
+                }}
+                placeholder={t.pro.cfPhonePh}
+                inputMode="numeric"
+                autoComplete="tel"
+                maxLength={10}
+              />
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{t.pro.cfPhoneHint}</p>
+              <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs leading-relaxed text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={waOptIn}
+                  onChange={(e) => setWaOptIn(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
+                />
+                <span>
+                  <span className="block font-medium text-slate-100">{t.pro.waOptIn}</span>
+                  <span className="mt-0.5 block text-slate-500">{t.pro.waOptInNote}</span>
+                </span>
+              </label>
+            </div>
+          )
+        )}
 
         {alreadyPro && (
           <p className="mt-3 flex items-start gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm leading-relaxed text-emerald-100">
@@ -1153,18 +1226,32 @@ export function ProPaywallModal({
             </p>
           ) : (
             <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              {L({
-                en: `The price stays ₹${listPrice} without a code.`,
-                hi: `बिना कोड कीमत ₹${listPrice} रहेगी।`,
-              })}
+              {saleActive
+                ? L({
+                    en: `Today's price is already ₹${PDF_PRICE_SALE} — no code needed.`,
+                    hi: `आज का दाम पहले से ₹${PDF_PRICE_SALE} है — कोई कोड ज़रूरी नहीं।`,
+                  })
+                : L({
+                    en: `The price stays ₹${listPrice} without a code.`,
+                    hi: `बिना कोड कीमत ₹${listPrice} रहेगी।`,
+                  })}
             </p>
           )}
         </div>
         ) : (
           <div className="mt-4 text-center">
-            <button type="button" onClick={() => setCouponOpen(true)} className="text-xs font-medium text-gold-200 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-100">
-              {L({ en: "Have a coupon code? Tap to apply it", hi: "कूपन कोड है? यहाँ डालकर छूट पाएँ" })}
-            </button>
+            {saleActive ? (
+              <p className="text-xs text-slate-500">
+                {L({
+                  en: `Sale price ₹${PDF_PRICE_SALE} already applied — no code needed.`,
+                  hi: `ऑफ़र कीमत ₹${PDF_PRICE_SALE} पहले से लागू है — कोई कोड ज़रूरी नहीं।`,
+                })}
+              </p>
+            ) : (
+              <button type="button" onClick={() => setCouponOpen(true)} className="text-xs font-medium text-gold-200 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-100">
+                {L({ en: "Have a coupon code? Tap to apply it", hi: "कूपन कोड है? यहाँ डालकर छूट पाएँ" })}
+              </button>
+            )}
           </div>
         )}
 
@@ -1249,40 +1336,8 @@ export function ProPaywallModal({
                         })}
                 </p>
               )}
-              <div className="mb-3">
-                <Label htmlFor="cf-phone">{t.pro.cfPhoneLabel}</Label>
-                <Input
-                  id="cf-phone"
-                  value={phone}
-                  onChange={(e) => {
-                    const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
-                    setPhone(digits);
-                    setPhoneErr("");
-                    if (digits.length === 10) {
-                      window.localStorage.setItem("hr-whatsapp", digits);
-                      prefetchOrder(plan, digits, waOptIn);
-                    }
-                  }}
-                  placeholder={t.pro.cfPhonePh}
-                  inputMode="numeric"
-                  autoComplete="tel"
-                  maxLength={10}
-                />
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{t.pro.cfPhoneHint}</p>
-                <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs leading-relaxed text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={waOptIn}
-                    onChange={(e) => setWaOptIn(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#f5c242]"
-                  />
-                  <span>
-                    <span className="block font-medium text-slate-100">{t.pro.waOptIn}</span>
-                    <span className="mt-0.5 block text-slate-500">{t.pro.waOptInNote}</span>
-                  </span>
-                </label>
-              </div>
-              {/* The pinned footer button runs the same checkout (payNow). */}
+              {/* Phone input moved to the top of the modal (see above); the
+                  pinned footer button runs the same checkout (payNow). */}
               <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">{t.pro.cfNote}</p>
               <button
                 type="button"
@@ -1306,8 +1361,15 @@ export function ProPaywallModal({
           )}
         </div>
 
-        {/* What each plan adds, side by side. Scrolls on narrow screens. */}
-        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-gold-300">
+        {/* Full comparison/perks/membership collapsed: the modal read as a
+            wall of text (median dismiss ~13s). Decision essentials — price,
+            number, pay button, trust — stay visible; detail is one tap away. */}
+        <details className="group mt-5">
+          <summary className="cursor-pointer list-none text-sm font-semibold text-gold-300 underline decoration-gold-400/40 underline-offset-4 hover:text-gold-200">
+            {L({ en: "See everything Pro includes — full list", hi: "Pro में क्या-क्या मिलेगा — पूरी सूची देखें" })}
+          </summary>
+          <div className="mt-3">
+        <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
           {L({ en: "What each plan adds", hi: "हर प्लान में क्या अतिरिक्त मिलता है" })}
         </p>
         <div className="mt-2 overflow-x-auto rounded-2xl border border-white/10">
@@ -1370,6 +1432,9 @@ export function ProPaywallModal({
             </a>
           </span>
         </div>
+
+          </div>
+        </details>
 
         <div className="mt-5 flex justify-center">
           <button onClick={dismiss} className="rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 hover:border-white/30">
