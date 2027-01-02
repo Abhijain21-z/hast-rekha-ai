@@ -239,11 +239,11 @@ export default function Free3Preview({
   return (
     <section className="mt-10">
 
-      {/* सभी 20 संकेत (हर user के लिए अलग क्रम में) */}
+      {/* कुंडली-हथेली से मेल खाते सिर्फ़ 10 संकेत (हर user के लिए अलग चुनकर) + 11वां विशेष-चिन्ह पॉइंट सबको */}
       <div className="relative mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-gold-400/30 bg-gold-400/[0.06] p-5 sm:p-7">
         <h3 className="font-display text-base leading-snug text-white sm:text-lg">आपकी कुंडली व हथेली से मेल खाते संकेत</h3>
         <ol className="mt-4 space-y-3">
-          {text.matchedPoints.slice(0, 10).map((point, i) => (
+          {text.matchedPoints.map((point, i) => (
             <li key={point} className="flex gap-3">
               <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{i + 1}</span>
               <p className="text-sm leading-relaxed text-slate-200">{point}</p>
@@ -266,33 +266,16 @@ export default function Free3Preview({
               </button>
             </div>
           </li>
-          {text.matchedPoints.slice(10).map((point, i) => (
-            <li key={point} className="flex gap-3">
-              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{12 + i}</span>
-              <p className="text-sm leading-relaxed text-slate-200">{point}</p>
-            </li>
-          ))}
-          {text.personalPoints.map((point, i) => (
-            <li key={point} className="flex gap-3">
-              <span className="mt-0.5 shrink-0 rounded-full border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[11px] font-bold text-gold-200">{22 + i}</span>
-              <div>
-                <p className="text-sm leading-relaxed text-slate-200">{point}</p>
-                <button
-                  type="button"
-                  onClick={() => onUnlock("pro")}
-                  className="btn-gold mt-1.5 inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
-                >
-                  <Crown className="h-3 w-3" />
-                  अधिक विस्तार से जानने के लिए Pro plan लें
-                </button>
-              </div>
-            </li>
-          ))}
+          {/* बाकी मेल-खाते संकेत, व्यक्तिगत 4 और 2027 विश्लेषण अब Free में नहीं —
+              ये सब Pro report में हैं। यहाँ सिर्फ़ लॉक लाइन दिखती है ताकि
+              user को पता चले कि और क्या बाकी है, बिना पेट भरे। */}
           <li className="flex gap-3">
-            <span className="mt-0.5 shrink-0 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-200">✦</span>
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
+              <Lock className="h-3 w-3 text-slate-300" />
+            </span>
             <div>
-              <p className="text-sm leading-relaxed text-slate-200">
-                क्या आप जानना चाहते हैं कि कैसा रहेगा आपका 2027? क्या कहती हैं आपके हाथों की रेखाएँ आपके आने वाले साल के बारे में — जानने के लिए Pro plan लें।
+              <p className="text-sm leading-relaxed text-slate-300">
+                आपके बाकी मेल खाते संकेत, आपका व्यक्तिगत स्वभाव-विश्लेषण और 2027 का पूरा साल-विश्लेषण आपकी Pro report में है।
               </p>
               <button
                 type="button"

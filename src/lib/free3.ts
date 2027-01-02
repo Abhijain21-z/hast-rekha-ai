@@ -69,16 +69,17 @@ export interface Free3Content {
    *  (exam, memory + its cause, field, friendship, sports, early-love advice).
    *  Empty for adults. */
   childPoints: { title: string; body: string }[];
-  /** 15 of the 20 personal statements that best match this kundli/palm,
-   *  each prefixed with the reader's first name. */
+  /** सिर्फ़ 10 of the 20 personal statements — वही जो इस कुंडली/हथेली से
+   *  सबसे ज़्यादा मेल खाते हैं, हर user के लिए अलग क्रम में, नाम के साथ।
+   *  बाकी 10 और personalPoints अब free में नहीं दिखते (Pro में रहते हैं) —
+   *  free पेट नहीं भरता, Pro लेने की वजह बनी रहती है। */
   matchedPoints: string[];
   /** 10 locked "Pro mein kya milega" teaser points shown at the end of the
    *  free report. The marriage teaser becomes a study-obstacle teaser for
    *  readers under 18. */
   teaserPoints: { title: string; body: string }[];
-  /** Four personal-trait statements: two from the lagna element, two from the
-   *  Moon-sign (rashi) element. Phrased as the reader's own traits — the copy
-   *  never names lagna/rashi as the source. */
+  /** Four personal-trait statements (lagna 2 + rashi 2). PRO-only now:
+   *  kept in the payload for the Pro report, no longer rendered free. */
   personalPoints: string[];
 }
 
@@ -525,12 +526,13 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
         },
       ]
     : [];
-  // ---------- सभी 20 संकेत (हर user के लिए अलग क्रम) ----------
-  // Har point ka rekha/parvat/score se matching-score banta hai, lekin ab
-  // saare 20 dikhte hain — score sirf shuffle ka seed hota hai taaki
-  // zyada-matching waale aam taur par upar aayein, jabki kram har user ke
-  // liye seeded shuffle se alag hota hai: same number par hamesha ek hi
-  // point nahi dikhta, aur ek hi user ko reload par wahi order milega.
+  // ---------- 20 संकेतों में से कुंडली-हथेली से मेल खाते सिर्फ़ 10 ----------
+  // Sirf wahi 10 dikhte hain jin-ki rekha/parvat/score se matching sabse
+  // zyada banti hai; chhota deterministic jitter seed se aata hai taaki
+  // har haath par selection alag ho. Neeche pradarshan-kram bhi seed se
+  // shuffle hota hai — same number par hamesha ek hi point nahi dikhta.
+  // (Pehle saare 20 free me dikhte the — pet bhar jata tha, Pro lene ki
+  // wajah kam ho gayi thi. Ab 10 + #11 special point hi free hai.)
   const sLine = (key: string) => lineEntry(key)?.strength ?? 65;
   const sMount = (key: string) => mountEntry(key)?.strength ?? 65;
   const turnAge = report.timing.turning[0]?.age ?? 40;
@@ -561,6 +563,7 @@ export function buildFree3(fullName: string, report: PalmReport, advanced?: Adva
   const matchedPoints = pool20
     .map((p, i) => ({ ...p, i, score: p.score + ((Math.abs(report.seed) >> ((i * 3) % 24)) & 15) }))
     .sort((a, b) => b.score - a.score)
+    .slice(0, 10)
     .map((p) => `${name} जी, ${p.text}`);
   // Sequence har user ke liye alag (seeded Fisher-Yates): ek hi user ko
   // reload par wahi order milega, dusre user ko alag — taaki lage ki ye
